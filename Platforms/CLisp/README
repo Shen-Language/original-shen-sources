@@ -1,0 +1,7 @@
+To install under CLisp.  
+
+Copy all KLambda (.kl) files into this folder.
+
+Start CLisp and type (load "install.lsp").  
+
+Shen.bat runs the executable.
