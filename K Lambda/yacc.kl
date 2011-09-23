@@ -1,0 +1,217 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-yacc (V287)
+ (cond
+  ((and (cons? V287) (and (= defcc (hd V287)) (cons? (tl V287))))
+   (shen-yacc->shen (hd (tl V287)) (tl (tl V287))))
+  (true (shen-sys-error shen-yacc))))
+
+(defun shen-yacc->shen (V288 V289)
+ (cons define
+  (cons V288
+   (shen-yacc_cases
+    (map (function shen-cc_body) (shen-split_cc_rules V289 ()))))))
+
+(defun shen-yacc_cases (V290)
+ (append (mapcan (lambda Case (cons Stream (cons <- (cons Case ())))) V290)
+  (cons _ (cons -> (cons (cons fail ()) ())))))
+
+(defun shen-first_n (V295 V296)
+ (cond ((= 0 V295) ()) ((= () V296) ())
+  ((cons? V296) (cons (hd V296) (shen-first_n (- V295 1) (tl V296))))
+  (true (shen-sys-error shen-first_n))))
+
+(defun shen-split_cc_rules (V297 V298)
+ (cond ((and (= () V297) (= () V298)) ())
+  ((= () V297) (cons (shen-split_cc_rule (reverse V298) ()) ()))
+  ((and (cons? V297) (= ; (hd V297)))
+   (cons (shen-split_cc_rule (reverse V298) ())
+    (shen-split_cc_rules (tl V297) ())))
+  ((cons? V297) (shen-split_cc_rules (tl V297) (cons (hd V297) V298)))
+  (true (shen-sys-error shen-split_cc_rules))))
+
+(defun shen-split_cc_rule (V299 V300)
+ (cond
+  ((and (cons? V299)
+    (and (= := (hd V299))
+     (and (cons? (tl V299)) (= () (tl (tl V299))))))
+   (cons (reverse V300) (tl V299)))
+  ((and (cons? V299) (= := (hd V299)))
+   (cons (reverse V300) (cons (shen-cons_form (tl V299)) ())))
+  ((= () V299)
+   (do (intoutput "warning: " ())
+    (do (map (lambda X (intoutput "~A " (@p X ()))) (reverse V300))
+     (do (intoutput "has no semantics.~%" ())
+      (shen-split_cc_rule
+       (cons := (cons (shen-default_semantics (reverse V300)) ())) V300)))))
+  ((cons? V299) (shen-split_cc_rule (tl V299) (cons (hd V299) V300)))
+  (true (shen-sys-error shen-split_cc_rule))))
+
+(defun shen-default_semantics (V301)
+ (cond ((= () V301) ())
+  ((and (cons? V301) (shen-grammar_symbol? (hd V301)))
+   (let PS (cons snd (cons (concat Parse_ (hd V301)) ()))
+    (if (empty? (tl V301)) PS
+     (cons append (cons PS (cons (shen-default_semantics (tl V301)) ()))))))
+  ((cons? V301)
+   (cons cons (cons (hd V301) (cons (shen-default_semantics (tl V301)) ()))))
+  (true (shen-sys-error shen-default_semantics))))
+
+(defun shen-cc_body (V302)
+ (cond
+  ((and (cons? V302) (and (cons? (tl V302)) (= () (tl (tl V302)))))
+   (shen-syntax (hd V302) Stream (hd (tl V302))))
+  (true (shen-sys-error shen-cc_body))))
+
+(defun shen-syntax (V303 V304 V305)
+ (cond
+  ((= () V303)
+   (cons shen-reassemble
+    (cons (cons fst (cons V304 ())) (cons (shen-semantics V305) ()))))
+  ((cons? V303)
+   (if (shen-grammar_symbol? (hd V303)) (shen-recursive_descent V303 V304 V305)
+    (if (shen-terminal? (hd V303)) (shen-check_stream V303 V304 V305)
+     (if (shen-jump_stream? (hd V303)) (shen-jump_stream V303 V304 V305)
+      (if (shen-list_stream? (hd V303))
+       (shen-list_stream (shen-decons (hd V303)) (tl V303) V304 V305)
+       (interror "~A is not legal syntax~%" (@p (hd V303) ())))))))
+  (true (shen-sys-error shen-syntax))))
+
+(defun shen-list_stream? (V314) (cond ((cons? V314) true) (true false)))
+
+(defun shen-decons (V315)
+ (cond
+  ((and (cons? V315)
+    (and (= cons (hd V315))
+     (and (cons? (tl V315))
+      (and (cons? (tl (tl V315))) (= () (tl (tl (tl V315))))))))
+   (cons (hd (tl V315)) (shen-decons (hd (tl (tl V315))))))
+  (true V315)))
+
+(defun shen-list_stream (V316 V317 V318 V319)
+ (let Test
+  (cons and
+   (cons (cons cons? (cons (cons fst (cons V318 ())) ()))
+    (cons
+     (cons cons? (cons (cons hd (cons (cons fst (cons V318 ())) ())) ()))
+     ())))
+  (let Action
+   (cons shen-snd-or-fail
+    (cons
+     (shen-syntax V316
+      (cons shen-reassemble
+       (cons (cons hd (cons (cons fst (cons V318 ())) ()))
+        (cons (cons snd (cons V318 ())) ())))
+      (cons shen-leave!
+       (cons
+        (shen-syntax V317
+         (cons shen-reassemble
+          (cons (cons tl (cons (cons fst (cons V318 ())) ()))
+           (cons (cons snd (cons V318 ())) ())))
+         V319)
+        ())))
+     ()))
+   (let Else (cons fail ())
+    (cons if (cons Test (cons Action (cons Else ()))))))))
+
+(defun shen-snd-or-fail (V326) (cond ((tuple? V326) (snd V326)) (true (fail))))
+
+(defun shen-grammar_symbol? (V327)
+ (and (symbol? V327)
+  (let Cs (explode V327)
+   (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))
+
+(defun shen-recursive_descent (V328 V329 V330)
+ (cond
+  ((cons? V328)
+   (let Test (cons (hd V328) (cons V329 ()))
+    (let Action (shen-syntax (tl V328) (concat Parse_ (hd V328)) V330)
+     (let Else (cons fail ())
+      (cons let
+       (cons (concat Parse_ (hd V328))
+        (cons Test
+         (cons
+          (cons if
+           (cons
+            (cons not
+             (cons
+              (cons =
+               (cons (cons fail ()) (cons (concat Parse_ (hd V328)) ())))
+              ()))
+            (cons Action (cons Else ()))))
+          ()))))))))
+  (true (shen-sys-error shen-recursive_descent))))
+
+(defun shen-terminal? (V339)
+ (cond ((cons? V339) false) ((= -*- V339) false) (true true)))
+
+(defun shen-jump_stream? (V344) (cond ((= -*- V344) true) (true false)))
+
+(defun shen-check_stream (V345 V346 V347)
+ (cond
+  ((cons? V345)
+   (let Test
+    (cons and
+     (cons (cons cons? (cons (cons fst (cons V346 ())) ()))
+      (cons
+       (cons =
+        (cons (hd V345)
+         (cons (cons hd (cons (cons fst (cons V346 ())) ())) ())))
+       ())))
+    (let Action
+     (shen-syntax (tl V345)
+      (cons shen-reassemble
+       (cons (cons tl (cons (cons fst (cons V346 ())) ()))
+        (cons (cons snd (cons V346 ())) ())))
+      V347)
+     (let Else (cons fail ())
+      (cons if (cons Test (cons Action (cons Else ()))))))))
+  (true (shen-sys-error shen-check_stream))))
+
+(defun shen-reassemble (V349 V350)
+ (cond ((= V350 (fail)) V350) (true (@p V349 V350))))
+
+(defun shen-jump_stream (V351 V352 V353)
+ (cond
+  ((cons? V351)
+   (let Test (cons cons? (cons (cons fst (cons V352 ())) ()))
+    (let Action
+     (shen-syntax (tl V351)
+      (cons shen-reassemble
+       (cons (cons tl (cons (cons fst (cons V352 ())) ()))
+        (cons (cons snd (cons V352 ())) ())))
+      V353)
+     (let Else (cons fail ())
+      (cons if (cons Test (cons Action (cons Else ()))))))))
+  (true (shen-sys-error shen-jump_stream))))
+
+(defun shen-semantics (V354)
+ (cond
+  ((and (cons? V354)
+    (and (= shen-leave! (hd V354))
+     (and (cons? (tl V354)) (= () (tl (tl V354))))))
+   (hd (tl V354)))
+  ((= () V354) ())
+  ((shen-grammar_symbol? V354) (cons snd (cons (concat Parse_ V354) ())))
+  ((= -o- V354) (cons snd (cons Semantics ())))
+  ((= -*- V354) (cons hd (cons (cons fst (cons Stream ())) ())))
+  ((= -s- V354) (cons fst (cons Stream ())))
+  ((cons? V354) (map (function shen-semantics) V354)) (true V354)))
+
+(defun fail () fail!)
+

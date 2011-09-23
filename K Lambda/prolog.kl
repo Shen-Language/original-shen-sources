@@ -1,0 +1,1299 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-<defprolog> (V1084)
+ (let Result
+  (let Parse_<predicate*> (shen-<predicate*> V1084)
+   (if (not (= (fail) Parse_<predicate*>))
+    (let Parse_<clauses*> (shen-<clauses*> Parse_<predicate*>)
+     (if (not (= (fail) Parse_<clauses*>))
+      (shen-reassemble (fst Parse_<clauses*>)
+       (hd
+        (shen-prolog->shen
+         (map (lambda X (shen-insert-predicate (snd Parse_<predicate*>) X))
+          (snd Parse_<clauses*>)))))
+      (fail)))
+    (fail)))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-prolog-error (V1085 V1086)
+ (interror "prolog syntax error in ~A here:~%~% ~A~%"
+  (@p V1085 (@p (shen-next-50 50 V1086) ()))))
+
+(defun shen-next-50 (V1091 V1092)
+ (cond ((= () V1092) "") ((= 0 V1091) "")
+  ((cons? V1092)
+   (cn (shen-decons-string (hd V1092)) (shen-next-50 (- V1091 1) (tl V1092))))
+  (true (shen-sys-error shen-next-50))))
+
+(defun shen-decons-string (V1093)
+ (cond
+  ((and (cons? V1093)
+    (and (= cons (hd V1093))
+     (and (cons? (tl V1093))
+      (and (cons? (tl (tl V1093))) (= () (tl (tl (tl V1093))))))))
+   (intmake-string "~S " (@p (shen-eval-cons V1093) ())))
+  (true (intmake-string "~R " (@p V1093 ())))))
+
+(defun shen-insert-predicate (V1094 V1095)
+ (cond
+  ((and (cons? V1095) (and (cons? (tl V1095)) (= () (tl (tl V1095)))))
+   (cons (cons V1094 (hd V1095)) (cons :- (tl V1095))))
+  (true (shen-sys-error shen-insert-predicate))))
+
+(defun shen-<predicate*> (V1096)
+ (let Result
+  (if (cons? (fst V1096))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1096)) (snd V1096)))
+    (hd (fst V1096)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<clauses*> (V1097)
+ (let Result
+  (let Parse_<clause*> (shen-<clause*> V1097)
+   (if (not (= (fail) Parse_<clause*>))
+    (let Parse_<clauses*> (shen-<clauses*> Parse_<clause*>)
+     (if (not (= (fail) Parse_<clauses*>))
+      (shen-reassemble (fst Parse_<clauses*>)
+       (cons (snd Parse_<clause*>) (snd Parse_<clauses*>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1097)
+     (if (not (= (fail) Parse_<e>))
+      (shen-reassemble (fst Parse_<e>) (snd Parse_<e>)) (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<clause*> (V1098)
+ (let Result
+  (let Parse_<head*> (shen-<head*> V1098)
+   (if (not (= (fail) Parse_<head*>))
+    (if (and (cons? (fst Parse_<head*>)) (= <-- (hd (fst Parse_<head*>))))
+     (let Parse_<body*>
+      (shen-<body*>
+       (shen-reassemble (tl (fst Parse_<head*>)) (snd Parse_<head*>)))
+      (if (not (= (fail) Parse_<body*>))
+       (let Parse_<end*> (shen-<end*> Parse_<body*>)
+        (if (not (= (fail) Parse_<end*>))
+         (shen-reassemble (fst Parse_<end*>)
+          (cons (snd Parse_<head*>) (cons (snd Parse_<body*>) ())))
+         (fail)))
+       (fail)))
+     (fail))
+    (fail)))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<head*> (V1099)
+ (let Result
+  (let Parse_<term*> (shen-<term*> V1099)
+   (if (not (= (fail) Parse_<term*>))
+    (let Parse_<head*> (shen-<head*> Parse_<term*>)
+     (if (not (= (fail) Parse_<head*>))
+      (shen-reassemble (fst Parse_<head*>)
+       (cons (snd Parse_<term*>) (snd Parse_<head*>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1099)
+     (if (not (= (fail) Parse_<e>))
+      (shen-reassemble (fst Parse_<e>) (snd Parse_<e>)) (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<term*> (V1100)
+ (let Result
+  (if (cons? (fst V1100))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1100)) (snd V1100)))
+    (if
+     (and (not (= <-- (hd (fst V1100))))
+      (shen-legitimate-term? (hd (fst V1100))))
+     (shen-eval-cons (hd (fst V1100))) (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-legitimate-term? (V1105)
+ (cond
+  ((and (cons? V1105)
+    (and (= cons (hd V1105))
+     (and (cons? (tl V1105))
+      (and (cons? (tl (tl V1105))) (= () (tl (tl (tl V1105))))))))
+   (and (shen-legitimate-term? (hd (tl V1105)))
+    (shen-legitimate-term? (hd (tl (tl V1105))))))
+  ((and (cons? V1105)
+    (and (= mode (hd V1105))
+     (and (cons? (tl V1105))
+      (and (cons? (tl (tl V1105)))
+       (and (= + (hd (tl (tl V1105)))) (= () (tl (tl (tl V1105)))))))))
+   (shen-legitimate-term? (hd (tl V1105))))
+  ((and (cons? V1105)
+    (and (= mode (hd V1105))
+     (and (cons? (tl V1105))
+      (and (cons? (tl (tl V1105)))
+       (and (= - (hd (tl (tl V1105)))) (= () (tl (tl (tl V1105)))))))))
+   (shen-legitimate-term? (hd (tl V1105))))
+  ((cons? V1105) false) (true true)))
+
+(defun shen-eval-cons (V1106)
+ (cond
+  ((and (cons? V1106)
+    (and (= cons (hd V1106))
+     (and (cons? (tl V1106))
+      (and (cons? (tl (tl V1106))) (= () (tl (tl (tl V1106))))))))
+   (cons (shen-eval-cons (hd (tl V1106)))
+    (shen-eval-cons (hd (tl (tl V1106))))))
+  ((and (cons? V1106)
+    (and (= mode (hd V1106))
+     (and (cons? (tl V1106))
+      (and (cons? (tl (tl V1106))) (= () (tl (tl (tl V1106))))))))
+   (cons mode (cons (shen-eval-cons (hd (tl V1106))) (tl (tl V1106)))))
+  (true V1106)))
+
+(defun shen-<body*> (V1107)
+ (let Result
+  (let Parse_<literal*> (shen-<literal*> V1107)
+   (if (not (= (fail) Parse_<literal*>))
+    (let Parse_<body*> (shen-<body*> Parse_<literal*>)
+     (if (not (= (fail) Parse_<body*>))
+      (shen-reassemble (fst Parse_<body*>)
+       (cons (snd Parse_<literal*>) (snd Parse_<body*>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1107)
+     (if (not (= (fail) Parse_<e>))
+      (shen-reassemble (fst Parse_<e>) (snd Parse_<e>)) (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<literal*> (V1108)
+ (let Result
+  (if (and (cons? (fst V1108)) (= ! (hd (fst V1108))))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1108)) (snd V1108)))
+    (cons cut (cons Throwcontrol ())))
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (if (cons? (fst V1108))
+     (shen-reassemble (fst (shen-reassemble (tl (fst V1108)) (snd V1108)))
+      (if (cons? (hd (fst V1108))) (hd (fst V1108)) (fail)))
+     (fail))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<end*> (V1109)
+ (let Result
+  (if (cons? (fst V1109))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1109)) (snd V1109)))
+    (if (= (hd (fst V1109)) ;) shen-skip (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun cut (V1110 V1111 V1112)
+ (let Result (thaw V1112) (if (= Result false) V1110 Result)))
+
+(defun shen-insert_modes (V1113)
+ (cond
+  ((and (cons? V1113)
+    (and (= mode (hd V1113))
+     (and (cons? (tl V1113))
+      (and (cons? (tl (tl V1113))) (= () (tl (tl (tl V1113))))))))
+   V1113)
+  ((= () V1113) ())
+  ((cons? V1113)
+   (cons (cons mode (cons (hd V1113) (cons + ())))
+    (cons mode (cons (shen-insert_modes (tl V1113)) (cons - ())))))
+  (true V1113)))
+
+(defun shen-s-prolog (V1114) (map (function eval) (shen-prolog->shen V1114)))
+
+(defun shen-prolog->shen (V1115)
+ (map (function shen-compile_prolog_procedure)
+  (shen-group_clauses
+   (map (function shen-s-prolog_clause)
+    (mapcan (function shen-head_abstraction) V1115)))))
+
+(defun shen-s-prolog_clause (V1116)
+ (cond
+  ((and (cons? V1116)
+    (and (cons? (tl V1116))
+     (and (= :- (hd (tl V1116)))
+      (and (cons? (tl (tl V1116))) (= () (tl (tl (tl V1116))))))))
+   (cons (hd V1116)
+    (cons :-
+     (cons (map (function shen-s-prolog_literal) (hd (tl (tl V1116)))) ()))))
+  (true (shen-sys-error shen-s-prolog_clause))))
+
+(defun shen-head_abstraction (V1117)
+ (cond
+  ((and (cons? V1117)
+    (and (cons? (tl V1117))
+     (and (= :- (hd (tl V1117)))
+      (and (cons? (tl (tl V1117)))
+       (and (= () (tl (tl (tl V1117))))
+        (< (shen-complexity_head (hd V1117))
+         (value shen-*maxcomplexity*)))))))
+   (cons V1117 ()))
+  ((and (cons? V1117)
+    (and (cons? (hd V1117))
+     (and (cons? (tl V1117))
+      (and (= :- (hd (tl V1117)))
+       (and (cons? (tl (tl V1117))) (= () (tl (tl (tl V1117)))))))))
+   (let Terms (map (lambda Y (gensym V)) (tl (hd V1117)))
+    (let XTerms (shen-rcons_form (shen-remove_modes (tl (hd V1117))))
+     (let Literal (cons unify (cons (shen-cons_form Terms) (cons XTerms ())))
+      (let Clause
+       (cons (cons (hd (hd V1117)) Terms)
+        (cons :- (cons (cons Literal (hd (tl (tl V1117)))) ())))
+       (cons Clause ()))))))
+  (true (shen-sys-error shen-head_abstraction))))
+
+(defun shen-complexity_head (V1122)
+ (cond
+  ((cons? V1122) (shen-product (map (function shen-complexity) (tl V1122))))
+  (true (shen-sys-error shen-complexity_head))))
+
+(defun shen-complexity (V1130)
+ (cond
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (hd (tl V1130)))
+       (and (= mode (hd (hd (tl V1130))))
+        (and (cons? (tl (hd (tl V1130))))
+         (and (cons? (tl (tl (hd (tl V1130)))))
+          (and (= () (tl (tl (tl (hd (tl V1130))))))
+           (and (cons? (tl (tl V1130)))
+            (= () (tl (tl (tl V1130)))))))))))))
+   (shen-complexity (hd (tl V1130))))
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (hd (tl V1130)))
+       (and (cons? (tl (tl V1130)))
+        (and (= + (hd (tl (tl V1130))))
+         (= () (tl (tl (tl V1130))))))))))
+   (* 2
+    (*
+     (shen-complexity (cons mode (cons (hd (hd (tl V1130))) (tl (tl V1130)))))
+     (shen-complexity
+      (cons mode (cons (tl (hd (tl V1130))) (tl (tl V1130))))))))
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (hd (tl V1130)))
+       (and (cons? (tl (tl V1130)))
+        (and (= - (hd (tl (tl V1130))))
+         (= () (tl (tl (tl V1130))))))))))
+   (* (shen-complexity (cons mode (cons (hd (hd (tl V1130))) (tl (tl V1130)))))
+    (shen-complexity (cons mode (cons (tl (hd (tl V1130))) (tl (tl V1130)))))))
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (tl (tl V1130)))
+       (and (= () (tl (tl (tl V1130)))) (variable? (hd (tl V1130))))))))
+   1)
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (tl (tl V1130)))
+       (and (= + (hd (tl (tl V1130)))) (= () (tl (tl (tl V1130)))))))))
+   2)
+  ((and (cons? V1130)
+    (and (= mode (hd V1130))
+     (and (cons? (tl V1130))
+      (and (cons? (tl (tl V1130)))
+       (and (= - (hd (tl (tl V1130)))) (= () (tl (tl (tl V1130)))))))))
+   1)
+  (true (shen-complexity (cons mode (cons V1130 (cons + ())))))))
+
+(defun shen-product (V1131)
+ (cond ((= () V1131) 1)
+  ((cons? V1131) (* (hd V1131) (shen-product (tl V1131))))
+  (true (shen-sys-error shen-product))))
+
+(defun shen-s-prolog_literal (V1132)
+ (cond
+  ((and (cons? V1132)
+    (and (= is (hd V1132))
+     (and (cons? (tl V1132))
+      (and (cons? (tl (tl V1132))) (= () (tl (tl (tl V1132))))))))
+   (cons bind
+    (cons (hd (tl V1132))
+     (cons (shen-insert_deref (hd (tl (tl V1132)))) ()))))
+  ((and (cons? V1132)
+    (and (= when (hd V1132))
+     (and (cons? (tl V1132)) (= () (tl (tl V1132))))))
+   (cons fwhen (cons (shen-insert_deref (hd (tl V1132))) ())))
+  ((and (cons? V1132)
+    (and (= bind (hd V1132))
+     (and (cons? (tl V1132))
+      (and (cons? (tl (tl V1132))) (= () (tl (tl (tl V1132))))))))
+   (cons bind
+    (cons (hd (tl V1132))
+     (cons (shen-insert_lazyderef (hd (tl (tl V1132)))) ()))))
+  ((and (cons? V1132)
+    (and (= fwhen (hd V1132))
+     (and (cons? (tl V1132)) (= () (tl (tl V1132))))))
+   (cons fwhen (cons (shen-insert_lazyderef (hd (tl V1132))) ())))
+  ((cons? V1132)
+   (cons (shen-m_prolog_to_s-prolog_predicate (hd V1132)) (tl V1132)))
+  (true (shen-sys-error shen-s-prolog_literal))))
+
+(defun shen-insert_deref (V1133)
+ (cond ((variable? V1133) (cons shen-deref (cons V1133 (cons ProcessN ()))))
+  ((cons? V1133)
+   (cons (shen-insert_deref (hd V1133)) (shen-insert_deref (tl V1133))))
+  (true V1133)))
+
+(defun shen-insert_lazyderef (V1134)
+ (cond
+  ((variable? V1134) (cons shen-lazyderef (cons V1134 (cons ProcessN ()))))
+  ((cons? V1134)
+   (cons (shen-insert_lazyderef (hd V1134))
+    (shen-insert_lazyderef (tl V1134))))
+  (true V1134)))
+
+(defun shen-m_prolog_to_s-prolog_predicate (V1135)
+ (cond ((= = V1135) unify) ((= =! V1135) unify!)
+  ((= == V1135) identical) (true V1135)))
+
+(defun shen-group_clauses (V1136)
+ (cond ((= () V1136) ())
+  ((cons? V1136)
+   (let Group
+    (shen-collect (lambda X (shen-same_predicate? (hd V1136) X)) V1136)
+    (let Rest (difference V1136 Group)
+     (cons Group (shen-group_clauses Rest)))))
+  (true (shen-sys-error shen-group_clauses))))
+
+(defun shen-collect (V1139 V1140)
+ (cond ((= () V1140) ())
+  ((cons? V1140)
+   (if (V1139 (hd V1140)) (cons (hd V1140) (shen-collect V1139 (tl V1140)))
+    (shen-collect V1139 (tl V1140))))
+  (true (shen-sys-error shen-collect))))
+
+(defun shen-same_predicate? (V1157 V1158)
+ (cond
+  ((and (cons? V1157)
+    (and (cons? (hd V1157)) (and (cons? V1158) (cons? (hd V1158)))))
+   (= (hd (hd V1157)) (hd (hd V1158))))
+  (true (shen-sys-error shen-same_predicate?))))
+
+(defun shen-compile_prolog_procedure (V1159)
+ (let F (shen-procedure_name V1159)
+  (let Shen (shen-clauses-to-shen F V1159) Shen)))
+
+(defun shen-procedure_name (V1172)
+ (cond
+  ((and (cons? V1172) (and (cons? (hd V1172)) (cons? (hd (hd V1172)))))
+   (hd (hd (hd V1172))))
+  (true (shen-sys-error shen-procedure_name))))
+
+(defun shen-clauses-to-shen (V1173 V1174)
+ (let Linear (map (function shen-linearise-clause) V1174)
+  (let Arity (shen-prolog-aritycheck V1173 (map (function head) V1174))
+   (let Parameters (shen-parameters Arity)
+    (let AUM_instructions (map (lambda X (shen-aum X Parameters)) Linear)
+     (let Code
+      (shen-catch-cut
+       (shen-nest-disjunct (map (function shen-aum_to_shen) AUM_instructions)))
+      (let ShenDef
+       (cons define
+        (cons V1173
+         (append Parameters
+          (append (cons ProcessN (cons Continuation ()))
+           (cons -> (cons Code ()))))))
+       ShenDef)))))))
+
+(defun shen-catch-cut (V1175)
+ (cond ((not (shen-occurs? cut V1175)) V1175)
+  (true
+   (cons let
+    (cons Throwcontrol
+     (cons (cons shen-catchpoint ())
+      (cons (cons shen-cutpoint (cons Throwcontrol (cons V1175 ())))
+       ())))))))
+
+(defun shen-catchpoint () (set shen-*catch* (+ 1 (value shen-*catch*))))
+
+(defun shen-cutpoint (V1180 V1181)
+ (cond ((= V1181 V1180) false) (true V1181)))
+
+(defun shen-nest-disjunct (V1183)
+ (cond ((and (cons? V1183) (= () (tl V1183))) (hd V1183))
+  ((cons? V1183) (shen-lisp-or (hd V1183) (shen-nest-disjunct (tl V1183))))
+  (true (shen-sys-error shen-nest-disjunct))))
+
+(defun shen-lisp-or (V1184 V1185)
+ (cons let
+  (cons Case
+   (cons V1184
+    (cons
+     (cons if
+      (cons (cons = (cons Case (cons false ())))
+       (cons V1185 (cons Case ()))))
+     ())))))
+
+(defun shen-prolog-aritycheck (V1188 V1189)
+ (cond ((and (cons? V1189) (= () (tl V1189))) (- (length (hd V1189)) 1))
+  ((and (cons? V1189) (cons? (tl V1189)))
+   (if (= (length (hd V1189)) (length (hd (tl V1189))))
+    (shen-prolog-aritycheck V1188 (tl V1189))
+    (interror "arity error in prolog procedure ~A~%"
+     (@p (cons V1188 ()) ()))))
+  (true (shen-sys-error shen-prolog-aritycheck))))
+
+(defun shen-linearise-clause (V1190)
+ (cond
+  ((and (cons? V1190)
+    (and (cons? (tl V1190))
+     (and (= :- (hd (tl V1190)))
+      (and (cons? (tl (tl V1190))) (= () (tl (tl (tl V1190))))))))
+   (let Linear (shen-linearise (cons (hd V1190) (tl (tl V1190))))
+    (shen-clause_form Linear)))
+  (true (shen-sys-error shen-linearise-clause))))
+
+(defun shen-clause_form (V1191)
+ (cond
+  ((and (cons? V1191) (and (cons? (tl V1191)) (= () (tl (tl V1191)))))
+   (cons (shen-explicit_modes (hd V1191))
+    (cons :- (cons (shen-cf_help (hd (tl V1191))) ()))))
+  (true (shen-sys-error shen-clause_form))))
+
+(defun shen-explicit_modes (V1192)
+ (cond
+  ((cons? V1192) (cons (hd V1192) (map (function shen-em_help) (tl V1192))))
+  (true (shen-sys-error shen-explicit_modes))))
+
+(defun shen-em_help (V1193)
+ (cond
+  ((and (cons? V1193)
+    (and (= mode (hd V1193))
+     (and (cons? (tl V1193))
+      (and (cons? (tl (tl V1193))) (= () (tl (tl (tl V1193))))))))
+   V1193)
+  (true (cons mode (cons V1193 (cons + ()))))))
+
+(defun shen-cf_help (V1194)
+ (cond
+  ((and (cons? V1194)
+    (and (= where (hd V1194))
+     (and (cons? (tl V1194))
+      (and (cons? (hd (tl V1194)))
+       (and (= = (hd (hd (tl V1194))))
+        (and (cons? (tl (hd (tl V1194))))
+         (and (cons? (tl (tl (hd (tl V1194)))))
+          (and (= () (tl (tl (tl (hd (tl V1194))))))
+           (and (cons? (tl (tl V1194)))
+            (= () (tl (tl (tl V1194)))))))))))))
+   (cons (cons (if (value shen-*occurs*) unify! unify) (tl (hd (tl V1194))))
+    (shen-cf_help (hd (tl (tl V1194))))))
+  (true V1194)))
+
+(defun occurs-check (V1199)
+ (cond ((= + V1199) (set shen-*occurs* true))
+  ((= - V1199) (set shen-*occurs* false))
+  (true (interror "occurs-check expects + or -~%" ()))))
+
+(defun shen-aum (V1200 V1201)
+ (cond
+  ((and (cons? V1200)
+    (and (cons? (hd V1200))
+     (and (cons? (tl V1200))
+      (and (= :- (hd (tl V1200)))
+       (and (cons? (tl (tl V1200))) (= () (tl (tl (tl V1200)))))))))
+   (let MuApplication
+    (shen-make_mu_application
+     (cons shen-mu
+      (cons (tl (hd V1200))
+       (cons (shen-continuation_call (tl (hd V1200)) (hd (tl (tl V1200))))
+        ())))
+     V1201)
+    (shen-mu_reduction MuApplication +)))
+  (true (shen-sys-error shen-aum))))
+
+(defun shen-continuation_call (V1202 V1203)
+ (let VTerms (cons ProcessN (shen-extract_vars V1202))
+  (let VBody (shen-extract_vars V1203)
+   (let Free (remove Throwcontrol (difference VBody VTerms))
+    (shen-cc_help Free V1203)))))
+
+(defun remove (V1206 V1207)
+ (cond ((= () V1207) ())
+  ((and (cons? V1207) (= (hd V1207) V1206)) (remove (hd V1207) (tl V1207)))
+  ((cons? V1207) (cons (hd V1207) (remove V1206 (tl V1207))))
+  (true (shen-sys-error remove))))
+
+(defun shen-cc_help (V1209 V1210)
+ (cond
+  ((and (= () V1209) (= () V1210))
+   (cons shen-pop (cons shen-the (cons shen-stack ()))))
+  ((= () V1210)
+   (cons shen-rename
+    (cons shen-the
+     (cons shen-variables
+      (cons in
+       (cons V1209
+        (cons and
+         (cons shen-then
+          (cons (cons shen-pop (cons shen-the (cons shen-stack ())))
+           ())))))))))
+  ((= () V1209)
+   (cons call (cons shen-the (cons shen-continuation (cons V1210 ())))))
+  (true
+   (cons shen-rename
+    (cons shen-the
+     (cons shen-variables
+      (cons in
+       (cons V1209
+        (cons and
+         (cons shen-then
+          (cons
+           (cons call
+            (cons shen-the (cons shen-continuation (cons V1210 ()))))
+           ())))))))))))
+
+(defun shen-make_mu_application (V1211 V1212)
+ (cond
+  ((and (cons? V1211)
+    (and (= shen-mu (hd V1211))
+     (and (cons? (tl V1211))
+      (and (= () (hd (tl V1211)))
+       (and (cons? (tl (tl V1211)))
+        (and (= () (tl (tl (tl V1211)))) (= () V1212)))))))
+   (hd (tl (tl V1211))))
+  ((and (cons? V1211)
+    (and (= shen-mu (hd V1211))
+     (and (cons? (tl V1211))
+      (and (cons? (hd (tl V1211)))
+       (and (cons? (tl (tl V1211)))
+        (and (= () (tl (tl (tl V1211)))) (cons? V1212)))))))
+   (cons
+    (cons shen-mu
+     (cons (hd (hd (tl V1211)))
+      (cons
+       (shen-make_mu_application
+        (cons shen-mu (cons (tl (hd (tl V1211))) (tl (tl V1211)))) (tl V1212))
+       ())))
+    (cons (hd V1212) ())))
+  (true (shen-sys-error shen-make_mu_application))))
+
+(defun shen-mu_reduction (V1219 V1220)
+ (cond
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (hd (tl (hd V1219))))
+        (and (= mode (hd (hd (tl (hd V1219)))))
+         (and (cons? (tl (hd (tl (hd V1219)))))
+          (and (cons? (tl (tl (hd (tl (hd V1219))))))
+           (and (= () (tl (tl (tl (hd (tl (hd V1219)))))))
+            (and (cons? (tl (tl (hd V1219))))
+             (and (= () (tl (tl (tl (hd V1219)))))
+              (and (cons? (tl V1219)) (= () (tl (tl V1219)))))))))))))))
+   (shen-mu_reduction
+    (cons
+     (cons shen-mu (cons (hd (tl (hd (tl (hd V1219))))) (tl (tl (hd V1219)))))
+     (tl V1219))
+    (hd (tl (tl (hd (tl (hd V1219))))))))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (tl (tl (hd V1219))))
+        (and (= () (tl (tl (tl (hd V1219)))))
+         (and (cons? (tl V1219))
+          (and (= () (tl (tl V1219))) (= _ (hd (tl (hd V1219))))))))))))
+   (shen-mu_reduction (hd (tl (tl (hd V1219)))) V1220))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (tl (tl (hd V1219))))
+        (and (= () (tl (tl (tl (hd V1219)))))
+         (and (cons? (tl V1219))
+          (and (= () (tl (tl V1219)))
+           (shen-ephemeral_variable? (hd (tl (hd V1219)))
+            (hd (tl V1219)))))))))))
+   (subst (hd (tl V1219)) (hd (tl (hd V1219)))
+    (shen-mu_reduction (hd (tl (tl (hd V1219)))) V1220)))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (tl (tl (hd V1219))))
+        (and (= () (tl (tl (tl (hd V1219)))))
+         (and (cons? (tl V1219))
+          (and (= () (tl (tl V1219)))
+           (variable? (hd (tl (hd V1219))))))))))))
+   (cons let
+    (cons (hd (tl (hd V1219)))
+     (cons shen-be
+      (cons (hd (tl V1219))
+       (cons in
+        (cons (shen-mu_reduction (hd (tl (tl (hd V1219)))) V1220) ())))))))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (tl (tl (hd V1219))))
+        (and (= () (tl (tl (tl (hd V1219)))))
+         (and (cons? (tl V1219))
+          (and (= () (tl (tl V1219)))
+           (and (= - V1220)
+            (shen-prolog_constant? (hd (tl (hd V1219)))))))))))))
+   (let Z (gensym V)
+    (cons let
+     (cons Z
+      (cons shen-be
+       (cons
+        (cons shen-the
+         (cons shen-result
+          (cons shen-of (cons shen-dereferencing (tl V1219)))))
+        (cons in
+         (cons
+          (cons if
+           (cons
+            (cons Z
+             (cons is
+              (cons identical (cons shen-to (cons (hd (tl (hd V1219))) ())))))
+            (cons shen-then
+             (cons (shen-mu_reduction (hd (tl (tl (hd V1219)))) -)
+              (cons shen-else (cons fail! ()))))))
+          ()))))))))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (tl (tl (hd V1219))))
+        (and (= () (tl (tl (tl (hd V1219)))))
+         (and (cons? (tl V1219))
+          (and (= () (tl (tl V1219)))
+           (and (= + V1220)
+            (shen-prolog_constant? (hd (tl (hd V1219)))))))))))))
+   (let Z (gensym V)
+    (cons let
+     (cons Z
+      (cons shen-be
+       (cons
+        (cons shen-the
+         (cons shen-result
+          (cons shen-of (cons shen-dereferencing (tl V1219)))))
+        (cons in
+         (cons
+          (cons if
+           (cons
+            (cons Z
+             (cons is
+              (cons identical (cons shen-to (cons (hd (tl (hd V1219))) ())))))
+            (cons shen-then
+             (cons (shen-mu_reduction (hd (tl (tl (hd V1219)))) +)
+              (cons shen-else
+               (cons
+                (cons if
+                 (cons
+                  (cons Z (cons is (cons shen-a (cons shen-variable ()))))
+                  (cons shen-then
+                   (cons
+                    (cons bind
+                     (cons Z
+                      (cons shen-to
+                       (cons (hd (tl (hd V1219)))
+                        (cons in
+                         (cons (shen-mu_reduction (hd (tl (tl (hd V1219)))) +)
+                          ()))))))
+                    (cons shen-else (cons fail! ()))))))
+                ()))))))
+          ()))))))))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (hd (tl (hd V1219))))
+        (and (cons? (tl (tl (hd V1219))))
+         (and (= () (tl (tl (tl (hd V1219)))))
+          (and (cons? (tl V1219))
+           (and (= () (tl (tl V1219))) (= - V1220))))))))))
+   (let Z (gensym V)
+    (cons let
+     (cons Z
+      (cons shen-be
+       (cons
+        (cons shen-the
+         (cons shen-result
+          (cons shen-of (cons shen-dereferencing (tl V1219)))))
+        (cons in
+         (cons
+          (cons if
+           (cons
+            (cons Z
+             (cons is (cons shen-a (cons shen-non-empty (cons list ())))))
+            (cons shen-then
+             (cons
+              (shen-mu_reduction
+               (cons
+                (cons shen-mu
+                 (cons (hd (hd (tl (hd V1219))))
+                  (cons
+                   (cons
+                    (cons shen-mu
+                     (cons (tl (hd (tl (hd V1219)))) (tl (tl (hd V1219)))))
+                    (cons
+                     (cons shen-the (cons tail (cons shen-of (cons Z ()))))
+                     ()))
+                   ())))
+                (cons (cons shen-the (cons head (cons shen-of (cons Z ()))))
+                 ()))
+               -)
+              (cons shen-else (cons fail! ()))))))
+          ()))))))))
+  ((and (cons? V1219)
+    (and (cons? (hd V1219))
+     (and (= shen-mu (hd (hd V1219)))
+      (and (cons? (tl (hd V1219)))
+       (and (cons? (hd (tl (hd V1219))))
+        (and (cons? (tl (tl (hd V1219))))
+         (and (= () (tl (tl (tl (hd V1219)))))
+          (and (cons? (tl V1219))
+           (and (= () (tl (tl V1219))) (= + V1220))))))))))
+   (let Z (gensym V)
+    (cons let
+     (cons Z
+      (cons shen-be
+       (cons
+        (cons shen-the
+         (cons shen-result
+          (cons shen-of (cons shen-dereferencing (tl V1219)))))
+        (cons in
+         (cons
+          (cons if
+           (cons
+            (cons Z
+             (cons is (cons shen-a (cons shen-non-empty (cons list ())))))
+            (cons shen-then
+             (cons
+              (shen-mu_reduction
+               (cons
+                (cons shen-mu
+                 (cons (hd (hd (tl (hd V1219))))
+                  (cons
+                   (cons
+                    (cons shen-mu
+                     (cons (tl (hd (tl (hd V1219)))) (tl (tl (hd V1219)))))
+                    (cons
+                     (cons shen-the (cons tail (cons shen-of (cons Z ()))))
+                     ()))
+                   ())))
+                (cons (cons shen-the (cons head (cons shen-of (cons Z ()))))
+                 ()))
+               +)
+              (cons shen-else
+               (cons
+                (cons if
+                 (cons
+                  (cons Z (cons is (cons shen-a (cons shen-variable ()))))
+                  (cons shen-then
+                   (cons
+                    (cons shen-rename
+                     (cons shen-the
+                      (cons shen-variables
+                       (cons in
+                        (cons (shen-extract_vars (hd (tl (hd V1219))))
+                         (cons and
+                          (cons shen-then
+                           (cons
+                            (cons bind
+                             (cons Z
+                              (cons shen-to
+                               (cons
+                                (shen-rcons_form
+                                 (shen-remove_modes (hd (tl (hd V1219)))))
+                                (cons in
+                                 (cons
+                                  (shen-mu_reduction (hd (tl (tl (hd V1219))))
+                                   +)
+                                  ()))))))
+                            ()))))))))
+                    (cons shen-else (cons fail! ()))))))
+                ()))))))
+          ()))))))))
+  (true V1219)))
+
+(defun shen-rcons_form (V1221)
+ (cond
+  ((cons? V1221)
+   (cons cons
+    (cons (shen-rcons_form (hd V1221))
+     (cons (shen-rcons_form (tl V1221)) ()))))
+  (true V1221)))
+
+(defun shen-remove_modes (V1222)
+ (cond
+  ((and (cons? V1222)
+    (and (= mode (hd V1222))
+     (and (cons? (tl V1222))
+      (and (cons? (tl (tl V1222)))
+       (and (= + (hd (tl (tl V1222)))) (= () (tl (tl (tl V1222)))))))))
+   (shen-remove_modes (hd (tl V1222))))
+  ((and (cons? V1222)
+    (and (= mode (hd V1222))
+     (and (cons? (tl V1222))
+      (and (cons? (tl (tl V1222)))
+       (and (= - (hd (tl (tl V1222)))) (= () (tl (tl (tl V1222)))))))))
+   (shen-remove_modes (hd (tl V1222))))
+  ((cons? V1222)
+   (cons (shen-remove_modes (hd V1222)) (shen-remove_modes (tl V1222))))
+  (true V1222)))
+
+(defun shen-ephemeral_variable? (V1223 V1224)
+ (and (variable? V1223) (variable? V1224)))
+
+(defun shen-prolog_constant? (V1233) (cond ((cons? V1233) false) (true true)))
+
+(defun shen-aum_to_shen (V1234)
+ (cond
+  ((and (cons? V1234)
+    (and (= let (hd V1234))
+     (and (cons? (tl V1234))
+      (and (cons? (tl (tl V1234)))
+       (and (= shen-be (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (cons? (tl (tl (tl (tl V1234)))))
+          (and (= in (hd (tl (tl (tl (tl V1234))))))
+           (and (cons? (tl (tl (tl (tl (tl V1234))))))
+            (= () (tl (tl (tl (tl (tl (tl V1234))))))))))))))))
+   (cons let
+    (cons (hd (tl V1234))
+     (cons (shen-aum_to_shen (hd (tl (tl (tl V1234)))))
+      (cons (shen-aum_to_shen (hd (tl (tl (tl (tl (tl V1234))))))) ())))))
+  ((and (cons? V1234)
+    (and (= shen-the (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= shen-result (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-of (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (and (= shen-dereferencing (hd (tl (tl (tl V1234)))))
+           (and (cons? (tl (tl (tl (tl V1234)))))
+            (= () (tl (tl (tl (tl (tl V1234)))))))))))))))
+   (cons shen-lazyderef
+    (cons (shen-aum_to_shen (hd (tl (tl (tl (tl V1234))))))
+     (cons ProcessN ()))))
+  ((and (cons? V1234)
+    (and (= if (hd V1234))
+     (and (cons? (tl V1234))
+      (and (cons? (tl (tl V1234)))
+       (and (= shen-then (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (cons? (tl (tl (tl (tl V1234)))))
+          (and (= shen-else (hd (tl (tl (tl (tl V1234))))))
+           (and (cons? (tl (tl (tl (tl (tl V1234))))))
+            (= () (tl (tl (tl (tl (tl (tl V1234))))))))))))))))
+   (cons if
+    (cons (shen-aum_to_shen (hd (tl V1234)))
+     (cons (shen-aum_to_shen (hd (tl (tl (tl V1234)))))
+      (cons (shen-aum_to_shen (hd (tl (tl (tl (tl (tl V1234))))))) ())))))
+  ((and (cons? V1234)
+    (and (cons? (tl V1234))
+     (and (= is (hd (tl V1234)))
+      (and (cons? (tl (tl V1234)))
+       (and (= shen-a (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (= shen-variable (hd (tl (tl (tl V1234)))))
+          (= () (tl (tl (tl (tl V1234))))))))))))
+   (cons shen-pvar? (cons (hd V1234) ())))
+  ((and (cons? V1234)
+    (and (cons? (tl V1234))
+     (and (= is (hd (tl V1234)))
+      (and (cons? (tl (tl V1234)))
+       (and (= shen-a (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (= shen-non-empty (hd (tl (tl (tl V1234)))))
+          (and (cons? (tl (tl (tl (tl V1234)))))
+           (and (= list (hd (tl (tl (tl (tl V1234))))))
+            (= () (tl (tl (tl (tl (tl V1234)))))))))))))))
+   (cons cons? (cons (hd V1234) ())))
+  ((and (cons? V1234)
+    (and (= shen-rename (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= shen-the (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-variables (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (and (= in (hd (tl (tl (tl V1234)))))
+           (and (cons? (tl (tl (tl (tl V1234)))))
+            (and (= () (hd (tl (tl (tl (tl V1234))))))
+             (and (cons? (tl (tl (tl (tl (tl V1234))))))
+              (and (= and (hd (tl (tl (tl (tl (tl V1234)))))))
+               (and (cons? (tl (tl (tl (tl (tl (tl V1234)))))))
+                (and (= shen-then (hd (tl (tl (tl (tl (tl (tl V1234))))))))
+                 (and (cons? (tl (tl (tl (tl (tl (tl (tl V1234))))))))
+                  (= ()
+                   (tl
+                    (tl (tl (tl (tl (tl (tl (tl V1234))))))))))))))))))))))))
+   (shen-aum_to_shen (hd (tl (tl (tl (tl (tl (tl (tl V1234))))))))))
+  ((and (cons? V1234)
+    (and (= shen-rename (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= shen-the (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-variables (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (and (= in (hd (tl (tl (tl V1234)))))
+           (and (cons? (tl (tl (tl (tl V1234)))))
+            (and (cons? (hd (tl (tl (tl (tl V1234))))))
+             (and (cons? (tl (tl (tl (tl (tl V1234))))))
+              (and (= and (hd (tl (tl (tl (tl (tl V1234)))))))
+               (and (cons? (tl (tl (tl (tl (tl (tl V1234)))))))
+                (and (= shen-then (hd (tl (tl (tl (tl (tl (tl V1234))))))))
+                 (and (cons? (tl (tl (tl (tl (tl (tl (tl V1234))))))))
+                  (= ()
+                   (tl
+                    (tl (tl (tl (tl (tl (tl (tl V1234))))))))))))))))))))))))
+   (cons let
+    (cons (hd (hd (tl (tl (tl (tl V1234))))))
+     (cons (cons shen-newpv (cons ProcessN ()))
+      (cons
+       (shen-aum_to_shen
+        (cons shen-rename
+         (cons shen-the
+          (cons shen-variables
+           (cons in
+            (cons (tl (hd (tl (tl (tl (tl V1234))))))
+             (tl (tl (tl (tl (tl V1234)))))))))))
+       ())))))
+  ((and (cons? V1234)
+    (and (= bind (hd V1234))
+     (and (cons? (tl V1234))
+      (and (cons? (tl (tl V1234)))
+       (and (= shen-to (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (cons? (tl (tl (tl (tl V1234)))))
+          (and (= in (hd (tl (tl (tl (tl V1234))))))
+           (and (cons? (tl (tl (tl (tl (tl V1234))))))
+            (= () (tl (tl (tl (tl (tl (tl V1234))))))))))))))))
+   (cons do
+    (cons
+     (cons shen-bindv
+      (cons (hd (tl V1234))
+       (cons (shen-chwild (hd (tl (tl (tl V1234))))) (cons ProcessN ()))))
+     (cons
+      (cons let
+       (cons Result
+        (cons (shen-aum_to_shen (hd (tl (tl (tl (tl (tl V1234)))))))
+         (cons
+          (cons do
+           (cons (cons shen-unbindv (cons (hd (tl V1234)) (cons ProcessN ())))
+            (cons Result ())))
+          ()))))
+      ()))))
+  ((and (cons? V1234)
+    (and (cons? (tl V1234))
+     (and (= is (hd (tl V1234)))
+      (and (cons? (tl (tl V1234)))
+       (and (= identical (hd (tl (tl V1234))))
+        (and (cons? (tl (tl (tl V1234))))
+         (and (= shen-to (hd (tl (tl (tl V1234)))))
+          (and (cons? (tl (tl (tl (tl V1234)))))
+           (= () (tl (tl (tl (tl (tl V1234))))))))))))))
+   (cons = (cons (hd (tl (tl (tl (tl V1234))))) (cons (hd V1234) ()))))
+  ((= fail! V1234) false)
+  ((and (cons? V1234)
+    (and (= shen-the (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= head (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-of (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (= () (tl (tl (tl (tl V1234))))))))))))
+   (cons hd (tl (tl (tl V1234)))))
+  ((and (cons? V1234)
+    (and (= shen-the (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= tail (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-of (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (= () (tl (tl (tl (tl V1234))))))))))))
+   (cons tl (tl (tl (tl V1234)))))
+  ((and (cons? V1234)
+    (and (= shen-pop (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= shen-the (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-stack (hd (tl (tl V1234))))
+         (= () (tl (tl (tl V1234))))))))))
+   (cons do
+    (cons (cons shen-incinfs ())
+     (cons (cons thaw (cons Continuation ())) ()))))
+  ((and (cons? V1234)
+    (and (= call (hd V1234))
+     (and (cons? (tl V1234))
+      (and (= shen-the (hd (tl V1234)))
+       (and (cons? (tl (tl V1234)))
+        (and (= shen-continuation (hd (tl (tl V1234))))
+         (and (cons? (tl (tl (tl V1234))))
+          (= () (tl (tl (tl (tl V1234))))))))))))
+   (cons do
+    (cons (cons shen-incinfs ())
+     (cons
+      (shen-call_the_continuation (shen-chwild (hd (tl (tl (tl V1234)))))
+       ProcessN Continuation)
+      ()))))
+  (true V1234)))
+
+(defun shen-chwild (V1235)
+ (cond ((= V1235 _) (cons shen-newpv (cons ProcessN ())))
+  ((cons? V1235) (map (function shen-chwild) V1235)) (true V1235)))
+
+(defun shen-newpv (V1236)
+ (let Count+1 (+ (<-address (value shen-*varcounter*) V1236) 1)
+  (let IncVar (address-> (value shen-*varcounter*) V1236 Count+1)
+   (let Vector (<-address (value shen-*prologvectors*) V1236)
+    (let ResizeVectorIfNeeded
+     (if (= Count+1 (limit Vector)) (shen-resizeprocessvector V1236 Count+1)
+      shen-skip)
+     (shen-mk-pvar Count+1))))))
+
+(defun shen-resizeprocessvector (V1237 V1238)
+ (let Vector (<-address (value shen-*prologvectors*) V1237)
+  (let BigVector (shen-resize-vector Vector (+ V1238 V1238) shen--null-)
+   (address-> (value shen-*prologvectors*) V1237 BigVector))))
+
+(defun shen-resize-vector (V1239 V1240 V1241)
+ (let BigVector (address-> (absvector (+ 1 V1240)) 0 V1240)
+  (shen-copy-vector V1239 BigVector (limit V1239) V1240 V1241)))
+
+(defun shen-copy-vector (V1242 V1243 V1244 V1245 V1246)
+ (shen-copy-vector-stage-2 (+ 1 V1244) (+ V1245 1) V1246
+  (shen-copy-vector-stage-1 1 V1242 V1243 (+ 1 V1244))))
+
+(defun shen-copy-vector-stage-1 (V1249 V1250 V1251 V1252)
+ (cond ((= V1252 V1249) V1251)
+  (true
+   (shen-copy-vector-stage-1 (+ 1 V1249) V1250
+    (address-> V1251 V1249 (<-address V1250 V1249)) V1252))))
+
+(defun shen-copy-vector-stage-2 (V1256 V1257 V1258 V1259)
+ (cond ((= V1257 V1256) V1259)
+  (true
+   (shen-copy-vector-stage-2 (+ V1256 1) V1257 V1258
+    (address-> V1259 V1256 V1258)))))
+
+(defun shen-mk-pvar (V1261)
+ (address-> (address-> (absvector 2) 0 shen-pvar) 1 V1261))
+
+(defun shen-pvar? (V1262)
+ (and (absvector? V1262) (= (<-address V1262 0) shen-pvar)))
+
+(defun shen-bindv (V1263 V1264 V1265)
+ (let Vector (<-address (value shen-*prologvectors*) V1265)
+  (address-> Vector (<-address V1263 1) V1264)))
+
+(defun shen-unbindv (V1266 V1267)
+ (let Vector (<-address (value shen-*prologvectors*) V1267)
+  (address-> Vector (<-address V1266 1) shen--null-)))
+
+(defun shen-incinfs () (set shen-*infs* (+ 1 (value shen-*infs*))))
+
+(defun shen-call_the_continuation (V1268 V1269 V1270)
+ (cond
+  ((and (cons? V1268) (and (cons? (hd V1268)) (= () (tl V1268))))
+   (cons (hd (hd V1268))
+    (append (tl (hd V1268)) (cons V1269 (cons V1270 ())))))
+  ((and (cons? V1268) (cons? (hd V1268)))
+   (let NewContinuation (shen-newcontinuation (tl V1268) V1269 V1270)
+    (cons (hd (hd V1268))
+     (append (tl (hd V1268)) (cons V1269 (cons NewContinuation ()))))))
+  (true (shen-sys-error shen-call_the_continuation))))
+
+(defun shen-newcontinuation (V1271 V1272 V1273)
+ (cond ((= () V1271) V1273)
+  ((and (cons? V1271) (cons? (hd V1271)))
+   (cons freeze
+    (cons
+     (cons (hd (hd V1271))
+      (append (tl (hd V1271))
+       (cons V1272 (cons (shen-newcontinuation (tl V1271) V1272 V1273) ()))))
+     ())))
+  (true (shen-sys-error shen-newcontinuation))))
+
+(defun return (V1278 V1279 V1280) (shen-deref V1278 V1279))
+
+(defun shen-measure&return (V1285 V1286 V1287)
+ (do (intoutput "~A inferences~%" (@p (value shen-*infs*) ()))
+  (shen-deref V1285 V1286)))
+
+(defun unify (V1288 V1289 V1290 V1291)
+ (shen-lzy= (shen-lazyderef V1288 V1290) (shen-lazyderef V1289 V1290) V1290
+  V1291))
+
+(defun shen-lzy= (V1308 V1309 V1310 V1311)
+ (cond ((= V1309 V1308) (thaw V1311))
+  ((shen-pvar? V1308) (bind V1308 V1309 V1310 V1311))
+  ((shen-pvar? V1309) (bind V1309 V1308 V1310 V1311))
+  ((and (cons? V1308) (cons? V1309))
+   (shen-lzy= (shen-lazyderef (hd V1308) V1310)
+    (shen-lazyderef (hd V1309) V1310) V1310
+    (freeze
+     (shen-lzy= (shen-lazyderef (tl V1308) V1310)
+      (shen-lazyderef (tl V1309) V1310) V1310 V1311))))
+  (true false)))
+
+(defun shen-deref (V1313 V1314)
+ (cond
+  ((cons? V1313)
+   (cons (shen-deref (hd V1313) V1314) (shen-deref (tl V1313) V1314)))
+  (true
+   (if (shen-pvar? V1313)
+    (let Value (shen-valvector V1313 V1314)
+     (if (= Value shen--null-) V1313 (shen-deref Value V1314)))
+    V1313))))
+
+(defun shen-lazyderef (V1315 V1316)
+ (if (shen-pvar? V1315)
+  (let Value (shen-valvector V1315 V1316)
+   (if (= Value shen--null-) V1315 (shen-lazyderef Value V1316)))
+  V1315))
+
+(defun shen-valvector (V1317 V1318)
+ (<-address (<-address (value shen-*prologvectors*) V1318)
+  (<-address V1317 1)))
+
+(defun unify! (V1319 V1320 V1321 V1322)
+ (shen-lzy=! (shen-lazyderef V1319 V1321) (shen-lazyderef V1320 V1321) V1321
+  V1322))
+
+(defun shen-lzy=! (V1339 V1340 V1341 V1342)
+ (cond ((= V1340 V1339) (thaw V1342))
+  ((and (shen-pvar? V1339) (not (shen-occurs? V1339 (shen-deref V1340 V1341))))
+   (bind V1339 V1340 V1341 V1342))
+  ((and (shen-pvar? V1340) (not (shen-occurs? V1340 (shen-deref V1339 V1341))))
+   (bind V1340 V1339 V1341 V1342))
+  ((and (cons? V1339) (cons? V1340))
+   (shen-lzy=! (shen-lazyderef (hd V1339) V1341)
+    (shen-lazyderef (hd V1340) V1341) V1341
+    (freeze
+     (shen-lzy=! (shen-lazyderef (tl V1339) V1341)
+      (shen-lazyderef (tl V1340) V1341) V1341 V1342))))
+  (true false)))
+
+(defun shen-occurs? (V1352 V1353)
+ (cond ((= V1353 V1352) true)
+  ((cons? V1353)
+   (or (shen-occurs? V1352 (hd V1353)) (shen-occurs? V1352 (tl V1353))))
+  (true false)))
+
+(defun identical (V1355 V1356 V1357 V1358)
+ (shen-lzy== (shen-lazyderef V1355 V1357) (shen-lazyderef V1356 V1357) V1357
+  V1358))
+
+(defun shen-lzy== (V1375 V1376 V1377 V1378)
+ (cond ((= V1376 V1375) (thaw V1378))
+  ((and (cons? V1375) (cons? V1376))
+   (shen-lzy== (shen-lazyderef (hd V1375) V1377)
+    (shen-lazyderef (hd V1376) V1377) V1377
+    (freeze (shen-lzy== (tl V1375) (tl V1376) V1377 V1378))))
+  (true false)))
+
+(defun shen-pvar (V1380) (intmake-string "Var~A" (@p (<-address V1380 1) ())))
+
+(defun bind (V1381 V1382 V1383 V1384)
+ (do (shen-bindv V1381 V1382 V1383)
+  (let Result (thaw V1384) (do (shen-unbindv V1381 V1383) Result))))
+
+(defun fwhen (V1399 V1400 V1401)
+ (cond ((= true V1399) (thaw V1401)) ((= false V1399) false)
+  (true (interror "fwhen expects a boolean: not ~S%" (@p V1399 ())))))
+
+(defun call (V1414 V1415 V1416)
+ (cond
+  ((cons? V1414)
+   (shen-call-help
+    (shen-m_prolog_to_s-prolog_predicate (shen-lazyderef (hd V1414) V1415))
+    (tl V1414) V1415 V1416))
+  (true false)))
+
+(defun shen-call-help (V1417 V1418 V1419 V1420)
+ (cond ((= () V1418) (V1417 V1419 V1420))
+  ((cons? V1418) (shen-call-help (V1417 (hd V1418)) (tl V1418) V1419 V1420))
+  (true (shen-sys-error shen-call-help))))
+
+(defun shen-intprolog (V1421)
+ (cond
+  ((and (cons? V1421) (cons? (hd V1421)))
+   (let ProcessN (shen-start-new-prolog-process)
+    (shen-intprolog-help (hd (hd V1421))
+     (shen-insert-prolog-variables (cons (tl (hd V1421)) (cons (tl V1421) ()))
+      ProcessN)
+     ProcessN)))
+  (true (shen-sys-error shen-intprolog))))
+
+(defun shen-intprolog-help (V1422 V1423 V1424)
+ (cond
+  ((and (cons? V1423) (and (cons? (tl V1423)) (= () (tl (tl V1423)))))
+   (shen-intprolog-help-help V1422 (hd V1423) (hd (tl V1423)) V1424))
+  (true (shen-sys-error shen-intprolog-help))))
+
+(defun shen-intprolog-help-help (V1425 V1426 V1427 V1428)
+ (cond ((= () V1426) (V1425 V1428 (freeze (shen-call-rest V1427 V1428))))
+  ((cons? V1426)
+   (shen-intprolog-help-help (V1425 (hd V1426)) (tl V1426) V1427 V1428))
+  (true (shen-sys-error shen-intprolog-help-help))))
+
+(defun shen-call-rest (V1431 V1432)
+ (cond ((= () V1431) true)
+  ((and (cons? V1431) (and (cons? (hd V1431)) (cons? (tl (hd V1431)))))
+   (shen-call-rest
+    (cons (cons ((hd (hd V1431)) (hd (tl (hd V1431)))) (tl (tl (hd V1431))))
+     (tl V1431))
+    V1432))
+  ((and (cons? V1431) (and (cons? (hd V1431)) (= () (tl (hd V1431)))))
+   ((hd (hd V1431)) V1432 (freeze (shen-call-rest (tl V1431) V1432))))
+  (true (shen-sys-error shen-call-rest))))
+
+(defun shen-start-new-prolog-process ()
+ (let IncrementProcessCounter
+  (set shen-*process-counter* (+ 1 (value shen-*process-counter*)))
+  (shen-initialise-prolog IncrementProcessCounter)))
+
+(defun shen-insert-prolog-variables (V1433 V1434)
+ (shen-insert-prolog-variables-help V1433 (shen-flatten V1433) V1434))
+
+(defun shen-insert-prolog-variables-help (V1439 V1440 V1441)
+ (cond ((= () V1440) V1439)
+  ((and (cons? V1440) (variable? (hd V1440)))
+   (let V (shen-newpv V1441)
+    (let XV/Y (subst V (hd V1440) V1439)
+     (let Z-Y (remove (hd V1440) (tl V1440))
+      (shen-insert-prolog-variables-help XV/Y Z-Y V1441)))))
+  ((cons? V1440) (shen-insert-prolog-variables-help V1439 (tl V1440) V1441))
+  (true (shen-sys-error shen-insert-prolog-variables-help))))
+
+(defun shen-initialise-prolog (V1442)
+ (let Vector
+  (address-> (value shen-*prologvectors*) V1442
+   (shen-fillvector (vector 10) 1 11 shen--null-))
+  (let Counter (address-> (value shen-*varcounter*) V1442 1) V1442)))
+

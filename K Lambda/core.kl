@@ -1,0 +1,986 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-shen->kl (V692 V693)
+ (compile (function shen-<define>) (cons V692 V693)
+  (lambda X (shen-shen-syntax-error V692 X))))
+
+(defun shen-shen-syntax-error (V694 V695)
+ (interror "syntax error in ~A here:~%~% ~A~%"
+  (@p V694 (@p (shen-next-50 50 V695) ()))))
+
+(defun shen-<define> (V696)
+ (let Result
+  (let Parse_<name> (shen-<name> V696)
+   (if (not (= (fail) Parse_<name>))
+    (let Parse_<signature> (shen-<signature> Parse_<name>)
+     (if (not (= (fail) Parse_<signature>))
+      (let Parse_<rules> (shen-<rules> Parse_<signature>)
+       (if (not (= (fail) Parse_<rules>))
+        (shen-reassemble (fst Parse_<rules>)
+         (shen-compile_to_machine_code (snd Parse_<name>) (snd Parse_<rules>)))
+        (fail)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<name> (shen-<name> V696)
+     (if (not (= (fail) Parse_<name>))
+      (let Parse_<rules> (shen-<rules> Parse_<name>)
+       (if (not (= (fail) Parse_<rules>))
+        (shen-reassemble (fst Parse_<rules>)
+         (shen-compile_to_machine_code (snd Parse_<name>) (snd Parse_<rules>)))
+        (fail)))
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<name> (V697)
+ (let Result
+  (if (cons? (fst V697))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V697)) (snd V697)))
+    (if (and (symbol? (hd (fst V697))) (not (shen-sysfunc? (hd (fst V697)))))
+     (hd (fst V697))
+     (interror "~A is not a legitimate functor.~%" (@p (hd (fst V697)) ()))))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-sysfunc? (V698) (element? V698 (value shen-*system*)))
+
+(defun shen-<signature> (V699)
+ (let Result
+  (if (and (cons? (fst V699)) (= { (hd (fst V699))))
+   (let Parse_<signature-help>
+    (shen-<signature-help> (shen-reassemble (tl (fst V699)) (snd V699)))
+    (if (not (= (fail) Parse_<signature-help>))
+     (if
+      (and (cons? (fst Parse_<signature-help>))
+       (= } (hd (fst Parse_<signature-help>))))
+      (shen-reassemble
+       (fst
+        (shen-reassemble (tl (fst Parse_<signature-help>))
+         (snd Parse_<signature-help>)))
+       (shen-normalise-type (shen-curry-type (snd Parse_<signature-help>))))
+      (fail))
+     (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-curry-type (V702)
+ (cond
+  ((and (cons? V702)
+    (and (cons? (tl V702))
+     (and (= --> (hd (tl V702)))
+      (and (cons? (tl (tl V702)))
+       (and (cons? (tl (tl (tl V702))))
+        (= --> (hd (tl (tl (tl V702))))))))))
+   (shen-curry-type (cons (hd V702) (cons --> (cons (tl (tl V702)) ())))))
+  ((and (cons? V702)
+    (and (= cons (hd V702))
+     (and (cons? (tl V702))
+      (and (cons? (tl (tl V702))) (= () (tl (tl (tl V702))))))))
+   (cons list (cons (shen-curry-type (hd (tl V702))) ())))
+  ((and (cons? V702)
+    (and (cons? (tl V702))
+     (and (= * (hd (tl V702)))
+      (and (cons? (tl (tl V702)))
+       (and (cons? (tl (tl (tl V702)))) (= * (hd (tl (tl (tl V702))))))))))
+   (shen-curry-type (cons (hd V702) (cons * (cons (tl (tl V702)) ())))))
+  ((cons? V702) (map (function shen-curry-type) V702)) (true V702)))
+
+(defun shen-<signature-help> (V703)
+ (let Result
+  (if (cons? (fst V703))
+   (let Parse_<signature-help>
+    (shen-<signature-help> (shen-reassemble (tl (fst V703)) (snd V703)))
+    (if (not (= (fail) Parse_<signature-help>))
+     (shen-reassemble (fst Parse_<signature-help>)
+      (if (element? (hd (fst V703)) (cons { (cons } ()))) (fail)
+       (cons (hd (fst V703)) (snd Parse_<signature-help>))))
+     (fail)))
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V703)
+     (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<rules> (V704)
+ (let Result
+  (let Parse_<rule> (shen-<rule> V704)
+   (if (not (= (fail) Parse_<rule>))
+    (let Parse_<rules> (shen-<rules> Parse_<rule>)
+     (if (not (= (fail) Parse_<rules>))
+      (shen-reassemble (fst Parse_<rules>)
+       (cons (snd Parse_<rule>) (snd Parse_<rules>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<rule> (shen-<rule> V704)
+     (if (not (= (fail) Parse_<rule>))
+      (shen-reassemble (fst Parse_<rule>) (cons (snd Parse_<rule>) ()))
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<rule> (V705)
+ (let Result
+  (let Parse_<patterns> (shen-<patterns> V705)
+   (if (not (= (fail) Parse_<patterns>))
+    (if
+     (and (cons? (fst Parse_<patterns>)) (= -> (hd (fst Parse_<patterns>))))
+     (let Parse_<action>
+      (shen-<action>
+       (shen-reassemble (tl (fst Parse_<patterns>)) (snd Parse_<patterns>)))
+      (if (not (= (fail) Parse_<action>))
+       (if
+        (and (cons? (fst Parse_<action>))
+         (= where (hd (fst Parse_<action>))))
+        (let Parse_<guard>
+         (shen-<guard>
+          (shen-reassemble (tl (fst Parse_<action>)) (snd Parse_<action>)))
+         (if (not (= (fail) Parse_<guard>))
+          (shen-reassemble (fst Parse_<guard>)
+           (cons (snd Parse_<patterns>)
+            (cons
+             (cons where
+              (cons (snd Parse_<guard>) (cons (snd Parse_<action>) ())))
+             ())))
+          (fail)))
+        (fail))
+       (fail)))
+     (fail))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<patterns> (shen-<patterns> V705)
+     (if (not (= (fail) Parse_<patterns>))
+      (if
+       (and (cons? (fst Parse_<patterns>))
+        (= -> (hd (fst Parse_<patterns>))))
+       (let Parse_<action>
+        (shen-<action>
+         (shen-reassemble (tl (fst Parse_<patterns>)) (snd Parse_<patterns>)))
+        (if (not (= (fail) Parse_<action>))
+         (shen-reassemble (fst Parse_<action>)
+          (cons (snd Parse_<patterns>) (cons (snd Parse_<action>) ())))
+         (fail)))
+       (fail))
+      (fail)))
+    (if (= Result (fail))
+     (let Result
+      (let Parse_<patterns> (shen-<patterns> V705)
+       (if (not (= (fail) Parse_<patterns>))
+        (if
+         (and (cons? (fst Parse_<patterns>))
+          (= <- (hd (fst Parse_<patterns>))))
+         (let Parse_<action>
+          (shen-<action>
+           (shen-reassemble (tl (fst Parse_<patterns>))
+            (snd Parse_<patterns>)))
+          (if (not (= (fail) Parse_<action>))
+           (if
+            (and (cons? (fst Parse_<action>))
+             (= where (hd (fst Parse_<action>))))
+            (let Parse_<guard>
+             (shen-<guard>
+              (shen-reassemble (tl (fst Parse_<action>)) (snd Parse_<action>)))
+             (if (not (= (fail) Parse_<guard>))
+              (shen-reassemble (fst Parse_<guard>)
+               (cons (snd Parse_<patterns>)
+                (cons
+                 (cons where
+                  (cons (snd Parse_<guard>)
+                   (cons
+                    (cons shen-choicepoint! (cons (snd Parse_<action>) ()))
+                    ())))
+                 ())))
+              (fail)))
+            (fail))
+           (fail)))
+         (fail))
+        (fail)))
+      (if (= Result (fail))
+       (let Result
+        (let Parse_<patterns> (shen-<patterns> V705)
+         (if (not (= (fail) Parse_<patterns>))
+          (if
+           (and (cons? (fst Parse_<patterns>))
+            (= <- (hd (fst Parse_<patterns>))))
+           (let Parse_<action>
+            (shen-<action>
+             (shen-reassemble (tl (fst Parse_<patterns>))
+              (snd Parse_<patterns>)))
+            (if (not (= (fail) Parse_<action>))
+             (shen-reassemble (fst Parse_<action>)
+              (cons (snd Parse_<patterns>)
+               (cons (cons shen-choicepoint! (cons (snd Parse_<action>) ()))
+                ())))
+             (fail)))
+           (fail))
+          (fail)))
+        (if (= Result (fail)) (fail) Result))
+       Result))
+     Result))
+   Result)))
+
+(defun shen-fail_if (V706 V707) (if (V706 V707) (fail) V707))
+
+(defun shen-succeeds? (V712) (cond ((= V712 (fail)) false) (true true)))
+
+(defun shen-<patterns> (V713)
+ (let Result
+  (let Parse_<pattern> (shen-<pattern> V713)
+   (if (not (= (fail) Parse_<pattern>))
+    (let Parse_<patterns> (shen-<patterns> Parse_<pattern>)
+     (if (not (= (fail) Parse_<patterns>))
+      (shen-reassemble (fst Parse_<patterns>)
+       (cons (snd Parse_<pattern>) (snd Parse_<patterns>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V713)
+     (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<pattern> (V714)
+ (let Result
+  (if (and (cons? (fst V714)) (cons? (hd (fst V714))))
+   (shen-snd-or-fail
+    (if
+     (and (cons? (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+      (= @p (hd (fst (shen-reassemble (hd (fst V714)) (snd V714))))))
+     (let Parse_<pattern1>
+      (shen-<pattern1>
+       (shen-reassemble (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+        (snd (shen-reassemble (hd (fst V714)) (snd V714)))))
+      (if (not (= (fail) Parse_<pattern1>))
+       (let Parse_<pattern2> (shen-<pattern2> Parse_<pattern1>)
+        (if (not (= (fail) Parse_<pattern2>))
+         (shen-reassemble (fst Parse_<pattern2>)
+          (shen-reassemble (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+           (cons @p
+            (cons (snd Parse_<pattern1>) (cons (snd Parse_<pattern2>) ())))))
+         (fail)))
+       (fail)))
+     (fail)))
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (if (and (cons? (fst V714)) (cons? (hd (fst V714))))
+     (shen-snd-or-fail
+      (if
+       (and (cons? (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+        (= cons (hd (fst (shen-reassemble (hd (fst V714)) (snd V714))))))
+       (let Parse_<pattern1>
+        (shen-<pattern1>
+         (shen-reassemble
+          (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+          (snd (shen-reassemble (hd (fst V714)) (snd V714)))))
+        (if (not (= (fail) Parse_<pattern1>))
+         (let Parse_<pattern2> (shen-<pattern2> Parse_<pattern1>)
+          (if (not (= (fail) Parse_<pattern2>))
+           (shen-reassemble (fst Parse_<pattern2>)
+            (shen-reassemble (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+             (cons cons
+              (cons (snd Parse_<pattern1>)
+               (cons (snd Parse_<pattern2>) ())))))
+           (fail)))
+         (fail)))
+       (fail)))
+     (fail))
+    (if (= Result (fail))
+     (let Result
+      (if (and (cons? (fst V714)) (cons? (hd (fst V714))))
+       (shen-snd-or-fail
+        (if
+         (and (cons? (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+          (= @v (hd (fst (shen-reassemble (hd (fst V714)) (snd V714))))))
+         (let Parse_<pattern1>
+          (shen-<pattern1>
+           (shen-reassemble
+            (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+            (snd (shen-reassemble (hd (fst V714)) (snd V714)))))
+          (if (not (= (fail) Parse_<pattern1>))
+           (let Parse_<pattern2> (shen-<pattern2> Parse_<pattern1>)
+            (if (not (= (fail) Parse_<pattern2>))
+             (shen-reassemble (fst Parse_<pattern2>)
+              (shen-reassemble
+               (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+               (cons @v
+                (cons (snd Parse_<pattern1>)
+                 (cons (snd Parse_<pattern2>) ())))))
+             (fail)))
+           (fail)))
+         (fail)))
+       (fail))
+      (if (= Result (fail))
+       (let Result
+        (if (and (cons? (fst V714)) (cons? (hd (fst V714))))
+         (shen-snd-or-fail
+          (if
+           (and (cons? (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+            (= @s (hd (fst (shen-reassemble (hd (fst V714)) (snd V714))))))
+           (let Parse_<pattern1>
+            (shen-<pattern1>
+             (shen-reassemble
+              (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+              (snd (shen-reassemble (hd (fst V714)) (snd V714)))))
+            (if (not (= (fail) Parse_<pattern1>))
+             (let Parse_<pattern2> (shen-<pattern2> Parse_<pattern1>)
+              (if (not (= (fail) Parse_<pattern2>))
+               (shen-reassemble (fst Parse_<pattern2>)
+                (shen-reassemble
+                 (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+                 (cons @s
+                  (cons (snd Parse_<pattern1>)
+                   (cons (snd Parse_<pattern2>) ())))))
+               (fail)))
+             (fail)))
+           (fail)))
+         (fail))
+        (if (= Result (fail))
+         (let Result
+          (if (and (cons? (fst V714)) (cons? (hd (fst V714))))
+           (shen-snd-or-fail
+            (if
+             (and (cons? (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+              (= vector
+               (hd (fst (shen-reassemble (hd (fst V714)) (snd V714))))))
+             (if
+              (and
+               (cons?
+                (fst
+                 (shen-reassemble
+                  (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+                  (snd (shen-reassemble (hd (fst V714)) (snd V714))))))
+               (= 0
+                (hd
+                 (fst
+                  (shen-reassemble
+                   (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+                   (snd (shen-reassemble (hd (fst V714)) (snd V714))))))))
+              (shen-reassemble
+               (fst
+                (shen-reassemble
+                 (tl
+                  (fst
+                   (shen-reassemble
+                    (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+                    (snd (shen-reassemble (hd (fst V714)) (snd V714))))))
+                 (snd
+                  (shen-reassemble
+                   (tl (fst (shen-reassemble (hd (fst V714)) (snd V714))))
+                   (snd (shen-reassemble (hd (fst V714)) (snd V714)))))))
+               (shen-reassemble
+                (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+                (cons vector (cons 0 ()))))
+              (fail))
+             (fail)))
+           (fail))
+          (if (= Result (fail))
+           (let Result
+            (if (cons? (fst V714))
+             (shen-reassemble
+              (fst (shen-reassemble (tl (fst V714)) (snd V714)))
+              (if (cons? (hd (fst V714)))
+               (interror "~A is not a legitimate constructor~%"
+                (@p (hd (fst V714)) ()))
+               (fail)))
+             (fail))
+            (if (= Result (fail))
+             (let Result
+              (let Parse_<simple_pattern> (shen-<simple_pattern> V714)
+               (if (not (= (fail) Parse_<simple_pattern>))
+                (shen-reassemble (fst Parse_<simple_pattern>)
+                 (snd Parse_<simple_pattern>))
+                (fail)))
+              (if (= Result (fail)) (fail) Result))
+             Result))
+           Result))
+         Result))
+       Result))
+     Result))
+   Result)))
+
+(defun shen-<simple_pattern> (V715)
+ (let Result
+  (if (cons? (fst V715))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V715)) (snd V715)))
+    (if (= (hd (fst V715)) _) (gensym X) (fail)))
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (if (cons? (fst V715))
+     (shen-reassemble (fst (shen-reassemble (tl (fst V715)) (snd V715)))
+      (if (element? (hd (fst V715)) (cons -> (cons <- ()))) (fail)
+       (hd (fst V715))))
+     (fail))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<pattern1> (V716)
+ (let Result
+  (let Parse_<pattern> (shen-<pattern> V716)
+   (if (not (= (fail) Parse_<pattern>))
+    (shen-reassemble (fst Parse_<pattern>) (snd Parse_<pattern>)) (fail)))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<pattern2> (V717)
+ (let Result
+  (let Parse_<pattern> (shen-<pattern> V717)
+   (if (not (= (fail) Parse_<pattern>))
+    (shen-reassemble (fst Parse_<pattern>) (snd Parse_<pattern>)) (fail)))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<action> (V718)
+ (let Result
+  (if (cons? (fst V718))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V718)) (snd V718)))
+    (hd (fst V718)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<guard> (V719)
+ (let Result
+  (if (cons? (fst V719))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V719)) (snd V719)))
+    (hd (fst V719)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-compile_to_machine_code (V720 V721)
+ (let Lambda+ (shen-compile_to_lambda+ V720 V721)
+  (let KL (shen-compile_to_kl V720 Lambda+)
+   (let Record (shen-record-source V720 KL) KL))))
+
+(defun shen-record-source (V724 V725)
+ (cond ((value shen-*installing-kl*) shen-skip)
+  (true (put V724 shen-source V725 (value shen-*property-vector*)))))
+
+(defun shen-compile_to_lambda+ (V726 V727)
+ (let Arity (shen-aritycheck V726 V727)
+  (let Free (map (lambda Rule (shen-free_variable_check V726 Rule)) V727)
+   (let Variables (shen-parameters Arity)
+    (let Linear (map shen-linearise V727)
+     (let Abstractions (map (function shen-abstract_rule) Linear)
+      (let Applications
+       (map (lambda X (shen-application_build Variables X)) Abstractions)
+       (cons Variables (cons Applications ())))))))))
+
+(defun shen-free_variable_check (V728 V729)
+ (cond
+  ((and (cons? V729) (and (cons? (tl V729)) (= () (tl (tl V729)))))
+   (let Bound (shen-extract_vars (hd V729))
+    (let Free (shen-extract_free_vars Bound (hd (tl V729)))
+     (shen-free_variable_warnings V728 Free))))
+  (true (shen-sys-error shen-free_variable_check))))
+
+(defun shen-extract_vars (V730)
+ (cond ((variable? V730) (cons V730 ()))
+  ((cons? V730)
+   (union (shen-extract_vars (hd V730)) (shen-extract_vars (tl V730))))
+  (true ())))
+
+(defun shen-extract_free_vars (V739 V740)
+ (cond ((and (variable? V740) (not (element? V740 V739))) (cons V740 ()))
+  ((and (cons? V740)
+    (and (= lambda (hd V740))
+     (and (cons? (tl V740))
+      (and (cons? (tl (tl V740))) (= () (tl (tl (tl V740))))))))
+   (shen-extract_free_vars (cons (hd (tl V740)) V739) (hd (tl (tl V740)))))
+  ((and (cons? V740)
+    (and (= let (hd V740))
+     (and (cons? (tl V740))
+      (and (cons? (tl (tl V740)))
+       (and (cons? (tl (tl (tl V740))))
+        (= () (tl (tl (tl (tl V740))))))))))
+   (union (shen-extract_free_vars V739 (hd (tl (tl V740))))
+    (shen-extract_free_vars (cons (hd (tl V740)) V739)
+     (hd (tl (tl (tl V740)))))))
+  ((cons? V740)
+   (union (shen-extract_free_vars V739 (hd V740))
+    (shen-extract_free_vars V739 (tl V740))))
+  (true ())))
+
+(defun shen-free_variable_warnings (V743 V744)
+ (cond ((= () V744) _)
+  (true
+   (let Warning
+    (intoutput "~%The following variables are free in ~A: " (@p V743 ()))
+    (shen-list_variables V744)))))
+
+(defun shen-list_variables (V745)
+ (cond
+  ((and (cons? V745) (= () (tl V745)))
+   (intoutput "~A~%" (@p (hd V745) ())))
+  ((cons? V745)
+   (do (intoutput "~A, " (@p (hd V745) ())) (shen-list_variables (tl V745))))
+  (true (shen-sys-error shen-list_variables))))
+
+(defun shen-linearise (V746)
+ (cond
+  ((and (cons? V746) (and (cons? (tl V746)) (= () (tl (tl V746)))))
+   (shen-linearise_help (shen-flatten (hd V746)) (hd V746) (hd (tl V746))))
+  (true (shen-sys-error shen-linearise))))
+
+(defun shen-flatten (V747)
+ (cond ((= () V747) ())
+  ((cons? V747) (append (shen-flatten (hd V747)) (shen-flatten (tl V747))))
+  (true (cons V747 ()))))
+
+(defun shen-linearise_help (V748 V749 V750)
+ (cond ((= () V748) (cons V749 (cons V750 ())))
+  ((cons? V748)
+   (if (and (variable? (hd V748)) (element? (hd V748) (tl V748)))
+    (let Var (gensym (hd V748))
+     (let NewAction
+      (cons where
+       (cons (cons = (cons (hd V748) (cons Var ()))) (cons V750 ())))
+      (let NewPatts (shen-linearise_X (hd V748) Var V749)
+       (shen-linearise_help (tl V748) NewPatts NewAction))))
+    (shen-linearise_help (tl V748) V749 V750)))
+  (true (shen-sys-error shen-linearise_help))))
+
+(defun shen-linearise_X (V759 V760 V761)
+ (cond ((= V761 V759) V760)
+  ((cons? V761)
+   (let L (shen-linearise_X V759 V760 (hd V761))
+    (if (= L (hd V761))
+     (cons (hd V761) (shen-linearise_X V759 V760 (tl V761)))
+     (cons L (tl V761)))))
+  (true V761)))
+
+(defun shen-aritycheck (V765 V766)
+ (cond
+  ((and (cons? V766)
+    (and (cons? (hd V766))
+     (and (cons? (tl (hd V766)))
+      (and (= () (tl (tl (hd V766)))) (= () (tl V766))))))
+   (do (shen-aritycheck-action (hd (tl (hd V766))))
+    (shen-aritycheck-name Name (arity Name) (length (hd (hd V766))))))
+  ((and (cons? V766)
+    (and (cons? (hd V766))
+     (and (cons? (tl (hd V766)))
+      (and (= () (tl (tl (hd V766))))
+       (and (cons? (tl V766))
+        (and (cons? (hd (tl V766)))
+         (and (cons? (tl (hd (tl V766))))
+          (= () (tl (tl (hd (tl V766))))))))))))
+   (if (= (length (hd (hd V766))) (length (hd (hd (tl V766)))))
+    (do (shen-aritycheck-action Action) (shen-aritycheck V765 (tl V766)))
+    (interror "arity error in ~A~%" (@p V765 ()))))
+  (true (shen-sys-error shen-aritycheck))))
+
+(defun shen-aritycheck-name (V775 V776 V777)
+ (cond ((= -1 V776) V777) ((= V777 V776) V777)
+  (true
+   (do
+    (intoutput "~%warning: changing the arity of ~A can cause errors.~%"
+     (@p V775 ()))
+    V777))))
+
+(defun shen-aritycheck-action (V783)
+ (cond
+  ((cons? V783)
+   (do (shen-aah (hd V783) (tl V783))
+    (map (function shen-aritycheck-action) V783)))
+  (true shen-skip)))
+
+(defun shen-aah (V784 V785)
+ (let Arity (arity V784)
+  (let Len (length V785)
+   (if (and (> Arity -1) (> Len Arity))
+    (intoutput "warning: ~A might not like ~A argument~A.~%"
+     (@p V784 (@p Len (@p (if (> Len 1) "s" "") ()))))
+    shen-skip))))
+
+(defun shen-abstract_rule (V786)
+ (cond
+  ((and (cons? V786) (and (cons? (tl V786)) (= () (tl (tl V786)))))
+   (shen-abstraction_build (hd V786) (hd (tl V786))))
+  (true (shen-sys-error shen-abstract_rule))))
+
+(defun shen-abstraction_build (V787 V788)
+ (cond ((= () V787) V788)
+  ((cons? V787)
+   (cons /.
+    (cons (hd V787) (cons (shen-abstraction_build (tl V787) V788) ()))))
+  (true (shen-sys-error shen-abstraction_build))))
+
+(defun shen-parameters (V789)
+ (cond ((= 0 V789) ())
+  (true (cons (gensym V) (shen-parameters (- V789 1))))))
+
+(defun shen-application_build (V790 V791)
+ (cond ((= () V790) V791)
+  ((cons? V790)
+   (shen-application_build (tl V790) (cons V791 (cons (hd V790) ()))))
+  (true (shen-sys-error shen-application_build))))
+
+(defun shen-compile_to_kl (V792 V793)
+ (cond
+  ((and (cons? V793) (and (cons? (tl V793)) (= () (tl (tl V793)))))
+   (let Arity (shen-store-arity V792 (length (hd V793)))
+    (let Reduce (map (function shen-reduce) (hd (tl V793)))
+     (let CondExpression (shen-cond-expression V792 (hd V793) Reduce)
+      (let KL
+       (cons defun (cons V792 (cons (hd V793) (cons CondExpression ()))))
+       KL)))))
+  (true (shen-sys-error shen-compile_to_kl))))
+
+(defun shen-store-arity (V796 V797)
+ (cond ((value shen-*installing-kl*) shen-skip)
+  (true (put V796 arity V797 (value shen-*property-vector*)))))
+
+(defun shen-reduce (V798)
+ (do (set shen-*teststack* ())
+  (let Result (shen-reduce_help V798)
+   (cons (cons shen-tests (reverse (value shen-*teststack*)))
+    (cons Result ())))))
+
+(defun shen-reduce_help (V799)
+ (cond
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (hd (tl (hd V799))))
+        (and (= cons (hd (hd (tl (hd V799)))))
+         (and (cons? (tl (hd (tl (hd V799)))))
+          (and (cons? (tl (tl (hd (tl (hd V799))))))
+           (and (= () (tl (tl (tl (hd (tl (hd V799)))))))
+            (and (cons? (tl (tl (hd V799))))
+             (and (= () (tl (tl (tl (hd V799)))))
+              (and (cons? (tl V799)) (= () (tl (tl V799)))))))))))))))
+   (do (shen-add_test (cons cons? (tl V799)))
+    (let Abstraction
+     (cons /.
+      (cons (hd (tl (hd (tl (hd V799)))))
+       (cons
+        (cons /.
+         (cons (hd (tl (tl (hd (tl (hd V799))))))
+          (cons
+           (shen-ebr (hd (tl V799)) (hd (tl (hd V799)))
+            (hd (tl (tl (hd V799)))))
+           ())))
+        ())))
+     (let Application
+      (cons (cons Abstraction (cons (cons hd (tl V799)) ()))
+       (cons (cons tl (tl V799)) ()))
+      (shen-reduce_help Application)))))
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (hd (tl (hd V799))))
+        (and (= @p (hd (hd (tl (hd V799)))))
+         (and (cons? (tl (hd (tl (hd V799)))))
+          (and (cons? (tl (tl (hd (tl (hd V799))))))
+           (and (= () (tl (tl (tl (hd (tl (hd V799)))))))
+            (and (cons? (tl (tl (hd V799))))
+             (and (= () (tl (tl (tl (hd V799)))))
+              (and (cons? (tl V799)) (= () (tl (tl V799)))))))))))))))
+   (do (shen-add_test (cons tuple? (tl V799)))
+    (let Abstraction
+     (cons /.
+      (cons (hd (tl (hd (tl (hd V799)))))
+       (cons
+        (cons /.
+         (cons (hd (tl (tl (hd (tl (hd V799))))))
+          (cons
+           (shen-ebr (hd (tl V799)) (hd (tl (hd V799)))
+            (hd (tl (tl (hd V799)))))
+           ())))
+        ())))
+     (let Application
+      (cons (cons Abstraction (cons (cons fst (tl V799)) ()))
+       (cons (cons snd (tl V799)) ()))
+      (shen-reduce_help Application)))))
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (hd (tl (hd V799))))
+        (and (= @v (hd (hd (tl (hd V799)))))
+         (and (cons? (tl (hd (tl (hd V799)))))
+          (and (cons? (tl (tl (hd (tl (hd V799))))))
+           (and (= () (tl (tl (tl (hd (tl (hd V799)))))))
+            (and (cons? (tl (tl (hd V799))))
+             (and (= () (tl (tl (tl (hd V799)))))
+              (and (cons? (tl V799)) (= () (tl (tl V799)))))))))))))))
+   (do (shen-add_test (cons shen-+vector? (tl V799)))
+    (let Abstraction
+     (cons /.
+      (cons (hd (tl (hd (tl (hd V799)))))
+       (cons
+        (cons /.
+         (cons (hd (tl (tl (hd (tl (hd V799))))))
+          (cons
+           (shen-ebr (hd (tl V799)) (hd (tl (hd V799)))
+            (hd (tl (tl (hd V799)))))
+           ())))
+        ())))
+     (let Application
+      (cons (cons Abstraction (cons (cons hdv (tl V799)) ()))
+       (cons (cons tlv (tl V799)) ()))
+      (shen-reduce_help Application)))))
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (hd (tl (hd V799))))
+        (and (= @s (hd (hd (tl (hd V799)))))
+         (and (cons? (tl (hd (tl (hd V799)))))
+          (and (cons? (tl (tl (hd (tl (hd V799))))))
+           (and (= () (tl (tl (tl (hd (tl (hd V799)))))))
+            (and (cons? (tl (tl (hd V799))))
+             (and (= () (tl (tl (tl (hd V799)))))
+              (and (cons? (tl V799)) (= () (tl (tl V799)))))))))))))))
+   (do (shen-add_test (cons shen-+string? (tl V799)))
+    (let Abstraction
+     (cons /.
+      (cons (hd (tl (hd (tl (hd V799)))))
+       (cons
+        (cons /.
+         (cons (hd (tl (tl (hd (tl (hd V799))))))
+          (cons
+           (shen-ebr (hd (tl V799)) (cons @v (tl (hd (tl (hd V799)))))
+            (hd (tl (tl (hd V799)))))
+           ())))
+        ())))
+     (let Application
+      (cons
+       (cons Abstraction
+        (cons (cons pos (cons (hd (tl V799)) (cons 0 ()))) ()))
+       (cons (cons tlstr (tl V799)) ()))
+      (shen-reduce_help Application)))))
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (tl (tl (hd V799))))
+        (and (= () (tl (tl (tl (hd V799)))))
+         (and (cons? (tl V799))
+          (and (= () (tl (tl V799)))
+           (not (variable? (hd (tl (hd V799)))))))))))))
+   (do (shen-add_test (cons = (cons (hd (tl (hd V799))) (tl V799))))
+    (shen-reduce_help (hd (tl (tl (hd V799)))))))
+  ((and (cons? V799)
+    (and (cons? (hd V799))
+     (and (= /. (hd (hd V799)))
+      (and (cons? (tl (hd V799)))
+       (and (cons? (tl (tl (hd V799))))
+        (and (= () (tl (tl (tl (hd V799)))))
+         (and (cons? (tl V799)) (= () (tl (tl V799))))))))))
+   (shen-reduce_help
+    (shen-ebr (hd (tl V799)) (hd (tl (hd V799))) (hd (tl (tl (hd V799)))))))
+  ((and (cons? V799)
+    (and (= where (hd V799))
+     (and (cons? (tl V799))
+      (and (cons? (tl (tl V799))) (= () (tl (tl (tl V799))))))))
+   (do (shen-add_test (hd (tl V799))) (shen-reduce_help (hd (tl (tl V799))))))
+  ((and (cons? V799) (and (cons? (tl V799)) (= () (tl (tl V799)))))
+   (let Z (shen-reduce_help (hd V799))
+    (if (= (hd V799) Z) V799 (shen-reduce_help (cons Z (tl V799))))))
+  (true V799)))
+
+(defun shen-+string? (V800)
+ (cond ((= "" V800) false) (true (string? V800))))
+
+(defun shen-+vector (V801)
+ (cond ((= V801 (vector 0)) false) (true (vector? V801))))
+
+(defun shen-ebr (V810 V811 V812)
+ (cond ((= V812 V811) V810)
+  ((and (cons? V812)
+    (and (= /. (hd V812))
+     (and (cons? (tl V812))
+      (and (cons? (tl (tl V812)))
+       (and (= () (tl (tl (tl V812))))
+        (> (occurrences V811 (hd (tl V812))) 0))))))
+   V812)
+  ((and (cons? V812)
+    (and (= let (hd V812))
+     (and (cons? (tl V812))
+      (and (cons? (tl (tl V812)))
+       (and (cons? (tl (tl (tl V812))))
+        (and (= () (tl (tl (tl (tl V812)))))
+         (= (hd (tl V812)) V811)))))))
+   V812)
+  ((cons? V812)
+   (cons (shen-ebr V810 V811 (hd V812)) (shen-ebr V810 V811 (tl V812))))
+  (true V812)))
+
+(defun shen-add_test (V815)
+ (set shen-*teststack* (cons V815 (value shen-*teststack*))))
+
+(defun shen-cond-expression (V816 V817 V818)
+ (let Err (shen-err-condition V816)
+  (let Cases (shen-case-form V818 Err)
+   (let EncodeChoices (shen-encode-choices Cases V816)
+    (shen-cond-form EncodeChoices)))))
+
+(defun shen-cond-form (V821)
+ (cond
+  ((and (cons? V821)
+    (and (cons? (hd V821))
+     (and (= true (hd (hd V821)))
+      (and (cons? (tl (hd V821))) (= () (tl (tl (hd V821))))))))
+   (hd (tl (hd V821))))
+  (true (cons cond V821))))
+
+(defun shen-encode-choices (V824 V825)
+ (cond ((= () V824) ())
+  ((and (cons? V824)
+    (and (cons? (hd V824))
+     (and (= true (hd (hd V824)))
+      (and (cons? (tl (hd V824)))
+       (and (cons? (hd (tl (hd V824))))
+        (and (= shen-choicepoint! (hd (hd (tl (hd V824)))))
+         (and (cons? (tl (hd (tl (hd V824)))))
+          (and (= () (tl (tl (hd (tl (hd V824))))))
+           (and (= () (tl (tl (hd V824)))) (= () (tl V824)))))))))))
+   (cons
+    (cons true
+     (cons
+      (cons let
+       (cons Result
+        (cons (hd (tl (hd (tl (hd V824)))))
+         (cons
+          (cons if
+           (cons (cons = (cons Result (cons (cons fail ()) ())))
+            (cons
+             (if (value shen-*installing-kl*)
+              (cons shen-sys-error (cons V825 ()))
+              (cons shen-f_error (cons V825 ())))
+             (cons Result ()))))
+          ()))))
+      ()))
+    ()))
+  ((and (cons? V824)
+    (and (cons? (hd V824))
+     (and (= true (hd (hd V824)))
+      (and (cons? (tl (hd V824)))
+       (and (cons? (hd (tl (hd V824))))
+        (and (= shen-choicepoint! (hd (hd (tl (hd V824)))))
+         (and (cons? (tl (hd (tl (hd V824)))))
+          (and (= () (tl (tl (hd (tl (hd V824))))))
+           (= () (tl (tl (hd V824))))))))))))
+   (cons
+    (cons true
+     (cons
+      (cons let
+       (cons Result
+        (cons (hd (tl (hd (tl (hd V824)))))
+         (cons
+          (cons if
+           (cons (cons = (cons Result (cons (cons fail ()) ())))
+            (cons (shen-cond-form (shen-encode-choices (tl V824) V825))
+             (cons Result ()))))
+          ()))))
+      ()))
+    ()))
+  ((and (cons? V824)
+    (and (cons? (hd V824))
+     (and (cons? (tl (hd V824)))
+      (and (cons? (hd (tl (hd V824))))
+       (and (= shen-choicepoint! (hd (hd (tl (hd V824)))))
+        (and (cons? (tl (hd (tl (hd V824)))))
+         (and (= () (tl (tl (hd (tl (hd V824))))))
+          (= () (tl (tl (hd V824)))))))))))
+   (cons
+    (cons true
+     (cons
+      (cons let
+       (cons Freeze
+        (cons
+         (cons freeze
+          (cons (shen-cond-form (shen-encode-choices (tl V824) V825)) ()))
+         (cons
+          (cons if
+           (cons (hd (hd V824))
+            (cons
+             (cons let
+              (cons Result
+               (cons (hd (tl (hd (tl (hd V824)))))
+                (cons
+                 (cons if
+                  (cons (cons = (cons Result (cons (cons fail ()) ())))
+                   (cons (cons thaw (cons Freeze ())) (cons Result ()))))
+                 ()))))
+             (cons (cons thaw (cons Freeze ())) ()))))
+          ()))))
+      ()))
+    ()))
+  ((and (cons? V824)
+    (and (cons? (hd V824))
+     (and (cons? (tl (hd V824))) (= () (tl (tl (hd V824)))))))
+   (cons (hd V824) (shen-encode-choices (tl V824) V825)))
+  (true (shen-sys-error shen-encode-choices))))
+
+(defun shen-case-form (V830 V831)
+ (cond ((= () V830) (cons V831 ()))
+  ((and (cons? V830)
+    (and (cons? (hd V830))
+     (and (cons? (hd (hd V830)))
+      (and (= shen-tests (hd (hd (hd V830))))
+       (and (= () (tl (hd (hd V830))))
+        (and (cons? (tl (hd V830)))
+         (and (cons? (hd (tl (hd V830))))
+          (and (= shen-choicepoint! (hd (hd (tl (hd V830)))))
+           (and (cons? (tl (hd (tl (hd V830)))))
+            (and (= () (tl (tl (hd (tl (hd V830))))))
+             (= () (tl (tl (hd V830))))))))))))))
+   (cons (cons true (tl (hd V830))) (shen-case-form (tl V830) V831)))
+  ((and (cons? V830)
+    (and (cons? (hd V830))
+     (and (cons? (hd (hd V830)))
+      (and (= shen-tests (hd (hd (hd V830))))
+       (and (= () (tl (hd (hd V830))))
+        (and (cons? (tl (hd V830))) (= () (tl (tl (hd V830))))))))))
+   (cons (cons true (tl (hd V830))) ()))
+  ((and (cons? V830)
+    (and (cons? (hd V830))
+     (and (cons? (hd (hd V830)))
+      (and (= shen-tests (hd (hd (hd V830))))
+       (and (cons? (tl (hd V830))) (= () (tl (tl (hd V830)))))))))
+   (cons (cons (shen-embed-and (tl (hd (hd V830)))) (tl (hd V830)))
+    (shen-case-form (tl V830) V831)))
+  (true (shen-sys-error shen-case-form))))
+
+(defun shen-embed-and (V832)
+ (cond ((and (cons? V832) (= () (tl V832))) (hd V832))
+  ((cons? V832)
+   (cons and (cons (hd V832) (cons (shen-embed-and (tl V832)) ()))))
+  (true (shen-sys-error shen-embed-and))))
+
+(defun shen-err-condition (V833)
+ (cond
+  ((value shen-*installing-kl*)
+   (cons true (cons (cons shen-sys-error (cons V833 ())) ())))
+  (true (cons true (cons (cons shen-f_error (cons V833 ())) ())))))
+
+(defun shen-sys-error (V834)
+ (interror "system function ~A: unexpected argument~%" (@p V834 ())))
+

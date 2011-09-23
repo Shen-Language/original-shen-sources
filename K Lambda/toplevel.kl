@@ -1,0 +1,224 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-shen () (do (shen-credits) (shen-loop)))
+
+(defun shen-loop ()
+ (do (shen-initialise_environment)
+  (do (shen-prompt)
+   (do
+    (trap-error (shen-read-evaluate-print)
+     (lambda E (pr (error-to-string E) (value *stinput*))))
+    (shen-loop)))))
+
+(defun version (V524) (set *version* V524))
+
+(version "version 1.7")
+
+(defun shen-credits ()
+ (do (intoutput "~%Shen 2010, copyright (C) 2010 Mark Tarver~%" ())
+  (do (intoutput "www.lambdassociates.org, ~A~%" (@p (value *version*) ()))
+   (do
+    (intoutput "running under ~A, implementation: ~A"
+     (@p (value *language*) (@p (value *implementation*) ())))
+    (intoutput "~%port ~A ported by ~A~%"
+     (@p (value *port*) (@p (value *porters*) ())))))))
+
+(defun shen-initialise_environment ()
+ (shen-multiple-set
+  (cons shen-*call*
+   (cons 0
+    (cons shen-*infs*
+     (cons 0
+      (cons shen-*dumped*
+       (cons ()
+        (cons shen-*process-counter*
+         (cons 0 (cons shen-*catch* (cons 0 ()))))))))))))
+
+(defun shen-multiple-set (V525)
+ (cond ((= () V525) ())
+  ((and (cons? V525) (cons? (tl V525)))
+   (do (set (hd V525) (hd (tl V525))) (shen-multiple-set (tl (tl V525)))))
+  (true (shen-sys-error shen-multiple-set))))
+
+(defun destroy (V526) (declare V526 ()))
+
+(set shen-*history* ())
+
+(defun shen-read-evaluate-print ()
+ (let Lineread (shen-toplineread)
+  (let History (value shen-*history*)
+   (let NewLineread (shen-retrieve-from-history-if-needed Lineread History)
+    (let NewHistory (shen-update_history NewLineread History)
+     (let Parsed (fst NewLineread) (shen-toplevel Parsed)))))))
+
+(defun shen-retrieve-from-history-if-needed (V536 V537)
+ (cond
+  ((and (tuple? V536)
+    (and (cons? (snd V536))
+     (and (cons? (tl (snd V536)))
+      (and (= () (tl (tl (snd V536))))
+       (and (cons? V537)
+        (and (= (hd (snd V536)) (shen-exclamation))
+         (= (hd (tl (snd V536))) (shen-exclamation))))))))
+   (let PastPrint (shen-prbytes (snd (hd V537))) (hd V537)))
+  ((and (tuple? V536)
+    (and (cons? (snd V536)) (= (hd (snd V536)) (shen-exclamation))))
+   (let Key? (shen-make-key (tl (snd V536)) V537)
+    (let Find (head (shen-find-past-inputs Key? V537))
+     (let PastPrint (shen-prbytes (snd Find)) Find))))
+  ((and (tuple? V536)
+    (and (cons? (snd V536))
+     (and (= () (tl (snd V536))) (= (hd (snd V536)) (shen-percent)))))
+   (do (shen-print-past-inputs (lambda X true) (reverse V537) 0) (abort)))
+  ((and (tuple? V536)
+    (and (cons? (snd V536)) (= (hd (snd V536)) (shen-percent))))
+   (let Key? (shen-make-key (tl (snd V536)) V537)
+    (let Pastprint (shen-print-past-inputs Key? (reverse V537) 0) (abort))))
+  (true V536)))
+
+(defun shen-percent () 37)
+
+(defun shen-exclamation () 33)
+
+(defun shen-prbytes (V538)
+ (do (map (lambda Byte (pr (byte->string Byte) (stinput 0))) V538) (nl 1)))
+
+(defun shen-update_history (V539 V540) (set shen-*history* (cons V539 V540)))
+
+(defun shen-toplineread ()
+ (shen-toplineread_loop (read-byte (stinput 0)) ()))
+
+(defun shen-toplineread_loop (V542 V543)
+ (cond ((= V542 (shen-hat)) (interror "line read aborted" ()))
+  ((element? V542 (cons (shen-newline) (cons (shen-carriage-return) ())))
+   (let Line (compile (function shen-<st_input>) V543 ())
+    (if (or (= Line fail!) (empty? Line))
+     (shen-toplineread_loop (read-byte (stinput 0))
+      (append V543 (cons V542 ())))
+     (@p Line V543))))
+  (true
+   (shen-toplineread_loop (read-byte (stinput 0))
+    (append V543 (cons V542 ()))))))
+
+(defun shen-hat () 94)
+
+(defun shen-newline () 10)
+
+(defun shen-carriage-return () 13)
+
+(defun tc (V548)
+ (cond ((= + V548) (set shen-*tc* true))
+  ((= - V548) (set shen-*tc* false))
+  (true (interror "tc expects a + or -" ()))))
+
+(defun shen-prompt ()
+ (if (value shen-*tc*)
+  (intoutput "~%~%(~A+) " (@p (length (value shen-*history*)) ()))
+  (intoutput "~%~%(~A-) " (@p (length (value shen-*history*)) ()))))
+
+(defun shen-toplevel (V549) (shen-toplevel_evaluate V549 (value shen-*tc*)))
+
+(defun shen-find-past-inputs (V550 V551)
+ (let F (shen-find V550 V551)
+  (if (empty? F) (interror "input not found~%" ()) F)))
+
+(defun shen-make-key (V552 V553)
+ (let Atom (hd (compile (function shen-<st_input>) V552 ()))
+  (if (integer? Atom) (lambda X (= X (nth (+ Atom 1) (reverse V553))))
+   (lambda X (shen-prefix? V552 (shen-trim-gubbins (snd X)))))))
+
+(defun shen-trim-gubbins (V554)
+ (cond
+  ((and (cons? V554) (= (hd V554) (shen-space)))
+   (shen-trim-gubbins (tl V554)))
+  ((and (cons? V554) (= (hd V554) (shen-newline)))
+   (shen-trim-gubbins (tl V554)))
+  ((and (cons? V554) (= (hd V554) (shen-carriage-return)))
+   (shen-trim-gubbins (tl V554)))
+  ((and (cons? V554) (= (hd V554) (shen-tab)))
+   (shen-trim-gubbins (tl V554)))
+  ((and (cons? V554) (= (hd V554) (shen-left-round)))
+   (shen-trim-gubbins (tl V554)))
+  (true V554)))
+
+(defun shen-space () 32)
+
+(defun shen-tab () 9)
+
+(defun shen-left-round () 40)
+
+(defun shen-find (V561 V562)
+ (cond ((= () V562) ())
+  ((and (cons? V562) (V561 (hd V562)))
+   (cons (hd V562) (shen-find V561 (tl V562))))
+  ((cons? V562) (shen-find V561 (tl V562))) (true (shen-sys-error shen-find))))
+
+(defun shen-prefix? (V573 V574)
+ (cond ((= () V573) true)
+  ((and (cons? V573) (and (cons? V574) (= (hd V574) (hd V573))))
+   (shen-prefix? (tl V573) (tl V574)))
+  (true false)))
+
+(defun shen-print-past-inputs (V584 V585 V586)
+ (cond ((= () V585) _)
+  ((and (cons? V585) (not (V584 (hd V585))))
+   (shen-print-past-inputs V584 (tl V585) (+ V586 1)))
+  ((and (cons? V585) (tuple? (hd V585)))
+   (do (intoutput "~A. " (@p V586 ()))
+    (do (shen-prbytes (snd (hd V585)))
+     (shen-print-past-inputs V584 (tl V585) (+ V586 1)))))
+  (true (shen-sys-error shen-print-past-inputs))))
+
+(defun shen-toplevel_evaluate (V587 V588)
+ (cond
+  ((and (cons? V587)
+    (and (cons? (tl V587))
+     (and (= : (hd (tl V587)))
+      (and (cons? (tl (tl V587)))
+       (and (= () (tl (tl (tl V587)))) (= true V588))))))
+   (shen-typecheck-and-evaluate (hd V587) (hd (tl (tl V587)))))
+  ((and (cons? V587) (cons? (tl V587)))
+   (do (shen-toplevel_evaluate (cons (hd V587) ()) V588)
+    (do (nl 1) (shen-toplevel_evaluate (tl V587) V588))))
+  ((and (cons? V587) (and (= () (tl V587)) (= true V588)))
+   (shen-typecheck-and-evaluate (hd V587) (gensym A)))
+  ((and (cons? V587) (and (= () (tl V587)) (= false V588)))
+   (print (eval-without-macros (hd V587))))
+  (true (shen-sys-error shen-toplevel_evaluate))))
+
+(defun shen-typecheck-and-evaluate (V589 V590)
+ (let Typecheck (shen-typecheck V589 V590)
+  (if (= Typecheck false) (interror "type error~%" ())
+   (intoutput "~S : ~R"
+    (@p (eval-without-macros V589) (@p (shen-pretty-type Typecheck) ()))))))
+
+(defun shen-pretty-type (V591)
+ (shen-mult_subst (value shen-*alphabet*) (shen-extract-pvars V591) V591))
+
+(defun shen-extract-pvars (V596)
+ (cond ((shen-pvar? V596) (cons V596 ()))
+  ((cons? V596)
+   (union (shen-extract-pvars (hd V596)) (shen-extract-pvars (tl V596))))
+  (true ())))
+
+(defun shen-mult_subst (V601 V602 V603)
+ (cond ((= () V601) V603) ((= () V602) V603)
+  ((and (cons? V601) (cons? V602))
+   (shen-mult_subst (tl V601) (tl V602) (subst (hd V601) (hd V602) V603)))
+  (true (shen-sys-error shen-mult_subst))))
+

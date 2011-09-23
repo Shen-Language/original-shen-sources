@@ -1,0 +1,106 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun print (V1004)
+ (do
+  (pr (shen-ms-h (cons "~" (cons "S" ())) (@p V1004 shen-skip)) (stinput 0))
+  V1004))
+
+(defun format (V1005 V1006 V1007)
+ (cond ((= true V1005) (intoutput V1006 (@p V1007 ())))
+  ((= false V1005) (intmake-string V1006 (@p V1007 ())))
+  (true (pr (shen-ms-h (explode V1006) V1007) V1005))))
+
+(defun intoutput (V1008 V1009)
+ (pr (shen-ms-h (shen-explode-string V1008) V1009) (stinput 0)))
+
+(defun interror (V1010 V1011)
+ (simple-error (shen-ms-h (shen-explode-string V1010) V1011)))
+
+(defun intmake-string (V1012 V1013)
+ (shen-ms-h (shen-explode-string V1012) V1013))
+
+(defun shen-ms-h (V1016 V1017)
+ (cond ((= () V1016) "")
+  ((and (cons? V1016)
+    (and (= "~" (hd V1016))
+     (and (cons? (tl V1016)) (= "%" (hd (tl V1016))))))
+   (cn (shen-newline-string) (shen-ms-h (tl (tl V1016)) V1017)))
+  ((and (cons? V1016)
+    (and (= "~" (hd V1016))
+     (and (cons? (tl V1016))
+      (and (tuple? V1017)
+       (element? (hd (tl V1016)) (cons "A" (cons "S" (cons "R" ()))))))))
+   (cn (shen-ob->str (hd (tl V1016)) (fst V1017))
+    (shen-ms-h (tl (tl V1016)) (snd V1017))))
+  ((cons? V1016) (cn (hd V1016) (shen-ms-h (tl V1016) V1017)))
+  (true (shen-sys-error shen-ms-h))))
+
+(defun shen-newline-string ()
+ "
+")
+
+(defun shen-ob->str (V1018 V1019)
+ (cond ((= () V1019) (if (= V1018 "R") "()" "[]"))
+  ((= V1019 (vector 0)) "<>")
+  ((cons? V1019)
+   (shen-cn-all
+    (append (if (= V1018 "R") (cons "(" ()) (cons "[" ()))
+     (append (cons (shen-ob->str V1018 (hd V1019)) ())
+      (append
+       (shen-xmapcan (value *maximum-print-sequence-size*)
+        (lambda Z (cons " " (cons (shen-ob->str V1018 Z) ()))) (tl V1019))
+       (if (= V1018 "R") (cons ")" ()) (cons "]" ())))))))
+  ((vector? V1019)
+   (let L (shen-vector->list V1019 1)
+    (let E
+     (tlstr
+      (shen-cn-all
+       (shen-xmapcan (- (value *maximum-print-sequence-size*) 1)
+        (lambda Z (cons " " (cons (shen-ob->str V1018 Z) ()))) L)))
+     (let V (cn "<" (cn E ">")) V))))
+  ((and (not (string? V1019)) (absvector? V1019))
+   (trap-error (shen-ob->str "A" ((<-address V1019 0) V1019))
+    (lambda Ignore
+     (let L (shen-vector->list V1019 0)
+      (let E
+       (tlstr
+        (shen-cn-all
+         (shen-xmapcan (- (value *maximum-print-sequence-size*) 1)
+          (lambda Z (cons " " (cons (shen-ob->str V1018 Z) ()))) L)))
+       (let V (cn "<" (cn E ">")) V))))))
+  (true (if (and (= V1018 "A") (string? V1019)) V1019 (str V1019)))))
+
+(defun shen-tuple (V1020)
+ (intmake-string "(@p ~S ~S)" (@p (fst V1020) (@p (snd V1020) ()))))
+
+(defun shen-cn-all (V1021)
+ (cond ((= () V1021) "")
+  ((cons? V1021) (cn (hd V1021) (shen-cn-all (tl V1021))))
+  (true (shen-sys-error shen-cn-all))))
+
+(defun shen-xmapcan (V1034 V1035 V1036)
+ (cond ((= () V1036) ()) ((= 0 V1034) (cons "... etc" ()))
+  ((cons? V1036)
+   (append (V1035 (hd V1036)) (shen-xmapcan (- V1034 1) V1035 (tl V1036))))
+  (true (cons " |" (V1035 V1036)))))
+
+(defun shen-vector->list (V1037 V1038)
+ (let Y (trap-error (<-address V1037 V1038) (lambda E shen-out-of-range))
+  (if (= Y shen-out-of-range) ()
+   (cons Y (shen-vector->list V1037 (+ V1038 1))))))
+

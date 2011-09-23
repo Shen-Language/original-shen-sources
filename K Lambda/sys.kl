@@ -1,0 +1,563 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun eval (V606)
+ (let Macroexpand (shen-walk (function macroexpand) V606)
+  (if (shen-packaged? Macroexpand)
+   (map (function eval-without-macros) (shen-package-contents Macroexpand))
+   (eval-without-macros Macroexpand))))
+
+(defun shen-packaged? (V613)
+ (cond
+  ((and (cons? V613)
+    (and (= package (hd V613))
+     (and (cons? (tl V613)) (cons? (tl (tl V613))))))
+   true)
+  (true false)))
+
+(defun shen-package-contents (V616)
+ (cond
+  ((and (cons? V616)
+    (and (= package (hd V616))
+     (and (cons? (tl V616))
+      (and (= null (hd (tl V616))) (cons? (tl (tl V616)))))))
+   (tl (tl (tl V616))))
+  ((and (cons? V616)
+    (and (= package (hd V616))
+     (and (cons? (tl V616)) (cons? (tl (tl V616))))))
+   (shen-packageh (hd (tl V616)) (hd (tl (tl V616))) Code))
+  (true (shen-sys-error shen-package-contents))))
+
+(defun shen-walk (V617 V618)
+ (cond ((cons? V618) (V617 (map (lambda Z (shen-walk V617 Z)) V618)))
+  (true (V617 V618))))
+
+(defun compile (V619 V620 V621)
+ (let O (V619 (@p V620 ()))
+  (if (or (= (fail) O) (not (empty? (fst O)))) (shen-compile-error O V621)
+   (snd O))))
+
+(defun shen-compile-error (V634 V635)
+ (cond ((= () V635) (fail))
+  ((and (tuple? V634) (cons? (fst V634))) (V635 (fst V634)))
+  (true (interror "syntax error~%" ()))))
+
+(defun <e> (V640)
+ (cond ((tuple? V640) (@p (fst V640) ())) (true (shen-sys-error <e>))))
+
+(defun fail-if (V641 V642) (if (V641 V642) (fail) V642))
+
+(defun @s (V643 V644) (cn V643 V644))
+
+(defun tc? (V649) (value shen-*tc*))
+
+(defun ps (V650)
+ (trap-error (get V650 shen-source (value shen-*property-vector*))
+  (lambda E (interror "~A not found.~%" (@p V650 ())))))
+
+(defun explode (V651)
+ (if (string? V651) (shen-explode-string V651)
+  (explode (intmake-string "~A" (@p V651 ())))))
+
+(defun shen-explode-string (V652)
+ (cond ((= "" V652) ())
+  (true
+   (let S (pos V652 0)
+    (let Ss (tlstr V652)
+     (if (= Ss shen-eos) () (cons S (shen-explode-string Ss))))))))
+
+(defun stinput (V657) (value *stinput*))
+
+(defun shen-+vector? (V658)
+ (and (absvector? V658) (> (<-address V658 0) 0)))
+
+(defun vector (V659)
+ (let Vector (absvector (+ V659 1)) (address-> Vector 0 V659)))
+
+(defun shen-fillvector (V662 V663 V664 V665)
+ (cond ((= V664 V663) V662)
+  (true (shen-fillvector (address-> V662 V663 V665) (+ 1 V663) V664 V665))))
+
+(defun vector? (V667)
+ (and (absvector? V667)
+  (trap-error (>= (<-address V667 0) 0) (lambda E false))))
+
+(defun vector-> (V668 V669 V670)
+ (if (= V669 0) (interror "cannot access 0th element of a vector~%" ())
+  (address-> V668 V669 V670)))
+
+(defun <-vector (V671 V672)
+ (if (= V672 0) (interror "cannot access 0th element of a vector~%" ())
+  (let VectorElement (<-address V671 V672)
+   (if (= VectorElement (fail)) (interror "vector element not found~%" ())
+    VectorElement))))
+
+(defun shen-posint? (V673) (and (integer? V673) (>= V673 0)))
+
+(defun limit (V674) (<-address V674 0))
+
+(defun symbol? (V675)
+ (cond ((or (boolean? V675) (number? V675)) false)
+  (true
+   (trap-error
+    (let String (str V675)
+     (let Unit (pos String 0)
+      (element? Unit
+       (cons "A"
+        (cons "B"
+         (cons "C"
+          (cons "D"
+           (cons "E"
+            (cons "F"
+             (cons "G"
+              (cons "H"
+               (cons "I"
+                (cons "J"
+                 (cons "K"
+                  (cons "L"
+                   (cons "M"
+                    (cons "N"
+                     (cons "O"
+                      (cons "P"
+                       (cons "Q"
+                        (cons "R"
+                         (cons "S"
+                          (cons "T"
+                           (cons "U"
+                            (cons "V"
+                             (cons "W"
+                              (cons "X"
+                               (cons "Y"
+                                (cons "Z"
+                                 (cons "a"
+                                  (cons "b"
+                                   (cons "c"
+                                    (cons "d"
+                                     (cons "e"
+                                      (cons "f"
+                                       (cons "g"
+                                        (cons "h"
+                                         (cons "i"
+                                          (cons "j"
+                                           (cons "k"
+                                            (cons "l"
+                                             (cons "m"
+                                              (cons "n"
+                                               (cons "o"
+                                                (cons "p"
+                                                 (cons "q"
+                                                  (cons "r"
+                                                   (cons "s"
+                                                    (cons "t"
+                                                     (cons "u"
+                                                      (cons "v"
+                                                       (cons "w"
+                                                        (cons "x"
+                                                         (cons "y"
+                                                          (cons "z"
+                                                           (cons "="
+                                                            (cons "*"
+                                                             (cons "/"
+                                                              (cons "+"
+                                                               (cons "-"
+                                                                (cons "_"
+                                                                 (cons "?"
+                                                                  (cons "$"
+                                                                   (cons "!"
+                                                                    (cons "@"
+                                                                     (cons "~"
+                                                                      (cons ">"
+                                                                       (cons
+                                                                        "<"
+                                                                        (cons
+                                                                         "&"
+                                                                         (cons
+                                                                          "%"
+                                                                          (cons
+                                                                           "{"
+                                                                           (cons
+                                                                            "}"
+                                                                            (cons
+                                                                             ":"
+                                                                             (cons
+                                                                              ";"
+                                                                              ()))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (lambda E false)))))
+
+(defun variable? (V676)
+ (trap-error
+  (let String (str V676)
+   (let Unit (pos String 0)
+    (element? Unit
+     (cons "A"
+      (cons "B"
+       (cons "C"
+        (cons "D"
+         (cons "E"
+          (cons "F"
+           (cons "G"
+            (cons "H"
+             (cons "I"
+              (cons "J"
+               (cons "K"
+                (cons "L"
+                 (cons "M"
+                  (cons "N"
+                   (cons "O"
+                    (cons "P"
+                     (cons "Q"
+                      (cons "R"
+                       (cons "S"
+                        (cons "T"
+                         (cons "U"
+                          (cons "V"
+                           (cons "W"
+                            (cons "X"
+                             (cons "Y"
+                              (cons "Z" ())))))))))))))))))))))))))))))
+  (lambda E false)))
+
+(defun gensym (V677)
+ (concat V677 (set shen-*gensym* (+ 1 (value shen-*gensym*)))))
+
+(defun concat (V678 V679) (intern (cn (str V678) (str V679))))
+
+(defun @p (V680 V681)
+ (let Vector (absvector 3)
+  (let Tag (address-> Vector 0 shen-tuple)
+   (let Fst (address-> Vector 1 V680)
+    (let Snd (address-> Vector 2 V681) Vector)))))
+
+(defun fst (V682) (<-address V682 1))
+
+(defun snd (V683) (<-address V683 2))
+
+(defun tuple? (V684)
+ (trap-error (and (shen-absarray? V684) (= shen-tuple (<-address V684 0)))
+  (lambda E false)))
+
+(defun append (V685 V686)
+ (cond ((= () V685) V686)
+  ((cons? V685) (cons (hd V685) (append (tl V685) V686)))
+  (true (shen-sys-error append))))
+
+(defun @v (V687 V688)
+ (let Limit (limit V688)
+  (let NewVector (vector (+ Limit 1))
+   (let X+NewVector (vector-> NewVector 1 V687)
+    (if (= Limit 0) X+NewVector (shen-@v-help V688 1 Limit X+NewVector))))))
+
+(defun shen-@v-help (V689 V690 V691 V692)
+ (cond ((= V691 V690) (shen-copyfromvector V689 V692 V691 (+ V691 1)))
+  (true
+   (shen-@v-help V689 (+ V690 1) V691
+    (shen-copyfromvector V689 V692 V690 (+ V690 1))))))
+
+(defun shen-copyfromvector (V694 V695 V696 V697)
+ (vector-> V695 V697 (<-vector V694 V696)))
+
+(defun hdv (V698)
+ (trap-error (<-vector V698 1)
+  (lambda E
+   (interror "hdv needs a non-empty vector as an argument; not ~S~%"
+    (@p V698 ())))))
+
+(defun tlv (V699)
+ (let Limit (limit V699)
+  (if (= Limit 0)
+   (interror "cannot take the tail of the empty vector~%" ())
+   (if (= Limit 1) (vector 0)
+    (let NewVector (vector (- Limit 1))
+     (shen-tlv-help V699 2 Limit (vector (- Limit 1))))))))
+
+(defun shen-tlv-help (V700 V701 V702 V703)
+ (cond ((= V702 V701) (shen-copyfromvector V700 V703 V702 (- V702 1)))
+  (true
+   (shen-tlv-help V700 (+ V701 1) V702
+    (shen-copyfromvector V700 V703 V701 (- V701 1))))))
+
+(defun assoc (V713 V714)
+ (cond ((= () V714) ())
+  ((and (cons? V714) (and (cons? (hd V714)) (= (hd (hd V714)) V713)))
+   (hd V714))
+  ((cons? V714) (assoc V713 (tl V714))) (true (shen-sys-error assoc))))
+
+(defun boolean? (V720)
+ (cond ((= true V720) true) ((= false V720) true) (true false)))
+
+(defun nl (V721)
+ (cond ((= 0 V721) 0) (true (do (intoutput "~%" ()) (nl (- V721 1))))))
+
+(defun difference (V724 V725)
+ (cond ((= () V724) ())
+  ((cons? V724)
+   (if (element? (hd V724) V725) (difference (tl V724) V725)
+    (cons (hd V724) (difference (tl V724) V725))))
+  (true (shen-sys-error difference))))
+
+(defun do (V726 V727) V727)
+
+(defun element? (V736 V737)
+ (cond ((= () V737) false) ((and (cons? V737) (= (hd V737) V736)) true)
+  ((cons? V737) (element? V736 (tl V737))) (true (shen-sys-error element?))))
+
+(defun empty? (V743) (cond ((= () V743) true) (true false)))
+
+(defun fix (V744 V745) (shen-fix-help V744 V745 (V744 V745)))
+
+(defun shen-fix-help (V752 V753 V754)
+ (cond ((= V754 V753) V754) (true (shen-fix-help V752 V754 (V752 V754)))))
+
+(defun put (V756 V757 V758 V759)
+ (let N (hash V756 (limit V759))
+  (let Entry (trap-error (<-vector V759 N) (lambda E ()))
+   (let Change
+    (vector-> V759 N (shen-change-pointer-value V756 V757 V758 Entry)) V758))))
+
+(defun shen-change-pointer-value (V762 V763 V764 V765)
+ (cond ((= () V765) (cons (cons (cons V762 (cons V763 ())) V764) ()))
+  ((and (cons? V765)
+    (and (cons? (hd V765))
+     (and (cons? (hd (hd V765)))
+      (and (cons? (tl (hd (hd V765))))
+       (and (= () (tl (tl (hd (hd V765)))))
+        (and (= (hd (tl (hd (hd V765)))) V763)
+         (= (hd (hd (hd V765))) V762)))))))
+   (cons (cons (hd (hd V765)) V764) (tl V765)))
+  ((cons? V765)
+   (cons (hd V765) (shen-change-pointer-value V762 V763 V764 (tl V765))))
+  (true (shen-sys-error shen-change-pointer-value))))
+
+(defun get (V768 V769 V770)
+ (let N (hash V768 (limit V770))
+  (let Entry
+   (trap-error (<-vector V770 N)
+    (lambda E (interror "pointer not found~%" ())))
+   (let Result (assoc (cons V768 (cons V769 ())) Entry)
+    (if (empty? Result) (interror "value not found~%" ()) (tl Result))))))
+
+(defun hash (V771 V772)
+ (let Hash
+  (mod (sum (map (function shen-unit-string->byte) (explode V771))) V772)
+  (if (= 0 Hash) 1 Hash)))
+
+(defun shen-unit-string->byte (V777)
+ (cond ((= "e" V777) 101) ((= "E" V777) 69) ((= "t" V777) 116)
+  ((= "T" V777) 84) ((= "a" V777) 97) ((= "A" V777) 65)
+  ((= "o" V777) 111) ((= "O" V777) 79) ((= "n" V777) 110)
+  ((= "N" V777) 78) ((= "i" V777) 105) ((= "I" V777) 73)
+  ((= "r" V777) 114) ((= "R" V777) 82) ((= "s" V777) 115)
+  ((= "S" V777) 83) ((= "h" V777) 104) ((= "H" V777) 72)
+  ((= "d" V777) 100) ((= "D" V777) 68) ((= "+" V777) 43)
+  ((= "-" V777) 45) ((= "0" V777) 48) ((= "1" V777) 49)
+  ((= "2" V777) 50) ((= "3" V777) 51) ((= "4" V777) 52)
+  ((= "5" V777) 53) ((= "6" V777) 54) ((= "7" V777) 55)
+  ((= "8" V777) 56) ((= "9" V777) 57) ((= "l" V777) 108)
+  ((= "L" V777) 76) ((= "f" V777) 102) ((= "F" V777) 70)
+  ((= "m" V777) 109) ((= "M" V777) 77) ((= "c" V777) 99)
+  ((= "C" V777) 67) ((= "(" V777) 40) ((= ")" V777) 41)
+  ((= "u" V777) 117) ((= "U" V777) 85) ((= "g" V777) 103)
+  ((= "G" V777) 71) ((= "y" V777) 121) ((= "Y" V777) 89)
+  ((= "p" V777) 112) ((= "P" V777) 80) ((= "w" V777) 119)
+  ((= "W" V777) 87) ((= "b" V777) 98) ((= "B" V777) 66)
+  ((= "v" V777) 118) ((= "V" V777) 86) ((= "k" V777) 107)
+  ((= "K" V777) 75) ((= "x" V777) 120) ((= "X" V777) 88)
+  ((= "j" V777) 106) ((= "J" V777) 74) ((= "q" V777) 113)
+  ((= "Q" V777) 81) ((= "z" V777) 122) ((= "Z" V777) 90)
+  ((= "[" V777) 91) ((= "]" V777) 93) ((= "{" V777) 123)
+  ((= "}" V777) 125) ((= "=" V777) 61) ((= "_" V777) 95)
+  ((= "!" V777) 33) ((= "?" V777) 63) ((= "#" V777) 35)
+  ((= V777 (shen-newline-string)) 13) ((= "$" V777) 36)
+  ((= "&" V777) 38) ((= "*" V777) 42) ((= "/" V777) 47)
+  ((= "," V777) 44) ((= "." V777) 46) ((= ":" V777) 58)
+  ((= ";" V777) 59) ((= "<" V777) 60) ((= ">" V777) 62)
+  ((= "@" V777) 64) ((= "%" V777) 37) ((= "'" V777) 39)
+  ((= "`" V777) 96) ((= "|" V777) 124) ((= "~" V777) 126)
+  ((= "\\" V777) 92) ((= " " V777) 32)
+  (true (interror "Cannot map unit string to byte~%" ()))))
+
+(defun mod (V778 V779) (shen-modh V778 (shen-multiples V778 (cons V779 ()))))
+
+(defun shen-multiples (V780 V781)
+ (cond ((and (cons? V781) (> (hd V781) V780)) (tl V781))
+  ((cons? V781) (shen-multiples V780 (cons (* 2 (hd V781)) V781)))
+  (true (shen-sys-error shen-multiples))))
+
+(defun shen-modh (V784 V785)
+ (cond ((= 0 V784) 0) ((= () V785) V784)
+  ((and (cons? V785) (> (hd V785) V784))
+   (if (empty? (tl V785)) V784 (shen-modh V784 (tl V785))))
+  ((cons? V785) (shen-modh (- V784 (hd V785)) V785))
+  (true (shen-sys-error shen-modh))))
+
+(defun sum (V786)
+ (cond ((= () V786) 0) ((cons? V786) (+ (hd V786) (sum (tl V786))))
+  (true (shen-sys-error sum))))
+
+(defun head (V793)
+ (cond ((cons? V793) (hd V793))
+  (true (interror "head expects a non-empty list" ()))))
+
+(defun tail (V800)
+ (cond ((cons? V800) (tl V800))
+  (true (interror "head expects a non-empty list" ()))))
+
+(defun intersection (V803 V804)
+ (cond ((= () V803) ())
+  ((cons? V803)
+   (if (element? (hd V803) V804) (cons (hd V803) (intersection (tl V803) V804))
+    (intersection (tl V803) V804)))
+  (true (shen-sys-error intersection))))
+
+(defun reverse (V805) (shen-reverse_help V805 ()))
+
+(defun shen-reverse_help (V806 V807)
+ (cond ((= () V806) V807)
+  ((cons? V806) (shen-reverse_help (tl V806) (cons (hd V806) V807)))
+  (true (shen-sys-error shen-reverse_help))))
+
+(defun union (V808 V809)
+ (cond ((= () V808) V809)
+  ((cons? V808)
+   (if (element? (hd V808) V809) (union (tl V808) V809)
+    (cons (hd V808) (union (tl V808) V809))))
+  (true (shen-sys-error union))))
+
+(defun y-or-n? (V810)
+ (let Message (intoutput "~A (y/n) " (@p V810 ()))
+  (let Input (intmake-string "~A" (@p (input) ()))
+   (if (= "y" Input) true
+    (if (= "n" Input) false
+     (do (intoutput "please answer y or n~%" ()) (y-or-n? V810)))))))
+
+(defun not (V811) (if V811 false true))
+
+(defun subst (V820 V821 V822)
+ (cond ((= V822 V821) V820)
+  ((cons? V822) (cons (subst V820 V821 (hd V822)) (subst V820 V821 (tl V822))))
+  (true V822)))
+
+(defun cd (V824)
+ (set *home-directory*
+  (if (= V824 "") "" (intmake-string "~A/" (@p V824 ())))))
+
+(defun map (V827 V828)
+ (cond ((= () V828) ())
+  ((cons? V828) (cons (V827 (hd V828)) (map V827 (tl V828))))
+  (true (shen-sys-error map))))
+
+(defun length (V829) (shen-length-h V829 0))
+
+(defun shen-length-h (V830 V831)
+ (cond ((= () V830) V831) (true (shen-length-h (tl V830) (+ V831 1)))))
+
+(defun occurrences (V840 V841)
+ (cond ((= V841 V840) 1)
+  ((cons? V841) (+ (occurrences V840 (hd V841)) (occurrences V840 (tl V841))))
+  (true 0)))
+
+(defun nth (V849 V850)
+ (cond ((and (= 1 V849) (cons? V850)) (hd V850))
+  ((cons? V850) (nth (- V849 1) (tl V850))) (true (shen-sys-error nth))))
+
+(defun integer? (V851) (and (number? V851) (= (round V851) V851)))
+
+(defun mapcan (V854 V855)
+ (cond ((= () V855) ())
+  ((cons? V855) (append (V854 (hd V855)) (mapcan V854 (tl V855))))
+  (true (shen-sys-error mapcan))))
+
+(defun read-file-as-bytelist (V856)
+ (let Stream (open file V856 in)
+  (let Byte (read-byte Stream)
+   (let Bytes (shen-read-file-as-bytelist-help Stream Byte ())
+    (let Close (close Stream) (reverse Bytes))))))
+
+(defun shen-read-file-as-bytelist-help (V857 V858 V859)
+ (cond ((= -1 V858) V859)
+  (true
+   (shen-read-file-as-bytelist-help V857 (read-byte V857) (cons V858 V859)))))
+
+(defun read-file-as-string (V860)
+ (let Stream (open file V860 in) (shen-rfas-h Stream (read-byte Stream) "")))
+
+(defun shen-rfas-h (V861 V862 V863)
+ (cond ((= -1 V862) (do (close V861) V863))
+  (true (shen-rfas-h V861 (read-byte V861) (cn V863 (byte->string V862))))))
+
+(defun round (V864)
+ (let R1 (floor V864) (let R2 (floor (+ V864 0.5)) (if (> R2 R1) R2 R1))))
+
+(defun floor (V865) (shen-floor-loop V865 0 1000000))
+
+(defun shen-floor-loop (V866 V867 V868)
+ (let Sum (+ V867 V868)
+  (if (> Sum V866)
+   (if (= V868 1) V867 (shen-floor-loop V866 V867 (/ V868 10)))
+   (shen-floor-loop V866 Sum V868))))
+
+(defun == (V877 V878) (cond ((= V878 V877) true) (true false)))
+
+(defun abort () (simple-error ""))
+
+(defun read () (hd (lineread)))
+
+(defun input () (eval (read)))
+
+(defun input+ (V884 V885)
+ (let Input (read)
+  (let Check (shen-typecheck Input V885)
+   (if (= false Check)
+    (do (intoutput "input is not of type ~S: please re-enter " (@p V885 ()))
+     (input+ : V885))
+    (eval Input)))))
+
+(defun sqrt (V886)
+ (fix (lambda M (shen-specialised_run_newtons_method V886 M)) (/ V886 2.0)))
+
+(defun shen-specialised_run_newtons_method (V887 V888)
+ (shen-round_to_6_places (average V888 (/ V887 V888))))
+
+(defun average (V889 V890) (/ (+ V889 V890) 2.0))
+
+(defun shen-round_to_6_places (V891) (/ (round (* 1000000.0 V891)) 1000000.0))
+
+(defun bound? (V892)
+ (and (symbol? V892)
+  (let Val (trap-error (value V892) (lambda E shen-this-symbol-is-unbound))
+   (if (= Val shen-this-symbol-is-unbound) false true))))
+
+(defun random (V893)
+ (let Time (get-time run)
+  (let Seed (* 100 Time)
+   (let Wait (shen-delay Time (get-time run))
+    (let Floor (floor Seed)
+     (let Remainder (- Seed Floor) (round (* V893 Remainder))))))))
+
+(defun shen-delay (V902 V903)
+ (cond ((= V903 V902) (shen-delay V903 (get-time run))) (true shen-skip)))
+
+(defun shen-string->bytes (V905)
+ (cond ((= "" V905) ())
+  (true
+   (cons (shen-unit-string->byte (pos V905 0))
+    (shen-string->bytes (tlstr V905))))))
+
+(defun maxinferences (V906) (set shen-*maxinferences* V906))
+
+(defun inferences (V911) (value shen-*infs*))
+

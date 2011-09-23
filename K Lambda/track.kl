@@ -1,0 +1,208 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-f_error (V1039)
+ (do (intoutput "partial function ~A;~%" (@p V1039 ()))
+  (do
+   (if
+    (and (not (shen-tracked? V1039))
+     (y-or-n? (intmake-string "track ~A? " (@p V1039 ()))))
+    (shen-track-function (ps V1039)) shen-ok)
+   (simple-error "aborted"))))
+
+(defun shen-tracked? (V1040) (element? V1040 (value shen-*tracking*)))
+
+(defun track (V1041) (let Source (ps V1041) (shen-track-function Source)))
+
+(defun shen-track-function (V1042)
+ (cond
+  ((and (cons? V1042)
+    (and (= defun (hd V1042))
+     (and (cons? (tl V1042))
+      (and (cons? (tl (tl V1042)))
+       (and (cons? (tl (tl (tl V1042))))
+        (= () (tl (tl (tl (tl V1042))))))))))
+   (let KL
+    (cons defun
+     (cons (hd (tl V1042))
+      (cons (hd (tl (tl V1042)))
+       (cons
+        (shen-insert-tracking-code (hd (tl V1042)) (hd (tl (tl V1042)))
+         (hd (tl (tl (tl V1042)))))
+        ()))))
+    (let Ob (eval KL)
+     (let Tr (set shen-*tracking* (cons Ob (value shen-*tracking*))) Ob))))
+  (true (shen-sys-error shen-track-function))))
+
+(defun shen-insert-tracking-code (V1043 V1044 V1045)
+ (cons do
+  (cons
+   (cons set
+    (cons shen-*call*
+     (cons (cons + (cons (cons value (cons shen-*call* ())) (cons 1 ())))
+      ())))
+   (cons
+    (cons do
+     (cons
+      (cons shen-input-track
+       (cons (cons value (cons shen-*call* ()))
+        (cons V1043 (cons (shen-cons_form V1044) ()))))
+      (cons
+       (cons do
+        (cons (cons shen-terpri-or-read-char ())
+         (cons
+          (cons let
+           (cons Result
+            (cons V1045
+             (cons
+              (cons do
+               (cons
+                (cons shen-output-track
+                 (cons (cons value (cons shen-*call* ()))
+                  (cons V1043 (cons Result ()))))
+                (cons
+                 (cons do
+                  (cons
+                   (cons set
+                    (cons shen-*call*
+                     (cons
+                      (cons -
+                       (cons (cons value (cons shen-*call* ())) (cons 1 ())))
+                      ())))
+                   (cons
+                    (cons do
+                     (cons (cons shen-terpri-or-read-char ())
+                      (cons Result ())))
+                    ())))
+                 ())))
+              ()))))
+          ())))
+       ())))
+    ()))))
+
+(set shen-*step* false)
+
+(defun step (V1050)
+ (cond ((= + V1050) (set shen-*step* true))
+  ((= - V1050) (set shen-*step* false))
+  (true (interror "step expects a + or a -.~%" ()))))
+
+(defun spy (V1055)
+ (cond ((= + V1055) (set shen-*spy* true))
+  ((= - V1055) (set shen-*spy* false))
+  (true (interror "spy expects a + or a -.~%" ()))))
+
+(defun shen-terpri-or-read-char ()
+ (if (value shen-*step*) (shen-check-byte (read-byte (value *stinput*)))
+  (nl 1)))
+
+(defun shen-check-byte (V1060)
+ (cond ((= V1060 (shen-hat)) (interror "aborted" ())) (true true)))
+
+(defun shen-input-track (V1061 V1062 V1063)
+ (do
+  (intoutput "~%~A<~A> Inputs to ~A ~%~A"
+   (@p (shen-spaces V1061)
+    (@p V1061 (@p V1062 (@p (shen-spaces V1061) (@p V1063 ()))))))
+  (shen-recursively-print V1063)))
+
+(defun shen-recursively-print (V1064)
+ (cond ((= () V1064) (intoutput " ==>" ()))
+  ((cons? V1064)
+   (do (print (hd V1064))
+    (do (intoutput ", " ()) (shen-recursively-print (tl V1064)))))
+  (true (shen-sys-error shen-recursively-print))))
+
+(defun shen-spaces (V1065)
+ (cond ((= 0 V1065) "") (true (cn " " (shen-spaces (- V1065 1))))))
+
+(defun shen-output-track (V1066 V1067 V1068)
+ (intoutput "~%~A<~A> Output from ~A ~%~A==> ~S"
+  (@p (shen-spaces V1066)
+   (@p V1066 (@p V1067 (@p (shen-spaces V1066) (@p V1068 ())))))))
+
+(defun untrack (V1069) (eval (ps V1069)))
+
+(defun profile (V1070) (shen-profile-help (ps V1070)))
+
+(defun shen-profile-help (V1075)
+ (cond
+  ((and (cons? V1075)
+    (and (= defun (hd V1075))
+     (and (cons? (tl V1075))
+      (and (cons? (tl (tl V1075)))
+       (and (cons? (tl (tl (tl V1075))))
+        (= () (tl (tl (tl (tl V1075))))))))))
+   (let G (gensym shen-f)
+    (let Profile
+     (cons defun
+      (cons (hd (tl V1075))
+       (cons (hd (tl (tl V1075)))
+        (cons
+         (shen-profile-func (hd (tl V1075)) (hd (tl (tl V1075)))
+          (cons G (hd (tl (tl V1075)))))
+         ()))))
+     (let Def
+      (cons defun
+       (cons G
+        (cons (hd (tl (tl V1075)))
+         (cons (subst G (hd (tl V1075)) (hd (tl (tl (tl V1075))))) ()))))
+      (let CompileProfile (eval-without-macros Profile)
+       (let CompileG (eval-without-macros Def) (hd (tl V1075))))))))
+  (true (interror "Cannot profile.~%" ()))))
+
+(defun unprofile (V1076) (untrack V1076))
+
+(defun shen-profile-func (V1077 V1078 V1079)
+ (cons let
+  (cons Start
+   (cons (cons get-time (cons run ()))
+    (cons
+     (cons let
+      (cons Result
+       (cons V1079
+        (cons
+         (cons let
+          (cons Finish
+           (cons
+            (cons - (cons (cons get-time (cons run ())) (cons Start ())))
+            (cons
+             (cons let
+              (cons Record
+               (cons
+                (cons shen-put-profile
+                 (cons V1077
+                  (cons
+                   (cons +
+                    (cons (cons shen-get-profile (cons V1077 ()))
+                     (cons Finish ())))
+                   ())))
+                (cons Result ()))))
+             ()))))
+         ()))))
+     ())))))
+
+(defun profile-results (V1080)
+ (let Results (shen-get-profile V1080)
+  (let Initialise (shen-put-profile V1080 0) (@p V1080 Results))))
+
+(defun shen-get-profile (V1081)
+ (trap-error (get V1081 profile (value shen-*property-vector*)) (lambda E 0)))
+
+(defun shen-put-profile (V1082 V1083)
+ (put V1082 profile V1083 (value shen-*property-vector*)))
+

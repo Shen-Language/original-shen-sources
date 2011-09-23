@@ -1,0 +1,550 @@
+
+"                                                   The License
+ 
+ The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
+ 
+ 1. The license applies to all the software and all derived software and must appear on such.
+ 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
+    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
+ 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
+     the software without specific prior written permission from the copyright holder.
+ 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
+5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must make it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
+6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
+7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+
+For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+
+(defun shen-datatype-error (V1450)
+ (interror "datatype syntax error here:~%~% ~A~%"
+  (@p (shen-next-50 50 V1450) ())))
+
+(defun shen-<datatype-rules> (V1451)
+ (let Result
+  (let Parse_<datatype-rule> (shen-<datatype-rule> V1451)
+   (if (not (= (fail) Parse_<datatype-rule>))
+    (let Parse_<datatype-rules> (shen-<datatype-rules> Parse_<datatype-rule>)
+     (if (not (= (fail) Parse_<datatype-rules>))
+      (shen-reassemble (fst Parse_<datatype-rules>)
+       (cons (snd Parse_<datatype-rule>) (snd Parse_<datatype-rules>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1451)
+     (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<datatype-rule> (V1452)
+ (let Result
+  (let Parse_<side-conditions> (shen-<side-conditions> V1452)
+   (if (not (= (fail) Parse_<side-conditions>))
+    (let Parse_<premises> (shen-<premises> Parse_<side-conditions>)
+     (if (not (= (fail) Parse_<premises>))
+      (let Parse_<singleunderline> (shen-<singleunderline> Parse_<premises>)
+       (if (not (= (fail) Parse_<singleunderline>))
+        (let Parse_<conclusion> (shen-<conclusion> Parse_<singleunderline>)
+         (if (not (= (fail) Parse_<conclusion>))
+          (shen-reassemble (fst Parse_<conclusion>)
+           (@p shen-single
+            (cons (snd Parse_<side-conditions>)
+             (cons (snd Parse_<premises>)
+              (cons (snd Parse_<conclusion>) ())))))
+          (fail)))
+        (fail)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<side-conditions> (shen-<side-conditions> V1452)
+     (if (not (= (fail) Parse_<side-conditions>))
+      (let Parse_<premises> (shen-<premises> Parse_<side-conditions>)
+       (if (not (= (fail) Parse_<premises>))
+        (let Parse_<doubleunderline> (shen-<doubleunderline> Parse_<premises>)
+         (if (not (= (fail) Parse_<doubleunderline>))
+          (let Parse_<conclusion> (shen-<conclusion> Parse_<doubleunderline>)
+           (if (not (= (fail) Parse_<conclusion>))
+            (shen-reassemble (fst Parse_<conclusion>)
+             (@p shen-double
+              (cons (snd Parse_<side-conditions>)
+               (cons (snd Parse_<premises>)
+                (cons (snd Parse_<conclusion>) ())))))
+            (fail)))
+          (fail)))
+        (fail)))
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<side-conditions> (V1453)
+ (let Result
+  (let Parse_<side-condition> (shen-<side-condition> V1453)
+   (if (not (= (fail) Parse_<side-condition>))
+    (let Parse_<side-conditions>
+     (shen-<side-conditions> Parse_<side-condition>)
+     (if (not (= (fail) Parse_<side-conditions>))
+      (shen-reassemble (fst Parse_<side-conditions>)
+       (cons (snd Parse_<side-condition>) (snd Parse_<side-conditions>)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1453)
+     (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<side-condition> (V1454)
+ (let Result
+  (if (and (cons? (fst V1454)) (= if (hd (fst V1454))))
+   (let Parse_<expr>
+    (shen-<expr> (shen-reassemble (tl (fst V1454)) (snd V1454)))
+    (if (not (= (fail) Parse_<expr>))
+     (shen-reassemble (fst Parse_<expr>)
+      (cons if (cons (snd Parse_<expr>) ())))
+     (fail)))
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (if (and (cons? (fst V1454)) (= let (hd (fst V1454))))
+     (let Parse_<variable?>
+      (shen-<variable?> (shen-reassemble (tl (fst V1454)) (snd V1454)))
+      (if (not (= (fail) Parse_<variable?>))
+       (let Parse_<expr> (shen-<expr> Parse_<variable?>)
+        (if (not (= (fail) Parse_<expr>))
+         (shen-reassemble (fst Parse_<expr>)
+          (cons let
+           (cons (snd Parse_<variable?>) (cons (snd Parse_<expr>) ()))))
+         (fail)))
+       (fail)))
+     (fail))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<variable?> (V1455)
+ (let Result
+  (if (cons? (fst V1455))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1455)) (snd V1455)))
+    (if (not (variable? (hd (fst V1455)))) (fail) (hd (fst V1455))))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<expr> (V1456)
+ (let Result
+  (if (cons? (fst V1456))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1456)) (snd V1456)))
+    (if
+     (or (element? (hd (fst V1456)) (cons >> (cons ; ())))
+      (or (shen-singleunderline? (hd (fst V1456)))
+       (shen-doubleunderline? (hd (fst V1456)))))
+     (fail) (shen-remove-bar (hd (fst V1456)))))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-remove-bar (V1457)
+ (cond
+  ((and (cons? V1457)
+    (and (cons? (tl V1457))
+     (and (cons? (tl (tl V1457)))
+      (and (= () (tl (tl (tl V1457)))) (= (hd (tl V1457)) bar!)))))
+   (cons (hd V1457) (hd (tl (tl V1457)))))
+  ((cons? V1457)
+   (cons (shen-remove-bar (hd V1457)) (shen-remove-bar (tl V1457))))
+  (true V1457)))
+
+(defun shen-<premises> (V1458)
+ (let Result
+  (let Parse_<premise> (shen-<premise> V1458)
+   (if (not (= (fail) Parse_<premise>))
+    (let Parse_<semicolon-symbol> (shen-<semicolon-symbol> Parse_<premise>)
+     (if (not (= (fail) Parse_<semicolon-symbol>))
+      (let Parse_<premises> (shen-<premises> Parse_<semicolon-symbol>)
+       (if (not (= (fail) Parse_<premises>))
+        (shen-reassemble (fst Parse_<premises>)
+         (cons (snd Parse_<premise>) (snd Parse_<premises>)))
+        (fail)))
+      (fail)))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<e> (<e> V1458)
+     (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<semicolon-symbol> (V1459)
+ (let Result
+  (if (cons? (fst V1459))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1459)) (snd V1459)))
+    (if (= (hd (fst V1459)) ;) shen-skip (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<premise> (V1460)
+ (let Result
+  (if (and (cons? (fst V1460)) (= ! (hd (fst V1460))))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1460)) (snd V1460))) !)
+   (fail))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<formulae> (shen-<formulae> V1460)
+     (if (not (= (fail) Parse_<formulae>))
+      (if
+       (and (cons? (fst Parse_<formulae>))
+        (= >> (hd (fst Parse_<formulae>))))
+       (let Parse_<formula>
+        (shen-<formula>
+         (shen-reassemble (tl (fst Parse_<formulae>)) (snd Parse_<formulae>)))
+        (if (not (= (fail) Parse_<formula>))
+         (shen-reassemble (fst Parse_<formula>)
+          (@p (snd Parse_<formulae>) (snd Parse_<formula>)))
+         (fail)))
+       (fail))
+      (fail)))
+    (if (= Result (fail))
+     (let Result
+      (let Parse_<formula> (shen-<formula> V1460)
+       (if (not (= (fail) Parse_<formula>))
+        (shen-reassemble (fst Parse_<formula>) (@p () (snd Parse_<formula>)))
+        (fail)))
+      (if (= Result (fail)) (fail) Result))
+     Result))
+   Result)))
+
+(defun shen-<conclusion> (V1461)
+ (let Result
+  (let Parse_<formulae> (shen-<formulae> V1461)
+   (if (not (= (fail) Parse_<formulae>))
+    (if
+     (and (cons? (fst Parse_<formulae>)) (= >> (hd (fst Parse_<formulae>))))
+     (let Parse_<formula>
+      (shen-<formula>
+       (shen-reassemble (tl (fst Parse_<formulae>)) (snd Parse_<formulae>)))
+      (if (not (= (fail) Parse_<formula>))
+       (let Parse_<semicolon-symbol> (shen-<semicolon-symbol> Parse_<formula>)
+        (if (not (= (fail) Parse_<semicolon-symbol>))
+         (shen-reassemble (fst Parse_<semicolon-symbol>)
+          (@p (snd Parse_<formulae>) (snd Parse_<formula>)))
+         (fail)))
+       (fail)))
+     (fail))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<formula> (shen-<formula> V1461)
+     (if (not (= (fail) Parse_<formula>))
+      (let Parse_<semicolon-symbol> (shen-<semicolon-symbol> Parse_<formula>)
+       (if (not (= (fail) Parse_<semicolon-symbol>))
+        (shen-reassemble (fst Parse_<semicolon-symbol>)
+         (@p () (snd Parse_<formula>)))
+        (fail)))
+      (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<formulae> (V1462)
+ (let Result
+  (let Parse_<formula> (shen-<formula> V1462)
+   (if (not (= (fail) Parse_<formula>))
+    (if
+     (and (cons? (fst Parse_<formula>))
+      (= shen- (hd (fst Parse_<formula>))))
+     (let Parse_<formulae>
+      (shen-<formulae>
+       (shen-reassemble (tl (fst Parse_<formula>)) (snd Parse_<formula>)))
+      (if (not (= (fail) Parse_<formulae>))
+       (shen-reassemble (fst Parse_<formulae>)
+        (cons (snd Parse_<formula>) (snd Parse_<formulae>)))
+       (fail)))
+     (fail))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<formula> (shen-<formula> V1462)
+     (if (not (= (fail) Parse_<formula>))
+      (shen-reassemble (fst Parse_<formula>) (cons (snd Parse_<formula>) ()))
+      (fail)))
+    (if (= Result (fail))
+     (let Result
+      (let Parse_<e> (<e> V1462)
+       (if (not (= (fail) Parse_<e>)) (shen-reassemble (fst Parse_<e>) ())
+        (fail)))
+      (if (= Result (fail)) (fail) Result))
+     Result))
+   Result)))
+
+(defun shen-<formula> (V1463)
+ (let Result
+  (let Parse_<expr> (shen-<expr> V1463)
+   (if (not (= (fail) Parse_<expr>))
+    (if (and (cons? (fst Parse_<expr>)) (= : (hd (fst Parse_<expr>))))
+     (let Parse_<type>
+      (shen-<type>
+       (shen-reassemble (tl (fst Parse_<expr>)) (snd Parse_<expr>)))
+      (if (not (= (fail) Parse_<type>))
+       (shen-reassemble (fst Parse_<type>)
+        (cons (shen-curry (snd Parse_<expr>))
+         (cons : (cons (shen-normalise-type (snd Parse_<type>)) ()))))
+       (fail)))
+     (fail))
+    (fail)))
+  (if (= Result (fail))
+   (let Result
+    (let Parse_<expr> (shen-<expr> V1463)
+     (if (not (= (fail) Parse_<expr>))
+      (shen-reassemble (fst Parse_<expr>) (snd Parse_<expr>)) (fail)))
+    (if (= Result (fail)) (fail) Result))
+   Result)))
+
+(defun shen-<colonsymbol> (V1464)
+ (let Result
+  (if (cons? (fst V1464))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1464)) (snd V1464)))
+    (if (= (hd (fst V1464)) ;) (hd (fst V1464)) (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<type> (V1465)
+ (let Result
+  (let Parse_<expr> (shen-<expr> V1465)
+   (if (not (= (fail) Parse_<expr>))
+    (shen-reassemble (fst Parse_<expr>) (shen-curry-type (snd Parse_<expr>)))
+    (fail)))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<doubleunderline> (V1466)
+ (let Result
+  (if (cons? (fst V1466))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1466)) (snd V1466)))
+    (if (shen-doubleunderline? (hd (fst V1466))) (hd (fst V1466)) (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-<singleunderline> (V1467)
+ (let Result
+  (if (cons? (fst V1467))
+   (shen-reassemble (fst (shen-reassemble (tl (fst V1467)) (snd V1467)))
+    (if (shen-singleunderline? (hd (fst V1467))) (hd (fst V1467)) (fail)))
+   (fail))
+  (if (= Result (fail)) (fail) Result)))
+
+(defun shen-singleunderline? (V1468)
+ (and (symbol? V1468) (shen-sh? (str V1468))))
+
+(defun shen-sh? (V1469)
+ (cond ((= "_" V1469) true)
+  (true (and (= (pos V1469 0) "_") (shen-sh? (tlstr V1469))))))
+
+(defun shen-doubleunderline? (V1470)
+ (and (symbol? V1470) (shen-dh? (str V1470))))
+
+(defun shen-dh? (V1471)
+ (cond ((= "=" V1471) true)
+  (true (and (= (pos V1471 0) "=") (shen-dh? (tlstr V1471))))))
+
+(defun shen-process-datatype (V1472 V1473)
+ (shen-remember-datatype
+  (shen-s-prolog (shen-rules->horn-clauses V1472 V1473))))
+
+(defun shen-remember-datatype (V1478)
+ (cond
+  ((cons? V1478)
+   (do (set shen-*datatypes* (adjoin (hd V1478) (value shen-*datatypes*)))
+    (do
+     (set shen-*alldatatypes* (adjoin (hd V1478) (value shen-*alldatatypes*)))
+     (hd V1478))))
+  (true (shen-sys-error shen-remember-datatype))))
+
+(defun shen-rules->horn-clauses (V1481 V1482)
+ (cond ((= () V1482) ())
+  ((and (cons? V1482)
+    (and (tuple? (hd V1482)) (= shen-single (fst (hd V1482)))))
+   (cons (shen-rule->horn-clause V1481 (snd (hd V1482)))
+    (shen-rules->horn-clauses V1481 (tl V1482))))
+  ((and (cons? V1482)
+    (and (tuple? (hd V1482)) (= shen-double (fst (hd V1482)))))
+   (shen-rules->horn-clauses V1481
+    (append (shen-double->singles (snd (hd V1482))) (tl V1482))))
+  (true (shen-sys-error shen-rules->horn-clauses))))
+
+(defun shen-double->singles (V1483)
+ (cons (shen-right-rule V1483) (cons (shen-left-rule V1483) ())))
+
+(defun shen-right-rule (V1484) (@p shen-single V1484))
+
+(defun shen-left-rule (V1485)
+ (cond
+  ((and (cons? V1485)
+    (and (cons? (tl V1485))
+     (and (cons? (tl (tl V1485)))
+      (and (tuple? (hd (tl (tl V1485))))
+       (and (= () (fst (hd (tl (tl V1485)))))
+        (= () (tl (tl (tl V1485)))))))))
+   (let Q (gensym Qv)
+    (let NewConclusion (@p (cons (snd (hd (tl (tl V1485)))) ()) Q)
+     (let NewPremises
+      (cons (@p (map (function shen-right->left) (hd (tl V1485))) Q) ())
+      (@p shen-single
+       (cons (hd V1485) (cons NewPremises (cons NewConclusion ()))))))))
+  (true (shen-sys-error shen-left-rule))))
+
+(defun shen-right->left (V1490)
+ (cond ((and (tuple? V1490) (= () (fst V1490))) (snd V1490))
+  (true (interror "syntax error with ==========~%" ()))))
+
+(defun shen-rule->horn-clause (V1491 V1492)
+ (cond
+  ((and (cons? V1492)
+    (and (cons? (tl V1492))
+     (and (cons? (tl (tl V1492)))
+      (and (tuple? (hd (tl (tl V1492)))) (= () (tl (tl (tl V1492))))))))
+   (cons (shen-rule->horn-clause-head V1491 (snd (hd (tl (tl V1492)))))
+    (cons :-
+     (cons
+      (shen-rule->horn-clause-body (hd V1492) (hd (tl V1492))
+       (fst (hd (tl (tl V1492)))))
+      ()))))
+  (true (shen-sys-error shen-rule->horn-clause))))
+
+(defun shen-rule->horn-clause-head (V1493 V1494)
+ (cons V1493 (cons (shen-mode-ify V1494) (cons Context ()))))
+
+(defun shen-mode-ify (V1495)
+ (cond
+  ((and (cons? V1495)
+    (and (cons? (tl V1495))
+     (and (= : (hd (tl V1495)))
+      (and (cons? (tl (tl V1495))) (= () (tl (tl (tl V1495))))))))
+   (cons mode
+    (cons
+     (cons (hd V1495)
+      (cons :
+       (cons (cons mode (cons (hd (tl (tl V1495))) (cons + ()))) ())))
+     (cons - ()))))
+  (true V1495)))
+
+(defun shen-rule->horn-clause-body (V1496 V1497 V1498)
+ (let Variables (map (function shen-extract_vars) V1498)
+  (let Predicates (map (lambda X (gensym shen-cl)) V1498)
+   (let SearchLiterals
+    (shen-construct-search-literals Predicates Variables Context Context1)
+    (let SearchClauses
+     (shen-construct-search-clauses Predicates V1498 Variables)
+     (let SideLiterals (shen-construct-side-literals V1496)
+      (let PremissLiterals
+       (map (lambda X (shen-construct-premiss-literal X (empty? V1498))) V1497)
+       (append SearchLiterals (append SideLiterals PremissLiterals)))))))))
+
+(defun shen-construct-search-literals (V1503 V1504 V1505 V1506)
+ (cond ((and (= () V1503) (= () V1504)) ())
+  (true (shen-csl-help V1503 V1504 V1505 V1506))))
+
+(defun shen-csl-help (V1509 V1510 V1511 V1512)
+ (cond
+  ((and (= () V1509) (= () V1510))
+   (cons (cons bind (cons ContextOut (cons V1511 ()))) ()))
+  ((and (cons? V1509) (cons? V1510))
+   (cons (cons (hd V1509) (cons V1511 (cons V1512 (hd V1510))))
+    (shen-csl-help (tl V1509) (tl V1510) V1512 (gensym Context))))
+  (true (shen-sys-error shen-csl-help))))
+
+(defun shen-construct-search-clauses (V1513 V1514 V1515)
+ (cond
+  ((and (= () V1513) (and (= () V1514) (= () V1515))) shen-skip)
+  ((and (cons? V1513) (and (cons? V1514) (cons? V1515)))
+   (do (shen-construct-search-clause (hd V1513) (hd V1514) (hd V1515))
+    (shen-construct-search-clauses (tl V1513) (tl V1514) (tl V1515))))
+  (true (shen-sys-error shen-construct-search-clauses))))
+
+(defun shen-construct-search-clause (V1516 V1517 V1518)
+ (shen-s-prolog
+  (cons (shen-construct-base-search-clause V1516 V1517 V1518)
+   (cons (shen-construct-recursive-search-clause V1516 V1517 V1518) ()))))
+
+(defun shen-construct-base-search-clause (V1519 V1520 V1521)
+ (cons (cons V1519 (cons (cons (shen-mode-ify V1520) In) (cons In V1521)))
+  (cons :- (cons () ()))))
+
+(defun shen-construct-recursive-search-clause (V1522 V1523 V1524)
+ (cons
+  (cons V1522
+   (cons (cons Assumption Assumptions) (cons (cons Assumption Out) V1524)))
+  (cons :-
+   (cons (cons (cons V1522 (cons Assumptions (cons Out V1524))) ()) ()))))
+
+(defun shen-construct-side-literals (V1529)
+ (cond ((= () V1529) ())
+  ((and (cons? V1529)
+    (and (cons? (hd V1529))
+     (and (= if (hd (hd V1529)))
+      (and (cons? (tl (hd V1529))) (= () (tl (tl (hd V1529))))))))
+   (cons (cons when (tl (hd V1529)))
+    (shen-construct-side-literals (tl V1529))))
+  ((and (cons? V1529)
+    (and (cons? (hd V1529))
+     (and (= let (hd (hd V1529)))
+      (and (cons? (tl (hd V1529)))
+       (and (cons? (tl (tl (hd V1529))))
+        (= () (tl (tl (tl (hd V1529))))))))))
+   (cons (cons is (tl (hd V1529))) (shen-construct-side-literals (tl V1529))))
+  ((cons? V1529) (shen-construct-side-literals (tl V1529)))
+  (true (shen-sys-error shen-construct-side-literals))))
+
+(defun shen-construct-premiss-literal (V1534 V1535)
+ (cond
+  ((tuple? V1534)
+   (cons shen-t*
+    (cons (shen-recursive_cons_form (snd V1534))
+     (cons (shen-construct-context V1535 (fst V1534)) ()))))
+  ((= ! V1534) (cons ! ()))
+  (true (shen-sys-error shen-construct-premiss-literal))))
+
+(defun shen-construct-context (V1536 V1537)
+ (cond ((and (= true V1536) (= () V1537)) Context)
+  ((and (= false V1536) (= () V1537)) ContextOut)
+  ((cons? V1537)
+   (cons cons
+    (cons (shen-recursive_cons_form (hd V1537))
+     (cons (shen-construct-context V1536 (tl V1537)) ()))))
+  (true (shen-sys-error shen-construct-context))))
+
+(defun shen-recursive_cons_form (V1538)
+ (cond
+  ((cons? V1538)
+   (cons cons
+    (cons (shen-recursive_cons_form (hd V1538))
+     (cons (shen-recursive_cons_form (tl V1538)) ()))))
+  (true V1538)))
+
+(defun preclude (V1539)
+ (let FilterDatatypes
+  (set shen-*datatypes* (difference (value shen-*datatypes*) V1539))
+  (value shen-*datatypes*)))
+
+(defun include (V1540)
+ (let ValidTypes (intersection V1540 (value shen-*alldatatypes*))
+  (let NewDatatypes
+   (set shen-*datatypes* (union ValidTypes (value shen-*datatypes*)))
+   (value shen-*datatypes*))))
+
+(defun preclude-all-but (V1541)
+ (preclude (difference (value shen-*alldatatypes*) V1541)))
+
+(defun include-all-but (V1542)
+ (include (difference (value shen-*alldatatypes*) V1542)))
+
+(defun shen-synonyms-help (V1547)
+ (cond ((= () V1547) synonyms)
+  ((and (cons? V1547) (cons? (tl V1547)))
+   (do (shen-pushnew (cons (hd V1547) (hd (tl V1547))) shen-*synonyms*)
+    (shen-synonyms-help (tl (tl V1547)))))
+  (true (interror "odd number of synonyms~%" (@p () ())))))
+
+(defun shen-pushnew (V1548 V1549)
+ (if (element? V1548 (value V1549)) (value V1549)
+  (set V1549 (cons V1548 (value V1549)))))
+
