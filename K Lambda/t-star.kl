@@ -2132,47 +2132,45 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                      (let V611 (shen-lazyderef (tl V606) V785)
                                       (if (= () V611)
                                        (let Hyp (tl V597)
-                                        (let B (shen-newpv V785)
-                                         (do (shen-incinfs)
-                                          (bind V784
+                                        (do (shen-incinfs)
+                                         (bind V784
+                                          (cons
+                                           (cons (shen-lazyderef X V785)
+                                            (cons :
+                                             (cons (shen-lazyderef A V785)
+                                              ())))
                                            (cons
-                                            (cons (shen-lazyderef X V785)
+                                            (cons (shen-lazyderef Y V785)
                                              (cons :
-                                              (cons (shen-lazyderef A V785)
+                                              (cons
+                                               (cons vector
+                                                (cons (shen-lazyderef A V785)
+                                                 ()))
                                                ())))
-                                            (cons
-                                             (cons (shen-lazyderef Y V785)
-                                              (cons :
-                                               (cons
-                                                (cons vector
-                                                 (cons (shen-lazyderef B V785)
-                                                  ()))
-                                                ())))
-                                             (shen-lazyderef Hyp V785)))
-                                           V785 V786))))
+                                            (shen-lazyderef Hyp V785)))
+                                          V785 V786)))
                                        (if (shen-pvar? V611)
                                         (do (shen-bindv V611 () V785)
                                          (let Result
                                           (let Hyp (tl V597)
-                                           (let B (shen-newpv V785)
-                                            (do (shen-incinfs)
-                                             (bind V784
+                                           (do (shen-incinfs)
+                                            (bind V784
+                                             (cons
+                                              (cons (shen-lazyderef X V785)
+                                               (cons :
+                                                (cons (shen-lazyderef A V785)
+                                                 ())))
                                               (cons
-                                               (cons (shen-lazyderef X V785)
+                                               (cons (shen-lazyderef Y V785)
                                                 (cons :
-                                                 (cons (shen-lazyderef A V785)
+                                                 (cons
+                                                  (cons vector
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ()))
                                                   ())))
-                                               (cons
-                                                (cons (shen-lazyderef Y V785)
-                                                 (cons :
-                                                  (cons
-                                                   (cons vector
-                                                    (cons
-                                                     (shen-lazyderef B V785)
-                                                     ()))
-                                                   ())))
-                                                (shen-lazyderef Hyp V785)))
-                                              V785 V786))))
+                                               (shen-lazyderef Hyp V785)))
+                                             V785 V786)))
                                           (do (shen-unbindv V611 V785)
                                            Result)))
                                         false)))
@@ -2183,50 +2181,47 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                          (shen-lazyderef (tl V606) V785)
                                          (if (= () V612)
                                           (let Hyp (tl V597)
-                                           (let B (shen-newpv V785)
-                                            (do (shen-incinfs)
-                                             (bind V784
+                                           (do (shen-incinfs)
+                                            (bind V784
+                                             (cons
+                                              (cons (shen-lazyderef X V785)
+                                               (cons :
+                                                (cons (shen-lazyderef A V785)
+                                                 ())))
                                               (cons
-                                               (cons (shen-lazyderef X V785)
+                                               (cons (shen-lazyderef Y V785)
                                                 (cons :
-                                                 (cons (shen-lazyderef A V785)
+                                                 (cons
+                                                  (cons vector
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ()))
                                                   ())))
-                                               (cons
-                                                (cons (shen-lazyderef Y V785)
-                                                 (cons :
-                                                  (cons
-                                                   (cons vector
-                                                    (cons
-                                                     (shen-lazyderef B V785)
-                                                     ()))
-                                                   ())))
-                                                (shen-lazyderef Hyp V785)))
-                                              V785 V786))))
+                                               (shen-lazyderef Hyp V785)))
+                                             V785 V786)))
                                           (if (shen-pvar? V612)
                                            (do (shen-bindv V612 () V785)
                                             (let Result
                                              (let Hyp (tl V597)
-                                              (let B (shen-newpv V785)
-                                               (do (shen-incinfs)
-                                                (bind V784
+                                              (do (shen-incinfs)
+                                               (bind V784
+                                                (cons
+                                                 (cons (shen-lazyderef X V785)
+                                                  (cons :
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ())))
                                                  (cons
-                                                  (cons (shen-lazyderef X V785)
+                                                  (cons (shen-lazyderef Y V785)
                                                    (cons :
                                                     (cons
-                                                     (shen-lazyderef A V785)
+                                                     (cons vector
+                                                      (cons
+                                                       (shen-lazyderef A V785)
+                                                       ()))
                                                      ())))
-                                                  (cons
-                                                   (cons
-                                                    (shen-lazyderef Y V785)
-                                                    (cons :
-                                                     (cons
-                                                      (cons vector
-                                                       (cons
-                                                        (shen-lazyderef B V785)
-                                                        ()))
-                                                      ())))
-                                                   (shen-lazyderef Hyp V785)))
-                                                 V785 V786))))
+                                                  (shen-lazyderef Hyp V785)))
+                                                V785 V786)))
                                              (do (shen-unbindv V612 V785)
                                               Result)))
                                            false)))
@@ -2239,47 +2234,45 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                       (let V613 (shen-lazyderef (tl V606) V785)
                                        (if (= () V613)
                                         (let Hyp (tl V597)
-                                         (let B (shen-newpv V785)
-                                          (do (shen-incinfs)
-                                           (bind V784
+                                         (do (shen-incinfs)
+                                          (bind V784
+                                           (cons
+                                            (cons (shen-lazyderef X V785)
+                                             (cons :
+                                              (cons (shen-lazyderef A V785)
+                                               ())))
                                             (cons
-                                             (cons (shen-lazyderef X V785)
+                                             (cons (shen-lazyderef Y V785)
                                               (cons :
-                                               (cons (shen-lazyderef A V785)
+                                               (cons
+                                                (cons vector
+                                                 (cons (shen-lazyderef A V785)
+                                                  ()))
                                                 ())))
-                                             (cons
-                                              (cons (shen-lazyderef Y V785)
-                                               (cons :
-                                                (cons
-                                                 (cons vector
-                                                  (cons (shen-lazyderef B V785)
-                                                   ()))
-                                                 ())))
-                                              (shen-lazyderef Hyp V785)))
-                                            V785 V786))))
+                                             (shen-lazyderef Hyp V785)))
+                                           V785 V786)))
                                         (if (shen-pvar? V613)
                                          (do (shen-bindv V613 () V785)
                                           (let Result
                                            (let Hyp (tl V597)
-                                            (let B (shen-newpv V785)
-                                             (do (shen-incinfs)
-                                              (bind V784
+                                            (do (shen-incinfs)
+                                             (bind V784
+                                              (cons
+                                               (cons (shen-lazyderef X V785)
+                                                (cons :
+                                                 (cons (shen-lazyderef A V785)
+                                                  ())))
                                                (cons
-                                                (cons (shen-lazyderef X V785)
+                                                (cons (shen-lazyderef Y V785)
                                                  (cons :
-                                                  (cons (shen-lazyderef A V785)
+                                                  (cons
+                                                   (cons vector
+                                                    (cons
+                                                     (shen-lazyderef A V785)
+                                                     ()))
                                                    ())))
-                                                (cons
-                                                 (cons (shen-lazyderef Y V785)
-                                                  (cons :
-                                                   (cons
-                                                    (cons vector
-                                                     (cons
-                                                      (shen-lazyderef B V785)
-                                                      ()))
-                                                    ())))
-                                                 (shen-lazyderef Hyp V785)))
-                                               V785 V786))))
+                                                (shen-lazyderef Hyp V785)))
+                                              V785 V786)))
                                            (do (shen-unbindv V613 V785)
                                             Result)))
                                          false)))
@@ -2297,50 +2290,47 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                          (shen-lazyderef (tl V606) V785)
                                          (if (= () V616)
                                           (let Hyp (tl V597)
-                                           (let B (shen-newpv V785)
-                                            (do (shen-incinfs)
-                                             (bind V784
+                                           (do (shen-incinfs)
+                                            (bind V784
+                                             (cons
+                                              (cons (shen-lazyderef X V785)
+                                               (cons :
+                                                (cons (shen-lazyderef A V785)
+                                                 ())))
                                               (cons
-                                               (cons (shen-lazyderef X V785)
+                                               (cons (shen-lazyderef Y V785)
                                                 (cons :
-                                                 (cons (shen-lazyderef A V785)
+                                                 (cons
+                                                  (cons vector
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ()))
                                                   ())))
-                                               (cons
-                                                (cons (shen-lazyderef Y V785)
-                                                 (cons :
-                                                  (cons
-                                                   (cons vector
-                                                    (cons
-                                                     (shen-lazyderef B V785)
-                                                     ()))
-                                                   ())))
-                                                (shen-lazyderef Hyp V785)))
-                                              V785 V786))))
+                                               (shen-lazyderef Hyp V785)))
+                                             V785 V786)))
                                           (if (shen-pvar? V616)
                                            (do (shen-bindv V616 () V785)
                                             (let Result
                                              (let Hyp (tl V597)
-                                              (let B (shen-newpv V785)
-                                               (do (shen-incinfs)
-                                                (bind V784
+                                              (do (shen-incinfs)
+                                               (bind V784
+                                                (cons
+                                                 (cons (shen-lazyderef X V785)
+                                                  (cons :
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ())))
                                                  (cons
-                                                  (cons (shen-lazyderef X V785)
+                                                  (cons (shen-lazyderef Y V785)
                                                    (cons :
                                                     (cons
-                                                     (shen-lazyderef A V785)
+                                                     (cons vector
+                                                      (cons
+                                                       (shen-lazyderef A V785)
+                                                       ()))
                                                      ())))
-                                                  (cons
-                                                   (cons
-                                                    (shen-lazyderef Y V785)
-                                                    (cons :
-                                                     (cons
-                                                      (cons vector
-                                                       (cons
-                                                        (shen-lazyderef B V785)
-                                                        ()))
-                                                      ())))
-                                                   (shen-lazyderef Hyp V785)))
-                                                 V785 V786))))
+                                                  (shen-lazyderef Hyp V785)))
+                                                V785 V786)))
                                              (do (shen-unbindv V616 V785)
                                               Result)))
                                            false)))
@@ -2351,55 +2341,52 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                             (shen-lazyderef (tl V606) V785)
                                             (if (= () V617)
                                              (let Hyp (tl V597)
-                                              (let B (shen-newpv V785)
-                                               (do (shen-incinfs)
-                                                (bind V784
+                                              (do (shen-incinfs)
+                                               (bind V784
+                                                (cons
+                                                 (cons (shen-lazyderef X V785)
+                                                  (cons :
+                                                   (cons
+                                                    (shen-lazyderef A V785)
+                                                    ())))
                                                  (cons
-                                                  (cons (shen-lazyderef X V785)
+                                                  (cons (shen-lazyderef Y V785)
                                                    (cons :
                                                     (cons
-                                                     (shen-lazyderef A V785)
+                                                     (cons vector
+                                                      (cons
+                                                       (shen-lazyderef A V785)
+                                                       ()))
                                                      ())))
-                                                  (cons
-                                                   (cons
-                                                    (shen-lazyderef Y V785)
-                                                    (cons :
-                                                     (cons
-                                                      (cons vector
-                                                       (cons
-                                                        (shen-lazyderef B V785)
-                                                        ()))
-                                                      ())))
-                                                   (shen-lazyderef Hyp V785)))
-                                                 V785 V786))))
+                                                  (shen-lazyderef Hyp V785)))
+                                                V785 V786)))
                                              (if (shen-pvar? V617)
                                               (do (shen-bindv V617 () V785)
                                                (let Result
                                                 (let Hyp (tl V597)
-                                                 (let B (shen-newpv V785)
-                                                  (do (shen-incinfs)
-                                                   (bind V784
+                                                 (do (shen-incinfs)
+                                                  (bind V784
+                                                   (cons
+                                                    (cons
+                                                     (shen-lazyderef X V785)
+                                                     (cons :
+                                                      (cons
+                                                       (shen-lazyderef A V785)
+                                                       ())))
                                                     (cons
                                                      (cons
-                                                      (shen-lazyderef X V785)
+                                                      (shen-lazyderef Y V785)
                                                       (cons :
                                                        (cons
-                                                        (shen-lazyderef A V785)
+                                                        (cons vector
+                                                         (cons
+                                                          (shen-lazyderef A
+                                                           V785)
+                                                          ()))
                                                         ())))
-                                                     (cons
-                                                      (cons
-                                                       (shen-lazyderef Y V785)
-                                                       (cons :
-                                                        (cons
-                                                         (cons vector
-                                                          (cons
-                                                           (shen-lazyderef B
-                                                            V785)
-                                                           ()))
-                                                         ())))
-                                                      (shen-lazyderef Hyp
-                                                       V785)))
-                                                    V785 V786))))
+                                                     (shen-lazyderef Hyp
+                                                      V785)))
+                                                   V785 V786)))
                                                 (do (shen-unbindv V617 V785)
                                                  Result)))
                                               false)))
@@ -2414,52 +2401,48 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                           (shen-lazyderef (tl V606) V785)
                                           (if (= () V618)
                                            (let Hyp (tl V597)
-                                            (let B (shen-newpv V785)
-                                             (do (shen-incinfs)
-                                              (bind V784
+                                            (do (shen-incinfs)
+                                             (bind V784
+                                              (cons
+                                               (cons (shen-lazyderef X V785)
+                                                (cons :
+                                                 (cons (shen-lazyderef A V785)
+                                                  ())))
                                                (cons
-                                                (cons (shen-lazyderef X V785)
+                                                (cons (shen-lazyderef Y V785)
                                                  (cons :
-                                                  (cons (shen-lazyderef A V785)
+                                                  (cons
+                                                   (cons vector
+                                                    (cons
+                                                     (shen-lazyderef A V785)
+                                                     ()))
                                                    ())))
-                                                (cons
-                                                 (cons (shen-lazyderef Y V785)
-                                                  (cons :
-                                                   (cons
-                                                    (cons vector
-                                                     (cons
-                                                      (shen-lazyderef B V785)
-                                                      ()))
-                                                    ())))
-                                                 (shen-lazyderef Hyp V785)))
-                                               V785 V786))))
+                                                (shen-lazyderef Hyp V785)))
+                                              V785 V786)))
                                            (if (shen-pvar? V618)
                                             (do (shen-bindv V618 () V785)
                                              (let Result
                                               (let Hyp (tl V597)
-                                               (let B (shen-newpv V785)
-                                                (do (shen-incinfs)
-                                                 (bind V784
+                                               (do (shen-incinfs)
+                                                (bind V784
+                                                 (cons
+                                                  (cons (shen-lazyderef X V785)
+                                                   (cons :
+                                                    (cons
+                                                     (shen-lazyderef A V785)
+                                                     ())))
                                                   (cons
                                                    (cons
-                                                    (shen-lazyderef X V785)
+                                                    (shen-lazyderef Y V785)
                                                     (cons :
                                                      (cons
-                                                      (shen-lazyderef A V785)
+                                                      (cons vector
+                                                       (cons
+                                                        (shen-lazyderef A V785)
+                                                        ()))
                                                       ())))
-                                                   (cons
-                                                    (cons
-                                                     (shen-lazyderef Y V785)
-                                                     (cons :
-                                                      (cons
-                                                       (cons vector
-                                                        (cons
-                                                         (shen-lazyderef B
-                                                          V785)
-                                                         ()))
-                                                       ())))
-                                                    (shen-lazyderef Hyp V785)))
-                                                  V785 V786))))
+                                                   (shen-lazyderef Hyp V785)))
+                                                 V785 V786)))
                                               (do (shen-unbindv V618 V785)
                                                Result)))
                                             false)))
@@ -2477,45 +2460,43 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                   (let V619 (shen-lazyderef (tl V606) V785)
                                    (if (= () V619)
                                     (let Hyp (tl V597)
-                                     (let B (shen-newpv V785)
-                                      (do (shen-incinfs)
-                                       (bind V784
+                                     (do (shen-incinfs)
+                                      (bind V784
+                                       (cons
+                                        (cons (shen-lazyderef X V785)
+                                         (cons :
+                                          (cons (shen-lazyderef A V785) ())))
                                         (cons
-                                         (cons (shen-lazyderef X V785)
+                                         (cons (shen-lazyderef Y V785)
                                           (cons :
-                                           (cons (shen-lazyderef A V785) ())))
-                                         (cons
-                                          (cons (shen-lazyderef Y V785)
-                                           (cons :
-                                            (cons
-                                             (cons vector
-                                              (cons (shen-lazyderef B V785)
-                                               ()))
-                                             ())))
-                                          (shen-lazyderef Hyp V785)))
-                                        V785 V786))))
+                                           (cons
+                                            (cons vector
+                                             (cons (shen-lazyderef A V785)
+                                              ()))
+                                            ())))
+                                         (shen-lazyderef Hyp V785)))
+                                       V785 V786)))
                                     (if (shen-pvar? V619)
                                      (do (shen-bindv V619 () V785)
                                       (let Result
                                        (let Hyp (tl V597)
-                                        (let B (shen-newpv V785)
-                                         (do (shen-incinfs)
-                                          (bind V784
+                                        (do (shen-incinfs)
+                                         (bind V784
+                                          (cons
+                                           (cons (shen-lazyderef X V785)
+                                            (cons :
+                                             (cons (shen-lazyderef A V785)
+                                              ())))
                                            (cons
-                                            (cons (shen-lazyderef X V785)
+                                            (cons (shen-lazyderef Y V785)
                                              (cons :
-                                              (cons (shen-lazyderef A V785)
+                                              (cons
+                                               (cons vector
+                                                (cons (shen-lazyderef A V785)
+                                                 ()))
                                                ())))
-                                            (cons
-                                             (cons (shen-lazyderef Y V785)
-                                              (cons :
-                                               (cons
-                                                (cons vector
-                                                 (cons (shen-lazyderef B V785)
-                                                  ()))
-                                                ())))
-                                             (shen-lazyderef Hyp V785)))
-                                           V785 V786))))
+                                            (shen-lazyderef Hyp V785)))
+                                          V785 V786)))
                                        (do (shen-unbindv V619 V785) Result)))
                                      false)))
                                   (do (shen-unbindv V607 V785) Result))))
@@ -2876,46 +2857,45 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
              (let Vars (shen-newpv V839)
               (let Rules (shen-newpv V839)
                (let Sig&& (shen-newpv V839)
-                (let SkSig (shen-newpv V839)
-                 (let Declare (shen-newpv V839)
-                  (let Sig (shen-newpv V839)
-                   (do (shen-incinfs)
-                    (bind Sig+Rules
-                     (compile (function shen-<sig+rules>)
-                      (shen-lazyderef X V839) ())
-                     V839
-                     (freeze
-                      (bind Error
-                       (if (= (shen-lazyderef Sig+Rules V839) (fail))
-                        (shen-errordef (shen-lazyderef F V839)) shen-skip)
-                       V839
-                       (freeze
-                        (bind Sig (hd (shen-lazyderef Sig+Rules V839)) V839
-                         (freeze
-                          (bind Rules (tl (shen-lazyderef Sig+Rules V839)) V839
-                           (freeze
-                            (bind Vars
-                             (shen-extract_vars (shen-lazyderef Sig V839)) V839
-                             (freeze
-                              (bind Sig&&
-                               (shen-placeholders (shen-lazyderef Sig V839)
-                                (shen-lazyderef Vars V839))
-                               V839
-                               (freeze
-                                (cut Throwcontrol V839
-                                 (freeze
-                                  (shen-t*-rules Rules Sig&& 1 F
-                                   (cons (cons F (cons : (cons SkSig ())))
-                                    V838)
-                                   V839
-                                   (freeze
-                                    (bind Declare
-                                     (declare (shen-lazyderef F V839)
-                                      (shen-lazyderef Sig V839))
-                                     V839
-                                     (freeze
-                                      (unify! V837 Sig V839
-                                       V840))))))))))))))))))))))))))))))
+                (let Declare (shen-newpv V839)
+                 (let Sig (shen-newpv V839)
+                  (do (shen-incinfs)
+                   (bind Sig+Rules
+                    (compile (function shen-<sig+rules>)
+                     (shen-lazyderef X V839) ())
+                    V839
+                    (freeze
+                     (bind Error
+                      (if (= (shen-lazyderef Sig+Rules V839) (fail))
+                       (shen-errordef (shen-lazyderef F V839)) shen-skip)
+                      V839
+                      (freeze
+                       (bind Sig (hd (shen-lazyderef Sig+Rules V839)) V839
+                        (freeze
+                         (bind Rules (tl (shen-lazyderef Sig+Rules V839)) V839
+                          (freeze
+                           (bind Vars
+                            (shen-extract_vars (shen-lazyderef Sig V839)) V839
+                            (freeze
+                             (bind Sig&&
+                              (shen-placeholders (shen-lazyderef Sig V839)
+                               (shen-lazyderef Vars V839))
+                              V839
+                              (freeze
+                               (cut Throwcontrol V839
+                                (freeze
+                                 (shen-t*-rules Rules Sig&& 1 F
+                                  (cons (cons F (cons : (cons Sig&& ())))
+                                   V838)
+                                  V839
+                                  (freeze
+                                   (bind Declare
+                                    (declare (shen-lazyderef F V839)
+                                     (shen-lazyderef Sig V839))
+                                    V839
+                                    (freeze
+                                     (unify! V837 Sig V839
+                                      V840)))))))))))))))))))))))))))))
          false))
        false))
      false)))))

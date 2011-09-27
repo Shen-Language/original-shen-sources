@@ -414,7 +414,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (defun tail (V800)
  (cond ((cons? V800) (tl V800))
-  (true (interror "head expects a non-empty list" ()))))
+  (true (interror "tail expects a non-empty list" ()))))
 
 (defun intersection (V803 V804)
  (cond ((= () V803) ())
