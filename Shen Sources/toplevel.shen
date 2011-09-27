@@ -12,7 +12,7 @@
 (define version
   S -> (set *version* S))
 
-(version "version 1.7")
+(version "version 1.8")
 
 \Prints credits.\
 (define credits
@@ -131,7 +131,6 @@
 
 (define left-round
   -> 40)
-
 
 (define find
   _ [] -> []

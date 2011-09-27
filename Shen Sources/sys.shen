@@ -303,7 +303,7 @@
 
 (define tail
   [_ | Y] -> Y
-  _ -> (error "head expects a non-empty list"))
+  _ -> (error "tail expects a non-empty list"))
 
 (define intersection
   [] _ -> []

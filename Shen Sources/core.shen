@@ -155,7 +155,7 @@
   _ _ Y -> Y)  
 
 (define aritycheck
-  _ [[Patts Action]] -> (do (aritycheck-action Action) (aritycheck-name Name (arity Name) (length Patts)))
+  Name [[Patts Action]] -> (do (aritycheck-action Action) (aritycheck-name Name (arity Name) (length Patts)))
   Name [[Patts1 Action1] [Patts2 Action2] | Rules] 
   -> (if (= (length Patts1) (length Patts2))
          (do (aritycheck-action Action) (aritycheck Name [[Patts2 Action2] | Rules]))

@@ -88,7 +88,7 @@
 (defprolog t*-hyps
     (mode [[[cons X Y] : (mode [list A] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : [list A]] | Hyp]);
     (mode [[[@p X Y] : (mode [A * B] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : B] | Hyp]);
-    (mode [[[@v X Y] : (mode [vector A] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : [vector B]] | Hyp]); 
+    (mode [[[@v X Y] : (mode [vector A] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : [vector A]] | Hyp]); 
     (mode [[[@s X Y] : (mode string +)] | Hyp] -) Out <-- (bind Out [[X : string] [Y : string] | Hyp]);
     (mode [X | Hyp] -) Out <-- (bind Out [X | NewHyps]) (t*-hyps Hyp NewHyps);) 
              
@@ -186,7 +186,7 @@
                                      (bind Vars (extract_vars Sig))
                                      (bind Sig&& (placeholders Sig Vars))
                                      !
-                                     (t*-rules Rules Sig&& 1 F [[F : SkSig] | Hyp])
+                                     (t*-rules Rules Sig&& 1 F [[F : Sig&&] | Hyp])
                                      (bind Declare (declare F Sig))
                                      (unify! A Sig);)  
 
