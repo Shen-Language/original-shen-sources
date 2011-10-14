@@ -15,40 +15,40 @@
 
 For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
 
-(defun shen-f_error (V1039)
- (do (intoutput "partial function ~A;~%" (@p V1039 ()))
+(defun shen-f_error (V2647)
+ (do (intoutput "partial function ~A;~%" (@p V2647 ()))
   (do
    (if
-    (and (not (shen-tracked? V1039))
-     (y-or-n? (intmake-string "track ~A? " (@p V1039 ()))))
-    (shen-track-function (ps V1039)) shen-ok)
+    (and (not (shen-tracked? V2647))
+     (y-or-n? (intmake-string "track ~A? " (@p V2647 ()))))
+    (shen-track-function (ps V2647)) shen-ok)
    (simple-error "aborted"))))
 
-(defun shen-tracked? (V1040) (element? V1040 (value shen-*tracking*)))
+(defun shen-tracked? (V2648) (element? V2648 (value shen-*tracking*)))
 
-(defun track (V1041) (let Source (ps V1041) (shen-track-function Source)))
+(defun track (V2649) (let Source (ps V2649) (shen-track-function Source)))
 
-(defun shen-track-function (V1042)
+(defun shen-track-function (V2650)
  (cond
-  ((and (cons? V1042)
-    (and (= defun (hd V1042))
-     (and (cons? (tl V1042))
-      (and (cons? (tl (tl V1042)))
-       (and (cons? (tl (tl (tl V1042))))
-        (= () (tl (tl (tl (tl V1042))))))))))
+  ((and (cons? V2650)
+    (and (= defun (hd V2650))
+     (and (cons? (tl V2650))
+      (and (cons? (tl (tl V2650)))
+       (and (cons? (tl (tl (tl V2650))))
+        (= () (tl (tl (tl (tl V2650))))))))))
    (let KL
     (cons defun
-     (cons (hd (tl V1042))
-      (cons (hd (tl (tl V1042)))
+     (cons (hd (tl V2650))
+      (cons (hd (tl (tl V2650)))
        (cons
-        (shen-insert-tracking-code (hd (tl V1042)) (hd (tl (tl V1042)))
-         (hd (tl (tl (tl V1042)))))
+        (shen-insert-tracking-code (hd (tl V2650)) (hd (tl (tl V2650)))
+         (hd (tl (tl (tl V2650)))))
         ()))))
     (let Ob (eval KL)
      (let Tr (set shen-*tracking* (cons Ob (value shen-*tracking*))) Ob))))
   (true (shen-sys-error shen-track-function))))
 
-(defun shen-insert-tracking-code (V1043 V1044 V1045)
+(defun shen-insert-tracking-code (V2651 V2652 V2653)
  (cons do
   (cons
    (cons set
@@ -60,20 +60,20 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
      (cons
       (cons shen-input-track
        (cons (cons value (cons shen-*call* ()))
-        (cons V1043 (cons (shen-cons_form V1044) ()))))
+        (cons V2651 (cons (shen-cons_form V2652) ()))))
       (cons
        (cons do
         (cons (cons shen-terpri-or-read-char ())
          (cons
           (cons let
            (cons Result
-            (cons V1045
+            (cons V2653
              (cons
               (cons do
                (cons
                 (cons shen-output-track
                  (cons (cons value (cons shen-*call* ()))
-                  (cons V1043 (cons Result ()))))
+                  (cons V2651 (cons Result ()))))
                 (cons
                  (cons do
                   (cons
@@ -96,85 +96,85 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (set shen-*step* false)
 
-(defun step (V1050)
- (cond ((= + V1050) (set shen-*step* true))
-  ((= - V1050) (set shen-*step* false))
+(defun step (V2658)
+ (cond ((= + V2658) (set shen-*step* true))
+  ((= - V2658) (set shen-*step* false))
   (true (interror "step expects a + or a -.~%" ()))))
 
-(defun spy (V1055)
- (cond ((= + V1055) (set shen-*spy* true))
-  ((= - V1055) (set shen-*spy* false))
+(defun spy (V2663)
+ (cond ((= + V2663) (set shen-*spy* true))
+  ((= - V2663) (set shen-*spy* false))
   (true (interror "spy expects a + or a -.~%" ()))))
 
 (defun shen-terpri-or-read-char ()
  (if (value shen-*step*) (shen-check-byte (read-byte (value *stinput*)))
   (nl 1)))
 
-(defun shen-check-byte (V1060)
- (cond ((= V1060 (shen-hat)) (interror "aborted" ())) (true true)))
+(defun shen-check-byte (V2668)
+ (cond ((= V2668 (shen-hat)) (interror "aborted" ())) (true true)))
 
-(defun shen-input-track (V1061 V1062 V1063)
+(defun shen-input-track (V2669 V2670 V2671)
  (do
   (intoutput "~%~A<~A> Inputs to ~A ~%~A"
-   (@p (shen-spaces V1061)
-    (@p V1061 (@p V1062 (@p (shen-spaces V1061) (@p V1063 ()))))))
-  (shen-recursively-print V1063)))
+   (@p (shen-spaces V2669)
+    (@p V2669 (@p V2670 (@p (shen-spaces V2669) (@p V2671 ()))))))
+  (shen-recursively-print V2671)))
 
-(defun shen-recursively-print (V1064)
- (cond ((= () V1064) (intoutput " ==>" ()))
-  ((cons? V1064)
-   (do (print (hd V1064))
-    (do (intoutput ", " ()) (shen-recursively-print (tl V1064)))))
+(defun shen-recursively-print (V2672)
+ (cond ((= () V2672) (intoutput " ==>" ()))
+  ((cons? V2672)
+   (do (print (hd V2672))
+    (do (intoutput ", " ()) (shen-recursively-print (tl V2672)))))
   (true (shen-sys-error shen-recursively-print))))
 
-(defun shen-spaces (V1065)
- (cond ((= 0 V1065) "") (true (cn " " (shen-spaces (- V1065 1))))))
+(defun shen-spaces (V2673)
+ (cond ((= 0 V2673) "") (true (cn " " (shen-spaces (- V2673 1))))))
 
-(defun shen-output-track (V1066 V1067 V1068)
+(defun shen-output-track (V2674 V2675 V2676)
  (intoutput "~%~A<~A> Output from ~A ~%~A==> ~S"
-  (@p (shen-spaces V1066)
-   (@p V1066 (@p V1067 (@p (shen-spaces V1066) (@p V1068 ())))))))
+  (@p (shen-spaces V2674)
+   (@p V2674 (@p V2675 (@p (shen-spaces V2674) (@p V2676 ())))))))
 
-(defun untrack (V1069) (eval (ps V1069)))
+(defun untrack (V2677) (eval (ps V2677)))
 
-(defun profile (V1070) (shen-profile-help (ps V1070)))
+(defun profile (V2678) (shen-profile-help (ps V2678)))
 
-(defun shen-profile-help (V1075)
+(defun shen-profile-help (V2683)
  (cond
-  ((and (cons? V1075)
-    (and (= defun (hd V1075))
-     (and (cons? (tl V1075))
-      (and (cons? (tl (tl V1075)))
-       (and (cons? (tl (tl (tl V1075))))
-        (= () (tl (tl (tl (tl V1075))))))))))
+  ((and (cons? V2683)
+    (and (= defun (hd V2683))
+     (and (cons? (tl V2683))
+      (and (cons? (tl (tl V2683)))
+       (and (cons? (tl (tl (tl V2683))))
+        (= () (tl (tl (tl (tl V2683))))))))))
    (let G (gensym shen-f)
     (let Profile
      (cons defun
-      (cons (hd (tl V1075))
-       (cons (hd (tl (tl V1075)))
+      (cons (hd (tl V2683))
+       (cons (hd (tl (tl V2683)))
         (cons
-         (shen-profile-func (hd (tl V1075)) (hd (tl (tl V1075)))
-          (cons G (hd (tl (tl V1075)))))
+         (shen-profile-func (hd (tl V2683)) (hd (tl (tl V2683)))
+          (cons G (hd (tl (tl V2683)))))
          ()))))
      (let Def
       (cons defun
        (cons G
-        (cons (hd (tl (tl V1075)))
-         (cons (subst G (hd (tl V1075)) (hd (tl (tl (tl V1075))))) ()))))
+        (cons (hd (tl (tl V2683)))
+         (cons (subst G (hd (tl V2683)) (hd (tl (tl (tl V2683))))) ()))))
       (let CompileProfile (eval-without-macros Profile)
-       (let CompileG (eval-without-macros Def) (hd (tl V1075))))))))
+       (let CompileG (eval-without-macros Def) (hd (tl V2683))))))))
   (true (interror "Cannot profile.~%" ()))))
 
-(defun unprofile (V1076) (untrack V1076))
+(defun unprofile (V2684) (untrack V2684))
 
-(defun shen-profile-func (V1077 V1078 V1079)
+(defun shen-profile-func (V2685 V2686 V2687)
  (cons let
   (cons Start
    (cons (cons get-time (cons run ()))
     (cons
      (cons let
       (cons Result
-       (cons V1079
+       (cons V2687
         (cons
          (cons let
           (cons Finish
@@ -185,10 +185,10 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
               (cons Record
                (cons
                 (cons shen-put-profile
-                 (cons V1077
+                 (cons V2685
                   (cons
                    (cons +
-                    (cons (cons shen-get-profile (cons V1077 ()))
+                    (cons (cons shen-get-profile (cons V2685 ()))
                      (cons Finish ())))
                    ())))
                 (cons Result ()))))
@@ -196,13 +196,13 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
          ()))))
      ())))))
 
-(defun profile-results (V1080)
- (let Results (shen-get-profile V1080)
-  (let Initialise (shen-put-profile V1080 0) (@p V1080 Results))))
+(defun profile-results (V2688)
+ (let Results (shen-get-profile V2688)
+  (let Initialise (shen-put-profile V2688 0) (@p V2688 Results))))
 
-(defun shen-get-profile (V1081)
- (trap-error (get V1081 profile (value shen-*property-vector*)) (lambda E 0)))
+(defun shen-get-profile (V2689)
+ (trap-error (get V2689 profile (value shen-*property-vector*)) (lambda E 0)))
 
-(defun shen-put-profile (V1082 V1083)
- (put V1082 profile V1083 (value shen-*property-vector*)))
+(defun shen-put-profile (V2690 V2691)
+ (put V2690 profile V2691 (value shen-*property-vector*)))
 
