@@ -41,9 +41,6 @@
 (defcc <sig+rest>
   <signature> <any> := <signature>;)  
   
-(define core
-   -> (mapcan (/. X (trap-error [(ps X)] (/. E []))) (snap-functions)))
-  
 (define dump
    File Language -> (let Shen (read-file File)
                          KL (map (function shen-out) Shen)

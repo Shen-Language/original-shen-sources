@@ -12,7 +12,7 @@
 (define version
   S -> (set *version* S))
 
-(version "version 1.8")
+(version "version 1.9")
 
 \Prints credits.\
 (define credits
@@ -152,16 +152,23 @@
 (define toplevel_evaluate
   [X : A] true -> (typecheck-and-evaluate X A)  
   [X Y | Z] Boolean -> (do (toplevel_evaluate [X] Boolean)
-                            (nl)
+                            (if (= (value *hush*) hushed) skip (nl))
                             (toplevel_evaluate [Y | Z] Boolean))
   [X] true -> (typecheck-and-evaluate X (gensym A))
-  [X] false -> (print (eval-without-macros X)))
+  [X] false -> (let Eval (eval-without-macros X)
+                   (if (or (= (value *hush*) hushed) (= Eval unhushed))
+                       skip
+                       (print Eval))))
 
 (define typecheck-and-evaluate
   X A -> (let Typecheck (typecheck X A)
               (if (= Typecheck false)
                   (error "type error~%")
-                  (output "~S : ~R" (eval-without-macros X) (pretty-type Typecheck)))))
+                  (let Eval (eval-without-macros X)
+                       Type (pretty-type Typecheck)
+                       (if (or (= (value *hush*) hushed) (= X unhushed))
+                           skip
+                           (output "~S : ~R" Eval Type))))))
 
 (define pretty-type
   Type -> (mult_subst (value *alphabet*) (extract-pvars Type) Type))

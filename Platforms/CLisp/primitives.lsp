@@ -49,7 +49,21 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN cons? (X) (IF (CONSP X) 'true 'false))
 
-(DEFUN intern (String) (INTERN String))
+;(DEFUN intern (String) (INTERN String))
+
+(DEFUN intern (String) (INTERN (shen-process-intern String)))
+
+(DEFUN shen-process-intern (S)
+   (COND ((STRING-EQUAL S "") S)
+         ((STRING-EQUAL (pos S 0) "#") 
+          (cn "_hash" (shen-process-intern (tlstr S))))
+         ((STRING-EQUAL (pos S 0) "'") 
+          (cn "_quote" (shen-process-intern (tlstr S))))
+         ((STRING-EQUAL (pos S 0) "`") 
+          (cn "_backquote" (shen-process-intern (tlstr S))))
+         ((STRING-EQUAL (pos S 0) "|") 
+          (cn "bar!" (shen-process-intern (tlstr S))))
+         (T (cn (pos S 0) (shen-process-intern (tlstr S))))))          
 
 (DEFUN eval-without-macros (X) 
   (EVAL (shen-kl-to-lisp NIL (shen-elim-define X))))
@@ -106,7 +120,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN <-address (Vector N) (AREF Vector N))
         
-(DEFUN pr (X S) (WRITE-STRING (shen-printer-routines X *printer*) S))
+(DEFUN pr (X S) 
+   (WRITE-STRING (shen-printer-routines X *printer*) S))
 
 (DEFUN shen-printer-routines (X Routines)
   (IF (NULL Routines)
@@ -143,10 +158,30 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN string? (S) (IF (STRINGP S) 'true 'false))
 
-(DEFUN str (X) (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))
-                     ((SYMBOLP X) (STRING X)) 
-                     ((ATOM X) (FORMAT NIL "~S" X))
-                     (T (ERROR "~S is not an atom; str cannot convert it to a string.~%" X))))
+;(DEFUN str (X) (COND ((NULL X) (ERROR "[] is not an atom in ;Shen; str cannot convert it to a string.~%"))
+                     ;((SYMBOLP X) (STRING X)) 
+                     ;((ATOM X) (FORMAT NIL "~S" X))
+                    ; (T (ERROR "~S is not an atom; str cannot ;convert it to a string.~%" X))))
+
+(DEFUN str (X) 
+  (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))
+        ((OR (STRINGP X) (NUMBERP X)) (FORMAT NIL "~S" X))
+        ((SYMBOLP X) (shen-process-string (SYMBOL-NAME X)))
+        (T (ERROR "~S is not an atom; str cannot convert it to a string.~%" X))))
+
+(DEFUN shen-process-string (X)
+   (COND ((STRING-EQUAL X "") X)
+         ((AND (> (LENGTH X) 4) (STRING-EQUAL X "_hash" :END1 5)) 
+          (cn "#" (shen-process-string (SUBSEQ X 5))))
+         ((AND (> (LENGTH X) 5) 
+               (STRING-EQUAL X "_quote" :END1 6)) 
+          (cn "'" (shen-process-string (SUBSEQ X 6))))
+         ((AND (> (LENGTH X) 9) 
+               (STRING-EQUAL X "_backquote" :END1 10)) 
+          (cn "`" (shen-process-string (SUBSEQ X 10))))
+         ((AND (> (LENGTH X) 3) (STRING-EQUAL X "bar!" :END1 4))
+          (cn "|" (shen-process-string (SUBSEQ X 4))))
+         (T (cn (pos X 0) (shen-process-string (tlstr X)))))) 
 
 (DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
    

@@ -11,7 +11,7 @@
 (SETF (READTABLE-CASE *READTABLE*) :PRESERVE)
 (SETQ *language* "Common Lisp")
 (SETQ *implementation* "CLisp 2.49")
-(SETQ *port* 1.0)
+(SETQ *port* 1.1)
 (SETQ *porters* "Mark Tarver")
 
 (DEFUN clisp-install (File)

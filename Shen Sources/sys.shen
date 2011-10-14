@@ -305,6 +305,9 @@
   [_ | Y] -> Y
   _ -> (error "tail expects a non-empty list"))
 
+(define hdstr
+  S -> (pos S 0))
+
 (define intersection
   [] _ -> []
   [X | Y] Z -> (if (element? X Z) [X | (intersection Y Z)] (intersection Y Z)))
@@ -460,3 +463,8 @@
 
 (define inferences 
   _ -> (value *infs*))
+
+(define hush
+  + -> (set *hush* hushed)
+  - -> (set *hush* unhushed)
+  _ -> (error "'hush' expects a + or a -~%"))

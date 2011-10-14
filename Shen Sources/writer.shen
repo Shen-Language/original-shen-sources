@@ -7,6 +7,8 @@
   Stream String Args -> (pr (ms-h (explode String) Args) Stream))
   
 (define intoutput
+  _ _ -> "Shen hushed"   where (= (value *hush*) "Shen hushed")
+  "Shen unhushed" _ -> "Shen unhushed"
   String Args -> (pr (ms-h (explode-string String) Args) (stinput 0)))
 
 (define interror

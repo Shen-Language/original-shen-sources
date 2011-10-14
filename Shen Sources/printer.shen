@@ -25,4 +25,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   (@s "|:|" Str) -> (@s ":" (sys-print Str))
   (@s "|;|" Str) -> (@s ";" (sys-print Str))
   (@s "|,|" Str) -> (@s "," (sys-print Str))
-  (@s S Str) -> (@s S (sys-print Str))) )
+  (@s S Str) -> (@s S (sys-print Str)) 
+
+(define sys-print
+  X -> X))

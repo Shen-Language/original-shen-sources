@@ -1,0 +1,22 @@
+Shen 1.9
+
+     bug                         files
+
+'findall' arity inserted     declarations.shen
+'hdv' arity inserted         declarations.shen
+'hdstr' defined              sys.shen
+'hdstr' given type           types.shen
+'hdstr' arity inserted       declarations.shen
+'intern' given type          types.shen
+'write-to-file' type 
+ corrected to 
+ A --> string --> A          types.shen
+'core' removed               load.shen, declare.shen
+'str' behaviour corrected    primitives.lsp
+'intern' behaviour corrected primitives.lsp
+'random' removed             sys.shen, declare.shen, types.shen
+"\\\\" changed to "\\"       reader.shen
+sys-print effectively        printer.shen
+redundant - changed
+to X -> X (prob. removed
+in 2.0)
