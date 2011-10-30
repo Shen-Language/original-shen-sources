@@ -249,9 +249,9 @@
 (define ebr
   A B B -> A
   A B [/. C D] -> [/. C D]	where (> (occurrences B C) 0)
-  A B [let B C D] -> [let B C D]	
+  A B [let B C D] -> [let B (ebr A B C) D]	
   A B [C | D] -> [(ebr A B C) | (ebr A B D)]
-  _ _ C -> C)   
+  _ _ C -> C)  
 
 (define add_test
    Test -> (set *teststack* [Test | (value *teststack*)]))   

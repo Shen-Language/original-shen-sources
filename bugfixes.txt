@@ -20,3 +20,13 @@ sys-print effectively        printer.shen
 redundant - changed
 to X -> X (prob. removed
 in 2.0)
+
+Shen 1.10
+
+'str' behaviour corrected    primitives.lsp
+'macroexpand' revised        macros.shen
+'defmacro-macro' revised     defmacro-macro
+
+Shen 1.1
+
+'ebr' corrected for 'let'    core.shen

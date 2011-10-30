@@ -165,8 +165,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN str (X) 
   (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))
-        ((OR (STRINGP X) (NUMBERP X)) (FORMAT NIL "~S" X))
         ((SYMBOLP X) (shen-process-string (SYMBOL-NAME X)))
+        ((ATOM X) (FORMAT NIL "~S" X))
         (T (ERROR "~S is not an atom; str cannot convert it to a string.~%" X))))
 
 (DEFUN shen-process-string (X)

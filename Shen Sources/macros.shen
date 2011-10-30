@@ -1,6 +1,12 @@
 (define macroexpand
    X -> (compose (value *macros*) X))
 
+(define macroexpand
+  X -> (let Y (compose (value *macros*) X)
+            (if (= X Y)
+                X
+                (walk macroexpand Y))))
+
 (set *macros* [timer-macro cases-macro abs-macro put/get-macro compile-macro yacc-macro 
                datatype-macro let-macro assoc-macro i/o-macro prolog-macro synonyms-macro
                nl-macro vector-macro @s-macro defmacro-macro defprolog-macro])
@@ -30,7 +36,14 @@
   X -> X)
 
 (define defmacro-macro
-  [defmacro F | Rules] -> (let Macro (compile (function <defmacro>) [F | Rules] syntax-error)
+  [defmacro F | Rules] -> (let Macro (compile <defmacro> [F | Rules])
+                               Declare [do [set *macros* [adjoin F [value *macros*]]] macro]
+                               Package [package null [] Declare Macro]
+                               Package)
+  X -> X)
+
+(define defmacro-macro
+  [defmacro F | Rules] -> (let Macro [define F | (append Rules [X -> X])]
                                Declare [do [set *macros* [adjoin F [value *macros*]]] macro]
                                Package [package null [] Declare Macro]
                                Package)

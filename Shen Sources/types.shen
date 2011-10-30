@@ -92,7 +92,6 @@
 (declare map [[A --> B] --> [[list A] --> [list B]]]) 
 (declare mapcan [[A --> [list B]] --> [[list A] --> [list B]]])
 (declare maxinferences [number --> number]) 
-(declare mod [number --> [number --> number]])
 (declare nl [number --> number])
 (declare not [boolean --> boolean]) 
 (declare nth [number --> [[list A] --> A]])
