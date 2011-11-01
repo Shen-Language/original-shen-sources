@@ -394,7 +394,18 @@
             (if (> R2 R1) R2 R1)))            
 
 (define floor
-   N -> (floor-loop N 0 1000000))
+   N -> (floor-loop N 0 1000000000)  where (>= N 0)
+   N -> (- 0 (ceiling (- 0 N))))
+
+(define ceiling
+  N -> (ceiling-loop N 0 1000000000)  where (>= N 0)
+  N -> (- 0 (floor (- 0 N))))
+
+(define ceiling-loop
+  N Count Inc -> (let Sum (+ Count Inc)
+                    (if (>= Sum N)
+                        (if (= Inc 1) Sum (ceiling-loop N Count (/ Inc 10)))
+                        (ceiling-loop N Sum Inc)))) 
 
 (define floor-loop
   N Count Inc -> (let Sum (+ Count Inc)
@@ -442,18 +453,6 @@
                               false
                               true))))
                               
-(define random
-   N -> (let Time (get-time run)
-             Seed (* 100 Time)
-             Wait (delay Time (get-time run))
-             Floor (floor Seed)
-             Remainder (- Seed Floor)
-             (round (* N Remainder))))
-
-(define delay
-   Time Time -> (delay Time (get-time run))
-   _ _ -> skip)
-
 (define string->bytes
   "" -> []
   S -> [(unit-string->byte (pos S 0)) | (string->bytes (tlstr S))])

@@ -30,3 +30,11 @@ Shen 1.10
 Shen 1.1
 
 'ebr' corrected for 'let'    core.shen
+
+Shen 1.2
+
+'floor' function corrected; not defined for negative numbers   sys.shen
+'ceiling' function added sys.shen,types.shen, declare.shen
+'random' removed  sys.shen
+'mod' function removed - transferred to maths library sys.shen, types.shen, declare.shen
+-o- corrected from 'Stream'  yacc,shen

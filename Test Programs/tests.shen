@@ -90,9 +90,9 @@
                           [vtrans = "likes"]
                           [vtrans = "loves"]])) true)
 
-(report "FPQi chapter 2"
+\* (report "FPQi chapter 2"
    (load "fruit machine.shen") loaded
-   (do (print (fruit-machine start)) ok) ok)
+   (do (print (fruit-machine start)) ok) ok) *\
     
 (report "FPQi chapter 3"
     

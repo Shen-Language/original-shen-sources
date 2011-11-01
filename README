@@ -1,5 +1,4 @@
-The folder 'Porting Instructions' contains the HTML file for porting.  This is your first stop.  
+To install from source; copy your platform to the appropriate directory in Platforms.
+Copy the contents of KLmabda into that directory.  Invoke the installation program.
 
-You need Windows 7.
-
-'Shen Sources' contains an executable Shen under CLisp (Windows 7). 
+For Lisp (load "install.lsp") 

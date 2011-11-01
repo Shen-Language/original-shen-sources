@@ -1,0 +1,60 @@
+(datatype integer
+   if (integer? N)
+   _______________
+   N : integer;  
+ 
+   N : integer;
+   ____________
+   N : number; 
+
+   ___________________________
+   abs : (integer --> integer);
+        
+   if (element? F [* + -])
+   _____________________________________
+   F : (integer --> integer --> integer);) 
+   
+ (datatype positive
+   if ( positive? N)
+   _____________
+   N : positive;
+   
+   N : positive;
+   ____________
+   N : integer; 
+     
+   _______________________________________
+   - : (positive --> positive --> integer);
+   
+   if (element? F [* +])
+   _____________________________________
+   F : (positive --> positive --> positive);) 
+   
+ (datatype mark 
+ 
+   if (number? M)
+   if (number? N)
+   if (> M N)
+   ________________
+   (> M N) : verified;
+   
+   (> M N) : verified;
+   M : positive;
+   N : positive;
+   ____________________
+   (- M N) : positive;)
+   
+     
+(datatype verified__
+
+  ______________________________________
+   (integer? N): verified >> N : integer; 
+	 
+ )
+
+(define positive?
+   { number --> boolean }
+   N -> (and(integer? N) (> N 0)))
+ 
+
+   

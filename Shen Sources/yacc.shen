@@ -128,7 +128,7 @@
   [leave! S] -> S
   [] -> []
   S -> [snd (concat Parse_ S)] 	where (grammar_symbol? S) 
-  -o- -> [snd Semantics] 
+  -o- -> [snd Stream] 
   -*- -> [hd [fst Stream]]     
   -s- -> [fst Stream]
   [X | Y] -> (map (function semantics) [X | Y])
