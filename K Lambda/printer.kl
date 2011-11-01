@@ -141,5 +141,3 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   ((shen-+string? V461) (@s (pos V461 0) (shen-sys-print (tlstr V461))))
   (true (shen-f_error shen-sys-print))))
 
-(defun shen-sys-print (V461) V461)
-

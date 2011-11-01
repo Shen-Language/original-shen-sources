@@ -15,12 +15,12 @@
 
 For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
 
-(defun declare (V3199 V3200)
- (let Record (set shen-*signedfuncs* (adjoin V3199 (value shen-*signedfuncs*)))
+(defun declare (V1595 V1596)
+ (let Record (set shen-*signedfuncs* (adjoin V1595 (value shen-*signedfuncs*)))
   (let Variancy
-   (trap-error (shen-variancy-test V3199 V3200) (lambda E shen-skip))
-   (let Type (shen-rcons_form V3200)
-    (let F* (concat shen-type-signature-of- V3199)
+   (trap-error (shen-variancy-test V1595 V1596) (lambda E shen-skip))
+   (let Type (shen-rcons_form V1596)
+    (let F* (concat shen-type-signature-of- V1595)
      (let Parameters (shen-parameters 1)
       (let Clause
        (cons (cons F* (cons X ()))
@@ -33,29 +33,29 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
             (append Parameters
              (append (cons ProcessN (cons Continuation ()))
               (cons -> (cons Code ()))))))
-          (let Eval (eval-without-macros ShenDef) V3199)))))))))))
+          (let Eval (eval-without-macros ShenDef) V1595)))))))))))
 
-(defun shen-variancy-test (V3201 V3202)
- (let TypeF (shen-typecheck V3201 B)
+(defun shen-variancy-test (V1597 V1598)
+ (let TypeF (shen-typecheck V1597 B)
   (let Check
    (if (= symbol TypeF) shen-skip
-    (if (shen-variant? TypeF V3202) shen-skip
+    (if (shen-variant? TypeF V1598) shen-skip
      (intoutput "warning: changing the type of ~A may create errors~%"
-      (@p V3201 ()))))
+      (@p V1597 ()))))
    shen-skip)))
 
-(defun shen-variant? (V3211 V3212)
- (cond ((= V3212 V3211) true)
-  ((and (cons? V3211) (and (cons? V3212) (= (hd V3212) (hd V3211))))
-   (shen-variant? (tl V3211) (tl V3212)))
-  ((and (cons? V3211)
-    (and (cons? V3212) (and (shen-pvar? (hd V3211)) (variable? (hd V3212)))))
-   (shen-variant? (subst shen-a (hd V3211) (tl V3211))
-    (subst shen-a (hd V3212) (tl V3212))))
-  ((and (cons? V3211)
-    (and (cons? (hd V3211)) (and (cons? V3212) (cons? (hd V3212)))))
-   (shen-variant? (append (hd V3211) (tl V3211))
-    (append (hd V3212) (tl V3212))))
+(defun shen-variant? (V1607 V1608)
+ (cond ((= V1608 V1607) true)
+  ((and (cons? V1607) (and (cons? V1608) (= (hd V1608) (hd V1607))))
+   (shen-variant? (tl V1607) (tl V1608)))
+  ((and (cons? V1607)
+    (and (cons? V1608) (and (shen-pvar? (hd V1607)) (variable? (hd V1608)))))
+   (shen-variant? (subst shen-a (hd V1607) (tl V1607))
+    (subst shen-a (hd V1608) (tl V1608))))
+  ((and (cons? V1607)
+    (and (cons? (hd V1607)) (and (cons? V1608) (cons? (hd V1608)))))
+   (shen-variant? (append (hd V1607) (tl V1607))
+    (append (hd V1608) (tl V1608))))
   (true false)))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
@@ -97,6 +97,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (declare byte->string (cons number (cons --> (cons string ()))))
 
 (declare cd (cons string (cons --> (cons string ()))))
+
+(declare ceiling (cons number (cons --> (cons number ()))))
 
 (declare close
  (cons (cons stream (cons A ()))
@@ -251,10 +253,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     ()))))
 
 (declare maxinferences (cons number (cons --> (cons number ()))))
-
-(declare mod
- (cons number
-  (cons --> (cons (cons number (cons --> (cons number ()))) ()))))
 
 (declare nl (cons number (cons --> (cons number ()))))
 
