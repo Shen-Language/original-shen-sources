@@ -15,10 +15,10 @@
 
 For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
 
-(defun load (V1554)
+(defun load (V3152)
  (let Load
   (let Start (get-time run)
-   (let Result (shen-load-help (value shen-*tc*) (read-file V1554))
+   (let Result (shen-load-help (value shen-*tc*) (read-file V3152))
     (let Finish (get-time run)
      (let Time (- Finish Start)
       (let Message (intoutput "~%run time: ~A secs~%" (@p Time ()))
@@ -29,51 +29,51 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     shen-skip)
    loaded)))
 
-(defun shen-load-help (V1559 V1560)
+(defun shen-load-help (V3157 V3158)
  (cond
-  ((= false V1559)
-   (map (lambda X (intoutput "~S~%" (@p (eval-without-macros X) ()))) V1560))
+  ((= false V3157)
+   (map (lambda X (intoutput "~S~%" (@p (eval-without-macros X) ()))) V3158))
   (true
-   (let RemoveSynonyms (mapcan (function shen-remove-synonyms) V1560)
+   (let RemoveSynonyms (mapcan (function shen-remove-synonyms) V3158)
     (let Table (mapcan (function shen-typetable) RemoveSynonyms)
      (let Assume (map (function shen-assumetype) Table)
       (trap-error (map (function shen-typecheck-and-load) RemoveSynonyms)
        (lambda E (shen-unwind-types E Table)))))))))
 
-(defun shen-remove-synonyms (V1561)
+(defun shen-remove-synonyms (V3159)
  (cond
-  ((and (cons? V1561) (= shen-synonyms-help (hd V1561)))
-   (do (eval V1561) ()))
-  (true (cons V1561 ()))))
+  ((and (cons? V3159) (= shen-synonyms-help (hd V3159)))
+   (do (eval V3159) ()))
+  (true (cons V3159 ()))))
 
-(defun shen-typecheck-and-load (V1562)
- (do (nl 1) (shen-typecheck-and-evaluate V1562 (gensym A))))
+(defun shen-typecheck-and-load (V3160)
+ (do (nl 1) (shen-typecheck-and-evaluate V3160 (gensym A))))
 
-(defun shen-typetable (V1567)
+(defun shen-typetable (V3165)
  (cond
-  ((and (cons? V1567) (and (= define (hd V1567)) (cons? (tl V1567))))
-   (let Sig (compile (function shen-<sig+rest>) (tl (tl V1567)) ())
+  ((and (cons? V3165) (and (= define (hd V3165)) (cons? (tl V3165))))
+   (let Sig (compile (function shen-<sig+rest>) (tl (tl V3165)) ())
     (if (= Sig fail!)
-     (interror "~A lacks a proper signature.~%" (@p (hd (tl V1567)) ()))
-     (cons (cons (hd (tl V1567)) Sig) ()))))
+     (interror "~A lacks a proper signature.~%" (@p (hd (tl V3165)) ()))
+     (cons (cons (hd (tl V3165)) Sig) ()))))
   (true ())))
 
-(defun shen-assumetype (V1568)
- (cond ((cons? V1568) (declare (hd V1568) (tl V1568)))
+(defun shen-assumetype (V3166)
+ (cond ((cons? V3166) (declare (hd V3166) (tl V3166)))
   (true (shen-sys-error shen-assumetype))))
 
-(defun shen-unwind-types (V1573 V1574)
- (cond ((= () V1574) (simple-error (error-to-string V1573)))
-  ((and (cons? V1574) (cons? (hd V1574)))
-   (do (shen-remtype (hd (hd V1574))) (shen-unwind-types V1573 (tl V1574))))
+(defun shen-unwind-types (V3171 V3172)
+ (cond ((= () V3172) (simple-error (error-to-string V3171)))
+  ((and (cons? V3172) (cons? (hd V3172)))
+   (do (shen-remtype (hd (hd V3172))) (shen-unwind-types V3171 (tl V3172))))
   (true (shen-sys-error shen-unwind-types))))
 
-(defun shen-remtype (V1575)
- (do (set shen-*signedfuncs* (remove V1575 (value shen-*signedfuncs*))) V1575))
+(defun shen-remtype (V3173)
+ (do (set shen-*signedfuncs* (remove V3173 (value shen-*signedfuncs*))) V3173))
 
-(defun shen-<sig+rest> (V1576)
+(defun shen-<sig+rest> (V3174)
  (let Result
-  (let Parse_<signature> (shen-<signature> V1576)
+  (let Parse_<signature> (shen-<signature> V3174)
    (if (not (= (fail) Parse_<signature>))
     (let Parse_<any> (shen-<any> Parse_<signature>)
      (if (not (= (fail) Parse_<any>))
@@ -81,37 +81,37 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (fail)))
   (if (= Result (fail)) (fail) Result)))
 
-(defun dump (V1577 V1578)
- (let Shen (read-file V1577)
+(defun dump (V3175 V3176)
+ (let Shen (read-file V3175)
   (let KL (map (function shen-shen-out) Shen)
-   (let ObjectFile (cn V1577 (cn "." V1578))
+   (let ObjectFile (cn V3175 (cn "." V3176))
     (let Stream (open file ObjectFile out)
-     (let Dump (shen-dump-target Stream V1578 KL)
+     (let Dump (shen-dump-target Stream V3176 KL)
       (let Close (close Stream) ObjectFile)))))))
 
-(defun shen-shen-out (V1579)
+(defun shen-shen-out (V3177)
  (cond
-  ((and (cons? V1579) (and (= define (hd V1579)) (cons? (tl V1579))))
-   (shen-shen->kl (hd (tl V1579)) (tl (tl V1579))))
-  (true V1579)))
+  ((and (cons? V3177) (and (= define (hd V3177)) (cons? (tl V3177))))
+   (shen-shen->kl (hd (tl V3177)) (tl (tl V3177))))
+  (true V3177)))
 
-(defun shen-dump-target (V1588 V1589 V1590)
- (cond ((= "kl" V1589) (shen-write-object-code-to-file V1588 V1590))
-  ((= "cl" V1589)
-   (shen-write-object-code-to-file V1588
-    (map (lambda X (shen-kl-to-lisp () X)) V1590)))
-  (true (interror "~A is not known as a platform~%" (@p V1589 ())))))
+(defun shen-dump-target (V3186 V3187 V3188)
+ (cond ((= "kl" V3187) (shen-write-object-code-to-file V3186 V3188))
+  ((= "cl" V3187)
+   (shen-write-object-code-to-file V3186
+    (map (lambda X (shen-kl-to-lisp () X)) V3188)))
+  (true (interror "~A is not known as a platform~%" (@p V3187 ())))))
 
-(defun shen-write-object-code-to-file (V1591 V1592)
+(defun shen-write-object-code-to-file (V3189 V3190)
  (map
   (lambda X
-   (let String (intmake-string "~R~%~%" (@p X ())) (pr String V1591)))
-  V1592))
+   (let String (intmake-string "~R~%~%" (@p X ())) (pr String V3189)))
+  V3190))
 
-(defun write-to-file (V1593 V1594)
+(defun write-to-file (V3191 V3192)
  (let AbsPath
-  (intmake-string "~A~A" (@p (value *home-directory*) (@p V1593 ())))
+  (intmake-string "~A~A" (@p (value *home-directory*) (@p V3191 ())))
   (let Stream (open file AbsPath out)
-   (let String (intmake-string "~S~%~%" (@p V1594 ()))
-    (let Write (pr String Stream) (let Close (close Stream) V1594))))))
+   (let String (intmake-string "~S~%~%" (@p V3192 ()))
+    (let Write (pr String Stream) (let Close (close Stream) V3192))))))
 

@@ -15,135 +15,138 @@
 
 For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
 
-(defun shen-yacc (V287)
+(defun shen-yacc (V1882)
  (cond
-  ((and (cons? V287) (and (= defcc (hd V287)) (cons? (tl V287))))
-   (shen-yacc->shen (hd (tl V287)) (tl (tl V287))))
+  ((and (cons? V1882) (and (= defcc (hd V1882)) (cons? (tl V1882))))
+   (shen-yacc->shen (hd (tl V1882)) (tl (tl V1882))))
   (true (shen-sys-error shen-yacc))))
 
-(defun shen-yacc->shen (V288 V289)
+(defun shen-yacc->shen (V1883 V1884)
  (cons define
-  (cons V288
+  (cons V1883
    (shen-yacc_cases
-    (map (function shen-cc_body) (shen-split_cc_rules V289 ()))))))
+    (map (function shen-cc_body) (shen-split_cc_rules V1884 ()))))))
 
-(defun shen-yacc_cases (V290)
- (append (mapcan (lambda Case (cons Stream (cons <- (cons Case ())))) V290)
+(defun shen-yacc_cases (V1885)
+ (append (mapcan (lambda Case (cons Stream (cons <- (cons Case ())))) V1885)
   (cons _ (cons -> (cons (cons fail ()) ())))))
 
-(defun shen-first_n (V295 V296)
- (cond ((= 0 V295) ()) ((= () V296) ())
-  ((cons? V296) (cons (hd V296) (shen-first_n (- V295 1) (tl V296))))
+(defun shen-first_n (V1890 V1891)
+ (cond ((= 0 V1890) ()) ((= () V1891) ())
+  ((cons? V1891) (cons (hd V1891) (shen-first_n (- V1890 1) (tl V1891))))
   (true (shen-sys-error shen-first_n))))
 
-(defun shen-split_cc_rules (V297 V298)
- (cond ((and (= () V297) (= () V298)) ())
-  ((= () V297) (cons (shen-split_cc_rule (reverse V298) ()) ()))
-  ((and (cons? V297) (= ; (hd V297)))
-   (cons (shen-split_cc_rule (reverse V298) ())
-    (shen-split_cc_rules (tl V297) ())))
-  ((cons? V297) (shen-split_cc_rules (tl V297) (cons (hd V297) V298)))
+(defun shen-split_cc_rules (V1892 V1893)
+ (cond ((and (= () V1892) (= () V1893)) ())
+  ((= () V1892) (cons (shen-split_cc_rule (reverse V1893) ()) ()))
+  ((and (cons? V1892) (= ; (hd V1892)))
+   (cons (shen-split_cc_rule (reverse V1893) ())
+    (shen-split_cc_rules (tl V1892) ())))
+  ((cons? V1892) (shen-split_cc_rules (tl V1892) (cons (hd V1892) V1893)))
   (true (shen-sys-error shen-split_cc_rules))))
 
-(defun shen-split_cc_rule (V299 V300)
+(defun shen-split_cc_rule (V1894 V1895)
  (cond
-  ((and (cons? V299)
-    (and (= := (hd V299))
-     (and (cons? (tl V299)) (= () (tl (tl V299))))))
-   (cons (reverse V300) (tl V299)))
-  ((and (cons? V299) (= := (hd V299)))
-   (cons (reverse V300) (cons (shen-cons_form (tl V299)) ())))
-  ((= () V299)
+  ((and (cons? V1894)
+    (and (= := (hd V1894))
+     (and (cons? (tl V1894)) (= () (tl (tl V1894))))))
+   (cons (reverse V1895) (tl V1894)))
+  ((and (cons? V1894) (= := (hd V1894)))
+   (cons (reverse V1895) (cons (shen-cons_form (tl V1894)) ())))
+  ((= () V1894)
    (do (intoutput "warning: " ())
-    (do (map (lambda X (intoutput "~A " (@p X ()))) (reverse V300))
+    (do (map (lambda X (intoutput "~A " (@p X ()))) (reverse V1895))
      (do (intoutput "has no semantics.~%" ())
       (shen-split_cc_rule
-       (cons := (cons (shen-default_semantics (reverse V300)) ())) V300)))))
-  ((cons? V299) (shen-split_cc_rule (tl V299) (cons (hd V299) V300)))
+       (cons := (cons (shen-default_semantics (reverse V1895)) ())) V1895)))))
+  ((cons? V1894) (shen-split_cc_rule (tl V1894) (cons (hd V1894) V1895)))
   (true (shen-sys-error shen-split_cc_rule))))
 
-(defun shen-default_semantics (V301)
- (cond ((= () V301) ())
-  ((and (cons? V301) (shen-grammar_symbol? (hd V301)))
-   (let PS (cons snd (cons (concat Parse_ (hd V301)) ()))
-    (if (empty? (tl V301)) PS
-     (cons append (cons PS (cons (shen-default_semantics (tl V301)) ()))))))
-  ((cons? V301)
-   (cons cons (cons (hd V301) (cons (shen-default_semantics (tl V301)) ()))))
+(defun shen-default_semantics (V1896)
+ (cond ((= () V1896) ())
+  ((and (cons? V1896) (shen-grammar_symbol? (hd V1896)))
+   (let PS (cons snd (cons (concat Parse_ (hd V1896)) ()))
+    (if (empty? (tl V1896)) PS
+     (cons append (cons PS (cons (shen-default_semantics (tl V1896)) ()))))))
+  ((cons? V1896)
+   (cons cons
+    (cons (hd V1896) (cons (shen-default_semantics (tl V1896)) ()))))
   (true (shen-sys-error shen-default_semantics))))
 
-(defun shen-cc_body (V302)
+(defun shen-cc_body (V1897)
  (cond
-  ((and (cons? V302) (and (cons? (tl V302)) (= () (tl (tl V302)))))
-   (shen-syntax (hd V302) Stream (hd (tl V302))))
+  ((and (cons? V1897) (and (cons? (tl V1897)) (= () (tl (tl V1897)))))
+   (shen-syntax (hd V1897) Stream (hd (tl V1897))))
   (true (shen-sys-error shen-cc_body))))
 
-(defun shen-syntax (V303 V304 V305)
+(defun shen-syntax (V1898 V1899 V1900)
  (cond
-  ((= () V303)
+  ((= () V1898)
    (cons shen-reassemble
-    (cons (cons fst (cons V304 ())) (cons (shen-semantics V305) ()))))
-  ((cons? V303)
-   (if (shen-grammar_symbol? (hd V303)) (shen-recursive_descent V303 V304 V305)
-    (if (shen-terminal? (hd V303)) (shen-check_stream V303 V304 V305)
-     (if (shen-jump_stream? (hd V303)) (shen-jump_stream V303 V304 V305)
-      (if (shen-list_stream? (hd V303))
-       (shen-list_stream (shen-decons (hd V303)) (tl V303) V304 V305)
-       (interror "~A is not legal syntax~%" (@p (hd V303) ())))))))
+    (cons (cons fst (cons V1899 ())) (cons (shen-semantics V1900) ()))))
+  ((cons? V1898)
+   (if (shen-grammar_symbol? (hd V1898))
+    (shen-recursive_descent V1898 V1899 V1900)
+    (if (shen-terminal? (hd V1898)) (shen-check_stream V1898 V1899 V1900)
+     (if (shen-jump_stream? (hd V1898)) (shen-jump_stream V1898 V1899 V1900)
+      (if (shen-list_stream? (hd V1898))
+       (shen-list_stream (shen-decons (hd V1898)) (tl V1898) V1899 V1900)
+       (interror "~A is not legal syntax~%" (@p (hd V1898) ())))))))
   (true (shen-sys-error shen-syntax))))
 
-(defun shen-list_stream? (V314) (cond ((cons? V314) true) (true false)))
+(defun shen-list_stream? (V1909) (cond ((cons? V1909) true) (true false)))
 
-(defun shen-decons (V315)
+(defun shen-decons (V1910)
  (cond
-  ((and (cons? V315)
-    (and (= cons (hd V315))
-     (and (cons? (tl V315))
-      (and (cons? (tl (tl V315))) (= () (tl (tl (tl V315))))))))
-   (cons (hd (tl V315)) (shen-decons (hd (tl (tl V315))))))
-  (true V315)))
+  ((and (cons? V1910)
+    (and (= cons (hd V1910))
+     (and (cons? (tl V1910))
+      (and (cons? (tl (tl V1910))) (= () (tl (tl (tl V1910))))))))
+   (cons (hd (tl V1910)) (shen-decons (hd (tl (tl V1910))))))
+  (true V1910)))
 
-(defun shen-list_stream (V316 V317 V318 V319)
+(defun shen-list_stream (V1911 V1912 V1913 V1914)
  (let Test
   (cons and
-   (cons (cons cons? (cons (cons fst (cons V318 ())) ()))
+   (cons (cons cons? (cons (cons fst (cons V1913 ())) ()))
     (cons
-     (cons cons? (cons (cons hd (cons (cons fst (cons V318 ())) ())) ()))
+     (cons cons? (cons (cons hd (cons (cons fst (cons V1913 ())) ())) ()))
      ())))
   (let Action
    (cons shen-snd-or-fail
     (cons
-     (shen-syntax V316
+     (shen-syntax V1911
       (cons shen-reassemble
-       (cons (cons hd (cons (cons fst (cons V318 ())) ()))
-        (cons (cons snd (cons V318 ())) ())))
+       (cons (cons hd (cons (cons fst (cons V1913 ())) ()))
+        (cons (cons snd (cons V1913 ())) ())))
       (cons shen-leave!
        (cons
-        (shen-syntax V317
+        (shen-syntax V1912
          (cons shen-reassemble
-          (cons (cons tl (cons (cons fst (cons V318 ())) ()))
-           (cons (cons snd (cons V318 ())) ())))
-         V319)
+          (cons (cons tl (cons (cons fst (cons V1913 ())) ()))
+           (cons (cons snd (cons V1913 ())) ())))
+         V1914)
         ())))
      ()))
    (let Else (cons fail ())
     (cons if (cons Test (cons Action (cons Else ()))))))))
 
-(defun shen-snd-or-fail (V326) (cond ((tuple? V326) (snd V326)) (true (fail))))
+(defun shen-snd-or-fail (V1921)
+ (cond ((tuple? V1921) (snd V1921)) (true (fail))))
 
-(defun shen-grammar_symbol? (V327)
- (and (symbol? V327)
-  (let Cs (explode V327)
+(defun shen-grammar_symbol? (V1922)
+ (and (symbol? V1922)
+  (let Cs (explode V1922)
    (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))
 
-(defun shen-recursive_descent (V328 V329 V330)
+(defun shen-recursive_descent (V1923 V1924 V1925)
  (cond
-  ((cons? V328)
-   (let Test (cons (hd V328) (cons V329 ()))
-    (let Action (shen-syntax (tl V328) (concat Parse_ (hd V328)) V330)
+  ((cons? V1923)
+   (let Test (cons (hd V1923) (cons V1924 ()))
+    (let Action (shen-syntax (tl V1923) (concat Parse_ (hd V1923)) V1925)
      (let Else (cons fail ())
       (cons let
-       (cons (concat Parse_ (hd V328))
+       (cons (concat Parse_ (hd V1923))
         (cons Test
          (cons
           (cons if
@@ -151,67 +154,67 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
             (cons not
              (cons
               (cons =
-               (cons (cons fail ()) (cons (concat Parse_ (hd V328)) ())))
+               (cons (cons fail ()) (cons (concat Parse_ (hd V1923)) ())))
               ()))
             (cons Action (cons Else ()))))
           ()))))))))
   (true (shen-sys-error shen-recursive_descent))))
 
-(defun shen-terminal? (V339)
- (cond ((cons? V339) false) ((= -*- V339) false) (true true)))
+(defun shen-terminal? (V1934)
+ (cond ((cons? V1934) false) ((= -*- V1934) false) (true true)))
 
-(defun shen-jump_stream? (V344) (cond ((= -*- V344) true) (true false)))
+(defun shen-jump_stream? (V1939) (cond ((= -*- V1939) true) (true false)))
 
-(defun shen-check_stream (V345 V346 V347)
+(defun shen-check_stream (V1940 V1941 V1942)
  (cond
-  ((cons? V345)
+  ((cons? V1940)
    (let Test
     (cons and
-     (cons (cons cons? (cons (cons fst (cons V346 ())) ()))
+     (cons (cons cons? (cons (cons fst (cons V1941 ())) ()))
       (cons
        (cons =
-        (cons (hd V345)
-         (cons (cons hd (cons (cons fst (cons V346 ())) ())) ())))
+        (cons (hd V1940)
+         (cons (cons hd (cons (cons fst (cons V1941 ())) ())) ())))
        ())))
     (let Action
-     (shen-syntax (tl V345)
+     (shen-syntax (tl V1940)
       (cons shen-reassemble
-       (cons (cons tl (cons (cons fst (cons V346 ())) ()))
-        (cons (cons snd (cons V346 ())) ())))
-      V347)
+       (cons (cons tl (cons (cons fst (cons V1941 ())) ()))
+        (cons (cons snd (cons V1941 ())) ())))
+      V1942)
      (let Else (cons fail ())
       (cons if (cons Test (cons Action (cons Else ()))))))))
   (true (shen-sys-error shen-check_stream))))
 
-(defun shen-reassemble (V349 V350)
- (cond ((= V350 (fail)) V350) (true (@p V349 V350))))
+(defun shen-reassemble (V1944 V1945)
+ (cond ((= V1945 (fail)) V1945) (true (@p V1944 V1945))))
 
-(defun shen-jump_stream (V351 V352 V353)
+(defun shen-jump_stream (V1946 V1947 V1948)
  (cond
-  ((cons? V351)
-   (let Test (cons cons? (cons (cons fst (cons V352 ())) ()))
+  ((cons? V1946)
+   (let Test (cons cons? (cons (cons fst (cons V1947 ())) ()))
     (let Action
-     (shen-syntax (tl V351)
+     (shen-syntax (tl V1946)
       (cons shen-reassemble
-       (cons (cons tl (cons (cons fst (cons V352 ())) ()))
-        (cons (cons snd (cons V352 ())) ())))
-      V353)
+       (cons (cons tl (cons (cons fst (cons V1947 ())) ()))
+        (cons (cons snd (cons V1947 ())) ())))
+      V1948)
      (let Else (cons fail ())
       (cons if (cons Test (cons Action (cons Else ()))))))))
   (true (shen-sys-error shen-jump_stream))))
 
-(defun shen-semantics (V354)
+(defun shen-semantics (V1949)
  (cond
-  ((and (cons? V354)
-    (and (= shen-leave! (hd V354))
-     (and (cons? (tl V354)) (= () (tl (tl V354))))))
-   (hd (tl V354)))
-  ((= () V354) ())
-  ((shen-grammar_symbol? V354) (cons snd (cons (concat Parse_ V354) ())))
-  ((= -o- V354) (cons snd (cons Stream ())))
-  ((= -*- V354) (cons hd (cons (cons fst (cons Stream ())) ())))
-  ((= -s- V354) (cons fst (cons Stream ())))
-  ((cons? V354) (map (function shen-semantics) V354)) (true V354)))
+  ((and (cons? V1949)
+    (and (= shen-leave! (hd V1949))
+     (and (cons? (tl V1949)) (= () (tl (tl V1949))))))
+   (hd (tl V1949)))
+  ((= () V1949) ())
+  ((shen-grammar_symbol? V1949) (cons snd (cons (concat Parse_ V1949) ())))
+  ((= -o- V1949) (cons snd (cons Stream ())))
+  ((= -*- V1949) (cons hd (cons (cons fst (cons Stream ())) ())))
+  ((= -s- V1949) (cons fst (cons Stream ())))
+  ((cons? V1949) (map (function shen-semantics) V1949)) (true V1949)))
 
 (defun fail () fail!)
 

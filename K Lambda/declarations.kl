@@ -102,16 +102,16 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (set shen-*catch* 0)
 
-(defun shen-initialise_arity_table (V1447)
- (cond ((= () V1447) ())
-  ((and (cons? V1447) (cons? (tl V1447)))
+(defun shen-initialise_arity_table (V3045)
+ (cond ((= () V3045) ())
+  ((and (cons? V3045) (cons? (tl V3045)))
    (let DecArity
-    (put (hd V1447) arity (hd (tl V1447)) (value shen-*property-vector*))
-    (shen-initialise_arity_table (tl (tl V1447)))))
+    (put (hd V3045) arity (hd (tl V3045)) (value shen-*property-vector*))
+    (shen-initialise_arity_table (tl (tl V3045)))))
   (true (shen-sys-error shen-initialise_arity_table))))
 
-(defun arity (V1448)
- (trap-error (get V1448 arity (value shen-*property-vector*)) (lambda E -1)))
+(defun arity (V3046)
+ (trap-error (get V3046 arity (value shen-*property-vector*)) (lambda E -1)))
 
 (shen-initialise_arity_table
  (cons adjoin
@@ -162,425 +162,428 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                               (cons 1
                                                (cons explode
                                                 (cons 1
-                                                 (cons fail-if
-                                                  (cons 2
-                                                   (cons fail
-                                                    (cons 0
-                                                     (cons fix
-                                                      (cons 2
-                                                       (cons findall
-                                                        (cons 5
-                                                         (cons freeze
-                                                          (cons 1
-                                                           (cons fst
+                                                 (cons external
+                                                  (cons 1
+                                                   (cons fail-if
+                                                    (cons 2
+                                                     (cons fail
+                                                      (cons 0
+                                                       (cons fix
+                                                        (cons 2
+                                                         (cons findall
+                                                          (cons 5
+                                                           (cons freeze
                                                             (cons 1
-                                                             (cons gensym
+                                                             (cons fst
                                                               (cons 1
-                                                               (cons get
-                                                                (cons 3
-                                                                 (cons
-                                                                  address->
+                                                               (cons gensym
+                                                                (cons 1
+                                                                 (cons get
                                                                   (cons 3
                                                                    (cons
-                                                                    <-address
-                                                                    (cons 2
+                                                                    address->
+                                                                    (cons 3
                                                                      (cons
-                                                                      <-vector
+                                                                      <-address
                                                                       (cons 2
                                                                        (cons
-                                                                        >
+                                                                        <-vector
                                                                         (cons 2
                                                                          (cons
-                                                                          >=
+                                                                          >
                                                                           (cons
                                                                            2
                                                                            (cons
-                                                                            =
+                                                                            >=
                                                                             (cons
                                                                              2
                                                                              (cons
-                                                                              hd
+                                                                              =
                                                                               (cons
-                                                                               1
+                                                                               2
                                                                                (cons
-                                                                                hdv
+                                                                                hd
                                                                                 (cons
                                                                                  1
                                                                                  (cons
-                                                                                  hdstr
+                                                                                  hdv
                                                                                   (cons
                                                                                    1
                                                                                    (cons
-                                                                                    head
+                                                                                    hdstr
                                                                                     (cons
                                                                                      1
                                                                                      (cons
-                                                                                      if
+                                                                                      head
                                                                                       (cons
-                                                                                       3
+                                                                                       1
                                                                                        (cons
-                                                                                        integer?
+                                                                                        if
                                                                                         (cons
-                                                                                         1
+                                                                                         3
                                                                                          (cons
-                                                                                          identical
+                                                                                          integer?
                                                                                           (cons
-                                                                                           4
+                                                                                           1
                                                                                            (cons
-                                                                                            inferences
+                                                                                            identical
                                                                                             (cons
-                                                                                             1
+                                                                                             4
                                                                                              (cons
-                                                                                              intoutput
+                                                                                              inferences
                                                                                               (cons
-                                                                                               2
+                                                                                               1
                                                                                                (cons
-                                                                                                make-string
+                                                                                                intoutput
                                                                                                 (cons
                                                                                                  2
                                                                                                  (cons
-                                                                                                  intersection
+                                                                                                  make-string
                                                                                                   (cons
                                                                                                    2
                                                                                                    (cons
-                                                                                                    length
+                                                                                                    intersection
                                                                                                     (cons
-                                                                                                     1
+                                                                                                     2
                                                                                                      (cons
-                                                                                                      lineread
+                                                                                                      length
                                                                                                       (cons
-                                                                                                       0
+                                                                                                       1
                                                                                                        (cons
-                                                                                                        load
+                                                                                                        lineread
                                                                                                         (cons
-                                                                                                         1
+                                                                                                         0
                                                                                                          (cons
-                                                                                                          <
+                                                                                                          load
                                                                                                           (cons
-                                                                                                           2
+                                                                                                           1
                                                                                                            (cons
-                                                                                                            <=
+                                                                                                            <
                                                                                                             (cons
                                                                                                              2
                                                                                                              (cons
-                                                                                                              vector
+                                                                                                              <=
                                                                                                               (cons
-                                                                                                               1
+                                                                                                               2
                                                                                                                (cons
-                                                                                                                shen-macroexapnd
+                                                                                                                vector
                                                                                                                 (cons
                                                                                                                  1
                                                                                                                  (cons
-                                                                                                                  map
+                                                                                                                  shen-macroexapnd
                                                                                                                   (cons
-                                                                                                                   2
+                                                                                                                   1
                                                                                                                    (cons
-                                                                                                                    mapcan
+                                                                                                                    map
                                                                                                                     (cons
                                                                                                                      2
                                                                                                                      (cons
-                                                                                                                      intmake-string
+                                                                                                                      mapcan
                                                                                                                       (cons
                                                                                                                        2
                                                                                                                        (cons
-                                                                                                                        maxinferences
+                                                                                                                        intmake-string
                                                                                                                         (cons
-                                                                                                                         1
+                                                                                                                         2
                                                                                                                          (cons
-                                                                                                                          not
+                                                                                                                          maxinferences
                                                                                                                           (cons
                                                                                                                            1
                                                                                                                            (cons
-                                                                                                                            nth
+                                                                                                                            not
                                                                                                                             (cons
-                                                                                                                             2
+                                                                                                                             1
                                                                                                                              (cons
-                                                                                                                              number?
+                                                                                                                              nth
                                                                                                                               (cons
-                                                                                                                               1
+                                                                                                                               2
                                                                                                                                (cons
-                                                                                                                                output
+                                                                                                                                number?
                                                                                                                                 (cons
-                                                                                                                                 2
+                                                                                                                                 1
                                                                                                                                  (cons
-                                                                                                                                  occurs-check
+                                                                                                                                  output
                                                                                                                                   (cons
-                                                                                                                                   1
+                                                                                                                                   2
                                                                                                                                    (cons
-                                                                                                                                    occurrences
+                                                                                                                                    occurs-check
                                                                                                                                     (cons
-                                                                                                                                     2
+                                                                                                                                     1
                                                                                                                                      (cons
-                                                                                                                                      occurs-check
+                                                                                                                                      occurrences
                                                                                                                                       (cons
-                                                                                                                                       1
+                                                                                                                                       2
                                                                                                                                        (cons
-                                                                                                                                        or
+                                                                                                                                        occurs-check
                                                                                                                                         (cons
-                                                                                                                                         2
+                                                                                                                                         1
                                                                                                                                          (cons
-                                                                                                                                          package
+                                                                                                                                          or
                                                                                                                                           (cons
-                                                                                                                                           3
+                                                                                                                                           2
                                                                                                                                            (cons
-                                                                                                                                            print
+                                                                                                                                            package
                                                                                                                                             (cons
-                                                                                                                                             1
+                                                                                                                                             3
                                                                                                                                              (cons
-                                                                                                                                              profile
+                                                                                                                                              print
                                                                                                                                               (cons
                                                                                                                                                1
                                                                                                                                                (cons
-                                                                                                                                                profile-results
+                                                                                                                                                profile
                                                                                                                                                 (cons
                                                                                                                                                  1
                                                                                                                                                  (cons
-                                                                                                                                                  ps
+                                                                                                                                                  profile-results
                                                                                                                                                   (cons
                                                                                                                                                    1
                                                                                                                                                    (cons
-                                                                                                                                                    preclude
+                                                                                                                                                    ps
                                                                                                                                                     (cons
                                                                                                                                                      1
                                                                                                                                                      (cons
-                                                                                                                                                      preclude-all-but
+                                                                                                                                                      preclude
                                                                                                                                                       (cons
                                                                                                                                                        1
                                                                                                                                                        (cons
-                                                                                                                                                        address->
+                                                                                                                                                        preclude-all-but
                                                                                                                                                         (cons
-                                                                                                                                                         3
+                                                                                                                                                         1
                                                                                                                                                          (cons
-                                                                                                                                                          put
+                                                                                                                                                          address->
                                                                                                                                                           (cons
-                                                                                                                                                           4
+                                                                                                                                                           3
                                                                                                                                                            (cons
-                                                                                                                                                            shen-reassemble
+                                                                                                                                                            put
                                                                                                                                                             (cons
-                                                                                                                                                             2
+                                                                                                                                                             4
                                                                                                                                                              (cons
-                                                                                                                                                              read-file-as-string
+                                                                                                                                                              shen-reassemble
                                                                                                                                                               (cons
-                                                                                                                                                               1
+                                                                                                                                                               2
                                                                                                                                                                (cons
-                                                                                                                                                                read-file
+                                                                                                                                                                read-file-as-string
                                                                                                                                                                 (cons
                                                                                                                                                                  1
                                                                                                                                                                  (cons
-                                                                                                                                                                  read-byte
+                                                                                                                                                                  read-file
                                                                                                                                                                   (cons
                                                                                                                                                                    1
                                                                                                                                                                    (cons
-                                                                                                                                                                    remove
+                                                                                                                                                                    read-byte
                                                                                                                                                                     (cons
-                                                                                                                                                                     2
+                                                                                                                                                                     1
                                                                                                                                                                      (cons
-                                                                                                                                                                      reverse
+                                                                                                                                                                      remove
                                                                                                                                                                       (cons
-                                                                                                                                                                       1
+                                                                                                                                                                       2
                                                                                                                                                                        (cons
-                                                                                                                                                                        round
+                                                                                                                                                                        reverse
                                                                                                                                                                         (cons
                                                                                                                                                                          1
                                                                                                                                                                          (cons
-                                                                                                                                                                          set
+                                                                                                                                                                          round
                                                                                                                                                                           (cons
-                                                                                                                                                                           2
+                                                                                                                                                                           1
                                                                                                                                                                            (cons
-                                                                                                                                                                            simple-error
+                                                                                                                                                                            set
                                                                                                                                                                             (cons
-                                                                                                                                                                             1
+                                                                                                                                                                             2
                                                                                                                                                                              (cons
-                                                                                                                                                                              snd
+                                                                                                                                                                              simple-error
                                                                                                                                                                               (cons
                                                                                                                                                                                1
                                                                                                                                                                                (cons
-                                                                                                                                                                                specialise
+                                                                                                                                                                                snd
                                                                                                                                                                                 (cons
                                                                                                                                                                                  1
                                                                                                                                                                                  (cons
-                                                                                                                                                                                  spy
+                                                                                                                                                                                  specialise
                                                                                                                                                                                   (cons
                                                                                                                                                                                    1
                                                                                                                                                                                    (cons
-                                                                                                                                                                                    sqrt
+                                                                                                                                                                                    spy
                                                                                                                                                                                     (cons
                                                                                                                                                                                      1
                                                                                                                                                                                      (cons
-                                                                                                                                                                                      step
+                                                                                                                                                                                      sqrt
                                                                                                                                                                                       (cons
                                                                                                                                                                                        1
                                                                                                                                                                                        (cons
-                                                                                                                                                                                        string?
+                                                                                                                                                                                        step
                                                                                                                                                                                         (cons
                                                                                                                                                                                          1
                                                                                                                                                                                          (cons
-                                                                                                                                                                                          strong-warning
+                                                                                                                                                                                          string?
                                                                                                                                                                                           (cons
                                                                                                                                                                                            1
                                                                                                                                                                                            (cons
-                                                                                                                                                                                            subst
+                                                                                                                                                                                            strong-warning
                                                                                                                                                                                             (cons
-                                                                                                                                                                                             3
+                                                                                                                                                                                             1
                                                                                                                                                                                              (cons
-                                                                                                                                                                                              symbol?
+                                                                                                                                                                                              subst
                                                                                                                                                                                               (cons
-                                                                                                                                                                                               1
+                                                                                                                                                                                               3
                                                                                                                                                                                                (cons
-                                                                                                                                                                                                tail
+                                                                                                                                                                                                symbol?
                                                                                                                                                                                                 (cons
                                                                                                                                                                                                  1
                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                  tl
+                                                                                                                                                                                                  tail
                                                                                                                                                                                                   (cons
                                                                                                                                                                                                    1
                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                    tc
+                                                                                                                                                                                                    tl
                                                                                                                                                                                                     (cons
                                                                                                                                                                                                      1
                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                      tc?
+                                                                                                                                                                                                      tc
                                                                                                                                                                                                       (cons
                                                                                                                                                                                                        1
                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                        thaw
+                                                                                                                                                                                                        tc?
                                                                                                                                                                                                         (cons
                                                                                                                                                                                                          1
                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                          track
+                                                                                                                                                                                                          thaw
                                                                                                                                                                                                           (cons
                                                                                                                                                                                                            1
                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                            trap-error
+                                                                                                                                                                                                            track
                                                                                                                                                                                                             (cons
-                                                                                                                                                                                                             2
+                                                                                                                                                                                                             1
                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                              tuple?
+                                                                                                                                                                                                              trap-error
                                                                                                                                                                                                               (cons
-                                                                                                                                                                                                               1
+                                                                                                                                                                                                               2
                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                type
+                                                                                                                                                                                                                tuple?
                                                                                                                                                                                                                 (cons
                                                                                                                                                                                                                  1
                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                  return
+                                                                                                                                                                                                                  type
                                                                                                                                                                                                                   (cons
-                                                                                                                                                                                                                   3
+                                                                                                                                                                                                                   1
                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                    unprofile
+                                                                                                                                                                                                                    return
                                                                                                                                                                                                                     (cons
-                                                                                                                                                                                                                     1
+                                                                                                                                                                                                                     3
                                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                                      unify
+                                                                                                                                                                                                                      unprofile
                                                                                                                                                                                                                       (cons
-                                                                                                                                                                                                                       4
+                                                                                                                                                                                                                       1
                                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                                        unify!
+                                                                                                                                                                                                                        unify
                                                                                                                                                                                                                         (cons
                                                                                                                                                                                                                          4
                                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                                          union
+                                                                                                                                                                                                                          unify!
                                                                                                                                                                                                                           (cons
-                                                                                                                                                                                                                           2
+                                                                                                                                                                                                                           4
                                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                                            untrack
+                                                                                                                                                                                                                            union
                                                                                                                                                                                                                             (cons
-                                                                                                                                                                                                                             1
+                                                                                                                                                                                                                             2
                                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                                              unspecialise
+                                                                                                                                                                                                                              untrack
                                                                                                                                                                                                                               (cons
                                                                                                                                                                                                                                1
                                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                                vector
+                                                                                                                                                                                                                                unspecialise
                                                                                                                                                                                                                                 (cons
                                                                                                                                                                                                                                  1
                                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                                  vector->
+                                                                                                                                                                                                                                  vector
                                                                                                                                                                                                                                   (cons
-                                                                                                                                                                                                                                   3
+                                                                                                                                                                                                                                   1
                                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                                    value
+                                                                                                                                                                                                                                    vector->
                                                                                                                                                                                                                                     (cons
-                                                                                                                                                                                                                                     1
+                                                                                                                                                                                                                                     3
                                                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                                                      variable?
+                                                                                                                                                                                                                                      value
                                                                                                                                                                                                                                       (cons
                                                                                                                                                                                                                                        1
                                                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                                                        version
+                                                                                                                                                                                                                                        variable?
                                                                                                                                                                                                                                         (cons
                                                                                                                                                                                                                                          1
                                                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                                                          warn
+                                                                                                                                                                                                                                          version
                                                                                                                                                                                                                                           (cons
                                                                                                                                                                                                                                            1
                                                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                                                            write-to-file
+                                                                                                                                                                                                                                            warn
                                                                                                                                                                                                                                             (cons
-                                                                                                                                                                                                                                             2
+                                                                                                                                                                                                                                             1
                                                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                                                              y-or-n?
+                                                                                                                                                                                                                                              write-to-file
                                                                                                                                                                                                                                               (cons
-                                                                                                                                                                                                                                               1
+                                                                                                                                                                                                                                               2
                                                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                                                +
+                                                                                                                                                                                                                                                y-or-n?
                                                                                                                                                                                                                                                 (cons
-                                                                                                                                                                                                                                                 2
+                                                                                                                                                                                                                                                 1
                                                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                                                  *
+                                                                                                                                                                                                                                                  +
                                                                                                                                                                                                                                                   (cons
                                                                                                                                                                                                                                                    2
                                                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                                                    /
+                                                                                                                                                                                                                                                    *
                                                                                                                                                                                                                                                     (cons
                                                                                                                                                                                                                                                      2
                                                                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                                                                      -
+                                                                                                                                                                                                                                                      /
                                                                                                                                                                                                                                                       (cons
                                                                                                                                                                                                                                                        2
                                                                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                                                                        ==
+                                                                                                                                                                                                                                                        -
                                                                                                                                                                                                                                                         (cons
                                                                                                                                                                                                                                                          2
                                                                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                                                                          @p
+                                                                                                                                                                                                                                                          ==
                                                                                                                                                                                                                                                           (cons
                                                                                                                                                                                                                                                            2
                                                                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                                                                            @v
+                                                                                                                                                                                                                                                            @p
                                                                                                                                                                                                                                                             (cons
                                                                                                                                                                                                                                                              2
                                                                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                                                                              @s
+                                                                                                                                                                                                                                                              @v
                                                                                                                                                                                                                                                               (cons
                                                                                                                                                                                                                                                                2
                                                                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                                                                preclude
+                                                                                                                                                                                                                                                                @s
                                                                                                                                                                                                                                                                 (cons
-                                                                                                                                                                                                                                                                 1
+                                                                                                                                                                                                                                                                 2
                                                                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                                                                  include
+                                                                                                                                                                                                                                                                  preclude
                                                                                                                                                                                                                                                                   (cons
                                                                                                                                                                                                                                                                    1
                                                                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                                                                    preclude-all-but
+                                                                                                                                                                                                                                                                    include
                                                                                                                                                                                                                                                                     (cons
                                                                                                                                                                                                                                                                      1
                                                                                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                                                                                      include-all-but
+                                                                                                                                                                                                                                                                      preclude-all-but
                                                                                                                                                                                                                                                                       (cons
                                                                                                                                                                                                                                                                        1
                                                                                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                                                                                        where
+                                                                                                                                                                                                                                                                        include-all-but
                                                                                                                                                                                                                                                                         (cons
-                                                                                                                                                                                                                                                                         2
-                                                                                                                                                                                                                                                                         ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                                                                                                                                                                                                                                                                         1
+                                                                                                                                                                                                                                                                         (cons
+                                                                                                                                                                                                                                                                          where
+                                                                                                                                                                                                                                                                          (cons
+                                                                                                                                                                                                                                                                           2
+                                                                                                                                                                                                                                                                           ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(defun systemf (V1449)
- (set shen-*system* (adjoin V1449 (value shen-*system*))))
+(defun systemf (V3047)
+ (set shen-*system* (adjoin V3047 (value shen-*system*))))
 
-(defun adjoin (V1450 V1451)
- (if (element? V1450 V1451) V1451 (cons V1450 V1451)))
+(defun adjoin (V3048 V3049)
+ (if (element? V3048 V3049) V3049 (cons V3048 V3049)))
 
 (map (function systemf)
  (cons !
@@ -868,112 +871,116 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                                                                                                                                                                                  (cons
                                                                                                                                                                                   explode
                                                                                                                                                                                   (cons
-                                                                                                                                                                                   eval-without-macros
+                                                                                                                                                                                   external
                                                                                                                                                                                    (cons
-                                                                                                                                                                                    eval
+                                                                                                                                                                                    exception
                                                                                                                                                                                     (cons
-                                                                                                                                                                                     error-to-string
+                                                                                                                                                                                     eval-without-macros
                                                                                                                                                                                      (cons
-                                                                                                                                                                                      error
+                                                                                                                                                                                      eval
                                                                                                                                                                                       (cons
-                                                                                                                                                                                       empty?
+                                                                                                                                                                                       error-to-string
                                                                                                                                                                                        (cons
-                                                                                                                                                                                        element?
+                                                                                                                                                                                        error
                                                                                                                                                                                         (cons
-                                                                                                                                                                                         dump
+                                                                                                                                                                                         empty?
                                                                                                                                                                                          (cons
-                                                                                                                                                                                          dumped
+                                                                                                                                                                                          element?
                                                                                                                                                                                           (cons
-                                                                                                                                                                                           do
+                                                                                                                                                                                           dump
                                                                                                                                                                                            (cons
-                                                                                                                                                                                            difference
+                                                                                                                                                                                            dumped
                                                                                                                                                                                             (cons
-                                                                                                                                                                                             destroy
+                                                                                                                                                                                             do
                                                                                                                                                                                              (cons
-                                                                                                                                                                                              defun
+                                                                                                                                                                                              difference
                                                                                                                                                                                               (cons
-                                                                                                                                                                                               define
+                                                                                                                                                                                               destroy
                                                                                                                                                                                                (cons
-                                                                                                                                                                                                defmacro
+                                                                                                                                                                                                defun
                                                                                                                                                                                                 (cons
-                                                                                                                                                                                                 defcc
+                                                                                                                                                                                                 define
                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                  defprolog
+                                                                                                                                                                                                  defmacro
                                                                                                                                                                                                   (cons
-                                                                                                                                                                                                   declare
+                                                                                                                                                                                                   defcc
                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                    datatype
+                                                                                                                                                                                                    defprolog
                                                                                                                                                                                                     (cons
-                                                                                                                                                                                                     cut
+                                                                                                                                                                                                     declare
                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                      cn
+                                                                                                                                                                                                      datatype
                                                                                                                                                                                                       (cons
-                                                                                                                                                                                                       cons?
+                                                                                                                                                                                                       cut
                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                        cons
+                                                                                                                                                                                                        cn
                                                                                                                                                                                                         (cons
-                                                                                                                                                                                                         cond
+                                                                                                                                                                                                         cons?
                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                          concat
+                                                                                                                                                                                                          cons
                                                                                                                                                                                                           (cons
-                                                                                                                                                                                                           compile
+                                                                                                                                                                                                           cond
                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                            cd
+                                                                                                                                                                                                            concat
                                                                                                                                                                                                             (cons
-                                                                                                                                                                                                             cases
+                                                                                                                                                                                                             compile
                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                              call
+                                                                                                                                                                                                              cd
                                                                                                                                                                                                               (cons
-                                                                                                                                                                                                               close
+                                                                                                                                                                                                               cases
                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                ceiling
+                                                                                                                                                                                                                call
                                                                                                                                                                                                                 (cons
-                                                                                                                                                                                                                 byte->string
+                                                                                                                                                                                                                 close
                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                  bind
+                                                                                                                                                                                                                  ceiling
                                                                                                                                                                                                                   (cons
-                                                                                                                                                                                                                   bound?
+                                                                                                                                                                                                                   byte->string
                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                    boolean?
+                                                                                                                                                                                                                    bind
                                                                                                                                                                                                                     (cons
-                                                                                                                                                                                                                     boolean
+                                                                                                                                                                                                                     bound?
                                                                                                                                                                                                                      (cons
-                                                                                                                                                                                                                      bar!
+                                                                                                                                                                                                                      boolean?
                                                                                                                                                                                                                       (cons
-                                                                                                                                                                                                                       average
+                                                                                                                                                                                                                       boolean
                                                                                                                                                                                                                        (cons
-                                                                                                                                                                                                                        assoc
+                                                                                                                                                                                                                        bar!
                                                                                                                                                                                                                         (cons
-                                                                                                                                                                                                                         arity
+                                                                                                                                                                                                                         average
                                                                                                                                                                                                                          (cons
-                                                                                                                                                                                                                          apply
+                                                                                                                                                                                                                          assoc
                                                                                                                                                                                                                           (cons
-                                                                                                                                                                                                                           append
+                                                                                                                                                                                                                           arity
                                                                                                                                                                                                                            (cons
-                                                                                                                                                                                                                            and
+                                                                                                                                                                                                                            apply
                                                                                                                                                                                                                             (cons
-                                                                                                                                                                                                                             adjoin
+                                                                                                                                                                                                                             append
                                                                                                                                                                                                                              (cons
-                                                                                                                                                                                                                              <-address
+                                                                                                                                                                                                                              and
                                                                                                                                                                                                                               (cons
-                                                                                                                                                                                                                               address->
+                                                                                                                                                                                                                               adjoin
                                                                                                                                                                                                                                (cons
-                                                                                                                                                                                                                                absvector?
+                                                                                                                                                                                                                                <-address
                                                                                                                                                                                                                                 (cons
-                                                                                                                                                                                                                                 absvector
+                                                                                                                                                                                                                                 address->
                                                                                                                                                                                                                                  (cons
-                                                                                                                                                                                                                                  abort
+                                                                                                                                                                                                                                  absvector?
                                                                                                                                                                                                                                   (cons
-                                                                                                                                                                                                                                   intmake-string
+                                                                                                                                                                                                                                   absvector
                                                                                                                                                                                                                                    (cons
-                                                                                                                                                                                                                                    intoutput
+                                                                                                                                                                                                                                    abort
                                                                                                                                                                                                                                     (cons
-                                                                                                                                                                                                                                     interror
-                                                                                                                                                                                                                                     ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                                                                                                                                                                                                                                     intmake-string
+                                                                                                                                                                                                                                     (cons
+                                                                                                                                                                                                                                      intoutput
+                                                                                                                                                                                                                                      (cons
+                                                                                                                                                                                                                                       interror
+                                                                                                                                                                                                                                       ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(defun specialise (V1452)
- (do (set shen-*special* (cons V1452 (value shen-*special*))) V1452))
+(defun specialise (V3050)
+ (do (set shen-*special* (cons V3050 (value shen-*special*))) V3050))
 
-(defun unspecialise (V1453)
- (do (set shen-*special* (remove V1453 (value shen-*special*))) V1453))
+(defun unspecialise (V3051)
+ (do (set shen-*special* (remove V3051 (value shen-*special*))) V3051))
 
