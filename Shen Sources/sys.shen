@@ -7,6 +7,9 @@
 (define packaged?
   [package P E | _] -> true
   _ -> false)
+
+(define external
+  Package -> (trap-error (get Package external-symbols) (/. E (error "package ~A has not been used.~"))))
   
 (define package-contents
   [package null _ | Contents] -> Contents
@@ -435,6 +438,7 @@
                      (eval Input))))
 
 (define sqrt 
+   N -> (error "~A is negative~%" N)	where (> 0 N)
    N -> (fix (/. M (specialised_run_newtons_method N M)) (/ N 2.0)))
 
 (define specialised_run_newtons_method  

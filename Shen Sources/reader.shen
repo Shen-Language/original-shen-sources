@@ -435,8 +435,16 @@
 (define package-macro
     [package null _ | Code] Stream -> (append Code Stream)
     [package PackageName Exceptions | Code] Stream
-     -> (append (packageh PackageName (eval-without-macros Exceptions) Code) Stream)
-    X Stream -> [X | Stream])      
+     -> (let ListofExceptions (eval-without-macros Exceptions)
+             Record (record-exceptions ListofExceptions PackageName)
+             (append (packageh PackageName ListofExceptions Code) Stream))
+    X Stream -> [X | Stream])  
+
+(define record-exceptions 
+  ListofExceptions PackageName 
+   -> (let CurrExceptions (trap-error (get PackageName external-symbols) (/. E []))
+           AllExceptions (union ListofExceptions CurrExceptions)
+           (put PackageName external-symbols AllExceptions)))   
        
 (define packageh
     PackageName Exceptions [X | Y] 

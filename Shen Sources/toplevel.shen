@@ -12,7 +12,7 @@
 (define version
   S -> (set *version* S))
 
-(version "version 1.12")
+(version "version 1.13")
 
 \Prints credits.\
 (define credits

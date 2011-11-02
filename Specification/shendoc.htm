@@ -14,49 +14,30 @@ content="text/html; charset=iso-8859-1">
 
 <table border="1" cellpadding="30" width="70%" bgcolor="#FFFFFF">
     <tr>
-        <td><div align="center"><center><table border="0"
-        width="100%">
+        <td><div align="right"><table border="0" width="100%">
             <tr>
-                <td bgcolor="#FFFFFF"><div align="center"><center><table
-                border="0" cellpadding="10" cellspacing="0"
-                width="100%">
+                <td valign="top"><font size="7" face="Impact">Shen
+                doc 1.13<br>
+                </font><font size="6" face="Impact">The Official
+                Shen Standard</font><table border="0"
+                cellspacing="0">
                     <tr>
-                        <td valign="top" colspan="2"
-                        background="gate-of-consciousness.jpg"><table
-                        border="0" width="100%">
-                            <tr>
-                                <td><font color="#FFFFFF"
-                                size="7" face="Impact">Shen doc
-                                1.7<br>
-                                The Official Shen Standard</font><p
-                                align="right"><font
-                                color="#FFFFFF">10/09/2011,
-                                copyright Mark Tarver </font></p>
-                                </td>
-                            </tr>
-                        </table>
+                        <td><em><img
+                        src="lunapic_13193720324056_1.gif"
+                        width="423" height="442"></em></td>
+                    </tr>
+                    <tr>
+                        <td><p align="right"><font size="2"><em>logo
+                        by Malcolm Still</em></font></p>
                         </td>
                     </tr>
                 </table>
-                </center></div></td>
-            </tr>
-        </table>
-        </center></div><div align="center"><center><table
-        border="0" width="100%">
-            <tr>
-                <td colspan="2"><hr>
                 </td>
-            </tr>
-        </table>
-        </center></div><div align="right"><table border="1"
-        width="100%">
-            <tr>
-                <td><img src="shen.gif" width="260" height="406"><p
-                align="center"><font size="2"><em>Chinese
-                characters for 'shen' meaning 'spirit'</em></font></p>
-                </td>
-                <td width="100%"><font size="2" face="Verdana"><strong>Preamble</strong></font><blockquote>
-                    <p><a href="#Shen_and_Qi"><font size="2"
+                <td width="100%"><blockquote>
+                    <p><a href="#Acknowledgements"><font size="2"
+                    face="Verdana">Acknowledgements</font></a><font
+                    size="2" face="Verdana"><br>
+                    </font><a href="#Shen_and_Qi"><font size="2"
                     face="Verdana">Shen and Qi </font></a><font
                     size="2" face="Verdana"><br>
                     </font><a href="#Kl"><font size="2"
@@ -71,10 +52,9 @@ content="text/html; charset=iso-8859-1">
                     size="2" face="Verdana">Future Development of
                     Shen</font></a><font size="2" face="Verdana"><br>
                     </font><a href="#The Shen License"><font
-                    size="2" face="Verdana">The Shen License</font></a></p>
-                </blockquote>
-                <blockquote>
-                    <p><a href="#The Basic Types in Shen"><font
+                    size="2" face="Verdana">The Shen License</font></a><font
+                    size="2" face="Verdana"><br>
+                    </font><a href="#The Basic Types in Shen"><font
                     size="2" face="Verdana">Basic Types in Shen
                     and K</font><font size="2" face="Symbol">l</font></a><font
                     size="2" face="Symbol"><br>
@@ -109,7 +89,9 @@ content="text/html; charset=iso-8859-1">
                     </font><a
                     href="#The Semantics of Symbols in Shen and KLambda"><font
                     size="2" face="Verdana">The Semantics of
-                    Symbols in Shen and KLambda</font></a><font
+                    Symbols in Shen and K</font></a><a
+                    href="#Kl and the Shen Evaluator"><font
+                    size="2" face="Symbol">l</font></a><font
                     size="2" face="Verdana"><br>
                     </font><a href="#Packages"><font size="2"
                     face="Verdana">Packages</font></a><font
@@ -118,7 +100,7 @@ content="text/html; charset=iso-8859-1">
                     face="Verdana">Prolog</font></a><font
                     size="2" face="Verdana"><br>
                     </font><a href="#Strings"><font size="2"
-                    face="Verdana">Strings</font></a><font
+                    face="Verdana">Strings and Bytes</font></a><font
                     size="2" face="Verdana"><br>
                     </font><a
                     href="#Strings and Pattern Matching"><font
@@ -197,8 +179,8 @@ content="text/html; charset=iso-8859-1">
                     </font><a
                     href="#Functions Present in Qi II; dropped from Shen"><font
                     size="2" face="Verdana">Functions Present in
-                    Qi II; dropped from Shen</font></a><font
-                    size="2" face="Verdana"><br>
+                    Qi II; not in Shen</font></a><font size="2"
+                    face="Verdana"><br>
                     </font><a
                     href="#Functions Present in Shen; not in Qi II"><font
                     size="2" face="Verdana">Functions Present in
@@ -211,8 +193,14 @@ content="text/html; charset=iso-8859-1">
                 </td>
             </tr>
         </table>
-        </div><p align="left"><a name="Shen_and_Qi"></a><font
-        size="3" face="Verdana"><strong>Shen and Qi </strong></font></p>
+        </div><p align="left"><a name="Acknowledgements"></a><font
+        size="3" face="Verdana"><strong>Acknowledgements </strong></font></p>
+        <p align="left"><font size="2" face="Verdana">This
+        document benefited from discussions with Vasil Diadov,
+        Kian Wilcox, Carl Shapiro, Willi Riha and Brian
+        Spilsbury. </font></p>
+        <p align="left"><a name="Shen_and_Qi"></a><font size="3"
+        face="Verdana"><strong>Shen and Qi </strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen is
         directly derived from Qi. Qi is a hypermodern functional
         language that offers many features not currently
@@ -429,7 +417,9 @@ content="text/html; charset=iso-8859-1">
         3. numbers .... all objects closed under +, /, -, * <br>
         4. booleans ... true, false<br>
         5. streams<br>
-        6. errors<br>
+        6. <strike>errors</strike> </font><font color="#FF0000"
+        size="2" face="Verdana">(retitled 'exceptions' in 1.13)</font><font
+        size="2" face="Verdana"><br>
         7. vectors<br>
         8. functions<br>
         9. lists<br>
@@ -647,8 +637,13 @@ content="text/html; charset=iso-8859-1">
                 trap-error (X F) <br>
                 `(HANDLER-CASE ,X <br>
                 (ERROR (Condition) (FUNCALL ,F Condition))))</font></td>
-                <td><font size="2" face="Verdana">A --&gt; (error
-                --&gt; A) --&gt; A</font></td>
+                <td><font size="2" face="Verdana"><strike>A
+                --&gt; (error --&gt; A) --&gt; A</strike></font><p><font
+                color="#FF0000" size="2" face="Verdana">A --&gt;
+                (exception --&gt; A) --&gt; A </font></p>
+                <p><font color="#FF0000" size="2" face="Verdana">introduced
+                1.13</font></p>
+                </td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">error-to-string</font></td>
@@ -665,8 +660,13 @@ content="text/html; charset=iso-8859-1">
                 face="Verdana">(ERROR &quot;~A is not an</font><font
                 color="#FFFFFF" size="2" face="Verdana">x</font><font
                 size="2" face="Verdana">exception~&quot;)))</font></td>
-                <td><font size="2" face="Verdana">error --&gt;
-                string</font></td>
+                <td><font size="2" face="Verdana"><strike>error
+                --&gt; string</strike></font><p><font
+                color="#FF0000" size="2" face="Verdana">exception
+                --&gt; string</font></p>
+                <p><font color="#FF0000" size="2" face="Verdana">introduced
+                1.13</font></p>
+                </td>
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font size="2"
@@ -1412,6 +1412,22 @@ content="text/html; charset=iso-8859-1">
         the package 'shen-', apart from those functions and
         symbols which are part of the specification of the
         language.</font></p>
+        <table border="1" cellpadding="5" cellspacing="0"
+        bordercolor="#FF0000">
+            <tr>
+                <td><font color="#FF0000" size="2" face="Verdana"><strong>Introduced
+                1.13</strong></font><p><font size="2"
+                face="Verdana">The function <strong>external</strong>
+                takes a package name and returns the list of all
+                those symbols which have been declared external
+                to that package at the point the function is
+                called. Thus if the package P has been invoked
+                twice with external symbol lists L<sub>1</sub>
+                and L<sub>2</sub>, then (external P) will return
+                the union of L<sub>1</sub> and L<sub>2</sub>.</font></p>
+                </td>
+            </tr>
+        </table>
         <p align="left"><a name="Prolog"></a><font size="3"
         face="Verdana"><strong>Prolog</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
@@ -1549,7 +1565,7 @@ content="text/html; charset=iso-8859-1">
             </tr>
         </table>
         <p align="left"><a name="Strings"></a><font size="3"
-        face="Verdana"><strong>Strings</strong></font></p>
+        face="Verdana"><strong>Strings and Bytes</strong></font></p>
         <p align="left"><font size="2" face="Verdana">A string in
         Shen begins with &quot; and ends with &quot;. To embed a
         string in a string the escape character is <strong>\</strong>
@@ -1559,11 +1575,11 @@ content="text/html; charset=iso-8859-1">
         <table border="1" cellpadding="5">
             <tr>
                 <td><font size="2" face="Verdana">Note: <strong>\</strong>
-                has a very limited role in 1.7 and this is a
-                placeholder only. We are working on extending <strong>\</strong>
-                to embrace control characters. As of writing
-                (September 10, 2011), the conventions have not
-                yet been finalised.</font></td>
+                has a very limited role in 1.13 and this is a
+                placeholder only. We are working on escape
+                control characters. As of writing (November 2nd,
+                2011), the conventions have not yet been
+                finalised.</font></td>
             </tr>
         </table>
         <p align="left"><font size="2" face="Verdana">The basic
@@ -1733,16 +1749,6 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><font size="2" face="Verdana"><strong>open<br>
         close<br>
         read-byte</strong></font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">Note: there is
-                a motion to add <strong>write-byte</strong> to
-                this list of primitives and to move <strong>pr</strong>
-                from the status of primitive to defined function.
-                As of writing (September 10, 2011), this has not
-                yet been finalised.</font></td>
-            </tr>
-        </table>
         <p align="left"><font size="2" face="Verdana">The
         function <strong>open </strong>creates a stream and the
         first argument, determines the nature of the stream, the
@@ -1849,6 +1855,23 @@ content="text/html; charset=iso-8859-1">
         the list of current macros. The function <strong>macroexpand</strong>
         applies the list of current macros to the top level of an
         expression.</font></p>
+        <p align="left"><font size="2" face="Verdana">The mode of
+        operation of <strong>macroexpand</strong> within the
+        reader and within <strong>eval</strong> is as follows. </font></p>
+        <ol>
+            <li><p align="left"><font size="2" face="Verdana">Within
+                the reader: the list of macros is composed on
+                every read token <em>t</em> (i.e. atom or list of
+                atoms). If the token <em>t</em> is changed to <em>t</em>'
+                where <em>t</em> &lt;&gt; <em>t</em>', the
+                process is repeated on every subterm of <em>t</em>'.</font></p>
+            </li>
+            <li><p align="left"><font size="2" face="Verdana">Within
+                <strong>eval</strong>; the list of macros is
+                composed on every subterm (i.e. atom or list of
+                atoms) to a fixpoint.</font></p>
+            </li>
+        </ol>
         <p align="left"><a name="Vectors"></a><font size="3"
         face="Verdana"><strong>Vectors</strong></font></p>
         <p align="left"><font size="2" face="Verdana">In K</font><font
@@ -2028,8 +2051,9 @@ content="text/html; charset=iso-8859-1">
         and <strong>snd </strong>can be used. The significance of
         this is that with type checking enabled, tuples are <u>immutable
         objects</u>; that is they cannot be destructively changed
-        with address-&gt; or vector-&gt;, merely interrogated for
-        their parts or combined into other data structures.</font></p>
+        with <strong>address-&gt; </strong>or <strong>vector-&gt;</strong>,
+        merely interrogated for their parts or combined into
+        other data structures.</font></p>
         <p align="left"><font size="2" face="Verdana"><em>The
         identity of tuples with non-standard vectors is purely
         one of convenience.</em> In platforms which support
@@ -2037,13 +2061,14 @@ content="text/html; charset=iso-8859-1">
         However the following equations must hold.</font></p>
         <ol>
             <li><p align="left"><font size="2" face="Verdana">The
-                recognisor tuple? returns 'true' to tuples, but
-                not to any other type checked Shen datatype.</font></p>
+                recognisor <strong>tuple?</strong> returns 'true'
+                to tuples, but not to any other type checked Shen
+                datatype.</font></p>
             </li>
             <li><p align="left"><font size="2" face="Verdana">The
                 tuple (@p 1 2) is printed off as such.</font></p>
             </li>
-            <li><p align="left"><font size="2" face="Verdana">@p
+            <li><p align="left"><font size="2" face="Verdana"><strong>@p</strong>
                 is a two place function which associates to the
                 right; (@p a b c) is just (@p a (@p b c)).</font></p>
             </li>
@@ -2067,24 +2092,12 @@ content="text/html; charset=iso-8859-1">
         returns false.</font></p>
         <p align="left"><a name="Priniting"></a><font size="3"
         face="Verdana"><strong>Printing</strong></font></p>
-        <p align="left"><font size="2" face="Verdana">All the
-        print routines in Shen are defined (ultimately) in terms
-        of the primitive <strong>pr</strong> which takes a string
-        and a stream and prints the string to the stream and
-        returns the string.<strong> </strong>If the stream
-        argument is omitted then the stream defaults to the
-        terminal.</font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">Note: there is
-                a motion to add <strong>write-byte</strong> to
-                this list of primitives and to move <strong>pr</strong>
-                from the status of primitive to defined function.
-                As of writing (September 10, 2011), this has not
-                yet been agreed nor has the status of control
-                characters with respect to the printer. </font></td>
-            </tr>
-        </table>
+        <p align="left"><font size="2" face="Verdana">Used to
+        define all printing in Shen, is <strong>pr</strong> which
+        takes a string and a stream and prints the string to the
+        stream and returns the string.<strong> </strong>If the
+        stream argument is omitted then the stream defaults to
+        the terminal. </font></p>
         <p align="left"><font size="2" face="Verdana">As with Qi,
         Shen includes the <strong>print</strong>, <strong>error</strong>
         and <strong>output</strong> statements in much the same
@@ -2194,13 +2207,13 @@ content="text/html; charset=iso-8859-1">
         it is printed off as a normal vector but with the 0th
         element included.</font></p>
         <p align="left"><font size="2" face="Verdana">The global <strong>*printer*
-        </strong>is set by default to a unit list containing the
-        1-place function <strong>shen-sys-print</strong>. This
-        global is tied into the <strong>pr</strong> function and
-        the contents are applied to the input of this function.
-        As such, it affects the printing of <em>all</em> outputs.
-        Functions placed in this global should always be of type
-        string --&gt; string. </font></p>
+        </strong>is set by default to the empty list. This global
+        is tied into the <strong>pr</strong> function and the
+        contents are applied in order to the input of this
+        function before printing. As such, it affects the
+        printing of <em>all</em> outputs. Functions placed in
+        this global should always be of type string --&gt;
+        string. </font></p>
         <p align="left"><a name="Generic Functions"></a><font
         size="3" face="Verdana"><strong>Generic Functions</strong></font></p>
         <p align="left"><font size="2" face="Verdana">This
@@ -2217,7 +2230,11 @@ content="text/html; charset=iso-8859-1">
         sustain currying and that the namespace model is dual
         (see the document on <strong>porting </strong>for more on
         this). There is no necessity to support nested
-        definitions in the manner of Scheme.</font></p>
+        definitions in the manner of Scheme. <strong>defun</strong>
+        is a top level construction and there is no obligation to
+        support the evaluation of <strong>defun</strong> within
+        an expression; this also holds true of <strong>define</strong>
+        unless it is used in a package.</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>lambda</strong></font></p>
         <p align="left"><font size="2" face="Verdana"><strong>lambda</strong>
         in K</font><font size="2" face="Symbol">l</font><font
@@ -2343,8 +2360,8 @@ content="text/html; charset=iso-8859-1">
             <tr>
                 <td><font size="2" face="Verdana">There is a
                 motion to include <strong>*stoutput*</strong> to
-                this list. As of 10th September 2011, this has
-                not been finalised.</font></td>
+                this list. As of November 2011, this has not been
+                finalised.</font></td>
             </tr>
         </table>
         <p align="left"><a name="Property Lists and Hashing"></a><font
@@ -2431,8 +2448,10 @@ content="text/html; charset=iso-8859-1">
         or examined. This function is defined only for exceptions
         and should return an error for any other type of object.</font></p>
         <p align="left"><font size="2" face="Verdana">Note that <strong>trap-error</strong>
-        is type secure and its type is A --&gt; (error --&gt; A)
-        --&gt; A.</font></p>
+        is type secure and its type is <strike>A --&gt; (error
+        --&gt; A) --&gt; A</strike>. </font><font color="#FF0000"
+        size="2" face="Verdana">(retitled A --&gt; (exception
+        --&gt; A) --&gt; A in 1.13)</font></p>
         <p align="left"><font size="2" face="Verdana">Some
         examples</font></p>
         <p><font size="2" face="Verdana"><strong>(trap-error (/ 1
@@ -2600,7 +2619,7 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">There is a
                 motion to include a compulsory argument that
                 returns Coordinated Universal Time, as of
-                September 2011, this has not yet been finalised.</font></td>
+                November 2011, this has not yet been finalised.</font></td>
             </tr>
         </table>
         <p align="left"><a name="Comments"></a><font size="3"
@@ -2790,16 +2809,19 @@ content="text/html; charset=iso-8859-1">
                 iff the argument is globally bound</font></td>
             </tr>
             <tr>
-                <td align="center"><p align="left"><font size="2"
-                face="Verdana">byte-&gt;string</font></p>
-                </td>
-                <td align="center"><p align="center"><font
-                size="2" face="Verdana">number --&gt; string</font></p>
-                </td>
-                <td align="center"><p align="left"><font size="2"
-                face="Verdana">returns a unit string given the
-                ASCII code</font></p>
-                </td>
+                <td><font size="2" face="Verdana">byte-&gt;string</font></td>
+                <td align="center"><font size="2" face="Verdana">number
+                --&gt; string</font></td>
+                <td><font size="2" face="Verdana">returns a unit
+                string given the ASCII code</font></td>
+            </tr>
+            <tr>
+                <td><font size="2" face="Verdana">ceiling</font></td>
+                <td align="center"><font size="2" face="Verdana">number
+                --&gt; number</font></td>
+                <td><font size="2" face="Verdana">returns the
+                ceiling of a number </font><font color="#FF0000"
+                size="2" face="Verdana">(added 1.12)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">close</font></td>
@@ -2897,11 +2919,14 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">mod</font></td>
+                <td><font size="2" face="Verdana"><strike>mod</strike></font></td>
                 <td align="center" width="40%"><font size="2"
-                face="Verdana">number --&gt; number --&gt; number</font></td>
-                <td><font size="2" face="Verdana">the modulus of
-                X and Y</font></td>
+                face="Verdana"><strike>number --&gt; number
+                --&gt; number</strike></font></td>
+                <td><font size="2" face="Verdana"><strike>the
+                modulus of X and Y</strike></font><font
+                color="#FF0000" size="2" face="Verdana"> moved to
+                the maths library in 1.12</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">nl</font></td>

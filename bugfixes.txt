@@ -27,14 +27,18 @@ Shen 1.10
 'macroexpand' revised        macros.shen
 'defmacro-macro' revised     defmacro-macro
 
-Shen 1.1
+Shen 1.11
 
 'ebr' corrected for 'let'    core.shen
 
-Shen 1.2
+Shen 1.12
 
 'floor' function corrected; not defined for negative numbers   sys.shen
 'ceiling' function added sys.shen,types.shen, declare.shen
 'random' removed  sys.shen
 'mod' function removed - transferred to maths library sys.shen, types.shen, declare.shen
 -o- corrected from 'Stream'  yacc,shen
+
+Shen 1.13
+'error' type renamed 'exception'             types.shen, declarations.shen
+'sqrt' defining to raise error for - numbers sys.shen
