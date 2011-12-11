@@ -14,6 +14,8 @@
 (SETQ *port* 1.1)
 (SETQ *porters* "Mark Tarver")
 
+;(DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
+
 (DEFUN clisp-install (File)
   (LET* ((Read (read-in-kl File))
          (Intermediate (FORMAT NIL "~A.intermed" File))

@@ -9,7 +9,7 @@
 
 (set *macros* [timer-macro cases-macro abs-macro put/get-macro compile-macro yacc-macro 
                datatype-macro let-macro assoc-macro i/o-macro prolog-macro synonyms-macro
-               nl-macro vector-macro @s-macro defmacro-macro defprolog-macro])
+               nl-macro vector-macro @s-macro defmacro-macro defprolog-macro function-macro])
 
 (define compose
    [] X -> X
@@ -136,3 +136,18 @@
   [put X Pointer Y] -> [put X Pointer Y [value *property-vector*]] 
   [get X Pointer] -> [get X Pointer [value *property-vector*]]
   X -> X)
+
+(define function-macro
+  [function F] -> (function-abstraction F (arity F))
+  X -> X)
+  
+(define function-abstraction 
+  F 0 -> [freeze F]
+  F -1 -> F
+  F N -> (function-abstraction-help F N []))  
+  
+(define function-abstraction-help
+  F 0 Vars -> [F | Vars]
+  F N Vars -> (let X (gensym V) [/. X (function-abstraction-help F (- N 1) (append Vars [X]))]))
+  
+  

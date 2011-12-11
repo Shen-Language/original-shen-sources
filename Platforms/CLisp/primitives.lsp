@@ -119,6 +119,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN address-> (Vector N Value) (SETF (AREF Vector N) Value) Vector)
 
 (DEFUN <-address (Vector N) (AREF Vector N))
+
+(DEFUN n->string (N) (FORMAT NIL "~C" (CODE-CHAR N)))
         
 (DEFUN pr (X S) 
    (WRITE-STRING (shen-printer-routines X *printer*) S))
@@ -166,8 +168,18 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN str (X) 
   (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))
         ((SYMBOLP X) (shen-process-string (SYMBOL-NAME X)))
+        ((NUMBERP X) 
+         (shen-process-number (FORMAT NIL "~A" X)))
         ((ATOM X) (FORMAT NIL "~S" X))
         (T (ERROR "~S is not an atom; str cannot convert it to a string.~%" X))))
+
+(DEFUN shen-process-number (S)
+  (COND ((STRING-EQUAL S "") "")
+        ((STRING-EQUAL (pos S 0) "d")
+         (IF (STRING-EQUAL (pos S 1) "0")
+             ""
+             (cn "e" (tlstr S))))
+        (T (cn (pos S 0) (shen-process-number (tlstr S))))))
 
 (DEFUN shen-process-string (X)
    (COND ((STRING-EQUAL X "") X)
@@ -183,23 +195,29 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
           (cn "|" (shen-process-string (SUBSEQ X 4))))
          (T (cn (pos X 0) (shen-process-string (tlstr X)))))) 
 
-(DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
-   
 (DEFUN get-time (Time) 
   (IF (EQ Time 'run)
       (* 1.0 (/ (GET-INTERNAL-RUN-TIME) INTERNAL-TIME-UNITS-PER-SECOND))
       (ERROR "get-time does not understand the parameter ~A~%" Time)))
 
-(DEFUN multiply (X Y) (* X Y))
+(DEFUN multiply (X Y) 
+  (* (double-precision X)(double-precision Y)))
 
-(DEFUN add (X Y) (+ X Y))
+(DEFUN add (X Y) 
+  (+ (double-precision X)(double-precision Y)))
 
-(DEFUN subtract (X Y) (- X Y))
+(DEFUN subtract (X Y) 
+  (- (double-precision X)(double-precision Y)))
 
-(DEFUN divide (X Y) (LET ((Div (/ X Y)))
+(DEFUN divide (X Y) 
+  (LET ((Div (/ (double-precision X)
+                (double-precision Y))))
                       (IF (INTEGERP Div)
                            Div
-                          (* 1.0 Div))))
+                          (* (COERCE 1.0 'DOUBLE-FLOAT) Div))))
+
+(DEFUN double-precision (X)
+  (IF (INTEGERP X) X (COERCE X 'DOUBLE-FLOAT)))
 
 (DEFUN greater? (X Y) (IF (> X Y) 'true 'false))
 

@@ -137,7 +137,7 @@
   _ 0 -> (read-char-h (read-byte) 0)
   -1 1 -> (read-char-h (read-byte) 1)
   \* State 1; read until the stinput is not empty - returning the byte as a string. *\
-  N 1 -> (byte->string N))   
+  N 1 -> (n->string N))   
 
 \* Does the function have a type? *\
 (define typedf?

@@ -7,6 +7,8 @@
 (define round-to-2-places  
    M -> (/ (round (* 100.0 M)) 100.0)) 
 
+(define average
+  M N -> (/ (+ M N) 2.0))
 
 
 

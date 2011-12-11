@@ -58,7 +58,7 @@
 
 (define prime?
   {number --> boolean}
-  X -> (prime-help X (sqrt X) 2))
+  X -> (prime-help X (/ X 2) 2))
 
 (define prime-help
   {number --> number --> number --> boolean}

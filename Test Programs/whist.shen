@@ -30,7 +30,7 @@
      Lead -> (whist-loop (deal-whist 13 (deck _) (@p [] [])) 0 0 Lead))
 
 (define deck
-     {A --> [card]}
+     {A --> (list card)}
      _ -> (cartprod [2 3 4 5 6 7 8 9 10 11 12 13 14]  [c d h s]))
 
 (define cartprod
@@ -39,7 +39,7 @@
       [X | Y] Z -> (append (map (/. W (@p X W)) Z) (cartprod Y Z)))
 
 (define deal-whist
-  {number --> [card] --> ([card] * [card]) -->  ([card] * [card])}
+  {number --> (list card) --> ((list card) * (list card)) -->  ((list card) * (list card))}
   0 _ (@p Computer Player) -> (@p Computer Player)
   N Deck  (@p Computer Player) 
   -> (let CCard (deal-card Deck)
@@ -49,11 +49,15 @@
           (deal-whist (- N 1) Deck-2 (@p [CCard | Computer] [PCard | Player]))))
 
 (define deal-card
-   {[card] --> card}
+   {(list card) --> card}
      Cards -> (nth (+ (random (length Cards)) 1) Cards))
 
+(define random
+  {A --> A}
+   X -> X) 
+
 (define whist-loop
-  {([card] * [card]) --> cscore --> pscore --> lead --> string}
+  {((list card) * (list card)) --> cscore --> pscore --> lead --> string}
   Hands Cscore Pscore _ 
   -> (if (> Cscore Pscore)
          (output "~%Computer tricks: ~A, Player tricks: ~A; ~%Computer wins!~%"
@@ -93,7 +97,7 @@
                                   player)))) 
 
 (define determine-legal
-    {card --> card --> [card] --> card}
+    {card --> card --> (list card) --> card}
       Pcard Ccard Player -> Pcard		where (legal? Pcard Ccard Player)
       _ Ccard Player -> (do (output "You must follow suit!" []) 
 		                    (determine-legal (play-player Player) 
@@ -101,16 +105,16 @@
                                              Player)))
 
 (define legal?
-  {card --> card --> [card] --> boolean}
+  {card --> card --> (list card) --> boolean}
   (@p _ Suit) (@p _ Suit) _ -> true
   _  (@p _ Suit) Player -> (void-of-suit? Suit Player))
 
 (define void-of-suit?
-  {suit --> [card] --> boolean}
+  {suit --> (list card) --> boolean}
   Suit Player -> (empty? (same-suit Player Suit)))
 
 (define same-suit
-  {[card] --> suit --> [card]}
+  {(list card) --> suit --> (list card)}
   [] _ -> []
   [(@p Rank Suit) | Cards] Suit -> [(@p Rank Suit) | (same-suit Cards Suit)]
   [_ | Cards] Suit -> (same-suit Cards Suit))
@@ -128,12 +132,12 @@
                                      player))
 
 (define game-over?
-  {([card] * [card]) --> boolean}
+  {((list card) * (list card)) --> boolean}
   (@p [] []) -> true
   _ -> false)
  
 (define play-computer-lead
-  {[card] --> card}
+  {(list card) --> card}
   Cards -> (select-highest Cards))
 
 (define computer-shows
@@ -152,17 +156,17 @@
 
 (define map-suit
   {suit --> string}
-  c -> "clubs"
-  d -> "diamonds"
-  h -> "hearts"
-  s -> "spades")
+  c -> "c#5;"
+  d -> "c#4;"
+  h -> "c#3;"
+  s -> "c#6;")
  
 (define select-highest
- {[card] --> card}
+ {(list card) --> card}
  [Card | Cards] -> (select-highest-help Card Cards))
 
 (define select-highest-help
-  {card --> [card] --> card}
+  {card --> (list card) --> card}
   Card [] -> Card
   Card1 [Card2  | Cards] 
 	-> (select-highest-help Card2 Cards)  where (higher? Card2 Card1)
@@ -173,7 +177,7 @@
  (@p Rank1 _) (@p Rank2 _) -> (> Rank1 Rank2))
 
 (define play-computer-follow
-  {[card] --> card --> card}
+  {(list card) --> card --> card}
    Cards (@p Rank Suit) 
      -> (let FollowSuit (sort lower? (same-suit Cards Suit))
             (if (empty? FollowSuit)
@@ -184,28 +188,28 @@
                           (head FollowSuit))))))
 
 (define sort
-  {(A --> A --> boolean) --> [A] --> [A]}
+  {(A --> A --> boolean) --> (list A) --> (list A)}
   R X -> (fix (/. Y (sort-help R Y)) X))
 
 (define sort-help
-  {(A --> A --> boolean) --> [A] --> [A]}
+  {(A --> A --> boolean) --> (list A) --> (list A)}
   _ [] -> []
   _ [X] -> [X]
   R [X Y | Z] -> [Y | (sort-help R [X | Z])]	where (R Y X)
   R [X | Y] -> [X | (sort-help R Y)]) 
 
 (define select-higher
-  {card --> [card] --> card}
+  {card --> (list card) --> card}
    _ [Card] -> Card
    Card1 [Card2 | _] -> Card2     where (higher? Card2 Card1)
    Card [_ | Cards] -> (select-higher Card Cards))
 
 (define select-lowest
-  {[card] --> card}
+  {(list card) --> card}
   [Card | Cards] -> (select-lowest-help Card Cards))
  
 (define select-lowest-help 
-  {card --> [card] --> card}
+  {card --> (list card) --> card}
   Card [] -> Card
   Card1 [Card2  | Cards] 
     -> (select-lowest-help Card2 Cards)   where (lower? Card2 Card1)
@@ -216,7 +220,7 @@
   (@p Rank1 _) (@p Rank2 _) -> (< Rank1 Rank2))
 
 (define play-player
-  {[card] --> card}
+  {(list card) --> card}
   Cards -> (do (output "~%Your hand is ~%~%")
                (show-cards 1 Cards)
                (let N (input+ : number)
@@ -225,12 +229,12 @@
                         (play-player Cards)))))
 
 (define show-cards
-  {number --> [card] --> string}
+  {number --> (list card) --> string}
   _ [] -> (output "~%~%Choose a Card: ")
   N [(@p Rank Suit) | Cards] 
   -> (do (output "~%~A. ~A of ~A" N (map-rank Rank) (map-suit Suit)) 
          (show-cards (+ N 1) Cards)))
 
 (define in-range?
-  {number --> [card] --> boolean}
+  {number --> (list card) --> boolean}
   N Cards -> (and (integer? N) (and (> N 0) (<= N (length Cards))))) 

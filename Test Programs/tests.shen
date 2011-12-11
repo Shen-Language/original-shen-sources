@@ -94,17 +94,7 @@
    (load "fruit machine.shen") loaded
    (do (print (fruit-machine start)) ok) ok) *\
     
-(report "FPQi chapter 3"
-    
-      (load "prime.shen") loaded
-      (prime? 1000003) true
-      (load "mutual.shen") loaded
-      (even? 56) true
-      (odd? 77)  true 
-      (load "change.shen") loaded
-      (count-change 100) 4563
-      )
-      
+  
 (report "FPQi chapter 4"
     (load "cartprod.shen") loaded
     (cartesian-product [1 2 3] [1 2 3]) 
@@ -121,10 +111,10 @@
    (bubble-sort [1 2 3])  [3 2 1]
    (load "bubble version 2.shen") loaded 
    (bubble-sort [1 2 3]) [3 2 1]
-   (load "newton version 1.shen") loaded
+  \* (load "newton version 1.shen") loaded
    (newtons-method 4) 2
    (load "newton version 2.shen") loaded 
-   (newtons-method 4) 2
+   (newtons-method 4) 2 *\
    (load "spreadsheet.shen") loaded 
    (assess-spreadsheet [[jim [wages (/. Spreadsheet (get' frank wages Spreadsheet))]
                              [tax (/. Spreadsheet (* (get' frank tax Spreadsheet) .8))]]
@@ -133,6 +123,17 @@
               
               [[jim [wages 20000] [tax 4000.0]] [frank [wages 20000] [tax 5000.0]]]   ) 
 
+(report "FPQi chapter 3"
+    
+      (load "prime.shen") loaded
+      (prime? 1000003) true
+      (load "mutual.shen") loaded
+      (even? 56) true
+      (odd? 77)  true 
+      (load "change.shen") loaded
+      (count-change 100) 4563
+      )
+    
 (report "FPQi chapter 6"
    (load "semantic net.shen") loaded
     (clear Mark_Tarver) []
@@ -268,7 +269,7 @@
 (report "quantifier machine"
    (tc +) true
    (load "qmachine.shen") loaded
-   (filter [1 (+ 1) (= 100)] (/. X (integer? (sqrt X)))) [1 4 9 16 25 36 49 64 81]
+   \* (filter [1 (+ 1) (= 100)] (/. X (integer? (sqrt X)))) [1 4 9 16 25 36 49 64 81] *\
    (exists [1 (+ 1) (= 100)] (> 50)) true
    (tc -) false) 
  
@@ -289,3 +290,5 @@
    (tc +) true
    (load "TinyLispFunctions.txt") loaded
    (tc -) false ) 
+
+(reset)

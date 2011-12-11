@@ -19,14 +19,11 @@
 
 (define ms-h
   [] _ -> ""
-  ["~" "%" | Cs] Args -> (cn (newline-string) (ms-h Cs Args))                       
+  ["~" "%" | Cs] Args -> (cn (n->string 10) (ms-h Cs Args))                       
   ["~" C | Cs] (@p Arg Args) -> (cn (ob->str C Arg) (ms-h Cs Args))
                                        where (element? C ["A" "S" "R"])
   [C | Cs] Args -> (cn C (ms-h Cs Args)))
 
-(define newline-string
-  -> "
-")
 
 (define ob->str
   C [] -> (if (= C "R") "()" "[]")

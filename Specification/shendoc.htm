@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 1.13<br>
+                doc 3.0<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -185,6 +185,10 @@ content="text/html; charset=iso-8859-1">
                     href="#Functions Present in Shen; not in Qi II"><font
                     size="2" face="Verdana">Functions Present in
                     Shen; not in Qi II</font></a><font size="2"
+                    face="Verdana"><br>
+                    </font><a href="#Semantic Equations for Shen"><font
+                    size="2" face="Verdana">Semantic Equations
+                    for Shen</font></a><font size="2"
                     face="Verdana"><br>
                     </font><a href="#Shen and Qi: differences"><font
                     size="2" face="Verdana">Shen and Qi II:
@@ -381,7 +385,7 @@ content="text/html; charset=iso-8859-1">
         <p><font size="2" face="Verdana">The release of Shen
         follows this convention: all spec changes increment the
         leading digit; all patches increment the number following
-        the point. The next new spec release after 1.7 is 2.0.</font></p>
+        the point. </font></p>
         <p><a name="The Shen License"></a><font size="3"
         face="Verdana"><strong>The Shen License</strong></font></p>
         <p><font size="2" face="Verdana">The Shen license is a
@@ -417,9 +421,7 @@ content="text/html; charset=iso-8859-1">
         3. numbers .... all objects closed under +, /, -, * <br>
         4. booleans ... true, false<br>
         5. streams<br>
-        6. <strike>errors</strike> </font><font color="#FF0000"
-        size="2" face="Verdana">(retitled 'exceptions' in 1.13)</font><font
-        size="2" face="Verdana"><br>
+        6. exceptions <br>
         7. vectors<br>
         8. functions<br>
         9. lists<br>
@@ -471,9 +473,8 @@ content="text/html; charset=iso-8859-1">
                 <td><p align="center"><font size="2"
                 face="Verdana"><strong>Category</strong></font></p>
                 </td>
-                <td><p align="center"><font size="2"
-                face="Verdana"><strong>Common Lisp Definition </strong></font></p>
-                </td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana"><strong>Function </strong></font></td>
                 <td><p align="center"><font size="2"
                 face="Verdana"><strong>Type</strong></font></p>
                 </td>
@@ -484,123 +485,95 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">if</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO if (X
-                Y Z)<br>
-                `(LET ((*C* ,X))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">***</font><font size="2"
-                face="Verdana">(COND ((EQ *C* 'true) ,Y) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">*********</font><font size="2"
-                face="Verdana">((EQ *C* 'false) ,Z)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">*********</font><font size="2"
-                face="Verdana">(T (error &quot;~S is not a
-                boolean~%&quot; *C*)))))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">boolean test</font></td>
                 <td><font size="2" face="Verdana">boolean --&gt;
                 A --&gt; A --&gt; A</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">and</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO and
-                (X Y) <br>
-                `(if ,X (if ,Y 'true 'false) 'false))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">boolean and</font></td>
                 <td><font size="2" face="Verdana">boolean --&gt;
                 boolean --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">or </font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO or (X
-                Y) <br>
-                `(if ,X 'true (if ,Y 'true 'false)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">boolean or</font></td>
                 <td><font size="2" face="Verdana">boolean --&gt;
                 boolean --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">cond</font></td>
-                <td><p align="left"><font size="2" face="Verdana">(DEFMACRO
-                cond (Case &amp;REST Cases)<br>
-                `(if (CAR ,Case) (CADR ,Case) ,(CONS 'cond (CDR
-                Cases))))</font></p>
-                </td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">case form</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td bgcolor="#C0C0C0"><font size="2"
-                face="Verdana"><strong>Symbols (2)</strong></font></td>
-                <td bgcolor="#C0C0C0">&nbsp;</td>
+                face="Verdana"><strong>Symbols (</strong></font><font
+                color="#000000" size="2" face="Verdana"><strong>1</strong></font><font
+                size="2" face="Verdana"><strong>)</strong></font></td>
+                <td align="center" valign="top" bgcolor="#C0C0C0">&nbsp;</td>
                 <td bgcolor="#C0C0C0">&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">intern</font></td>
-                <td><font size="2" face="Verdana">(DEFUN intern
-                (String) (INTERN String)) {approximately}</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">maps a string to a symbol</font></td>
                 <td><font size="2" face="Verdana">string --&gt;
                 symbol</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">function</font></td>
-                <td><font size="2" face="Verdana">(DEFUN function
-                (X) (SYMBOL-FUNCTION (shen-maplispsym X)))</font></td>
-                <td><font size="2" face="Verdana">(A --&gt;
-                B)--&gt; (A --&gt; B)</font></td>
-            </tr>
-            <tr>
                 <td bgcolor="#C0C0C0"><font size="2"
-                face="Verdana"><strong>Strings (5)</strong></font></td>
-                <td bgcolor="#C0C0C0">&nbsp;</td>
+                face="Verdana"><strong>Strings (6)</strong></font></td>
+                <td align="center" valign="top" bgcolor="#C0C0C0">&nbsp;</td>
                 <td bgcolor="#C0C0C0">&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">pos</font></td>
-                <td><font size="2" face="Verdana">(DEFUN pos (X
-                N) (FORMAT NIL &quot;~C&quot; (CHAR X N)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">given a natural number 0 ...n and
+                a string S returns the nth unit string in S</font></td>
                 <td><font size="2" face="Verdana">string --&gt;
                 number --&gt; string</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">tlstr</font></td>
-                <td><font size="2" face="Verdana">(DEFUN tlstr
-                (X) (SUBSEQ X 1))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">returns all but the first unit
+                string of a string</font></td>
                 <td><font size="2" face="Verdana">string --&gt;
                 string</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">cn</font></td>
-                <td><font size="2" face="Verdana">(DEFUN cn (Str1
-                Str2) <br>
-                (CONCATENATE 'STRING Str1 Str2))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">concatenates two strings</font></td>
                 <td><font size="2" face="Verdana">string --&gt;
                 string --&gt; string</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">str</font></td>
-                <td><font size="2" face="Verdana">(DEFUN str (X) <br>
-                (COND ((NULL X) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxx</font><font size="2"
-                face="Verdana">(ERROR &quot;[] is not an atom in
-                Shen; str cannot convert it to a
-                string.~%&quot;))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((SYMBOLP X) (STRING X)) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((ATOM X) (FORMAT NIL
-                &quot;~S&quot; X))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(T (ERROR &quot;~S is not an atom;
-                str cannot convert it to a string.~%&quot; X))))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">maps any atom to a string</font></td>
                 <td><font size="2" face="Verdana">A --&gt; string</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">string?</font></td>
-                <td><font size="2" face="Verdana">(DEFUN string?
-                (X) (IF (STRINGP X) 'true 'false))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">test for strings</font></td>
                 <td><font size="2" face="Verdana">A --&gt;
                 boolean</font></td>
+            </tr>
+            <tr>
+                <td><font size="2" face="Verdana">n-&gt;string</font></td>
+                <td align="center"><font size="2" face="Verdana">maps
+                a code point in decimal to the corresponding unit
+                string</font></td>
+                <td><font size="2" face="Verdana">number --&gt;
+                string</font></td>
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font size="2"
@@ -608,8 +581,8 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">set</font></td>
-                <td><font size="2" face="Verdana">(DEFUN set (X
-                Y) (SET X Y))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">assigns a value to a symbol</font></td>
                 <td><font size="2" face="Verdana">(value X) : A; <br>
                 X : symbol; <br>
                 <u>Y : A;</u>______<br>
@@ -617,8 +590,8 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">value</font></td>
-                <td><font size="2" face="Verdana">(DEFUN value
-                (X) (SYMBOL-VALUE X))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">retrieves the value of a symbol</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
@@ -627,46 +600,27 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">simple-error</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                simple-error (String) (ERROR String))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">prints an exception</font></td>
                 <td><font size="2" face="Verdana">string --&gt; A</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">trap-error</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO
-                trap-error (X F) <br>
-                `(HANDLER-CASE ,X <br>
-                (ERROR (Condition) (FUNCALL ,F Condition))))</font></td>
-                <td><font size="2" face="Verdana"><strike>A
-                --&gt; (error --&gt; A) --&gt; A</strike></font><p><font
-                color="#FF0000" size="2" face="Verdana">A --&gt;
-                (exception --&gt; A) --&gt; A </font></p>
-                <p><font color="#FF0000" size="2" face="Verdana">introduced
-                1.13</font></p>
-                </td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">evaluates its first argument A; if
+                it is not an exception returns the normal form,
+                returns A else applies its second argument to the
+                exception</font></td>
+                <td><font color="#000000" size="2" face="Verdana">A
+                --&gt; (exception --&gt; A) --&gt; A </font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">error-to-string</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                error-to-string (E) </font><font color="#FFFFFF"
-                size="2" face="Verdana">xxx<br>
-                </font><font size="2" face="Verdana">(IF (TYPEP E
-                'CONDITION) </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxx<br>
-                x</font><font size="2" face="Verdana">(FORMAT NIL
-                &quot;~A&quot; E)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">x</font><font size="2"
-                face="Verdana">(ERROR &quot;~A is not an</font><font
-                color="#FFFFFF" size="2" face="Verdana">x</font><font
-                size="2" face="Verdana">exception~&quot;)))</font></td>
-                <td><font size="2" face="Verdana"><strike>error
-                --&gt; string</strike></font><p><font
-                color="#FF0000" size="2" face="Verdana">exception
-                --&gt; string</font></p>
-                <p><font color="#FF0000" size="2" face="Verdana">introduced
-                1.13</font></p>
-                </td>
+                <td><font color="#000000" size="2" face="Verdana">error-to-string</font></td>
+                <td align="center" valign="top"><font
+                color="#000000" size="2" face="Verdana">maps an
+                exception to a string</font></td>
+                <td><font color="#000000" size="2" face="Verdana">exception
+                --&gt; string</font></td>
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font size="2"
@@ -674,28 +628,29 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">cons</font></td>
-                <td><font size="2" face="Verdana">(DEFUN cons (X
-                Y) (CONS X Y))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">add an element to the front of a
+                list</font></td>
                 <td><font size="2" face="Verdana">A --&gt; (list
                 A) --&gt; (list A)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">hd</font></td>
-                <td><font size="2" face="Verdana">(DEFUN hd (X)
-                (CAR X))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">take the head of a list</font></td>
                 <td><font size="2" face="Verdana">_</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">tl</font></td>
-                <td><font size="2" face="Verdana">(DEFUN tl (X)
-                (CDR X))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">return the tail of a list</font></td>
                 <td><font size="2" face="Verdana">(list A) --&gt;
                 (list A)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">cons?</font></td>
-                <td><font size="2" face="Verdana">(DEFUN cons?
-                (X) (IF (CONSP X) 'true 'false))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">test for non-empty list</font></td>
                 <td><font size="2" face="Verdana">A --&gt;
                 boolean</font></td>
             </tr>
@@ -705,115 +660,50 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">defun</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO defun
-                (F Params Code) <br>
-                `(PROG2 (DEFUN ,F ,Params (kl-to-lisp ,Params
-                ,Code))<br>
-                (COMPILE (QUOTE ,F))))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">basic Lisp function definer</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">lambda</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO
-                lambda (X Y) <br>
-                `(FUNCTION (LAMBDA (,X) ,Y)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">lambda function</font></td>
                 <td><font size="2" face="Verdana"><u>X : A
                 &gt;&gt; Y : B;</u><br>
                 (lambda X Y) : (A --&gt; B);</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">let</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO let
-                (X Y Z) <br>
-                `(LET ((,X ,Y)) ,Z))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">local assignment</font></td>
                 <td><font size="2" face="Verdana">Y : B;<br>
                 <u>X : B &gt;&gt; Z : A;</u><br>
                 (let X Y Z ) : A</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">=</font></td>
-                <td><font size="2" face="Verdana">(DEFUN equal?
-                (X Y) (IF (shen-ABSEQUAL X Y) 'true 'false))<br>
-                <br>
-                (DEFUN shen-ABSEQUAL (X Y)<br>
-                (COND ((AND (CONSP X) (CONSP Y) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxx</font><font size="2"
-                face="Verdana">(shen-ABSEQUAL (CAR X) (CAR Y))) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(shen-ABSEQUAL (CDR X) (CDR Y)))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((AND (STRINGP X) (STRINGP Y))
-                (STRING= X Y))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((AND (NUMBERP X) (NUMBERP Y)) (=
-                X Y))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((AND (ARRAYP X) (ARRAYP Y)) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(CF-VECTORS X Y (LENGTH X) (LENGTH
-                Y)))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxx</font><font size="2"
-                face="Verdana">(T (EQUAL X Y))))<br>
-                <br>
-                (DEFUN CF-VECTORS (X Y LX LY) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxx</font><font size="2"
-                face="Verdana">(AND (= LX LY) (CF-VECTORS-HELP X
-                Y 0 (1- LX))))<br>
-                <br>
-                (DEFUN CF-VECTORS-HELP (X Y COUNT MAX)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxx</font><font size="2"
-                face="Verdana">(COND ((= COUNT MAX) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxxx</font><font size="2"
-                face="Verdana">(shen-ABSEQUAL (AREF X MAX) (AREF
-                Y MAX)))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxx</font><font size="2"
-                face="Verdana">((shen-ABSEQUAL (AREF X COUNT)
-                (AREF Y COUNT)) </font><font color="#FFFFFF"
-                size="2" face="Verdana">xxxxxxxxxxx</font><font
-                size="2" face="Verdana">(CF-VECTORS-HELP X Y (1+
-                COUNT) MAX))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxx</font><font size="2"
-                face="Verdana">(T NIL)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">equality</font></td>
                 <td><font size="2" face="Verdana">A --&gt; A
                 --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">eval-without-reader-macros</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                eval-without-macros (X) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(EVAL (kl-to-lisp NIL
-                (shen-shen-&gt;kl X))))</font><font size="2"><br>
-                </font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">evaluation function</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">freeze</font></td>
-                <td><font size="2" face="Verdana">(DEFMACRO
-                freeze (X) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">**</font><font size="2"
-                face="Verdana">`(FUNCTION (LAMBDA () ,X)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">creates a continuation</font></td>
                 <td><font size="2" face="Verdana">A --&gt; (lazy
                 A)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">type</font></td>
-                <td><font size="2" face="Verdana">(DEFUN type (X
-                Type) (DECLARE (IGNORE Type)) X)</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">labels the type of an expression</font></td>
                 <td><font size="2" face="Verdana"><u>X : A;</u><br>
                 (type X A) : A;</font></td>
             </tr>
@@ -823,30 +713,28 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">absvector</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                absvector (N) (MAKE-ARRAY (LIST N)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">create a vector in the native
+                platform</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">address-&gt;</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                address-&gt; (Vector N Value)<br>
-                (SETF (AREF Vector N) Value) Vector)</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">destructively assign a value to a
+                vector address</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">&lt;-address</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                &lt;-address (Vector N)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxx</font><font size="2"
-                face="Verdana">(AREF Vector N))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">retrieve a value from a vector
+                address</font></td>
                 <td>&nbsp;</td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">absvector?</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                absvector? (X) (IF (ARRAYP X) 'true 'false))</font></td>
+                <td align="center" valign="top">&nbsp;</td>
                 <td><font size="2" face="Verdana">A --&gt;
                 boolean</font></td>
             </tr>
@@ -856,90 +744,30 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">pr</font></td>
-                <td><font size="2" face="Verdana">(DEFUN pr (X S)
-                <br>
-                (WRITE-STRING (shen-printer-routines X
-                shen-*print-routines*) S))<br>
-                <br>
-                (DEFUN shen-printer-routines (X Routines)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxx</font><font size="2"
-                face="Verdana">(IF (NULL Routines)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">X<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(shen-printer-routines <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxxx</font><font size="2"
-                face="Verdana">(FUNCALL (CAR Routines) X) (CDR
-                Routines))))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">print a string to a stream</font></td>
                 <td><font size="2" face="Verdana">string --&gt;
                 (stream out) --&gt; string</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">read-byte</font></td>
-                <td><font size="2" face="Verdana">(DEFUN
-                read-byte (S)<br>
-                (IF (EQUAL S *STANDARD-INPUT*)<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxx</font><font size="2"
-                face="Verdana">(CHAR-CODE (READ-CHAR S))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxx</font><font size="2"
-                face="Verdana">(READ-BYTE S NIL -1)))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">read an unsigned 8 bit byte from a
+                stream</font></td>
                 <td><font size="2" face="Verdana">(stream in)
                 --&gt; number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">open</font></td>
-                <td><font size="2" face="Verdana">(DEFUN open
-                (Type String Direction)<br>
-                (LET ((Path (FORMAT NIL &quot;~A~A&quot;
-                *home-directory* String)))<br>
-                (COND ((EQ Type 'file) (file-stream Path
-                Direction))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(T (ERROR &quot;invalid stream
-                type&quot;)))))<br>
-                <br>
-                (SETQ *home-directory* NIL)<br>
-                <br>
-                (DEFUN file-stream (String Direction)<br>
-                (COND ((EQ Direction 'in) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxx</font><font size="2"
-                face="Verdana">(OPEN String :DIRECTION :INPUT <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxxxxxxxxxxxxx</font><font
-                size="2" face="Verdana">:ELEMENT-TYPE
-                'UNSIGNED-BYTE))<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">((EQ Direction 'out) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxx</font><font size="2"
-                face="Verdana">(OPEN String :DIRECTION :OUTPUT <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxxxxxxxxxxxxx</font><font
-                size="2" face="Verdana">:IF-EXISTS :OVERWRITE<br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxxxxxxxxxxxxxxx</font><font
-                size="2" face="Verdana"> :IF-DOES-NOT-EXIST
-                :CREATE)) <br>
-                </font><font color="#FFFFFF" size="2"
-                face="Verdana">xxxxxxx</font><font size="2"
-                face="Verdana">(T (ERROR &quot;invalid
-                direction&quot;))))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">open a stream</font></td>
                 <td><font size="2" face="Verdana">a dependent
                 type (see notes)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">close</font></td>
-                <td><font size="2" face="Verdana">(DEFUN close
-                (Stream) (CLOSE Stream) NIL)</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">close a stream</font></td>
                 <td><font size="2" face="Verdana">(stream A)
                 --&gt; (list B)</font></td>
             </tr>
@@ -949,10 +777,9 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">get-time</font></td>
-                <td><font size="2" face="Verdana">(DEFUN get-time
-                (Units) <br>
-                (* 1.0 (/ (GET-INTERNAL-RUN-TIME) Units)))</font></td>
-                <td><font size="2" face="Verdana">number --&gt;
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">get the run/real time</font></td>
+                <td><font size="2" face="Verdana">symbol --&gt;
                 number</font></td>
             </tr>
             <tr>
@@ -961,70 +788,73 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">+</font></td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">addition</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">-</font></td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">subtraction</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">*</font></td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">multiplication</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">/</font></td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">division</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">&gt;</font></td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">greater than</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td>&lt;</td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">less than</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td>&gt;=</td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">greater than or equal to </font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td>&lt;=</td>
-                <td><font size="2" face="Verdana">See number
-                package</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">less than or equal to</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 number --&gt; boolean</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">number? </font></td>
-                <td><font size="2" face="Verdana">(DEFUN number?
-                (X) (IF (NUMBERP X) 'true 'false))</font></td>
+                <td align="center" valign="top"><font size="2"
+                face="Verdana">number test</font></td>
                 <td><font size="2" face="Verdana">A --&gt;
                 boolean</font></td>
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font
-                face="Verdana"><strong>Total 45 functions</strong></font></td>
+                face="Verdana"><strong>Total </strong></font><font
+                color="#000000" face="Verdana"><strong>45</strong></font><font
+                color="#FF0000" face="Verdana"><strong> </strong></font><font
+                face="Verdana"><strong>functions</strong></font></td>
             </tr>
         </table>
         </center></div><p align="left"><a name="The Syntax of Kl"></a><font
@@ -1263,8 +1093,8 @@ content="text/html; charset=iso-8859-1">
         function <strong>intern</strong> maps a string to a
         symbol or boolean; <strong>(intern &quot;foo&quot;)</strong>
         returns <strong>foo</strong>. Note that like Qi, Shen
-        reads certain symbols of special significance like <strong>{</strong>
-        and <strong>;</strong> by inserting whitespace; <strong>{a</strong>
+        reads certain symbols of special significance (viz. <strong>{</strong>
+        <strong>} ; , :</strong>) by inserting whitespace; <strong>{a</strong>
         <strong>--&gt; b}</strong> is read as <strong>{ a --&gt;
         b }</strong> and <strong>foo;</strong> as <strong>foo ;</strong>.
         It is possible to use <strong>intern</strong> to create
@@ -1319,12 +1149,12 @@ content="text/html; charset=iso-8859-1">
         when should a symbol should be 'vectorised' in a non-Lisp
         language and when not? For instance, if the symbol
         'reverse' is vectorised in the context (map reverse [[1
-        2] [2 3] [3 4]]), then the map function will crash, since
-        it receives a vector and not a function as an argument.
-        But in the context [John put the car into reverse], it is
-        right to vectorise the symbol 'reverse' because it is
-        naming itself and not calling a function. How does one
-        proceed?</font></p>
+        2] [2 3] [3 4]]), then the <strong>map</strong> function
+        will crash, since it receives a vector and not a function
+        as an argument. But in the context [John put the car into
+        reverse], it is right to vectorise the symbol 'reverse'
+        because it is naming itself and not calling a function.
+        How does one proceed?</font></p>
         <p align="left"><font size="2" face="Verdana">There are
         several solutions to this problem. One is to simply avoid
         innocent symbols and insist that strings do all the work
@@ -1348,15 +1178,15 @@ content="text/html; charset=iso-8859-1">
         not set up to interface to vectorised symbols, will still
         fail in the manner described above.</font></p>
         <p align="left"><font size="2" face="Verdana">The third
-        solution is to provide 'function' as a means of
-        disambiguation and this is what Shen and KLambda do.
-        Hence any symbol S which is an argument to an application
-        is treated as innocent. But if S is enclosed as in
-        '(function S)', the whole expression denotes a function. <em><u>Hence
-        to write portable Shen; one should avoid writing an
-        expression like '</u></em><u>(map reverse [[1 2] [2 3] [3
-        4]])</u><em><u>' and write </u></em><u>'(map (function
-        reverse) [[1 2] [2 3] [3 4]])'</u>. The former
+        solution is to provide '<strong>function</strong>' as a
+        means of disambiguation and this is what Shen and KLambda
+        do. Hence any symbol S which is an argument to an
+        application is treated as innocent. But if S is enclosed
+        as in '(function S)', the whole expression denotes a
+        function. <em><u>Hence to write portable Shen; one should
+        avoid writing an expression like '</u></em><u>(map
+        reverse [[1 2] [2 3] [3 4]])</u><em><u>' and write </u></em><u>'(map
+        (function reverse) [[1 2] [2 3] [3 4]])'</u>. The former
         construction will certainly work under a Common Lisp
         platform, but the latter will run under Common Lisp and
         platforms outside the Lisp family.</font></p>
@@ -1412,22 +1242,14 @@ content="text/html; charset=iso-8859-1">
         the package 'shen-', apart from those functions and
         symbols which are part of the specification of the
         language.</font></p>
-        <table border="1" cellpadding="5" cellspacing="0"
-        bordercolor="#FF0000">
-            <tr>
-                <td><font color="#FF0000" size="2" face="Verdana"><strong>Introduced
-                1.13</strong></font><p><font size="2"
-                face="Verdana">The function <strong>external</strong>
-                takes a package name and returns the list of all
-                those symbols which have been declared external
-                to that package at the point the function is
-                called. Thus if the package P has been invoked
-                twice with external symbol lists L<sub>1</sub>
-                and L<sub>2</sub>, then (external P) will return
-                the union of L<sub>1</sub> and L<sub>2</sub>.</font></p>
-                </td>
-            </tr>
-        </table>
+        <p align="left"><font size="2" face="Verdana">The
+        function <strong>external</strong> takes a package name
+        and returns the list of all those symbols which have been
+        declared external to that package at the point the
+        function is called. Thus if the package P has been
+        invoked twice with external symbol lists L<sub>1</sub>
+        and L<sub>2</sub>, then (external P) will return the
+        union of L<sub>1</sub> and L<sub>2</sub>.</font></p>
         <p align="left"><a name="Prolog"></a><font size="3"
         face="Verdana"><strong>Prolog</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
@@ -1565,23 +1387,13 @@ content="text/html; charset=iso-8859-1">
             </tr>
         </table>
         <p align="left"><a name="Strings"></a><font size="3"
-        face="Verdana"><strong>Strings and Bytes</strong></font></p>
+        face="Verdana"><strong>Strings, Bytes and Unicode</strong></font></p>
         <p align="left"><font size="2" face="Verdana">A string in
         Shen begins with &quot; and ends with &quot;. To embed a
         string in a string the escape character is <strong>\</strong>
         which instructs the reader to ignore the conventions
         attaching to the succeeding character and read it as part
         of the string. </font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">Note: <strong>\</strong>
-                has a very limited role in 1.13 and this is a
-                placeholder only. We are working on escape
-                control characters. As of writing (November 2nd,
-                2011), the conventions have not yet been
-                finalised.</font></td>
-            </tr>
-        </table>
         <p align="left"><font size="2" face="Verdana">The basic
         functions for strings are <strong>cn</strong> - which
         concatenates two strings together, <strong>pos</strong>,
@@ -1591,10 +1403,38 @@ content="text/html; charset=iso-8859-1">
         leading unit string. The function <strong>str</strong>
         places an <u>atom</u> into a string (effectively
         enclosing it in quotes); it is an error to use <strong>str</strong>
-        on anything but an atom. A more general function <strong>make-string</strong>
-        will place any Shen object into a string, preserving the
-        appearance in a way that makes it conformant to Shen
-        printing conventions (see printing). <strong>string?</strong>
+        on anything but an atom. </font></p>
+        <p align="left"><font size="2" face="Verdana">The action
+        of <strong>str </strong>is defined of all and only atoms;
+        within this domain it behaves as follows (^ is the
+        concatenation sign).</font></p>
+        <ol>
+            <li><p align="left"><font size="2" face="Verdana">For
+                a symbol S, <strong>str</strong> returns the
+                string &quot;^S^&quot; that results from
+                enclosing it in quotes.</font></p>
+            </li>
+            <li><p align="left"><font size="2" face="Verdana">For
+                a number N, <strong>str</strong> returns a string
+                &quot;^M^&quot; whose contents M are such that (=
+                M N) is true in Shen. <strong>str</strong>
+                applied to a large floating point number may
+                return a string whose contents are in e number
+                notation.</font></p>
+            </li>
+            <li><p align="left"><font size="2" face="Verdana">For
+                a string S, <strong>str</strong> returns a string
+                that when printed off reads as &quot;^S^&quot;.
+                However the internal representation of the string
+                may and probably will differ from its print
+                representation.</font></p>
+            </li>
+        </ol>
+        <p align="left"><font size="2" face="Verdana">A more
+        general function <strong>make-string</strong> will place
+        any Shen object into a string, preserving the appearance
+        in a way that makes it conformant to Shen printing
+        conventions (see printing). <strong>string?</strong>
         recognises all and only strings.</font></p>
         <p align="left"><font size="2" face="Verdana">The Shen
         reader reads unsigned 8 bit bytes into unit strings and
@@ -1602,11 +1442,15 @@ content="text/html; charset=iso-8859-1">
         default the list of acceptable unsigned bytes is a subset
         of the ASCII code points between 0 and 127, including all
         the points from 32 to 126 and the points 9,10 and 13. The
-        function <strong>byte-&gt;string</strong> maps a code
-        point to the corresponding unit string. It is consistent
-        with the Shen specification to extend the domain of this
+        function <strong>n-&gt;string</strong> maps a code point
+        to the corresponding unit string. It is consistent with
+        the Shen specification to extend the domain of this
         function to incorporate extended ASCII or Unicode, but
         the mentioned code points must be supported.</font></p>
+        <p align="left"><font size="2" face="Verdana">Shen uses
+        decimal notation for reading bytes and for character
+        codes. The character string &quot;c#67;&quot; will be
+        printed as &quot;C&quot;. </font></p>
         <p align="left"><a name="Strings and Pattern Matching"></a><font
         size="3" face="Verdana"><strong>Strings and Pattern
         Matching</strong></font></p>
@@ -1884,9 +1728,9 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><font size="2" face="Verdana">1. <strong>absvector
         </strong>- which creates an absolute vector with N
         addresses.<br>
-        2. <strong>address-&gt;</strong> - which places an
-        element E into a vector address N in vector V and returns
-        the resultant vector.<br>
+        2. <strong>address-&gt;</strong> - which destructively
+        places an element E into a vector address N in vector V
+        and returns the resultant vector.<br>
         3. <strong>&lt;-address</strong> - which extracts an
         element from a vector address N in vector V.<br>
         4. <strong>absvector?</strong> which recognises a vector.</font></p>
@@ -2448,10 +2292,9 @@ content="text/html; charset=iso-8859-1">
         or examined. This function is defined only for exceptions
         and should return an error for any other type of object.</font></p>
         <p align="left"><font size="2" face="Verdana">Note that <strong>trap-error</strong>
-        is type secure and its type is <strike>A --&gt; (error
-        --&gt; A) --&gt; A</strike>. </font><font color="#FF0000"
-        size="2" face="Verdana">(retitled A --&gt; (exception
-        --&gt; A) --&gt; A in 1.13)</font></p>
+        is type secure and its type is</font><font
+        color="#000000" size="2" face="Verdana"> A --&gt;
+        (exception --&gt; A) --&gt; A. </font></p>
         <p align="left"><font size="2" face="Verdana">Some
         examples</font></p>
         <p><font size="2" face="Verdana"><strong>(trap-error (/ 1
@@ -2468,25 +2311,31 @@ content="text/html; charset=iso-8859-1">
         may be positive or negative or zero.<br>
         2. Numbers are either integers or floats; there are no
         complex numbers.<br>
-        3. +,-,/,* are 2-place and operate on floats and
+        3. E number notation is allowed.<br>
+        4. +,-,/,* are 2-place and operate on floats and
         integers. Float contagion is used; if one argument is a
         float, then the result is a float. / applied to two
         integers A and B produces an integer if B is a divisor of
         A otherwise a float.<br>
-        4. &gt;=, &lt;, &lt;=, &gt;, = operate over all numbers
+        5. &gt;=, &lt;, &lt;=, &gt;, = operate over all numbers
         (&gt; 3.5 3) is meaningful and true. (= 1 1.0) is true.<br>
-        5. The maximum size of any integer or float and the
+        6. The maximum size of any integer or float and the
         precision of the arithmetic is implementation dependent.</font></p>
         <p align="left"><font size="2" face="Verdana">The BNF is</font></p>
         <p align="left"><font size="2" face="Verdana">&lt;number&gt;
-        := &lt;sign&gt; &lt;number&gt;<br>
+        := &lt;sign&gt; &lt;number&gt; | &lt;sign&gt;
+        &lt;number&gt; e &lt;digit&gt; &lt;digits&gt; |
+        &lt;sign&gt; &lt;number&gt; e - &lt;digit&gt;
+        &lt;digits&gt;<br>
         &lt;number&gt; := &lt;digit&gt; &lt;digits&gt; .
         &lt;digit&gt; &lt;digits&gt; | &lt;digit&gt;
         &lt;digits&gt;<br>
         &lt;digits&gt; := </font><font size="2" face="Symbol">e</font><font
         size="2" face="Verdana"> | &lt;digit&gt; &lt;digits&gt;<br>
         &lt;digit&gt; := 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0<br>
-        &lt;sign&gt; := + | -</font></p>
+        &lt;sign&gt; := </font><font size="2" face="Symbol">e </font><font
+        size="2" face="Verdana">| + &lt;sign&gt; | - &lt;sign&gt;
+        | </font></p>
         <p align="left"><font size="2" face="Verdana">This is
         deliberately kept simple. There is no distinction between
         bignums, fixnums etc. There is already a <strong>standard
@@ -2501,18 +2350,13 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><font size="2" face="Verdana">Shen uses
         simple cancellation when reading signs; thus --3 is read
         as 3 and ---3 as -3. +3 is just 3. Note (- 3) returns a
-        closure that subtracts its argument from 3.</font></p>
+        closure that subtracts its argument from 3. Any number is
+        treated as a token; so for instance [f 5a] will be parsed
+        as [f 5 a] (since 5a cannot be a symbol).</font></p>
         <p align="left"><font size="2" face="Verdana">The maximum
         size of any number and the precision of the arithmetic
-        are platform dependent.</font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">Shen 1.7 does
-                not use e-notation which is likely to appear in
-                Shen 2.0. As of 10th September, 2011, this has
-                not been finalised.</font></td>
-            </tr>
-        </table>
+        are platform dependent. However the minimum of double
+        precision is <strong>strongly</strong> recommended.</font></p>
         <p align="left"><font size="2" face="Verdana">For users
         running Shen on other platforms, it is highly likely that
         the platform has already defined &gt;, +, -, *, /, &lt;,
@@ -2527,12 +2371,6 @@ content="text/html; charset=iso-8859-1">
         another language and who experience a name clash with a
         native function, should read carefully the notes on
         porting in the porting document.</font></p>
-        <p align="left"><font size="2" face="Verdana">Shen
-        includes a random number generator (which works up to
-        three figures and will be upgraded to handle numbers of
-        any size consistent with the platform) which given a
-        positive whole number N generates a random integer
-        between and inclusive of 0 and N.</font></p>
         <p align="left"><a name="Floats and Integers"></a><font
         size="3" face="Verdana"><strong>Floats and Integers</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Division
@@ -2550,14 +2388,18 @@ content="text/html; charset=iso-8859-1">
         interesting question concerns the comparison of floats
         and integers is (= 1 1.0) true or not? Mathematically the
         decimal notation is simply a shorthand for a sum.</font></p>
-        <p align="left"><font size="2" face="Verdana">i.e. 1.43 =
-        1 + 4/10 + 3/100</font></p>
-        <p align="left"><font size="2" face="Verdana">Hence 1.0 =
-        1 + 0/100 = 1</font></p>
+        <p align="left"><font size="2" face="Verdana">i.e. 1.0 =
+        (1 x 10<sup>0</sup>) + (0 x 10<sup>-1</sup>) = 1</font></p>
         <p align="left"><font size="2" face="Verdana">Therefore
         if = represents identity then (= 1 1.0) is true. In Shen
-        (= 1 1.0) <em><u>is</u></em> true and 1.0 entered to the
-        top level is returned as 1. </font></p>
+        (= 1 1.0) <em><u>is</u></em> true (as in Common Lisp, (=
+        1 1.0) returns T) and 1.0 entered to the top level is
+        returned as 1. Effectively a float is parsed as a sum of
+        products i.e. 1.23 = (1 x 10<sup>0</sup>) + (2 x 10<sup>-1</sup>)
+        + (3 x 10<sup>-2</sup>). </font></p>
+        <p align="left"><font size="2" face="Verdana">E numbers
+        are parsed similarly i.e. 1.23e2 = ((1 x 10<sup>0</sup>)
+        + (2 x 10<sup>-1</sup>) + (3 x 10<sup>-2</sup>)) x 10<sup>2</sup></font></p>
         <p align="left"><font size="2" face="Verdana">A contrary
         approach is taken in Prolog where '1 = 1.0' is false. In
         ML the comparison is meaningless (returns an error)
@@ -2576,6 +2418,19 @@ content="text/html; charset=iso-8859-1">
         a numeral, in computing terms, a string. In Shen, the <strong>integer?</strong>
         test is taken as predicating of numbers and 1.0 is
         treated as an integer.</font></p>
+        <p align="left"><font size="2" face="Verdana">The integer
+        test in Shen runs in log time and is predicated on the
+        following 'equations'</font></p>
+        <p align="left"><font size="2" face="Verdana">integer -
+        integer = integer<br>
+        non-integer - integer = non-integer</font></p>
+        <p align="left"><font size="2" face="Verdana">These
+        'equations', though mathematically true, can fail outside
+        a certain range which depends on the precision of the
+        platform and therefore the accuracy of this test depends
+        on the precision of the arithmetic. Thus we recommend
+        that Shen by installed with at least double precision
+        which gives accuracy up to 16 digits.</font></p>
         <p align="left"><a name="The Timer"></a><font size="3"
         face="Verdana"><strong>The Timer</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The <strong>get-time</strong>
@@ -2724,10 +2579,14 @@ content="text/html; charset=iso-8859-1">
         color="#000000" size="2" face="Verdana">complex?, </font><font
         size="2" face="Verdana">debug, echo, delete-file, float?,
         get-array, get-prop, make-array, m-prolog, newsym,
-        newvar, opaque, put-array, put-prop, quit, rational?,
-        real?, rule, speed, s-prolog, transparent, read-char,
-        read-file-as-charlist, save, strong-warning, sugar,
-        unassoc-type, undebug, unsugar, warning</font></p>
+        newvar, opaque, put-array, put-prop, quit, random,
+        rational?, real?, round, rule, speed, s-prolog,
+        transparent, read-char, read-file-as-charlist, save,
+        strong-warning, sqrt, sugar, unassoc-type, undebug,
+        unsugar, warning</font></p>
+        <p align="left"><font size="2" face="Verdana">Note that
+        most of the omitted numeric functions are now to be found
+        in the standard maths library.</font></p>
         <p align="left"><a
         name="Functions Present in Shen; not in Qi II"></a><font
         size="3" face="Verdana"><strong>Functions Present in
@@ -2795,33 +2654,11 @@ content="text/html; charset=iso-8859-1">
                 arity</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">average </font></td>
-                <td align="center" width="40%"><font size="2"
-                face="Verdana">number --&gt; number --&gt; number</font></td>
-                <td><font size="2" face="Verdana">return the
-                average of two numbers</font></td>
-            </tr>
-            <tr>
                 <td><font size="2" face="Verdana">bound?</font></td>
                 <td align="center" width="40%"><font size="2"
                 face="Verdana">symbol --&gt; boolean</font></td>
                 <td><font size="2" face="Verdana">returns true
                 iff the argument is globally bound</font></td>
-            </tr>
-            <tr>
-                <td><font size="2" face="Verdana">byte-&gt;string</font></td>
-                <td align="center"><font size="2" face="Verdana">number
-                --&gt; string</font></td>
-                <td><font size="2" face="Verdana">returns a unit
-                string given the ASCII code</font></td>
-            </tr>
-            <tr>
-                <td><font size="2" face="Verdana">ceiling</font></td>
-                <td align="center"><font size="2" face="Verdana">number
-                --&gt; number</font></td>
-                <td><font size="2" face="Verdana">returns the
-                ceiling of a number </font><font color="#FF0000"
-                size="2" face="Verdana">(added 1.12)</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">close</font></td>
@@ -2855,12 +2692,6 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">eval-without-macros</font></td>
                 <td align="center" width="40%">&nbsp;</td>
                 <td><font size="2" face="Verdana">see above</font></td>
-            </tr>
-            <tr>
-                <td><font size="2" face="Verdana">floor</font></td>
-                <td align="center" width="40%"><font size="2"
-                face="Verdana">number --&gt; number</font></td>
-                <td><font size="2" face="Verdana">floors a number</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">function </font></td>
@@ -2919,19 +2750,15 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana"><strike>mod</strike></font></td>
-                <td align="center" width="40%"><font size="2"
-                face="Verdana"><strike>number --&gt; number
-                --&gt; number</strike></font></td>
-                <td><font size="2" face="Verdana"><strike>the
-                modulus of X and Y</strike></font><font
-                color="#FF0000" size="2" face="Verdana"> moved to
-                the maths library in 1.12</font></td>
-            </tr>
-            <tr>
                 <td><font size="2" face="Verdana">nl</font></td>
                 <td align="center" width="40%"><font size="2"
                 face="Verdana">number --&gt; number </font></td>
+                <td><font size="2" face="Verdana">see above</font></td>
+            </tr>
+            <tr>
+                <td><font size="2" face="Verdana">n-&gt;string</font></td>
+                <td align="center"><font size="2" face="Verdana">number
+                --&gt; string</font></td>
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
@@ -3044,6 +2871,997 @@ content="text/html; charset=iso-8859-1">
             </tr>
         </table>
         </center></div><p align="left"><a
+        name="Semantic Equations for Shen"></a><font size="3"
+        face="Verdana"><strong>Semantic Equations for Shen</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">The
+        following equations give many of the fundamental
+        properties of the basic functions of Shen.</font></p>
+        <p><!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Mark Tarver</o:Author>
+  <o:LastAuthor>Mark Tarver</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>144</o:TotalTime>
+  <o:Created>2011-11-08T13:51:00Z</o:Created>
+  <o:LastSaved>2011-11-08T13:51:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>311</o:Words>
+  <o:Characters>1774</o:Characters>
+  <o:Lines>14</o:Lines>
+  <o:Paragraphs>4</o:Paragraphs>
+  <o:CharactersWithSpaces>2081</o:CharactersWithSpaces>
+  <o:Version>12.00</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:TrackMoves>false</w:TrackMoves>
+  <w:TrackFormatting/>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>EN-GB</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="&#45;-"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr></w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" DefUnhideWhenUsed="true"
+  DefSemiHidden="true" DefQFormat="false" DefPriority="99"
+  LatentStyleCount="267">
+  <w:LsdException Locked="false" Priority="0" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Normal"/>
+  <w:LsdException Locked="false" Priority="9" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="heading 1"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 2"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 3"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 4"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 5"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 6"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 7"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 8"/>
+  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 9"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 1"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 2"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 3"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 4"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 5"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 6"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 7"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 8"/>
+  <w:LsdException Locked="false" Priority="39" Name="toc 9"/>
+  <w:LsdException Locked="false" Priority="35" QFormat="true" Name="caption"/>
+  <w:LsdException Locked="false" Priority="10" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Title"/>
+  <w:LsdException Locked="false" Priority="1" Name="Default Paragraph Font"/>
+  <w:LsdException Locked="false" Priority="11" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Subtitle"/>
+  <w:LsdException Locked="false" Priority="22" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Strong"/>
+  <w:LsdException Locked="false" Priority="20" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Emphasis"/>
+  <w:LsdException Locked="false" Priority="59" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Table Grid"/>
+  <w:LsdException Locked="false" UnhideWhenUsed="false" Name="Placeholder Text"/>
+  <w:LsdException Locked="false" Priority="1" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="No Spacing"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 1"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 1"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 1"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 1"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 1"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 1"/>
+  <w:LsdException Locked="false" UnhideWhenUsed="false" Name="Revision"/>
+  <w:LsdException Locked="false" Priority="34" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="List Paragraph"/>
+  <w:LsdException Locked="false" Priority="29" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Quote"/>
+  <w:LsdException Locked="false" Priority="30" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Intense Quote"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 1"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 1"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 1"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 1"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 1"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 1"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 1"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 1"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 2"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 2"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 2"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 2"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 2"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 2"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 2"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 2"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 2"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 2"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 2"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 2"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 2"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 2"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 3"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 3"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 3"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 3"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 3"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 3"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 3"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 3"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 3"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 3"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 3"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 3"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 3"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 3"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 4"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 4"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 4"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 4"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 4"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 4"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 4"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 4"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 4"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 4"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 4"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 4"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 4"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 4"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 5"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 5"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 5"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 5"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 5"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 5"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 5"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 5"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 5"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 5"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 5"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 5"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 5"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 5"/>
+  <w:LsdException Locked="false" Priority="60" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Shading Accent 6"/>
+  <w:LsdException Locked="false" Priority="61" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light List Accent 6"/>
+  <w:LsdException Locked="false" Priority="62" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Light Grid Accent 6"/>
+  <w:LsdException Locked="false" Priority="63" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 1 Accent 6"/>
+  <w:LsdException Locked="false" Priority="64" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Shading 2 Accent 6"/>
+  <w:LsdException Locked="false" Priority="65" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 1 Accent 6"/>
+  <w:LsdException Locked="false" Priority="66" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium List 2 Accent 6"/>
+  <w:LsdException Locked="false" Priority="67" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 1 Accent 6"/>
+  <w:LsdException Locked="false" Priority="68" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 2 Accent 6"/>
+  <w:LsdException Locked="false" Priority="69" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Medium Grid 3 Accent 6"/>
+  <w:LsdException Locked="false" Priority="70" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Dark List Accent 6"/>
+  <w:LsdException Locked="false" Priority="71" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Shading Accent 6"/>
+  <w:LsdException Locked="false" Priority="72" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful List Accent 6"/>
+  <w:LsdException Locked="false" Priority="73" SemiHidden="false"
+   UnhideWhenUsed="false" Name="Colorful Grid Accent 6"/>
+  <w:LsdException Locked="false" Priority="19" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Subtle Emphasis"/>
+  <w:LsdException Locked="false" Priority="21" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Intense Emphasis"/>
+  <w:LsdException Locked="false" Priority="31" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Subtle Reference"/>
+  <w:LsdException Locked="false" Priority="32" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Intense Reference"/>
+  <w:LsdException Locked="false" Priority="33" SemiHidden="false"
+   UnhideWhenUsed="false" QFormat="true" Name="Book Title"/>
+  <w:LsdException Locked="false" Priority="37" Name="Bibliography"/>
+  <w:LsdException Locked="false" Priority="39" QFormat="true" Name="TOC Heading"/>
+ </w:LatentStyles>
+</xml><![endif]--><style><!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:1;
+	mso-generic-font-family:roman;
+	mso-font-format:other;
+	mso-font-pitch:variable;
+	mso-font-signature:0 0 0 0 0 0;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;
+	mso-font-charset:0;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520092929 1073786111 9 0 415 0;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:0;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-1593833729 1073750107 16 0 415 0;}
+@font-face
+	{font-family:"MS Shell Dlg 2";
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:0;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520081665 -1073717157 41 0 66047 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-style-parent:"";
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-ascii-font-family:Calibri;
+	mso-ascii-theme-font:minor-latin;
+	mso-fareast-font-family:Calibri;
+	mso-fareast-theme-font:minor-latin;
+	mso-hansi-font-family:Calibri;
+	mso-hansi-theme-font:minor-latin;
+	mso-bidi-font-family:"Times New Roman";
+	mso-bidi-theme-font:minor-bidi;
+	mso-fareast-language:EN-US;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	mso-default-props:yes;
+	mso-ascii-font-family:Calibri;
+	mso-ascii-theme-font:minor-latin;
+	mso-fareast-font-family:Calibri;
+	mso-fareast-theme-font:minor-latin;
+	mso-hansi-font-family:Calibri;
+	mso-hansi-theme-font:minor-latin;
+	mso-bidi-font-family:"Times New Roman";
+	mso-bidi-theme-font:minor-bidi;
+	mso-fareast-language:EN-US;}
+.MsoPapDefault
+	{mso-style-type:export-only;
+	margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;
+	mso-header-margin:36.0pt;
+	mso-footer-margin:36.0pt;
+	mso-paper-source:0;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-priority:99;
+	mso-style-qformat:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin-top:0cm;
+	mso-para-margin-right:0cm;
+	mso-para-margin-bottom:10.0pt;
+	mso-para-margin-left:0cm;
+	line-height:115%;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-ascii-font-family:Calibri;
+	mso-ascii-theme-font:minor-latin;
+	mso-hansi-font-family:Calibri;
+	mso-hansi-theme-font:minor-latin;
+	mso-bidi-font-family:"Times New Roman";
+	mso-bidi-theme-font:minor-bidi;
+	mso-fareast-language:EN-US;}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="5122"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]--> </p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol">Lists<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x) = <b>true</b> v <b>cons?</b>(x) = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        <b>cons</b>(<span class="SpellE">x,y</span>) </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">¹ ^</span><span style="font-size:8.5pt;font-family:
+&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x) = <b>true<span style="mso-spacerun:yes"></b>&nbsp; </span></span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">« $</span><span class="SpellE"><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">y,z</span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"> x = <b>cons</b>(<span class="SpellE">y,z</span>)
+</span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol"><span style="mso-spacerun:yes">        &nbsp;</span></span><span style="font-size:8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+<span class="SpellE">        <b>hd</span></b>(cons (<span class="SpellE">x,y</span>)) = x<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+<span class="SpellE">        <b>tl</span></b>(<b>cons</b> (<span class="SpellE">x,y</span>)) = y<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol"></b>® </span><b><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">string?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false</span><span style="font-size:
+8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol"></b>® </span><b><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">vector?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)
+        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol"></b>® </span><b><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">number?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>cons<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol"></b>® </span><span class="SpellE"><b><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">tuple</span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol">Strings<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>string<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x) = <b>true</b> v <b>string?</b>(x) = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string <b>string?</b>(x) = <b>true <o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><b><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> symbol <span class="SpellE"><b>str</span></b>(x) = &#147; ^ x ^</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol"> </span><span style="font-size:8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;">&#148;<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> <b>string?</b>(<span class="SpellE"><b>str</span></b>(x))<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> number <span style="mso-spacerun:yes">&nbsp;</span></span><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">y : number <span style="mso-spacerun:yes">&nbsp;</span><span class="SpellE"><b>str</span></b>(x) =
+        &#147; ^ y ^</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"> </span><span style="font-size:8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;">&#148; &amp; (<b>=</b> x y) = <b>true<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>string<span class="GramE">?<span style="font-weight:normal">(</span></span><span class="SpellE">str</span></b>(x)) v <span class="SpellE"><b>str</span></b>(x) = </span><span style="font-size:11.5pt;font-family:
+Symbol;mso-bidi-font-family:Symbol">^</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        : string <span class="SpellE"><b>cn</span></b>(<span class="SpellE">x,y</span>) = x ^</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"> </span><span style="font-size:8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;">y<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string <span class="SpellE"><b>cn</span></b>(x,&#148;&#148;) = x = <span class="SpellE"><b>cn</span></b>(&#147;&#148;,x)</span><span style="font-size:8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string <b>pos</b>(x,0) = y </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">« $</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">y,z</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> y ^ z = x &amp; <span class="SpellE">unitstr</span>(y)
+</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><span style="mso-spacerun:yes">        &nbsp;</span></span><span style="font-size:8.5pt;
+font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n : <span class="SpellE">natnum</span> n &gt; 0 </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">® </span><b><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">pos</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(<span class="SpellE">x,n</span>) = <b>pos</b>(<span class="SpellE"><b>tlstr</span></b>(x),
+        n-1)<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="GramE">        y :</span> string <span class="SpellE"><b>tlstr</span></b>(x) = y </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">« $</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">z <span class="SpellE">z</span> ^ y = x &amp; <span class="SpellE">unitstr</span>(z)<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string <span class="SpellE">unitstr</span>(x) </span><span style="font-size:11.5pt;
+font-family:Symbol;mso-bidi-font-family:Symbol">« &quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">y,z</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> : string y ^ z = x </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">® (</span><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        = y &amp; z = &#147;&#148;)<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>string<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"></b> ® </span><b><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">vector?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)
+        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>string<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"></b> ® </span><b><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">number?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>string<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x)<span style="mso-spacerun:yes">&nbsp; </span>= <b>true</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"></b> ® </span><span class="SpellE"><b><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">tuple</span></span><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span class="SpellE"><span style="font-size:11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+Symbol">Tuples</span></span><span style="font-size:11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:Symbol"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="SpellE">        <b>tuple</span><span class="GramE">?</b>(</span>x) = <b>true </b>v <span class="SpellE"><b>tuple</span>?</b> (x) = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        <b>@p</b>(<span class="SpellE">x,y</span>) </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">¹ ^</span><span style="font-size:8.5pt;font-family:
+&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="SpellE">        <b>tuple</span><span class="GramE">?</b>(</span>x) = true<span style="mso-spacerun:yes">&nbsp; </span></span><span style="font-size:11.5pt;
+font-family:Symbol;mso-bidi-font-family:Symbol">« $</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">y,z</span></span><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> x = <b>@p</b>(<span class="SpellE">y,z</span>) </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><span style="mso-spacerun:yes">&nbsp;</span></span><span style="font-size:8.5pt;
+font-family:&quot;MS Shell Dlg 2&quot;,&quot;sans-serif&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+<span class="SpellE">        <b>fst</span></b>(<b>@p</b> (<span class="SpellE">x,y</span>)) = x<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+<span class="SpellE">        <b>snd</span></b>(<b>@p</b> (<span class="SpellE">x,y</span>)) = y<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="SpellE">        <b>tuple</span><span class="GramE">?</b>(</span>x) = <b>true</b> </span><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">® </span><b><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">vector?</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(x)<span style="mso-spacerun:yes">&nbsp;
+</span>        = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p><span style="font-size:11.5pt;line-height:115%;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-fareast-font-family:Calibri;mso-fareast-theme-font:minor-latin;mso-bidi-font-family:
+Symbol;mso-ansi-language:EN-GB;mso-fareast-language:EN-US;mso-bidi-language:
+AR-SA"> </p>
+        <p></span> </p>
+        <p class="MsoNormal"><span style="font-size:11.5pt;line-height:115%;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol">Symbols<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>symbol<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x) </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">« $</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">y : string <b>intern</b>(y) = x<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="GramE">        ~(</span><b>string?</b>(x)) </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">® </span><b><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">intern</span><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"></b>(x) = </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">^</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"> <o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        : string <b>intern</b>(<span class="SpellE">x^y</span>) = <b>intern</b>(x)^<b>intern</b>(y)<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> string <span class="SpellE"><b>str</span></b>(<b>intern</b>(x)) = x<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol">Vectors<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        <b>vector<span class="GramE">?<span style="font-weight:normal">(</span></span></b>x) = <b>true </b>v <b>vector?</b>(x) = <b>false<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> <span class="SpellE">natnum</span> <b>vector?</b>(<b>vector</b>(n)) = <b>true<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+<span class="SpellE">        <b>absvector</span><span class="GramE">?</b>(</span>x) = <b>true</b> v <span class="SpellE"><b>absvector</span>?</b>(x)
+        = <b>false</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> <span class="SpellE">natnum</span> <span class="SpellE"><b>absvector</span>?</b>(<span class="SpellE"><b>absvector</span></b>(n)) = <b>true<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span class="GramE"><b><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">vector</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"></b>(</span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">0)
+        = <b>&lt;&gt;<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> <span class="SpellE">natnum</span> <b>limit</b>(<b>vector</b>(n)) = n = &lt;-<b>address</b>(<b>vector</b>(n),
+        0)<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> vector &lt;-<b>address</b>(x, n) = <b>fail</b>() </span><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">®</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        &lt;-<b>vector</b>(x, n) = </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">^ </span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> vector &lt;-<b>vector</b>(x, 0) = </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">^ <o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> vector &lt;-<b>address</b>(x, n) </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">¹</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"> <b>fail</b>() &amp;
+        n </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">¹ </span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">0 </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">®</span><span style="font-size:8.5pt;font-family:
+&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> &lt;-<b>vector</b>(x, n) = &lt;-<b>address</b>(x,
+        n)</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"> <o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="GramE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x
+        :</span></span><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> vector </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">y </span><span style="font-size:11.5pt;
+font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">n : <span class="SpellE">natnum</span> </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><span style="mso-spacerun:yes">&nbsp;</span></span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">¹ </span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">0 </span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol">® </span><b><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">address-&gt;</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"></b>
+        (x, n, y) = <b>vector-&gt;</b> (x, n, y)</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        : vector </span><span style="font-size:11.5pt;font-family:
+Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">n : <span class="SpellE">natnum</span> </span><span style="font-size:11.5pt;font-family:
+Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">y <b>&lt;-address</b>(<b>address-&gt;</b>(x,
+        n, y), n) = y<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:Symbol">Exceptions<o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,y</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        <b>string?</b>(<b>error-to-string</b>(</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">^</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">)) = <b>true<o:p></o:p></span></b></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">x
+        x</span><span style="font-size:11.5pt;font-family:Symbol;
+mso-bidi-font-family:Symbol"> ¹ ^</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"> </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">®</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"> (<b>error-to-string</b>(x)) = </span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:
+Symbol">^</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span class="SpellE"><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;
+mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">x<span class="GramE">,f</span></span></span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">
+        <b>trap-error</b>(<span class="SpellE">x,f</span>) = x </span><span style="font-size:11.5pt;font-family:
+Symbol;mso-bidi-font-family:Symbol">« </span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><span style="mso-spacerun:yes">&nbsp;</span>x</span><span style="font-size:11.5pt;
+font-family:Symbol;mso-bidi-font-family:Symbol"> ¹ ^</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;"><o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">&quot;</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">f
+        <b>trap-error</b>(</span><span style="font-size:11.5pt;font-family:Symbol;mso-bidi-font-family:Symbol">^</span><span style="font-size:8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:
+&quot;MS Shell Dlg 2&quot;">, f) = f(</span><span style="font-size:11.5pt;font-family:
+Symbol;mso-bidi-font-family:Symbol">^</span><span style="font-size:8.5pt;
+font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;">) <o:p></o:p></span></p>
+        <p class="MsoNormal"
+        style="margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
+8.5pt;font-family:&quot;Verdana&quot;,&quot;sans-serif&quot;;mso-bidi-font-family:&quot;MS Shell Dlg 2&quot;"><o:p>&nbsp;</o:p></span></p>
+        <p class="MsoNormal"><o:p>&nbsp;</o:p><a
         name="Shen and Qi: differences"></a><font size="3"
         face="Verdana"><strong>Shen and Qi II: differences at a
         glance</strong></font></p>
@@ -3056,7 +3874,7 @@ content="text/html; charset=iso-8859-1">
         Shen is actually richer in system functions than Qi II
         under Common Lisp and more powerful.</font></p>
         <p align="left"><font size="2" face="Verdana">The
-        following table summarises the differences as of August
+        following table summarises the differences as of November
         2011.</font></p>
         <table border="1">
             <tr>

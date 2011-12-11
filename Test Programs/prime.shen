@@ -1,5 +1,5 @@
 (define prime? 
-  X -> (prime* X (sqrt X) 2))
+  X -> (prime* X (/ X 2) 2))
 
 (define prime*
   X Max Div -> false	where (integer? (/ X Div))				

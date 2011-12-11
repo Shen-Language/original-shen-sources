@@ -42,3 +42,18 @@ Shen 1.12
 Shen 1.13
 'error' type renamed 'exception'             types.shen, declarations.shen
 'sqrt' defining to raise error for - numbers sys.shen
+
+Shen 1.14
+
+integer? redefined works on bignums sys.shen
+floor, ceiling, average removed     sys.shen
+function removed as primitive, becomes a macro    primitives.lsp, macros.shen
+
+Shen 2.0
+
+double precision installed
+
+
+Shen 2.1
+
+'do' given arity, signatures for sqrt, average, mod etc. removed

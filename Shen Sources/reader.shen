@@ -1,110 +1,3 @@
-(set *charcodes* (absvector 256))  
-
-(address-> (value *charcodes*)  126 "~")
-(address-> (value *charcodes*)  125  "}")
-(address-> (value *charcodes*)  124  "|")
-(address-> (value *charcodes*)  123  "{")
-(address-> (value *charcodes*)  122  "z")
-(address-> (value *charcodes*)  121  "y")
-(address-> (value *charcodes*)  120  "x")
-(address-> (value *charcodes*)  119  "w")
-(address-> (value *charcodes*)  118  "v")
-(address-> (value *charcodes*)  117  "u")
-(address-> (value *charcodes*)  116  "t")
-(address-> (value *charcodes*)  115  "s")
-(address-> (value *charcodes*)  114  "r")
-(address-> (value *charcodes*)  113  "q")
-(address-> (value *charcodes*)  112  "p")
-(address-> (value *charcodes*)  111  "o")
-(address-> (value *charcodes*)  110  "n")
-(address-> (value *charcodes*)  109  "m")
-(address-> (value *charcodes*)  108  "l")
-(address-> (value *charcodes*)  107  "k")
-(address-> (value *charcodes*)  106  "j")
-(address-> (value *charcodes*)  105  "i")
-(address-> (value *charcodes*)  104  "h")
-(address-> (value *charcodes*)  103  "g")
-(address-> (value *charcodes*)  102  "f")
-(address-> (value *charcodes*)  101  "e")
-(address-> (value *charcodes*)  100  "d")
-(address-> (value *charcodes*)  99  "c")
-(address-> (value *charcodes*)  98  "b")
-(address-> (value *charcodes*)  97  "a")
-(address-> (value *charcodes*)  96  "`")
-(address-> (value *charcodes*)  95  "_")
-(address-> (value *charcodes*)  94  "^")
-(address-> (value *charcodes*)  93  "]")
-(address-> (value *charcodes*)  92  "\\")
-(address-> (value *charcodes*)  91  "[")
-(address-> (value *charcodes*)  90  "Z")
-(address-> (value *charcodes*)  89  "Y")
-(address-> (value *charcodes*)  88  "X")
-(address-> (value *charcodes*)  87  "W")
-(address-> (value *charcodes*)  86  "V")
-(address-> (value *charcodes*)  85  "U")
-(address-> (value *charcodes*)  84  "T")
-(address-> (value *charcodes*)  83  "S")
-(address-> (value *charcodes*)  82  "R")
-(address-> (value *charcodes*)  81  "Q")
-(address-> (value *charcodes*)  80  "P")
-(address-> (value *charcodes*)  79  "O")
-(address-> (value *charcodes*)  78  "N")
-(address-> (value *charcodes*)  77  "M")
-(address-> (value *charcodes*)  76  "L")
-(address-> (value *charcodes*)  75  "K")
-(address-> (value *charcodes*)  74  "J")
-(address-> (value *charcodes*)  73  "I")
-(address-> (value *charcodes*)  72  "H")
-(address-> (value *charcodes*)  71  "G")
-(address-> (value *charcodes*)  70  "F")
-(address-> (value *charcodes*)  69  "E")
-(address-> (value *charcodes*)  68  "D")
-(address-> (value *charcodes*)  67  "C")
-(address-> (value *charcodes*)  66  "B")
-(address-> (value *charcodes*)  65  "A")
-(address-> (value *charcodes*)  64  "@")
-(address-> (value *charcodes*)  63  "?")
-(address-> (value *charcodes*)  62  ">")
-(address-> (value *charcodes*)  61  "=")
-(address-> (value *charcodes*)  60  "<")
-(address-> (value *charcodes*)  59  ";")
-(address-> (value *charcodes*)  58  ":")
-(address-> (value *charcodes*)  57  "9")
-(address-> (value *charcodes*)  56  "8")
-(address-> (value *charcodes*)  55  "7")
-(address-> (value *charcodes*)  54  "6")
-(address-> (value *charcodes*)  53  "5")
-(address-> (value *charcodes*)  52  "4")
-(address-> (value *charcodes*)  51  "3")
-(address-> (value *charcodes*)  50  "2")
-(address-> (value *charcodes*)  49  "1")
-(address-> (value *charcodes*)  48  "0")
-(address-> (value *charcodes*)  47  "/")
-(address-> (value *charcodes*)  46  ".")
-(address-> (value *charcodes*)  45  "-")
-(address-> (value *charcodes*)  44  ",")
-(address-> (value *charcodes*)  43  "+")
-(address-> (value *charcodes*)  42  "*")
-(address-> (value *charcodes*)  41  ")")
-(address-> (value *charcodes*)  40  "(")
-(address-> (value *charcodes*)  39  "'")
-(address-> (value *charcodes*)  38  "&")
-(address-> (value *charcodes*)  37  "%")
-(address-> (value *charcodes*)  36  "$")
-(address-> (value *charcodes*)  35  "#")
-(address-> (value *charcodes*)  34  (if (= (value *language*) "Common Lisp") 
-                                         (FORMAT NIL "~C" (CODE-CHAR 34))
-                                         (error "code char 34 undefined~%")))
-(address-> (value *charcodes*)  33  "!")
-(address-> (value *charcodes*)  32  " ")
-(address-> (value *charcodes*)  13  
-"
-")
-(address-> (value *charcodes*)  10  
-"
-")
-(address-> (value *charcodes*)  9  "	")
-
 (set *symbolcodes* (vector 128))   
                   
 (address-> (value *symbolcodes*)  126 "~")
@@ -195,9 +88,6 @@
                                            "#"))
 (address-> (value *symbolcodes*)  33  "!")     
 
-(define byte->string
-  N ->  (<-address (value *charcodes*) N))
-  
 (define lineread
   -> (lineread-loop (read-byte) []))
 
@@ -219,7 +109,7 @@
 (define compress-50
   _ [] -> ""
   0 _ -> ""
-  N [Byte | Bytes] -> (cn (byte->string Byte) (compress-50 (- N 1) Bytes)))
+  N [Byte | Bytes] -> (cn (n->string Byte) (compress-50 (- N 1) Bytes)))
 
 (defcc <st_input>
   <lsb> <st_input1> <rsb> <st_input2> 
@@ -276,9 +166,44 @@
   -*- := (if (= -*- 41) skip (fail));)   
   
 (defcc <atom>
-  <str>; 
+  <str> := (control-chars <str>); 
   <number>; 
   <sym>;)
+
+(define control-chars
+  [] -> ""
+  ["c" "#" | Ss]
+   -> (let CodePoint (code-point Ss)
+           AfterCodePoint (after-codepoint Ss)
+           (@s (n->string (decimalise CodePoint)) (control-chars AfterCodePoint)))  
+  [S | Ss] -> (@s S (control-chars Ss)))
+                          
+(define code-point
+  [";" | _] -> ""
+  [S | Ss] -> [S | (code-point Ss)]  
+                     where (element? S ["0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "0"])
+  S -> (error "code point parse error ~A~%" S))                          
+                          
+(define after-codepoint
+   [] -> []
+   [";" | Ss] -> Ss
+   [_ | Ss] -> (after-codepoint Ss))                          
+                          
+(define decimalise
+  S -> (pre (reverse (digits->integers S)) 0))
+
+(define digits->integers
+  ["0" | S] -> [0 | (digits->integers S)]
+  ["1" | S] -> [1 | (digits->integers S)]
+  ["2" | S] -> [2 | (digits->integers S)]
+  ["3" | S] -> [3 | (digits->integers S)]
+  ["4" | S] -> [4 | (digits->integers S)]
+  ["5" | S] -> [5 | (digits->integers S)]
+  ["6" | S] -> [6 | (digits->integers S)]
+  ["7" | S] -> [7 | (digits->integers S)]
+  ["8" | S] -> [8 | (digits->integers S)]
+  ["9" | S] -> [9 | (digits->integers S)]
+   _ -> [])
 
 (defcc <sym>
   <alpha> <symchars> := (intern (cn <alpha> <symchars>));
@@ -294,7 +219,7 @@
 
 (defcc <digit->string>   
   -*- := (if (digit-byte? -*-) 
-             (byte->string -*-) 
+             (n->string -*-) 
              (fail));)   
 
 (define digit-byte?
@@ -326,15 +251,15 @@
   -*- := (if (= -*- 34) skip (fail));)    
   
 (defcc <strcontents>
-  <backslash> <byte> <strcontents> := (cn <byte> <strcontents>);
-  <strc> <strcontents> := (cn <strc> <strcontents>);
-  <e> := "";)
+  <backslash> <byte> <strcontents> := [<byte> | <strcontents>];
+  <strc> <strcontents> := [<strc> | <strcontents>];
+  <e> := [];)
   
 (defcc <byte>
-  -*- := (byte->string -*-);)  
+  -*- := (n->string -*-);)  
   
 (defcc <strc>
-  -*- := (if (= -*- 34) (fail) (byte->string -*-));)
+  -*- := (if (= -*- 34) (fail) (n->string -*-));)
   
 (defcc <backslash>
   -*- := (if (= -*- 92) skip (fail));)
@@ -342,9 +267,19 @@
 (defcc <number>
    <minus> <number> := (- 0 <number>);
    <plus> <number> := <number>;
+   <predigits> <stop> <postdigits> <E> <log10> 
+   := (* (expt 10 <log10>) (+ (pre (reverse <predigits>) 0) (post <postdigits> 1)));
+   <digits> <E> <log10> := (* (expt 10 <log10>) (pre (reverse <digits>) 0));
    <predigits> <stop> <postdigits> 
    := (+ (pre (reverse <predigits>) 0) (post <postdigits> 1));
    <digits> := (pre (reverse <digits>) 0);)
+
+(defcc <E>
+   101;)
+
+(defcc <log10>
+  <minus> <digits> := (- 0 (pre (reverse <digits>) 0));
+  <digits> := (pre (reverse <digits>) 0);)
    
 (defcc <plus>
   -*- := (if (= -*-  43) skip (fail));)

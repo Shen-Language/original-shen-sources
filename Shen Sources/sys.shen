@@ -269,7 +269,7 @@
    "=" -> 61	"_" -> 95
    "!" -> 33	"?" -> 63
    "#" -> 35     
-    X -> 13	where (= X (newline-string))
+    X -> 13	where (= X (n->string 13))
    "$" -> 36	"&" -> 38   
    "*" -> 42	"/" -> 47
    "," -> 44	"." -> 46
@@ -366,7 +366,24 @@
   N [_ | Y] -> (nth (- N 1) Y))
   
 (define integer? 
-  N -> (and (number? N) (= (round N) N)))
+  N -> (and (number? N) (let Abs (abs N) (integer-test? Abs (magless Abs 1)))))
+
+(define abs
+  N -> (if (> N 0) N (- 0 N)))
+
+(define magless
+  Abs N -> (let Nx2 (* N 2)
+                (if (> Nx2 Abs)
+                    N
+                    (magless Abs Nx2))))
+
+(define integer-test?
+  0 _ -> true
+  Abs _ -> false    where (> 1 Abs)  
+  Abs N -> (let Abs-N (- Abs N)
+                (if (> 0 Abs-N)
+                    (integer? Abs)
+                    (integer-test? Abs-N N))))  
 
 (define mapcan
   _ [] -> []
@@ -389,32 +406,7 @@
                
 (define rfas-h
   Stream -1 String -> (do (close Stream) String)
-  Stream N String -> (rfas-h Stream (read-byte Stream) (cn String (byte->string N))))  
-
-(define round
-  N -> (let R1 (floor N)
-            R2 (floor (+ N 0.5))
-            (if (> R2 R1) R2 R1)))            
-
-(define floor
-   N -> (floor-loop N 0 1000000000)  where (>= N 0)
-   N -> (- 0 (ceiling (- 0 N))))
-
-(define ceiling
-  N -> (ceiling-loop N 0 1000000000)  where (>= N 0)
-  N -> (- 0 (floor (- 0 N))))
-
-(define ceiling-loop
-  N Count Inc -> (let Sum (+ Count Inc)
-                    (if (>= Sum N)
-                        (if (= Inc 1) Sum (ceiling-loop N Count (/ Inc 10)))
-                        (ceiling-loop N Sum Inc)))) 
-
-(define floor-loop
-  N Count Inc -> (let Sum (+ Count Inc)
-                    (if (> Sum N)
-                        (if (= Inc 1) Count (floor-loop N Count (/ Inc 10)))
-                        (floor-loop N Sum Inc)))) 
+  Stream N String -> (rfas-h Stream (read-byte Stream) (cn String (n->string N))))  
 
 (define ==
   X X -> true
@@ -436,19 +428,6 @@
                      (do (output "input is not of type ~S: please re-enter " Type)
                          (input+ : Type))
                      (eval Input))))
-
-(define sqrt 
-   N -> (error "~A is negative~%" N)	where (> 0 N)
-   N -> (fix (/. M (specialised_run_newtons_method N M)) (/ N 2.0)))
-
-(define specialised_run_newtons_method  
-   M N -> (round_to_6_places (average N (/ M N)))) 
-
-(define average  
-   M N -> (/ (+ M N) 2.0))
-
-(define round_to_6_places  
-   M -> (/ (round (* 1000000.0 M)) 1000000.0)) 
 
 (define bound? 
   Sym -> (and (symbol? Sym) 

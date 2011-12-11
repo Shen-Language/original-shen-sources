@@ -91,12 +91,10 @@
                                 where (and (= (SYMBOLP Y) T) (= Quote QUOTE)) 
     [equal? [fail] X] -> [EQ [fail] X]
     [equal? X [fail]] -> [EQ X [fail]]
-    [equal? X N] -> [EQ X N]     where (and (number? X) (< X 10000))
-    [equal? N X] -> [EQ N X]     where (and (number? X) (< X 10000))
     [equal? S X] -> [EQUAL S X]  where (string? S)
     [equal? X S] -> [EQUAL X S]  where (string? S)
     [equal? X Y] -> [shen-ABSEQUAL X Y]
-    [shen-+string? [tlstr X]] -> [NOT [STRING-EQUAL X ""]]
+    [shen-+string? [tlstr X]] -> [NOT [STRING-EQUAL [tlstr X] ""]]
     [shen-pvar? X] -> [AND [ARRAYP X] [NOT [STRINGP X]] [EQ [AREF X 0] [QUOTE shen-pvar]]] 
     [tuple? X] -> [AND [ARRAYP X] [NOT [STRINGP X]] [EQ [AREF X 0] [QUOTE shen-tuple]]]
     [greater? X Y] -> [> X Y]

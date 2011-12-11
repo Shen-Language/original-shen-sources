@@ -16,6 +16,9 @@
 (define round-to-2-places  
   N -> (/ (round (* 100.0 N)) 100.0)) 
 
+(define average
+  M N -> (/ (+ M N) 2.0))
+
 
 
 

@@ -12,7 +12,7 @@
 (define version
   S -> (set *version* S))
 
-(version "version 1.13")
+(version "version 3.0")
 
 \Prints credits.\
 (define credits
@@ -63,7 +63,7 @@
   ->  33) 
 
 (define prbytes
-  Bytes -> (do (map (/. Byte (pr (byte->string Byte))) Bytes) 
+  Bytes -> (do (map (/. Byte (pr (n->string Byte))) Bytes) 
                (nl)))
 
 (define update_history 

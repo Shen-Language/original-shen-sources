@@ -1,4 +1,4 @@
 To install from source; copy your platform to the appropriate directory in Platforms.
-Copy the contents of KLmabda into that directory.  Invoke the installation program.
+Copy the contents of KLambda into that directory.  Invoke the installation program.
 
-For Lisp (load "install.lsp") 
+For Lisp; copy the contents of KLambda into SBCL/CLisp; enter Lisp and type (load "install.lsp"). 
