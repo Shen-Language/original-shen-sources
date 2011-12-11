@@ -15,11 +15,11 @@
 
 For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
 
-(defun macroexpand (V2091) (shen-compose (value *macros*) V2091))
+(defun macroexpand (V509) (shen-compose (value *macros*) V509))
 
-(defun macroexpand (V2092)
- (let Y (shen-compose (value *macros*) V2092)
-  (if (= V2092 Y) V2092 (shen-walk macroexpand Y))))
+(defun macroexpand (V510)
+ (let Y (shen-compose (value *macros*) V510)
+  (if (= V510 Y) V510 (shen-walk macroexpand Y))))
 
 (set *macros*
  (cons shen-timer-macro
@@ -38,56 +38,57 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
               (cons shen-vector-macro
                (cons shen-@s-macro
                 (cons shen-defmacro-macro
-                 (cons shen-defprolog-macro ()))))))))))))))))))
+                 (cons shen-defprolog-macro
+                  (cons shen-function-macro ())))))))))))))))))))
 
-(defun shen-compose (V2093 V2094)
- (cond ((= () V2093) V2094)
-  ((cons? V2093) (shen-compose (tl V2093) ((hd V2093) V2094)))
+(defun shen-compose (V511 V512)
+ (cond ((= () V511) V512)
+  ((cons? V511) (shen-compose (tl V511) ((hd V511) V512)))
   (true (shen-sys-error shen-compose))))
 
-(defun shen-compile-macro (V2095)
+(defun shen-compile-macro (V513)
  (cond
-  ((and (cons? V2095)
-    (and (= compile (hd V2095))
-     (and (cons? (tl V2095))
-      (and (cons? (tl (tl V2095))) (= () (tl (tl (tl V2095))))))))
+  ((and (cons? V513)
+    (and (= compile (hd V513))
+     (and (cons? (tl V513))
+      (and (cons? (tl (tl V513))) (= () (tl (tl (tl V513))))))))
    (cons compile
-    (cons (hd (tl V2095)) (cons (hd (tl (tl V2095))) (cons () ())))))
-  (true V2095)))
+    (cons (hd (tl V513)) (cons (hd (tl (tl V513))) (cons () ())))))
+  (true V513)))
 
-(defun shen-prolog-macro (V2096)
+(defun shen-prolog-macro (V514)
  (cond
-  ((and (cons? V2096) (= prolog? (hd V2096)))
-   (cons shen-intprolog (cons (shen-prolog-form (tl V2096)) ())))
-  (true V2096)))
+  ((and (cons? V514) (= prolog? (hd V514)))
+   (cons shen-intprolog (cons (shen-prolog-form (tl V514)) ())))
+  (true V514)))
 
-(defun shen-defprolog-macro (V2097)
+(defun shen-defprolog-macro (V515)
  (cond
-  ((and (cons? V2097) (and (= defprolog (hd V2097)) (cons? (tl V2097))))
-   (compile (function shen-<defprolog>) (tl V2097)
-    (lambda Y (shen-prolog-error (hd (tl V2097)) Y))))
-  (true V2097)))
+  ((and (cons? V515) (and (= defprolog (hd V515)) (cons? (tl V515))))
+   (compile (lambda V516 (shen-<defprolog> V516)) (tl V515)
+    (lambda Y (shen-prolog-error (hd (tl V515)) Y))))
+  (true V515)))
 
-(defun shen-prolog-form (V2098)
- (shen-cons_form (map (function shen-cons_form) V2098)))
+(defun shen-prolog-form (V517)
+ (shen-cons_form (map (lambda V518 (shen-cons_form V518)) V517)))
 
-(defun shen-datatype-macro (V2099)
+(defun shen-datatype-macro (V519)
  (cond
-  ((and (cons? V2099) (and (= datatype (hd V2099)) (cons? (tl V2099))))
+  ((and (cons? V519) (and (= datatype (hd V519)) (cons? (tl V519))))
    (cons shen-process-datatype
-    (cons (hd (tl V2099))
+    (cons (hd (tl V519))
      (cons
       (cons compile
        (cons (cons function (cons shen-<datatype-rules> ()))
-        (cons (shen-rcons_form (tl (tl V2099)))
+        (cons (shen-rcons_form (tl (tl V519)))
          (cons (cons function (cons shen-datatype-error ())) ()))))
       ()))))
-  (true V2099)))
+  (true V519)))
 
-(defun shen-defmacro-macro (V2100)
+(defun shen-defmacro-macro (V520)
  (cond
-  ((and (cons? V2100) (and (= defmacro (hd V2100)) (cons? (tl V2100))))
-   (let Macro (compile shen-<defmacro> (tl V2100) ())
+  ((and (cons? V520) (and (= defmacro (hd V520)) (cons? (tl V520))))
+   (let Macro (compile shen-<defmacro> (tl V520) ())
     (let Declare
      (cons do
       (cons
@@ -95,21 +96,21 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
         (cons *macros*
          (cons
           (cons adjoin
-           (cons (hd (tl V2100)) (cons (cons value (cons *macros* ())) ())))
+           (cons (hd (tl V520)) (cons (cons value (cons *macros* ())) ())))
           ())))
        (cons macro ())))
      (let Package
       (cons package (cons null (cons () (cons Declare (cons Macro ())))))
       Package))))
-  (true V2100)))
+  (true V520)))
 
-(defun shen-defmacro-macro (V2101)
+(defun shen-defmacro-macro (V521)
  (cond
-  ((and (cons? V2101) (and (= defmacro (hd V2101)) (cons? (tl V2101))))
+  ((and (cons? V521) (and (= defmacro (hd V521)) (cons? (tl V521))))
    (let Macro
     (cons define
-     (cons (hd (tl V2101))
-      (append (tl (tl V2101)) (cons X (cons -> (cons X ()))))))
+     (cons (hd (tl V521))
+      (append (tl (tl V521)) (cons X (cons -> (cons X ()))))))
     (let Declare
      (cons do
       (cons
@@ -117,17 +118,17 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
         (cons *macros*
          (cons
           (cons adjoin
-           (cons (hd (tl V2101)) (cons (cons value (cons *macros* ())) ())))
+           (cons (hd (tl V521)) (cons (cons value (cons *macros* ())) ())))
           ())))
        (cons macro ())))
      (let Package
       (cons package (cons null (cons () (cons Declare (cons Macro ())))))
       Package))))
-  (true V2101)))
+  (true V521)))
 
-(defun shen-<defmacro> (V2102)
+(defun shen-<defmacro> (V522)
  (let Result
-  (let Parse_<name> (shen-<name> V2102)
+  (let Parse_<name> (shen-<name> V522)
    (if (not (= (fail) Parse_<name>))
     (let Parse_<macrorules> (shen-<macrorules> Parse_<name>)
      (if (not (= (fail) Parse_<macrorules>))
@@ -137,9 +138,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (fail)))
   (if (= Result (fail)) (fail) Result)))
 
-(defun shen-<macrorules> (V2103)
+(defun shen-<macrorules> (V523)
  (let Result
-  (let Parse_<macrorule> (shen-<macrorule> V2103)
+  (let Parse_<macrorule> (shen-<macrorule> V523)
    (if (not (= (fail) Parse_<macrorule>))
     (let Parse_<macrorules> (shen-<macrorules> Parse_<macrorule>)
      (if (not (= (fail) Parse_<macrorules>))
@@ -149,7 +150,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (fail)))
   (if (= Result (fail))
    (let Result
-    (let Parse_<macrorule> (shen-<macrorule> V2103)
+    (let Parse_<macrorule> (shen-<macrorule> V523)
      (if (not (= (fail) Parse_<macrorule>))
       (shen-reassemble (fst Parse_<macrorule>)
        (append (snd Parse_<macrorule>) (cons X (cons -> (cons X ())))))
@@ -157,9 +158,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (if (= Result (fail)) (fail) Result))
    Result)))
 
-(defun shen-<macrorule> (V2104)
+(defun shen-<macrorule> (V524)
  (let Result
-  (let Parse_<patterns> (shen-<patterns> V2104)
+  (let Parse_<patterns> (shen-<patterns> V524)
    (if (not (= (fail) Parse_<patterns>))
     (if
      (and (cons? (fst Parse_<patterns>)) (= -> (hd (fst Parse_<patterns>))))
@@ -187,7 +188,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (fail)))
   (if (= Result (fail))
    (let Result
-    (let Parse_<patterns> (shen-<patterns> V2104)
+    (let Parse_<patterns> (shen-<patterns> V524)
      (if (not (= (fail) Parse_<patterns>))
       (if
        (and (cons? (fst Parse_<patterns>))
@@ -203,7 +204,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
       (fail)))
     (if (= Result (fail))
      (let Result
-      (let Parse_<patterns> (shen-<patterns> V2104)
+      (let Parse_<patterns> (shen-<patterns> V524)
        (if (not (= (fail) Parse_<patterns>))
         (if
          (and (cons? (fst Parse_<patterns>))
@@ -233,7 +234,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
         (fail)))
       (if (= Result (fail))
        (let Result
-        (let Parse_<patterns> (shen-<patterns> V2104)
+        (let Parse_<patterns> (shen-<patterns> V524)
          (if (not (= (fail) Parse_<patterns>))
           (if
            (and (cons? (fst Parse_<patterns>))
@@ -254,9 +255,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
      Result))
    Result)))
 
-(defun shen-<macroaction> (V2105)
+(defun shen-<macroaction> (V525)
  (let Result
-  (let Parse_<action> (shen-<action> V2105)
+  (let Parse_<action> (shen-<action> V525)
    (if (not (= (fail) Parse_<action>))
     (shen-reassemble (fst Parse_<action>)
      (cons
@@ -267,131 +268,130 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (fail)))
   (if (= Result (fail)) (fail) Result)))
 
-(defun shen-@s-macro (V2106)
+(defun shen-@s-macro (V526)
  (cond
-  ((and (cons? V2106)
-    (and (= @s (hd V2106))
-     (and (cons? (tl V2106))
-      (and (cons? (tl (tl V2106))) (cons? (tl (tl (tl V2106))))))))
+  ((and (cons? V526)
+    (and (= @s (hd V526))
+     (and (cons? (tl V526))
+      (and (cons? (tl (tl V526))) (cons? (tl (tl (tl V526))))))))
    (cons @s
-    (cons (hd (tl V2106))
-     (cons (shen-@s-macro (cons @s (tl (tl V2106)))) ()))))
-  ((and (cons? V2106)
-    (and (= @s (hd V2106))
-     (and (cons? (tl V2106))
-      (and (cons? (tl (tl V2106)))
-       (and (= () (tl (tl (tl V2106)))) (string? (hd (tl V2106))))))))
-   (let E (explode (hd (tl V2106)))
-    (if (> (length E) 1)
-     (shen-@s-macro (cons @s (append E (tl (tl V2106))))) V2106)))
-  (true V2106)))
+    (cons (hd (tl V526)) (cons (shen-@s-macro (cons @s (tl (tl V526)))) ()))))
+  ((and (cons? V526)
+    (and (= @s (hd V526))
+     (and (cons? (tl V526))
+      (and (cons? (tl (tl V526)))
+       (and (= () (tl (tl (tl V526)))) (string? (hd (tl V526))))))))
+   (let E (explode (hd (tl V526)))
+    (if (> (length E) 1) (shen-@s-macro (cons @s (append E (tl (tl V526)))))
+     V526)))
+  (true V526)))
 
-(defun shen-synonyms-macro (V2107)
+(defun shen-synonyms-macro (V527)
  (cond
-  ((and (cons? V2107) (= synonyms (hd V2107)))
-   (cons shen-synonyms-help (cons (shen-rcons_form (tl V2107)) ())))
-  (true V2107)))
+  ((and (cons? V527) (= synonyms (hd V527)))
+   (cons shen-synonyms-help (cons (shen-rcons_form (tl V527)) ())))
+  (true V527)))
 
-(defun shen-nl-macro (V2108)
+(defun shen-nl-macro (V528)
  (cond
-  ((and (cons? V2108) (and (= nl (hd V2108)) (= () (tl V2108))))
+  ((and (cons? V528) (and (= nl (hd V528)) (= () (tl V528))))
    (cons nl (cons 1 ())))
-  (true V2108)))
+  (true V528)))
 
-(defun shen-vector-macro (V2109)
- (cond ((= <> V2109) (cons vector (cons 0 ()))) (true V2109)))
+(defun shen-vector-macro (V529)
+ (cond ((= <> V529) (cons vector (cons 0 ()))) (true V529)))
 
-(defun shen-yacc-macro (V2110)
+(defun shen-yacc-macro (V530)
  (cond
-  ((and (cons? V2110) (and (= defcc (hd V2110)) (cons? (tl V2110))))
-   (shen-yacc->shen (hd (tl V2110)) (tl (tl V2110))))
-  (true V2110)))
+  ((and (cons? V530) (and (= defcc (hd V530)) (cons? (tl V530))))
+   (shen-yacc->shen (hd (tl V530)) (tl (tl V530))))
+  (true V530)))
 
-(defun shen-assoc-macro (V2111)
+(defun shen-assoc-macro (V531)
  (cond
-  ((and (cons? V2111)
-    (and (cons? (tl V2111))
-     (and (cons? (tl (tl V2111)))
-      (and (cons? (tl (tl (tl V2111))))
-       (element? (hd V2111)
+  ((and (cons? V531)
+    (and (cons? (tl V531))
+     (and (cons? (tl (tl V531)))
+      (and (cons? (tl (tl (tl V531))))
+       (element? (hd V531)
         (cons @p
          (cons @v
           (cons append
            (cons and (cons or (cons + (cons * (cons do ())))))))))))))
-   (cons (hd V2111)
-    (cons (hd (tl V2111))
-     (cons (shen-assoc-macro (cons (hd V2111) (tl (tl V2111)))) ()))))
-  (true V2111)))
+   (cons (hd V531)
+    (cons (hd (tl V531))
+     (cons (shen-assoc-macro (cons (hd V531) (tl (tl V531)))) ()))))
+  (true V531)))
 
-(defun shen-let-macro (V2112)
+(defun shen-let-macro (V532)
  (cond
-  ((and (cons? V2112)
-    (and (= let (hd V2112))
-     (and (cons? (tl V2112))
-      (and (cons? (tl (tl V2112)))
-       (and (cons? (tl (tl (tl V2112)))) (cons? (tl (tl (tl (tl V2112))))))))))
+  ((and (cons? V532)
+    (and (= let (hd V532))
+     (and (cons? (tl V532))
+      (and (cons? (tl (tl V532)))
+       (and (cons? (tl (tl (tl V532)))) (cons? (tl (tl (tl (tl V532))))))))))
    (cons let
-    (cons (hd (tl V2112))
-     (cons (hd (tl (tl V2112)))
-      (cons (shen-let-macro (cons let (tl (tl (tl V2112))))) ())))))
-  (true V2112)))
+    (cons (hd (tl V532))
+     (cons (hd (tl (tl V532)))
+      (cons (shen-let-macro (cons let (tl (tl (tl V532))))) ())))))
+  (true V532)))
 
-(defun shen-abs-macro (V2113)
+(defun shen-abs-macro (V533)
  (cond
-  ((and (cons? V2113)
-    (and (= /. (hd V2113))
-     (and (cons? (tl V2113))
-      (and (cons? (tl (tl V2113))) (cons? (tl (tl (tl V2113))))))))
+  ((and (cons? V533)
+    (and (= /. (hd V533))
+     (and (cons? (tl V533))
+      (and (cons? (tl (tl V533))) (cons? (tl (tl (tl V533))))))))
    (cons lambda
-    (cons (hd (tl V2113))
-     (cons (shen-abs-macro (cons /. (tl (tl V2113)))) ()))))
-  ((and (cons? V2113)
-    (and (= /. (hd V2113))
-     (and (cons? (tl V2113))
-      (and (cons? (tl (tl V2113))) (= () (tl (tl (tl V2113))))))))
-   (cons lambda (tl V2113)))
-  (true V2113)))
+    (cons (hd (tl V533))
+     (cons (shen-abs-macro (cons /. (tl (tl V533)))) ()))))
+  ((and (cons? V533)
+    (and (= /. (hd V533))
+     (and (cons? (tl V533))
+      (and (cons? (tl (tl V533))) (= () (tl (tl (tl V533))))))))
+   (cons lambda (tl V533)))
+  (true V533)))
 
-(defun shen-cases-macro (V2116)
+(defun shen-cases-macro (V536)
  (cond
-  ((and (cons? V2116)
-    (and (= cases (hd V2116))
-     (and (cons? (tl V2116))
-      (and (= true (hd (tl V2116))) (cons? (tl (tl V2116)))))))
-   (hd (tl (tl V2116))))
-  ((and (cons? V2116)
-    (and (= cases (hd V2116))
-     (and (cons? (tl V2116))
-      (and (cons? (tl (tl V2116))) (= () (tl (tl (tl V2116))))))))
+  ((and (cons? V536)
+    (and (= cases (hd V536))
+     (and (cons? (tl V536))
+      (and (= true (hd (tl V536))) (cons? (tl (tl V536)))))))
+   (hd (tl (tl V536))))
+  ((and (cons? V536)
+    (and (= cases (hd V536))
+     (and (cons? (tl V536))
+      (and (cons? (tl (tl V536))) (= () (tl (tl (tl V536))))))))
    (cons if
-    (cons (hd (tl V2116))
-     (cons (hd (tl (tl V2116)))
+    (cons (hd (tl V536))
+     (cons (hd (tl (tl V536)))
       (cons (shen-i/o-macro (cons error (cons "error: cases exhausted~%" ())))
        ())))))
-  ((and (cons? V2116)
-    (and (= cases (hd V2116))
-     (and (cons? (tl V2116)) (cons? (tl (tl V2116))))))
+  ((and (cons? V536)
+    (and (= cases (hd V536))
+     (and (cons? (tl V536)) (cons? (tl (tl V536))))))
    (cons if
-    (cons (hd (tl V2116))
-     (cons (hd (tl (tl V2116)))
-      (cons (shen-cases-macro (cons cases (tl (tl (tl V2116))))) ())))))
-  ((and (cons? V2116)
-    (and (= cases (hd V2116))
-     (and (cons? (tl V2116)) (= () (tl (tl V2116))))))
+    (cons (hd (tl V536))
+     (cons (hd (tl (tl V536)))
+      (cons (shen-cases-macro (cons cases (tl (tl (tl V536))))) ())))))
+  ((and (cons? V536)
+    (and (= cases (hd V536))
+     (and (cons? (tl V536)) (= () (tl (tl V536))))))
    (interror "error: odd number of case elements~%" ()))
-  (true V2116)))
+  (true V536)))
 
-(defun shen-timer-macro (V2117)
+(defun shen-timer-macro (V537)
  (cond
-  ((and (cons? V2117)
-    (and (= time (hd V2117))
-     (and (cons? (tl V2117)) (= () (tl (tl V2117))))))
+  ((and (cons? V537)
+    (and (= time (hd V537))
+     (and (cons? (tl V537)) (= () (tl (tl V537))))))
    (shen-let-macro
     (cons let
      (cons Start
       (cons (cons get-time (cons run ()))
        (cons Result
-        (cons (hd (tl V2117))
+        (cons (hd (tl V537))
          (cons Finish
           (cons (cons get-time (cons run ()))
            (cons Time
@@ -401,53 +401,76 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                (shen-i/o-macro
                 (cons output (cons "~%run time: ~A secs~%" (cons Time ()))))
                (cons Result ()))))))))))))))
-  (true V2117)))
+  (true V537)))
 
-(defun shen-i/o-macro (V2118)
+(defun shen-i/o-macro (V538)
  (cond
-  ((and (cons? V2118) (and (= output (hd V2118)) (cons? (tl V2118))))
+  ((and (cons? V538) (and (= output (hd V538)) (cons? (tl V538))))
    (cons intoutput
-    (cons (hd (tl V2118)) (cons (shen-tuple-up (tl (tl V2118))) ()))))
-  ((and (cons? V2118) (and (= make-string (hd V2118)) (cons? (tl V2118))))
+    (cons (hd (tl V538)) (cons (shen-tuple-up (tl (tl V538))) ()))))
+  ((and (cons? V538) (and (= make-string (hd V538)) (cons? (tl V538))))
    (cons intmake-string
-    (cons (hd (tl V2118)) (cons (shen-tuple-up (tl (tl V2118))) ()))))
-  ((and (cons? V2118) (and (= error (hd V2118)) (cons? (tl V2118))))
+    (cons (hd (tl V538)) (cons (shen-tuple-up (tl (tl V538))) ()))))
+  ((and (cons? V538) (and (= error (hd V538)) (cons? (tl V538))))
    (cons interror
-    (cons (hd (tl V2118)) (cons (shen-tuple-up (tl (tl V2118))) ()))))
-  ((and (cons? V2118)
-    (and (= pr (hd V2118))
-     (and (cons? (tl V2118)) (= () (tl (tl V2118))))))
-   (cons pr (cons (hd (tl V2118)) (cons (cons stinput (cons 0 ())) ()))))
-  ((and (cons? V2118) (and (= read-byte (hd V2118)) (= () (tl V2118))))
+    (cons (hd (tl V538)) (cons (shen-tuple-up (tl (tl V538))) ()))))
+  ((and (cons? V538)
+    (and (= pr (hd V538))
+     (and (cons? (tl V538)) (= () (tl (tl V538))))))
+   (cons pr (cons (hd (tl V538)) (cons (cons stinput (cons 0 ())) ()))))
+  ((and (cons? V538) (and (= read-byte (hd V538)) (= () (tl V538))))
    (cons read-byte (cons (cons stinput (cons 0 ())) ())))
-  (true V2118)))
+  (true V538)))
 
-(defun shen-tuple-up (V2119)
+(defun shen-tuple-up (V539)
  (cond
-  ((cons? V2119)
-   (cons @p (cons (hd V2119) (cons (shen-tuple-up (tl V2119)) ()))))
-  (true V2119)))
+  ((cons? V539)
+   (cons @p (cons (hd V539) (cons (shen-tuple-up (tl V539)) ()))))
+  (true V539)))
 
-(defun shen-put/get-macro (V2120)
+(defun shen-put/get-macro (V540)
  (cond
-  ((and (cons? V2120)
-    (and (= put (hd V2120))
-     (and (cons? (tl V2120))
-      (and (cons? (tl (tl V2120)))
-       (and (cons? (tl (tl (tl V2120))))
-        (= () (tl (tl (tl (tl V2120))))))))))
+  ((and (cons? V540)
+    (and (= put (hd V540))
+     (and (cons? (tl V540))
+      (and (cons? (tl (tl V540)))
+       (and (cons? (tl (tl (tl V540))))
+        (= () (tl (tl (tl (tl V540))))))))))
    (cons put
-    (cons (hd (tl V2120))
-     (cons (hd (tl (tl V2120)))
-      (cons (hd (tl (tl (tl V2120))))
+    (cons (hd (tl V540))
+     (cons (hd (tl (tl V540)))
+      (cons (hd (tl (tl (tl V540))))
        (cons (cons value (cons shen-*property-vector* ())) ()))))))
-  ((and (cons? V2120)
-    (and (= get (hd V2120))
-     (and (cons? (tl V2120))
-      (and (cons? (tl (tl V2120))) (= () (tl (tl (tl V2120))))))))
+  ((and (cons? V540)
+    (and (= get (hd V540))
+     (and (cons? (tl V540))
+      (and (cons? (tl (tl V540))) (= () (tl (tl (tl V540))))))))
    (cons get
-    (cons (hd (tl V2120))
-     (cons (hd (tl (tl V2120)))
+    (cons (hd (tl V540))
+     (cons (hd (tl (tl V540)))
       (cons (cons value (cons shen-*property-vector* ())) ())))))
-  (true V2120)))
+  (true V540)))
+
+(defun shen-function-macro (V541)
+ (cond
+  ((and (cons? V541)
+    (and (= function (hd V541))
+     (and (cons? (tl V541)) (= () (tl (tl V541))))))
+   (shen-function-abstraction (hd (tl V541)) (arity (hd (tl V541)))))
+  (true V541)))
+
+(defun shen-function-abstraction (V542 V543)
+ (cond ((= 0 V543) (cons freeze (cons V542 ()))) ((= -1 V543) V542)
+  (true (shen-function-abstraction-help V542 V543 ()))))
+
+(defun shen-function-abstraction-help (V544 V545 V546)
+ (cond ((= 0 V545) (cons V544 V546))
+  (true
+   (let X (gensym V)
+    (cons /.
+     (cons X
+      (cons
+       (shen-function-abstraction-help V544 (- V545 1)
+        (append V546 (cons X ())))
+       ())))))))
 

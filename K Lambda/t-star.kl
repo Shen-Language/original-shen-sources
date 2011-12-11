@@ -40,7 +40,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (defun shen-curry (V763)
  (cond
   ((and (cons? V763) (shen-special? (hd V763)))
-   (cons (hd V763) (map (function shen-curry) (tl V763))))
+   (cons (hd V763) (map (lambda X (shen-curry X)) (tl V763))))
   ((and (cons? V763) (and (cons? (tl V763)) (shen-extraspecial? (hd V763))))
    V763)
   ((and (cons? V763) (and (cons? (tl V763)) (cons? (tl (tl V763)))))
@@ -55,12 +55,12 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (defun shen-extraspecial? (V765) (element? V765 (value shen-*extraspecial*)))
 
 (defun shen-normalise-type (V766)
- (fix (function shen-normalise-type-help) V766))
+ (fix (lambda X (shen-normalise-type-help X)) V766))
 
 (defun shen-normalise-type-help (V767)
  (cond
   ((cons? V767)
-   (shen-normalise-X (map (function shen-normalise-type-help) V767)))
+   (shen-normalise-X (map (lambda X (shen-normalise-type-help X)) V767)))
   (true (shen-normalise-X V767))))
 
 (defun shen-normalise-X (V768)
@@ -2861,7 +2861,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                  (let Sig (shen-newpv V839)
                   (do (shen-incinfs)
                    (bind Sig+Rules
-                    (compile (function shen-<sig+rules>)
+                    (compile (lambda X (shen-<sig+rules> X))
                      (shen-lazyderef X V839) ())
                     V839
                     (freeze
