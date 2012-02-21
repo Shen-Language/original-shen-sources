@@ -57,3 +57,10 @@ double precision installed
 Shen 2.1
 
 'do' given arity, signatures for sqrt, average, mod etc. removed
+
+Shen 3.1 
+
+'average' removed as a system function, 
+'tuple?' corrected to work.
+@s replaces @v in reduce in core.shen
+@v corrected to work with non-compact vectors

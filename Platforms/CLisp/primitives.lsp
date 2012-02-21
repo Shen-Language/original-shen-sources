@@ -121,6 +121,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN <-address (Vector N) (AREF Vector N))
 
 (DEFUN n->string (N) (FORMAT NIL "~C" (CODE-CHAR N)))
+
+(DEFUN string->n (S) (CHAR-CODE (CAR (COERCE S 'LIST))))
         
 (DEFUN pr (X S) 
    (WRITE-STRING (shen-printer-routines X *printer*) S))

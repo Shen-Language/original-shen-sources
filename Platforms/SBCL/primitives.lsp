@@ -160,6 +160,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN n->string (N) (FORMAT NIL "~C" (CODE-CHAR N)))
 
+(DEFUN string->n (S) (CHAR-CODE (CAR (COERCE S 'LIST))))
+
 ;(DEFUN str (X) (COND ((NULL X) (ERROR "[] is not an atom in ;Shen; str cannot convert it to a string.~%"))
                      ;((SYMBOLP X) (STRING X)) 
                      ;((ATOM X) (FORMAT NIL "~S" X))

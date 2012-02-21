@@ -1,0 +1,35 @@
+# SHEN-JS
+
+## Usage
+
+If you use SpiderMonkey type in your terminal
+
+		js -f shen.js 
+	
+If you use V8 type
+
+		d8 -f shen.js
+
+
+## Translation of arbitrary code
+
+		(0-) (load "shen-js/src/translator.shen")
+		...
+		loaded
+
+		(1-) (js-from-kl [defun ....])
+		"function ..."
+
+
+## Translation of shen-js
+		
+		(0-) (cd "shen-js/src")
+		"shen-js/src/"
+
+		(1-) (load "translate_all.shen")
+		...
+
+`shen.js` is a concatenation of files `shen-js/src/js/*.js`,
+`shen-js/src/runtime.js`, `shen-js/src/runtime-primitives.js`,
+`shen-js/src/io.js` in right order which can be learned from
+`shen-js/src/shen_repl.js`.

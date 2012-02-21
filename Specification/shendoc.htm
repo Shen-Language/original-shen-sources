@@ -17,14 +17,13 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 3.0<br>
+                doc 3.1<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
                     <tr>
-                        <td><em><img
-                        src="lunapic_13193720324056_1.gif"
-                        width="423" height="442"></em></td>
+                        <td><em><img src="logo.gif" width="423"
+                        height="442"></em></td>
                     </tr>
                     <tr>
                         <td><p align="right"><font size="2"><em>logo
@@ -449,7 +448,7 @@ content="text/html; charset=iso-8859-1">
         size="3" face="Verdana"><strong>The Primitive Functions
         of K</strong></font><font size="3" face="Symbol"><strong>l</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The
-        following set represents the set of 45 primitive
+        following set represents the set of 46 primitive
         functions which Shen requires and which are used in K</font><font
         size="2" face="Symbol">l</font><font size="2"
         face="Verdana">. All other functions are included in the
@@ -527,7 +526,7 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td bgcolor="#C0C0C0"><font size="2"
-                face="Verdana"><strong>Strings (6)</strong></font></td>
+                face="Verdana"><strong>Strings (7)</strong></font></td>
                 <td align="center" valign="top" bgcolor="#C0C0C0">&nbsp;</td>
                 <td bgcolor="#C0C0C0">&nbsp;</td>
             </tr>
@@ -574,6 +573,13 @@ content="text/html; charset=iso-8859-1">
                 string</font></td>
                 <td><font size="2" face="Verdana">number --&gt;
                 string</font></td>
+            </tr>
+            <tr>
+                <td><font size="2" face="Verdana">string-&gt;n </font></td>
+                <td align="center"><font size="2" face="Verdana">maps
+                a unit string to the corresponding decimal</font></td>
+                <td><font size="2" face="Verdana">string --&gt;
+                number</font></td>
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font size="2"
@@ -852,7 +858,7 @@ content="text/html; charset=iso-8859-1">
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font
                 face="Verdana"><strong>Total </strong></font><font
-                color="#000000" face="Verdana"><strong>45</strong></font><font
+                color="#000000" face="Verdana"><strong>46</strong></font><font
                 color="#FF0000" face="Verdana"><strong> </strong></font><font
                 face="Verdana"><strong>functions</strong></font></td>
             </tr>
@@ -1446,7 +1452,8 @@ content="text/html; charset=iso-8859-1">
         to the corresponding unit string. It is consistent with
         the Shen specification to extend the domain of this
         function to incorporate extended ASCII or Unicode, but
-        the mentioned code points must be supported.</font></p>
+        the mentioned code points must be supported. The function
+        <strong>string-&gt;n</strong> is the inverse of <strong>n-&gt;string</strong>.</font></p>
         <p align="left"><font size="2" face="Verdana">Shen uses
         decimal notation for reading bytes and for character
         codes. The character string &quot;c#67;&quot; will be
@@ -1471,6 +1478,10 @@ content="text/html; charset=iso-8859-1">
         concatenations of unit strings. The significance of this
         is realised in the use of @s for pattern-matching over
         strings.</font></p>
+        <p align="left"><font size="2" face="Verdana">@s is not a
+        fast operation because many platforms represent strings
+        as vectors and in these cases @s runs in linear time in
+        respect of the size of the arguments.</font></p>
         <p align="left"><font size="2" face="Verdana">Within a
         function @s may be used for pattern-matching. For
         example; the following removes all occurences of my
@@ -1704,11 +1715,12 @@ content="text/html; charset=iso-8859-1">
         reader and within <strong>eval</strong> is as follows. </font></p>
         <ol>
             <li><p align="left"><font size="2" face="Verdana">Within
-                the reader: the list of macros is composed on
-                every read token <em>t</em> (i.e. atom or list of
-                atoms). If the token <em>t</em> is changed to <em>t</em>'
-                where <em>t</em> &lt;&gt; <em>t</em>', the
-                process is repeated on every subterm of <em>t</em>'.</font></p>
+                the reader: the list of macros is composed to a
+                fixpoint on every read token <em>t</em> (i.e.
+                atom or list of atoms). If the token <em>t</em>
+                is changed to <em>t</em>' where <em>t</em>
+                &lt;&gt; <em>t</em>', the process is repeated on
+                every subterm of <em>t</em>'.</font></p>
             </li>
             <li><p align="left"><font size="2" face="Verdana">Within
                 <strong>eval</strong>; the list of macros is
@@ -1963,7 +1975,7 @@ content="text/html; charset=iso-8859-1">
         returns a string as a value which is the same string that
         it prints. </font></p>
         <p align="left"><font size="2" face="Verdana">Shen
-        provides an extra formatting command ~R, which prints the
+        provides an extra formating command ~R, which prints the
         argument using ()s rather than []s, which is useful for
         printing logical and mathematical formulae.</font></p>
         <p align="left"><font size="2" face="Verdana">All three
@@ -2323,19 +2335,23 @@ content="text/html; charset=iso-8859-1">
         precision of the arithmetic is implementation dependent.</font></p>
         <p align="left"><font size="2" face="Verdana">The BNF is</font></p>
         <p align="left"><font size="2" face="Verdana">&lt;number&gt;
-        := &lt;sign&gt; &lt;number&gt; | &lt;sign&gt;
-        &lt;number&gt; e &lt;digit&gt; &lt;digits&gt; |
-        &lt;sign&gt; &lt;number&gt; e - &lt;digit&gt;
+        := &lt;sign&gt; &lt;float-or-integer&gt; | &lt;sign&gt;
+        &lt;e-number&gt; <br>
+        &lt;float-or-integer&gt; := &lt;float&gt; |
+        &lt;integer&gt;<br>
+        &lt;float&gt; := &lt;digits&gt; . &lt;digit&gt;
         &lt;digits&gt;<br>
-        &lt;number&gt; := &lt;digit&gt; &lt;digits&gt; .
-        &lt;digit&gt; &lt;digits&gt; | &lt;digit&gt;
-        &lt;digits&gt;<br>
-        &lt;digits&gt; := </font><font size="2" face="Symbol">e</font><font
-        size="2" face="Verdana"> | &lt;digit&gt; &lt;digits&gt;<br>
+        &lt;integer&gt; := &lt;digit&gt; &lt;digits&gt;<br>
+        &lt;digits&gt; := &lt;digit&gt; &lt;digits&gt; | </font><font
+        size="2" face="Symbol">e</font><font size="2"
+        face="Verdana"> <br>
         &lt;digit&gt; := 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0<br>
+        &lt;e-number&gt; := &lt;float-or-integer&gt; e -
+        &lt;float-or-integer&gt; | &lt;float-or-integer&gt; e
+        &lt;float-or-integer&gt; <br>
         &lt;sign&gt; := </font><font size="2" face="Symbol">e </font><font
         size="2" face="Verdana">| + &lt;sign&gt; | - &lt;sign&gt;
-        | </font></p>
+        </font></p>
         <p align="left"><font size="2" face="Verdana">This is
         deliberately kept simple. There is no distinction between
         bignums, fixnums etc. There is already a <strong>standard
@@ -2429,7 +2445,7 @@ content="text/html; charset=iso-8859-1">
         a certain range which depends on the precision of the
         platform and therefore the accuracy of this test depends
         on the precision of the arithmetic. Thus we recommend
-        that Shen by installed with at least double precision
+        that Shen be installed with at least double precision
         which gives accuracy up to 16 digits.</font></p>
         <p align="left"><a name="The Timer"></a><font size="3"
         face="Verdana"><strong>The Timer</strong></font></p>
@@ -2805,15 +2821,21 @@ content="text/html; charset=iso-8859-1">
                 a string</font></td>
             </tr>
             <tr>
+                <td><font size="2" face="Verdana">simple-error</font></td>
+                <td align="center"><font size="2" face="Verdana">string
+                --&gt; A</font></td>
+                <td><font size="2" face="Verdana">see above</font></td>
+            </tr>
+            <tr>
                 <td><font size="2" face="Verdana">str</font></td>
                 <td align="center" width="40%"><font size="2"
                 face="Verdana">A --&gt; string</font></td>
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">simple-error</font></td>
-                <td align="center" width="40%"><font size="2"
-                face="Verdana">string --&gt; A</font></td>
+                <td><font size="2" face="Verdana">string-&gt;n</font></td>
+                <td align="center"><font size="2" face="Verdana">string
+                --&gt; number</font></td>
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
@@ -3888,7 +3910,7 @@ normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
                 face="Verdana">1. Defined in 118 primitive
                 functions.</font></td>
                 <td valign="top"><font size="2" face="Verdana">1.
-                Defined in 45 primitive functions.</font></td>
+                Defined in 46 primitive functions.</font></td>
             </tr>
             <tr>
                 <td valign="top" width="40%"><font size="2"
