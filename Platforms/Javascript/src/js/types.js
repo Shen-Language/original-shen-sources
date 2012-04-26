@@ -1,30 +1,83 @@
-function declare(V5478) {
-  if (V5478 == undefined) return declare;
-  return (function lambda1716(V5479) {return (V5479 == undefined) ? lambda1716 : new Shen_tco_obj(function() {return ((function(Record) {return new Shen_tco_obj(function() {return ((function(Variancy) {return new Shen_tco_obj(function() {return ((function(Type) {return new Shen_tco_obj(function() {return ((function(F$asterisk$) {return new Shen_tco_obj(function() {return ((function(Parameters) {return new Shen_tco_obj(function() {return ((function(Clause) {return new Shen_tco_obj(function() {return ((function(AUM$_instruction) {return new Shen_tco_obj(function() {return ((function(Code) {return new Shen_tco_obj(function() {return ((function(ShenDef) {return new Shen_tco_obj(function() {return ((function(Eval) {return new Shen_tco_obj(function() {return V5478;});})(shen_tail_call(shen_eval_without_macros, ShenDef)))
+/*
+# The License
+ 
+	The user is free to produce commercial applications with the software, to
+distribute these applications in source or binary form, and to charge monies
+for them as he sees fit and in concordance with the laws of the land subject
+to the following license.
+ 
+1. The license applies to all the software and all derived software and must
+   appear on such.
+
+2. It is illegal to distribute the software without this license attached to
+	 it and use of the software implies agreement with the license as such. It
+	 is illegal for anyone who is not the copyright holder to tamper with or
+	 change the license.
+
+3. Neither the names of Lambda Associates or the copyright holder may be used
+	 to endorse or promote products built using the software without specific
+	 prior written permission from the copyright holder.
+
+4. That possession of this license does not confer on the copyright holder any
+	 special contractual obligation towards the user. That in no event shall the
+	 copyright holder be liable for any direct, indirect, incidental, special,
+	 exemplary or consequential damages (including but not limited to
+	 procurement of substitute goods or services, loss of use, data, or profits;
+	 or business interruption), however caused and on any theory of liability,
+	 whether in contract, strict liability or tort (including negligence)
+	 arising in any way out of the use of the software, even if advised of the
+	 possibility of such damage.
+
+5. It is permitted for the user to change the software, for the purpose of
+	 improving performance, correcting an error, or porting to a new platform,
+	 and distribute the modified version of Shen (hereafter the modified
+	 version) provided the resulting program conforms in all respects to the
+	 Shen standard and is issued under that title. The user must make it clear
+	 with his distribution that he/she is the author of the changes and what
+	 these changes are and why. 
+	 
+6. Derived versions of this software in whatever form are subject to the same
+	 restrictions. In particular it is not permitted to make derived copies of
+	 this software which do not conform to the Shen standard or appear under a
+	 different title.
+
+7. It is permitted to distribute versions of Shen which incorporate libraries,
+	 graphics or other facilities which are not part of the Shen standard.
+
+For an explication of this license see
+http://www.lambdassociates.org/News/june11/license.htm which explains this
+license in full.
+*/
+
+;
+
+function declare(V1651) {
+  if (V1651 == undefined) return declare;
+  return (function lambda1773(V1652) {return (V1652 == undefined) ? lambda1773 : new Shen_tco_obj(function() {return ((function(Record) {return new Shen_tco_obj(function() {return ((function(Variancy) {return new Shen_tco_obj(function() {return ((function(Type) {return new Shen_tco_obj(function() {return ((function(F$asterisk$) {return new Shen_tco_obj(function() {return ((function(Parameters) {return new Shen_tco_obj(function() {return ((function(Clause) {return new Shen_tco_obj(function() {return ((function(AUM$_instruction) {return new Shen_tco_obj(function() {return ((function(Code) {return new Shen_tco_obj(function() {return ((function(ShenDef) {return new Shen_tco_obj(function() {return ((function(Eval) {return new Shen_tco_obj(function() {return V1651;});})(shen_tail_call(shen_eval_without_macros, ShenDef)))
 ;});})([shen_type_cons, [shen_type_symbol, "define"], [shen_type_cons, F$asterisk$, shen_tail_call(shen_tail_call(shen_append, Parameters), shen_tail_call(shen_tail_call(shen_append, [shen_type_cons, [shen_type_symbol, "ProcessN"], [shen_type_cons, [shen_type_symbol, "Continuation"], []]]), [shen_type_cons, [shen_type_symbol, "_$gt$"], [shen_type_cons, Code, []]]))]]))
 ;});})(shen_tail_call(shen_get_fn_js(shen_aum$_to$_shen), AUM$_instruction)))
 ;});})(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_aum), Clause), Parameters)))
 ;});})([shen_type_cons, [shen_type_cons, F$asterisk$, [shen_type_cons, [shen_type_symbol, "X"], []]], [shen_type_cons, [shen_type_symbol, "$colon$_"], [shen_type_cons, [shen_type_cons, [shen_type_cons, [shen_type_symbol, "unify$excl$"], [shen_type_cons, [shen_type_symbol, "X"], [shen_type_cons, Type, []]]], []], []]]]))
 ;});})(shen_tail_call(shen_get_fn_js(shen_parameters), 1)))
-;});})(shen_tail_call(shen_tail_call(shen_concat, [shen_type_symbol, "shen_type_signature_of_"]), V5478)))
-;});})(shen_tail_call(shen_get_fn_js(shen_rcons$_form), V5479)))
-;});})(trap_error_js(function() {return shen_tail_call(shen_tail_call(shen_get_fn_js(shen_variancy_test), V5478), V5479);}, function(E) {return [shen_type_symbol, "shen_skip"];})))
-;});})((shen_globals[[shen_type_symbol, "shen_$asterisk$signedfuncs$asterisk$"][1]] = shen_tail_call(shen_tail_call(shen_adjoin, V5478), shen_tail_call(shen_value, [shen_type_symbol, "shen_$asterisk$signedfuncs$asterisk$"])))))
+;});})(shen_tail_call(shen_tail_call(shen_concat, [shen_type_symbol, "shen_type_signature_of_"]), V1651)))
+;});})(shen_tail_call(shen_get_fn_js(shen_rcons$_form), V1652)))
+;});})(trap_error_js(function() {return shen_tail_call(shen_tail_call(shen_get_fn_js(shen_variancy_test), V1651), V1652);}, function(E) {return [shen_type_symbol, "shen_skip"];})))
+;});})((shen_globals[[shen_type_symbol, "shen_$asterisk$signedfuncs$asterisk$"][1]] = shen_tail_call(shen_tail_call(shen_adjoin, V1651), shen_tail_call(shen_value, [shen_type_symbol, "shen_$asterisk$signedfuncs$asterisk$"])))))
 ;});});
 }
 declare;
 
-function shen_variancy_test(V5480) {
-  if (V5480 == undefined) return shen_variancy_test;
-  return (function lambda1717(V5481) {return (V5481 == undefined) ? lambda1717 : new Shen_tco_obj(function() {return ((function(TypeF) {return new Shen_tco_obj(function() {return ((function(Check) {return new Shen_tco_obj(function() {return [shen_type_symbol, "shen_skip"];});})(((shen_tail_call(function() {return shen_equal$question$_js([shen_type_symbol, "symbol"], TypeF);})) ? [shen_type_symbol, "shen_skip"] : ((shen_tail_call(shen_tail_call(shen_get_fn_js(shen_variant$question$), TypeF), V5481)) ? [shen_type_symbol, "shen_skip"] : shen_tail_call(shen_tail_call(shen_intoutput, "warning: changing the type of ~A may create errors~%"), [shen_tuple, V5480, []])))))
-;});})(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_typecheck), V5480), [shen_type_symbol, "B"])))
+function shen_variancy_test(V1653) {
+  if (V1653 == undefined) return shen_variancy_test;
+  return (function lambda1774(V1654) {return (V1654 == undefined) ? lambda1774 : new Shen_tco_obj(function() {return ((function(TypeF) {return new Shen_tco_obj(function() {return ((function(Check) {return new Shen_tco_obj(function() {return [shen_type_symbol, "shen_skip"];});})(((shen_tail_call(function() {return shen_equal$question$_js([shen_type_symbol, "symbol"], TypeF);})) ? [shen_type_symbol, "shen_skip"] : ((shen_tail_call(shen_tail_call(shen_get_fn_js(shen_variant$question$), TypeF), V1654)) ? [shen_type_symbol, "shen_skip"] : shen_tail_call(shen_tail_call(shen_intoutput, "warning: changing the type of ~A may create errors~%"), [shen_tuple, V1653, []])))))
+;});})(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_typecheck), V1653), [shen_type_symbol, "B"])))
 ;});});
 }
 shen_variancy_test;
 
-function shen_variant$question$(V5490) {
-  if (V5490 == undefined) return shen_variant$question$;
-  return (function lambda1718(V5491) {return (V5491 == undefined) ? lambda1718 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(V5491, V5490);})) ? true : (((shen_is_type_js(V5490, shen_type_cons) && (shen_is_type_js(V5491, shen_type_cons) && shen_tail_call(function() {return shen_equal$question$_js(V5491[1], V5490[1]);})))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), V5490[2])(V5491[2])) : (((shen_is_type_js(V5490, shen_type_cons) && (shen_is_type_js(V5491, shen_type_cons) && (shen_tail_call(shen_get_fn_js(shen_pvar$question$), V5490[1]) && shen_tail_call(shen_variable$question$, V5491[1]))))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), shen_tail_call(shen_tail_call(shen_tail_call(shen_subst, [shen_type_symbol, "shen_a"]), V5490[1]), V5490[2]))(shen_tail_call(shen_tail_call(shen_tail_call(shen_subst, [shen_type_symbol, "shen_a"]), V5491[1]), V5491[2]))) : (((shen_is_type_js(V5490, shen_type_cons) && (shen_is_type_js(V5490[1], shen_type_cons) && (shen_is_type_js(V5491, shen_type_cons) && shen_is_type_js(V5491[1], shen_type_cons))))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), shen_tail_call(shen_tail_call(shen_append, V5490[1]), V5490[2]))(shen_tail_call(shen_tail_call(shen_append, V5491[1]), V5491[2]))) : false))));});});
+function shen_variant$question$(V1663) {
+  if (V1663 == undefined) return shen_variant$question$;
+  return (function lambda1775(V1664) {return (V1664 == undefined) ? lambda1775 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(V1664, V1663);})) ? true : (((shen_is_type_js(V1663, shen_type_cons) && (shen_is_type_js(V1664, shen_type_cons) && shen_tail_call(function() {return shen_equal$question$_js(V1664[1], V1663[1]);})))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), V1663[2])(V1664[2])) : (((shen_is_type_js(V1663, shen_type_cons) && (shen_is_type_js(V1664, shen_type_cons) && (shen_tail_call(shen_get_fn_js(shen_pvar$question$), V1663[1]) && shen_tail_call(shen_variable$question$, V1664[1]))))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), shen_tail_call(shen_tail_call(shen_tail_call(shen_subst, [shen_type_symbol, "shen_a"]), V1663[1]), V1663[2]))(shen_tail_call(shen_tail_call(shen_tail_call(shen_subst, [shen_type_symbol, "shen_a"]), V1664[1]), V1664[2]))) : (((shen_is_type_js(V1663, shen_type_cons) && (shen_is_type_js(V1663[1], shen_type_cons) && (shen_is_type_js(V1664, shen_type_cons) && shen_is_type_js(V1664[1], shen_type_cons))))) ? (shen_tail_call(shen_get_fn_js(shen_variant$question$), shen_tail_call(shen_tail_call(shen_append, V1663[1]), V1663[2]))(shen_tail_call(shen_tail_call(shen_append, V1664[1]), V1664[2]))) : false))));});});
 }
 shen_variant$question$;
 
@@ -76,7 +129,7 @@ shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "difference"]), [shen_
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "shen_do"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_cons, [shen_type_symbol, "B"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "B"], []]]], []]]]);
 ;
 
-shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "dump"]), [shen_type_cons, [shen_type_symbol, "string"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "string"], []]]]);
+shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "dump"]), [shen_type_cons, [shen_type_symbol, "string"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_cons, [shen_type_symbol, "string"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "string"], []]]], []]]]);
 ;
 
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "element$question$"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_cons, [shen_type_cons, [shen_type_symbol, "list"], [shen_type_cons, [shen_type_symbol, "A"], []]], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "boolean"], []]]], []]]]);
@@ -259,9 +312,6 @@ shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "step"]), [shen_type_c
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "stinput"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_cons, [shen_type_symbol, "stream"], [shen_type_cons, [shen_type_symbol, "B"], []]], []]]]);
 ;
 
-shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "stoutput"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_cons, [shen_type_symbol, "stream"], [shen_type_cons, [shen_type_symbol, "B"], []]], []]]]);
-;
-
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "string$question$"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "boolean"], []]]]);
 ;
 
@@ -269,6 +319,9 @@ shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "sum"]), [shen_type_co
 ;
 
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "str"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "string"], []]]]);
+;
+
+shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "string_$gt$n"]), [shen_type_cons, [shen_type_symbol, "string"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "number"], []]]]);
 ;
 
 shen_tail_call(shen_tail_call(declare, [shen_type_symbol, "symbol$question$"]), [shen_type_cons, [shen_type_symbol, "A"], [shen_type_cons, [shen_type_symbol, "__$gt$"], [shen_type_cons, [shen_type_symbol, "boolean"], []]]]);

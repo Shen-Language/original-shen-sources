@@ -2,11 +2,11 @@
 
 ## Usage
 
-If you use SpiderMonkey type in your terminal
+If you use SpiderMonkey[1] type in your terminal
 
 		js -f shen.js 
 	
-If you use V8 type
+If you use V8[2] type
 
 		d8 -f shen.js
 
@@ -33,3 +33,8 @@ If you use V8 type
 `shen-js/src/runtime.js`, `shen-js/src/runtime-primitives.js`,
 `shen-js/src/io.js` in right order which can be learned from
 `shen-js/src/shen_repl.js`.
+
+# LINKS
+
+1. https://developer.mozilla.org/En/SpiderMonkey/
+2. http://code.google.com/p/v8

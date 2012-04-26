@@ -64,3 +64,17 @@ Shen 3.1
 'tuple?' corrected to work.
 @s replaces @v in reduce in core.shen
 @v corrected to work with non-compact vectors
+
+Shen 3.2
+
+'pr' given an arity
+show-assumptions corrected
+'apply' removed
+'run' given sysfunc status
+! removed from Horn clause for input+
+input+ code inserted in eval-without-macros
+prolog-failure inserted into type checker
+sequent compiler corrected to work with !
+input+ declared extra special and not special
+y-or-n? fixed
+synonyms work over declarations

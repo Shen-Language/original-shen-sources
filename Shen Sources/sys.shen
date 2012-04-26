@@ -276,10 +276,11 @@
   [X | Y] Z -> (if (element? X Z) (union Y Z) [X | (union Y Z)]))
 
 (define y-or-n?
-  String -> (let Message (output "~A (y/n) " String)
-                 Input (make-string "~A" (input))
-                 (cases (= "y" Input) true 
-                        (= "n" Input) false 
+  String -> (let Message (output String)
+                 Y-or-N (output " (y/n) ")
+                 Input (input)
+                 (cases (= y Input) true 
+                        (= n Input) false 
                         true (do (output "please answer y or n~%")
                                  (y-or-n? String)))))
 
@@ -374,7 +375,7 @@
   _ Type -> (let Input (read)
                  Check (typecheck Input Type)
                  (if (= false Check)
-                     (do (output "input is not of type ~S: please re-enter " Type)
+                     (do (output "input is not of type ~R: please re-enter " Type)
                          (input+ : Type))
                      (eval Input))))
 

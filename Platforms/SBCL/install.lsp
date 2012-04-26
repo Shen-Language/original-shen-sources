@@ -8,8 +8,11 @@
 (SETF (READTABLE-CASE *READTABLE*) :PRESERVE)
 (SETQ *language* "Common Lisp")
 (SETQ *implementation* "SBCL")
-(SETQ *port* 1.1)
 (SETQ *porters* "Mark Tarver")
+(SETQ *release* "1.0.22")
+(SETQ *port* 1.2)
+(SETQ *porters* "Mark Tarver")
+(SETQ *os* "Windows 7")
 
 (DEFUN sbcl-install (File)
   (LET* ((Read (read-in-kl File))

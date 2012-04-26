@@ -5,8 +5,8 @@ it under the terms of the GNU General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option) any
 later version.
 
-js-from-kl translator is distributed in the hope that it will 
-be useful, but WITHOUT ANY WARRANTY; without even the implied 
+js-from-kl translator is distributed in the hope that it will
+be useful, but WITHOUT ANY WARRANTY; without even the implied
 warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 See the GNU General Public License for more details.
 
@@ -53,20 +53,19 @@ If not, see <http://www.gnu.org/licenses/>.  *\
 (define sym-js-from-shen
   X -> (intern (str-js-from-shen (str X))))
 
-(set js-backslash 92)
-(set js-dquote 34)
+(set js-backslash (n->string 92))
+(set js-dquote (n->string 34))
 
 (define esc-string
   "" Acc -> Acc
-  (@s C S) Acc -> (let P (n->string (value js-backslash))
+  (@s C S) Acc -> (let P (value js-backslash)
                     (esc-string S (make-string "~A~A~A" Acc P C)))
-                  where (or (= (shen-unit-string->byte C)
-                               (value js-backslash))
-                            (= (shen-unit-string->byte C) (value js-dquote)))
+                  where (or (= C (value js-backslash))
+                            (= C (value js-dquote)))
   (@s C S) Acc -> (esc-string S (cn Acc "\\x0a"))
-                  where (= (shen-unit-string->byte C) 10)
+                  where (= (string->n C) 10)
   (@s C S) Acc -> (esc-string S (cn Acc "\\x0d"))
-                  where (= (shen-unit-string->byte C) 13)
+                  where (= (string->n C) 13)
   (@s C S) Acc -> (esc-string S (cn Acc C)))
 
 (set js-int-funcs [[[X] | [hd tl not thaw string? number? symbol? cons?
@@ -84,6 +83,7 @@ If not, see <http://www.gnu.org/licenses/>.  *\
   X [[_ | Syms] | R] -> (or (element? X Syms) (js-int-func*? X R)))
 
 (define js-int-func?
+  fail -> true
   X -> (js-int-func*? X (value js-int-funcs)))
 
 (define cut-shen-prefix
@@ -358,6 +358,7 @@ If not, see <http://www.gnu.org/licenses/>.  *\
   Env X -> (js-from-kl-expr X Env false))
 
 (define js-from-kl-expr
+  X _ _ -> "shen_fail_obj" where (= X (fail))
   true Env _ -> "true" where (not (element? true Env))
   false Env _ -> "false" where (not (element? false Env))
   X Env _ -> (sym-js-from-shen X) where (element? X Env)

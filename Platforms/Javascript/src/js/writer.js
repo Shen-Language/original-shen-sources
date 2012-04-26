@@ -1,87 +1,132 @@
-function shen_pr_help(V5494) {
-  if (V5494 == undefined) return shen_pr_help;
-  return (function lambda1719(V5495) {return (V5495 == undefined) ? lambda1719 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js("", V5494);})) ? true : ((shen_tail_call(shen_get_fn_js(shen_$plus$string$question$), V5494)) ? (shen_tail_call(shen_tail_call(shen_get_fn_js(shen_write_byte), shen_tail_call(shen_get_fn_js(shen_unit_string_$gt$byte), V5494[0])), V5495),
-  (shen_tail_call(shen_get_fn_js(shen_pr_help), shen_tail_call(shen_tlstr, V5494))(V5495))) : (shen_get_fn_js(shen_sys_error)([shen_type_symbol, "shen_pr_help"]))));});});
-}
-shen_pr_help;
+/*
+# The License
+ 
+	The user is free to produce commercial applications with the software, to
+distribute these applications in source or binary form, and to charge monies
+for them as he sees fit and in concordance with the laws of the land subject
+to the following license.
+ 
+1. The license applies to all the software and all derived software and must
+   appear on such.
 
-function shen_pr(V5496) {
-  if (V5496 == undefined) return shen_pr;
-  return (function lambda1720(V5497) {return (V5497 == undefined) ? lambda1720 : new Shen_tco_obj(function() {return (shen_tail_call(shen_tail_call(shen_get_fn_js(shen_pr_help), V5496), V5497),
-  V5496);});});
-}
-shen_pr;
+2. It is illegal to distribute the software without this license attached to
+	 it and use of the software implies agreement with the license as such. It
+	 is illegal for anyone who is not the copyright holder to tamper with or
+	 change the license.
 
-function shen_print(V5498) {
-  if (V5498 == undefined) return shen_print;
-  return (shen_tail_call(shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), [shen_type_cons, "~", [shen_type_cons, "S", []]]), [shen_tuple, V5498, [shen_type_symbol, "shen_skip"]])), shen_tail_call(shen_stoutput, 0)),
-  V5498);
+3. Neither the names of Lambda Associates or the copyright holder may be used
+	 to endorse or promote products built using the software without specific
+	 prior written permission from the copyright holder.
+
+4. That possession of this license does not confer on the copyright holder any
+	 special contractual obligation towards the user. That in no event shall the
+	 copyright holder be liable for any direct, indirect, incidental, special,
+	 exemplary or consequential damages (including but not limited to
+	 procurement of substitute goods or services, loss of use, data, or profits;
+	 or business interruption), however caused and on any theory of liability,
+	 whether in contract, strict liability or tort (including negligence)
+	 arising in any way out of the use of the software, even if advised of the
+	 possibility of such damage.
+
+5. It is permitted for the user to change the software, for the purpose of
+	 improving performance, correcting an error, or porting to a new platform,
+	 and distribute the modified version of Shen (hereafter the modified
+	 version) provided the resulting program conforms in all respects to the
+	 Shen standard and is issued under that title. The user must make it clear
+	 with his distribution that he/she is the author of the changes and what
+	 these changes are and why. 
+	 
+6. Derived versions of this software in whatever form are subject to the same
+	 restrictions. In particular it is not permitted to make derived copies of
+	 this software which do not conform to the Shen standard or appear under a
+	 different title.
+
+7. It is permitted to distribute versions of Shen which incorporate libraries,
+	 graphics or other facilities which are not part of the Shen standard.
+
+For an explication of this license see
+http://www.lambdassociates.org/News/june11/license.htm which explains this
+license in full.
+*/
+
+;
+
+function shen_print(V1040) {
+  if (V1040 == undefined) return shen_print;
+  return (shen_tail_call(shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), [shen_type_cons, "~", [shen_type_cons, "S", []]]), [shen_tuple, V1040, [shen_type_symbol, "shen_skip"]])), shen_tail_call(shen_stinput, 0)),
+  V1040);
 }
 shen_print;
 
-function shen_format(V5499) {
-  if (V5499 == undefined) return shen_format;
-  return (function lambda1722(V5500) {return (V5500 == undefined) ? lambda1722 : new Shen_tco_obj(function() {return (function lambda1721(V5501) {return (V5501 == undefined) ? lambda1721 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(true, V5499);})) ? (shen_tail_call(shen_intoutput, V5500)([shen_tuple, V5501, []])) : ((shen_tail_call(function() {return shen_equal$question$_js(false, V5499);})) ? (shen_tail_call(shen_intmake_string, V5500)([shen_tuple, V5501, []])) : (shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_explode, V5500)), V5501))(V5499))));});});});});
+function shen_format(V1041) {
+  if (V1041 == undefined) return shen_format;
+  return (function lambda1777(V1042) {return (V1042 == undefined) ? lambda1777 : new Shen_tco_obj(function() {return (function lambda1776(V1043) {return (V1043 == undefined) ? lambda1776 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(true, V1041);})) ? (shen_tail_call(shen_intoutput, V1042)([shen_tuple, V1043, []])) : ((shen_tail_call(function() {return shen_equal$question$_js(false, V1041);})) ? (shen_tail_call(shen_intmake_string, V1042)([shen_tuple, V1043, []])) : (shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_explode, V1042)), V1043))(V1041))));});});});});
 }
 shen_format;
 
-function shen_intoutput(V5504) {
-  if (V5504 == undefined) return shen_intoutput;
-  return (function lambda1723(V5505) {return (V5505 == undefined) ? lambda1723 : new Shen_tco_obj(function() {return ((shen_tail_call(shen_value, [shen_type_symbol, "shen_$asterisk$hush$asterisk$"])) ? "Shen hushed" : (shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V5504)), V5505))(shen_tail_call(shen_stoutput, 0))));});});
+function shen_intoutput(V1048) {
+  if (V1048 == undefined) return shen_intoutput;
+  return (function lambda1778(V1049) {return (V1049 == undefined) ? lambda1778 : new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(shen_tail_call(shen_value, [shen_type_symbol, "shen_$asterisk$hush$asterisk$"]), "Shen hushed");})) ? "Shen hushed" : ((shen_tail_call(function() {return shen_equal$question$_js("Shen unhushed", V1048);})) ? "Shen unhushed" : (shen_tail_call(shen_pr, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V1048)), V1049))(shen_tail_call(shen_stinput, 0)))));});});
 }
 shen_intoutput;
 
-function shen_interror(V5506) {
-  if (V5506 == undefined) return shen_interror;
-  return (function lambda1724(V5507) {return (V5507 == undefined) ? lambda1724 : new Shen_tco_obj(function() {return (shen_simple_error(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V5506)), V5507)));});});
+function shen_interror(V1050) {
+  if (V1050 == undefined) return shen_interror;
+  return (function lambda1779(V1051) {return (V1051 == undefined) ? lambda1779 : new Shen_tco_obj(function() {return (shen_simple_error(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V1050)), V1051)));});});
 }
 shen_interror;
 
-function shen_intmake_string(V5508) {
-  if (V5508 == undefined) return shen_intmake_string;
-  return (function lambda1725(V5509) {return (V5509 == undefined) ? lambda1725 : new Shen_tco_obj(function() {return (shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V5508))(V5509));});});
+function shen_intmake_string(V1052) {
+  if (V1052 == undefined) return shen_intmake_string;
+  return (function lambda1780(V1053) {return (V1053 == undefined) ? lambda1780 : new Shen_tco_obj(function() {return (shen_tail_call(shen_get_fn_js(shen_ms_h), shen_tail_call(shen_get_fn_js(shen_explode_string), V1052))(V1053));});});
 }
 shen_intmake_string;
 
-function shen_ms_h(V5512) {
-  if (V5512 == undefined) return shen_ms_h;
-  return (function lambda1726(V5513) {return (V5513 == undefined) ? lambda1726 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V5512))) ? "" : (((shen_is_type_js(V5512, shen_type_cons) && (shen_tail_call(function() {return shen_equal$question$_js("~", V5512[1]);}) && (shen_is_type_js(V5512[2], shen_type_cons) && shen_tail_call(function() {return shen_equal$question$_js("%", V5512[2][1]);}))))) ? (shen_tail_call(shen_n_$gt$string, 10) + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V5512[2][2]), V5513)) : (((shen_is_type_js(V5512, shen_type_cons) && (shen_tail_call(function() {return shen_equal$question$_js("~", V5512[1]);}) && (shen_is_type_js(V5512[2], shen_type_cons) && (shen_is_type_js(V5513, shen_tuple) && shen_tail_call(shen_tail_call(shen_element$question$, V5512[2][1]), [shen_type_cons, "A", [shen_type_cons, "S", [shen_type_cons, "R", []]]])))))) ? (shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V5512[2][1]), shen_tail_call(shen_fst, V5513)) + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V5512[2][2]), shen_tail_call(shen_snd, V5513))) : ((shen_is_type_js(V5512, shen_type_cons)) ? (V5512[1] + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V5512[2]), V5513)) : (shen_get_fn_js(shen_sys_error)([shen_type_symbol, "shen_ms_h"]))))));});});
+function shen_ms_h(V1056) {
+  if (V1056 == undefined) return shen_ms_h;
+  return (function lambda1781(V1057) {return (V1057 == undefined) ? lambda1781 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V1056))) ? "" : (((shen_is_type_js(V1056, shen_type_cons) && (shen_tail_call(function() {return shen_equal$question$_js("~", V1056[1]);}) && (shen_is_type_js(V1056[2], shen_type_cons) && shen_tail_call(function() {return shen_equal$question$_js("%", V1056[2][1]);}))))) ? (shen_tail_call(shen_n_$gt$string, 10) + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V1056[2][2]), V1057)) : (((shen_is_type_js(V1056, shen_type_cons) && (shen_tail_call(function() {return shen_equal$question$_js("~", V1056[1]);}) && (shen_is_type_js(V1056[2], shen_type_cons) && (shen_is_type_js(V1057, shen_tuple) && shen_tail_call(shen_tail_call(shen_element$question$, V1056[2][1]), [shen_type_cons, "A", [shen_type_cons, "S", [shen_type_cons, "R", []]]])))))) ? (shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V1056[2][1]), shen_tail_call(shen_fst, V1057)) + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V1056[2][2]), shen_tail_call(shen_snd, V1057))) : ((shen_is_type_js(V1056, shen_type_cons)) ? (V1056[1] + shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ms_h), V1056[2]), V1057)) : (shen_get_fn_js(shen_sys_error)([shen_type_symbol, "shen_ms_h"]))))));});});
 }
 shen_ms_h;
 
-function shen_ob_$gt$str(V5514) {
-  if (V5514 == undefined) return shen_ob_$gt$str;
-  return (function lambda1730(V5515) {return (V5515 == undefined) ? lambda1730 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V5515))) ? ((shen_tail_call(function() {return shen_equal$question$_js(V5514, "R");})) ? "()" : "[]") : ((shen_tail_call(function() {return shen_equal$question$_js(V5515, shen_tail_call(shen_vector, 0));})) ? "<>" : ((shen_is_type_js(V5515, shen_type_cons)) ? (shen_get_fn_js(shen_cn_all)(shen_tail_call(shen_tail_call(shen_append, ((shen_tail_call(function() {return shen_equal$question$_js(V5514, "R");})) ? [shen_type_cons, "(", []] : [shen_type_cons, "[", []])), shen_tail_call(shen_tail_call(shen_append, [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V5514), V5515[1]), []]), shen_tail_call(shen_tail_call(shen_append, shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"])), (function lambda1727(Z) {return (Z == undefined) ? lambda1727 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V5514), Z), []]];});})), V5515[2])), ((shen_tail_call(function() {return shen_equal$question$_js(V5514, "R");})) ? [shen_type_cons, ")", []] : [shen_type_cons, "]", []])))))) : ((shen_vector$question$_js(V5515)) ? ((function(L) {return new Shen_tco_obj(function() {return ((function(E) {return new Shen_tco_obj(function() {return ((function(V) {return new Shen_tco_obj(function() {return V;});})(("<" + (E + ">"))))
-;});})(shen_tail_call(shen_tlstr, shen_tail_call(shen_get_fn_js(shen_cn_all), shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"]) - 1)), (function lambda1728(Z) {return (Z == undefined) ? lambda1728 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V5514), Z), []]];});})), L)))))
-;});})(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V5515), 1)))
- : ((((!(typeof(V5515) == 'string')) && shen_absvector$question$_js(V5515))) ? new Shen_tco_obj(function() {return trap_error_js(function() {return shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), "A"), shen_tail_call(shen_absvector_ref_js(V5515, 0), V5515));}, function(Ignore) {return shen_tail_call((function(L) {return new Shen_tco_obj(function() {return shen_tail_call((function(E) {return new Shen_tco_obj(function() {return shen_tail_call((function(V) {return new Shen_tco_obj(function() {return V;});}), ("<" + (E + ">")))
-;});}), shen_tail_call(shen_tlstr, shen_tail_call(shen_get_fn_js(shen_cn_all), shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"]) - 1)), (function lambda1729(Z) {return (Z == undefined) ? lambda1729 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V5514), Z), []]];});})), L))))
-;});}), shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V5515), 0))
-;});}) : (((shen_tail_call(function() {return shen_equal$question$_js(V5514, "A");}) && (typeof(V5515) == 'string'))) ? V5515 : (shen_str(V5515))))))));});});
+function shen_ob_$gt$str(V1058) {
+  if (V1058 == undefined) return shen_ob_$gt$str;
+  return (function lambda1785(V1059) {return (V1059 == undefined) ? lambda1785 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V1059))) ? ((shen_tail_call(function() {return shen_equal$question$_js(V1058, "R");})) ? "()" : "[]") : ((shen_tail_call(function() {return shen_equal$question$_js(V1059, shen_tail_call(shen_vector, 0));})) ? "<>" : ((shen_is_type_js(V1059, shen_type_cons)) ? (shen_get_fn_js(shen_cn_all)(shen_tail_call(shen_tail_call(shen_append, ((shen_tail_call(function() {return shen_equal$question$_js(V1058, "R");})) ? [shen_type_cons, "(", []] : [shen_type_cons, "[", []])), shen_tail_call(shen_tail_call(shen_append, [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V1058), V1059[1]), []]), shen_tail_call(shen_tail_call(shen_append, shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"])), (function lambda1782(Z) {return (Z == undefined) ? lambda1782 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V1058), Z), []]];});})), V1059[2])), ((shen_tail_call(function() {return shen_equal$question$_js(V1058, "R");})) ? [shen_type_cons, ")", []] : [shen_type_cons, "]", []])))))) : ((shen_vector$question$_js(V1059)) ? ((function(L) {return new Shen_tco_obj(function() {return ((function(E) {return new Shen_tco_obj(function() {return ((function(V) {return new Shen_tco_obj(function() {return V;});})(("<" + (E + ">"))))
+;});})(shen_tail_call(shen_tlstr, shen_tail_call(shen_get_fn_js(shen_cn_all), shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"]) - 1)), (function lambda1783(Z) {return (Z == undefined) ? lambda1783 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V1058), shen_tail_call(shen_get_fn_js(shen_blank_fail), Z)), []]];});})), L)))))
+;});})(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V1059), 1)))
+ : ((((!(typeof(V1059) == 'string')) && shen_absvector$question$_js(V1059))) ? new Shen_tco_obj(function() {return trap_error_js(function() {return shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), "A"), shen_tail_call(shen_absvector_ref_js(V1059, 0), V1059));}, function(Ignore) {return shen_tail_call((function(L) {return new Shen_tco_obj(function() {return shen_tail_call((function(E) {return new Shen_tco_obj(function() {return shen_tail_call((function(V) {return new Shen_tco_obj(function() {return V;});}), ("<" + (E + ">")))
+;});}), shen_tail_call(shen_tlstr, shen_tail_call(shen_get_fn_js(shen_cn_all), shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (shen_tail_call(shen_value, [shen_type_symbol, "$asterisk$maximum_print_sequence_size$asterisk$"]) - 1)), (function lambda1784(Z) {return (Z == undefined) ? lambda1784 : new Shen_tco_obj(function() {return [shen_type_cons, " ", [shen_type_cons, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_ob_$gt$str), V1058), Z), []]];});})), L))))
+;});}), shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V1059), 0))
+;});}) : ((shen_tail_call(function() {return shen_equal$question$_js(V1059, [shen_type_symbol, "shen_vector_failure_object"]);})) ? "..." : (((shen_tail_call(function() {return shen_equal$question$_js(V1058, "A");}) && (typeof(V1059) == 'string'))) ? V1059 : (shen_str(V1059)))))))));});});
 }
 shen_ob_$gt$str;
 
-function shen_tuple(V5516) {
-  if (V5516 == undefined) return shen_tuple;
-  return (shen_tail_call(shen_intmake_string, "(@p ~S ~S)")([shen_tuple, shen_tail_call(shen_fst, V5516), [shen_tuple, shen_tail_call(shen_snd, V5516), []]]));
+function shen_blank_fail(X) {
+  if (X == undefined) return shen_blank_fail;
+  return ((shen_tail_call(function() {return shen_equal$question$_js(X, shen_fail_obj);})) ? [shen_type_symbol, "shen_vector_failure_object"] : X);
+}
+shen_blank_fail;
+
+function shen_tuple(V1060) {
+  if (V1060 == undefined) return shen_tuple;
+  return (shen_tail_call(shen_intmake_string, "(@p ~S ~S)")([shen_tuple, shen_tail_call(shen_fst, V1060), [shen_tuple, shen_tail_call(shen_snd, V1060), []]]));
 }
 shen_tuple;
 
-function shen_cn_all(V5517) {
-  if (V5517 == undefined) return shen_cn_all;
-  return (((shen_empty$question$_js(V5517))) ? "" : ((shen_is_type_js(V5517, shen_type_cons)) ? (V5517[1] + shen_tail_call(shen_get_fn_js(shen_cn_all), V5517[2])) : (shen_get_fn_js(shen_sys_error)([shen_type_symbol, "shen_cn_all"]))));
+function shen_cn_all(V1061) {
+  if (V1061 == undefined) return shen_cn_all;
+  return (((shen_empty$question$_js(V1061))) ? "" : ((shen_is_type_js(V1061, shen_type_cons)) ? (V1061[1] + shen_tail_call(shen_get_fn_js(shen_cn_all), V1061[2])) : (shen_get_fn_js(shen_sys_error)([shen_type_symbol, "shen_cn_all"]))));
 }
 shen_cn_all;
 
-function shen_xmapcan(V5530) {
-  if (V5530 == undefined) return shen_xmapcan;
-  return (function lambda1732(V5531) {return (V5531 == undefined) ? lambda1732 : new Shen_tco_obj(function() {return (function lambda1731(V5532) {return (V5532 == undefined) ? lambda1731 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V5532))) ? [] : ((shen_tail_call(function() {return shen_equal$question$_js(0, V5530);})) ? [shen_type_cons, "... etc", []] : ((shen_is_type_js(V5532, shen_type_cons)) ? (shen_tail_call(shen_append, shen_tail_call(shen_get_fn_js(V5531), V5532[1]))(shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (V5530 - 1)), V5531), V5532[2]))) : [shen_type_cons, " |", shen_tail_call(shen_get_fn_js(V5531), V5532)])));});});});});
+function shen_xmapcan(V1074) {
+  if (V1074 == undefined) return shen_xmapcan;
+  return (function lambda1787(V1075) {return (V1075 == undefined) ? lambda1787 : new Shen_tco_obj(function() {return (function lambda1786(V1076) {return (V1076 == undefined) ? lambda1786 : new Shen_tco_obj(function() {return (((shen_empty$question$_js(V1076))) ? [] : ((shen_tail_call(function() {return shen_equal$question$_js(0, V1074);})) ? [shen_type_cons, "... etc", []] : ((shen_is_type_js(V1076, shen_type_cons)) ? (shen_tail_call(shen_append, shen_tail_call(shen_get_fn_js(V1075), V1076[1]))(shen_tail_call(shen_tail_call(shen_tail_call(shen_get_fn_js(shen_xmapcan), (V1074 - 1)), V1075), V1076[2]))) : [shen_type_cons, " |", shen_tail_call(shen_get_fn_js(V1075), V1076)])));});});});});
 }
 shen_xmapcan;
 
-function shen_vector_$gt$list(V5533) {
-  if (V5533 == undefined) return shen_vector_$gt$list;
-  return (function lambda1733(V5534) {return (V5534 == undefined) ? lambda1733 : new Shen_tco_obj(function() {return ((function(Y) {return new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(Y, [shen_type_symbol, "shen_out_of_range"]);})) ? [] : [shen_type_cons, Y, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V5533), (V5534 + 1))]);});})(trap_error_js(function() {return shen_absvector_ref_js(V5533, V5534);}, function(E) {return [shen_type_symbol, "shen_out_of_range"];})))
+function shen_vector_$gt$list(V1077) {
+  if (V1077 == undefined) return shen_vector_$gt$list;
+  return (function lambda1788(V1078) {return (V1078 == undefined) ? lambda1788 : new Shen_tco_obj(function() {return ((function(Y) {return new Shen_tco_obj(function() {return ((shen_tail_call(function() {return shen_equal$question$_js(Y, [shen_type_symbol, "shen_out_of_range"]);})) ? [] : [shen_type_cons, Y, shen_tail_call(shen_tail_call(shen_get_fn_js(shen_vector_$gt$list), V1077), (V1078 + 1))]);});})(trap_error_js(function() {return shen_absvector_ref_js(V1077, V1078);}, function(E) {return [shen_type_symbol, "shen_out_of_range"];})))
 ;});});
 }
 shen_vector_$gt$list;

@@ -10,9 +10,11 @@
 (IN-PACKAGE :CL-USER)
 (SETF (READTABLE-CASE *READTABLE*) :PRESERVE)
 (SETQ *language* "Common Lisp")
-(SETQ *implementation* "CLisp 2.49")
-(SETQ *port* 1.1)
+(SETQ *implementation* "CLisp")
+(SETQ *release* "2.49")
+(SETQ *port* 1.2)
 (SETQ *porters* "Mark Tarver")
+(SETQ *os* "Windows 7")
 
 ;(DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
 

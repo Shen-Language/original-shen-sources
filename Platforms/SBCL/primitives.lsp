@@ -68,6 +68,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN eval-without-macros (X) 
   (EVAL (shen-kl-to-lisp NIL (shen-elim-define X))))
 
+(DEFUN eval-without-macros (X) 
+  (EVAL (shen-kl-to-lisp NIL (shen-elim-define (shen-proc-input+ X)))))
+
 ;(DEFUN shen-elim-define (X) 
  ; (COND ((AND (CONSP X) (EQ (CAR X) 'define))  
   ;       (COMPILE (EVAL (shen-kl-to-lisp NIL (shen-shen->kl ;(CADR X) (CDDR X))))))
@@ -84,7 +87,20 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                F))
        ((CONSP X) (MAPCAR 'shen-elim-define X))
        (T X)))
-         
+
+(DEFUN shen-proc-input+ (X)
+  (COND ((AND (CONSP X) (EQ (CAR X) 'input+))
+         (LIST (CAR X) (CADR X) (shen-iter-cons (CADDR X))))
+        ((CONSP X) (MAPCAR 'shen-proc-input+ X))
+        (T X)))
+
+(DEFUN shen-iter-cons (X)
+  (IF (CONSP X) 
+      (LIST 'cons 
+            (shen-iter-cons (CAR X)) 
+            (shen-iter-cons (CDR X)))
+      X))
+                          
 (DEFMACRO lambda (X Y) `(FUNCTION (LAMBDA (,X) ,Y)))
 
 (DEFMACRO let (X Y Z) `(LET ((,X ,Y)) ,Z))

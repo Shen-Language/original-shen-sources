@@ -70,8 +70,8 @@
                                  (thaw F)))
                      (freeze (do (set shen-*installing-kl* false)
                                  (set *maximum-print-sequence-size* Prev))))))
-  
-                  
+
+
 (call-with-install-flags -1 false (freeze (process-file "kl/translator.kl")))
 (call-with-install-flags -1 true (freeze (map (function process-file)
                                               (value files))))
