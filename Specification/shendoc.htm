@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 3.1<br>
+                doc 4.0<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -694,7 +694,7 @@ content="text/html; charset=iso-8859-1">
                 --&gt; boolean</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">eval-without-reader-macros</font></td>
+                <td><font size="2" face="Verdana">eval-kl</font></td>
                 <td align="center" valign="top"><font size="2"
                 face="Verdana">evaluation function</font></td>
                 <td>&nbsp;</td>
@@ -2012,15 +2012,6 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><font size="2" face="Verdana">The global <strong>*maximum-print-sequence-size*</strong>
         controls this feature and should always be set to a
         positive whole number.</font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">Note: vectors
-                may in future be printed off in (@v ...) notation
-                so that they can be read back. As of writing
-                (September 10, 2011), this has not yet been
-                finalised.</font></td>
-            </tr>
-        </table>
         <p align="left"><font size="2" face="Verdana">Non-standard
         vectors are printed off in a special manner. For example,
         in porting Shen to a platform which lacked symbols as a
@@ -2074,9 +2065,8 @@ content="text/html; charset=iso-8859-1">
         size="3" face="Verdana"><strong>Generic Functions</strong></font></p>
         <p align="left"><font size="2" face="Verdana">This
         section deals with the generic functions; <strong>defun</strong>,<strong>
-        let</strong>,<strong> lambda</strong>,<strong>
-        eval-without-reader-macros</strong>,<strong> freeze </strong>and<strong>
-        thaw</strong>.</font></p>
+        let</strong>,<strong> lambda</strong>,<strong> eval-kl</strong>,<strong>
+        freeze </strong>and<strong> thaw</strong>.</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>defun
         </strong></font></p>
         <p align="left"><font size="2" face="Verdana"><strong>defun
@@ -2104,44 +2094,25 @@ content="text/html; charset=iso-8859-1">
         this form is less natural and less familiar than the
         traditional local assignment and is not definable except
         by a macro. Note that in Shen (lambda X X) is legal.</font></p>
-        <p align="left"><font size="2" face="Verdana"><strong>eval-without-macros</strong></font></p>
-        <p align="left"><font size="2" face="Verdana"><strong>eval-without-macros</strong>
-        essentially compiles Shen into the native platform. Thus
-        given the list [cons 1 []] as input; <strong>eval-without-macros
-        </strong>evaluates this to an expression in the platform
-        language that when evaluated by that language returns the
-        list (1) - printed as [1] by Shen.</font></p>
-        <p align="left"><font size="2" face="Verdana">The
-        function <strong>eval </strong>is not a primitive in K</font><font
-        size="2" face="Symbol">l</font><font size="2"
-        face="Verdana">, but <strong>eval-without-macros</strong>
-        is. <strong>eval</strong> in Shen applied to an an
-        expression E returns the expression E' that results from
-        evaluating the expression E'' where E'' results from E by
-        the replacement of all the square brackets in E' by round
-        ones (see </font><a
+        <p align="left"><font size="2" face="Verdana"><strong>eval-kl</strong></font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>eval-kl</strong>
+        evaluates a K</font><font size="2" face="Symbol">l</font><font
+        size="2" face="Verdana"> expression. It is generally not
+        used within applications programming. The function <strong>eval
+        </strong>is not a primitive in K</font><font size="2"
+        face="Symbol">l</font><font size="2" face="Verdana">, but
+        <strong>eval-kl</strong> is.</font></p>
+        <p align="left"><font size="2" face="Verdana"> <strong>eval</strong>
+        in Shen applied to an an expression E returns the
+        expression E' that results from evaluating the expression
+        E'' where E'' results from E by the replacement of all
+        the square brackets in E' by round ones (see </font><a
         href="http://www.lambdassociates.org/Book/page131.htm"><font
         size="2" face="Verdana">www.lambdassociates.org/Book/page131.htm</font></a><font
         size="2" face="Verdana">)</font><font size="2"
         face="Symbol">.</font><font size="2" face="Verdana"> Thus
         (eval [+ 1 2]) evaluates to what (+ 1 2) evaluates to -
         which is 3. </font></p>
-        <p align="left"><font size="2" face="Verdana">The
-        difference between <strong>eval</strong> and <strong>eval-without-macros
-        </strong>is that in Shen, when <strong>eval</strong> is
-        evoked, the input is first macroexpanded by tree walking
-        the expression before being passed to <strong>eval-without-macros</strong>.
-        The reason for this is to allow the user to evaluate
-        expressions using the same syntax as the Shen repl, which
-        uses these macros in the reader to permit polyadic
-        functions. </font></p>
-        <p align="left"><font size="2" face="Verdana"><strong>eval-without-macros
-        </strong>evaluates any Shen expression to its normal
-        form, including Shen definitions, by compiling that
-        expression to native code and executing it. Constructions
-        like Shen-YACC and Shen Prolog which use macros to
-        compile them, will not work under this function though
-        they will work under <strong>eval</strong>.</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>freeze
         </strong>and<strong> thaw</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The
@@ -2199,27 +2170,21 @@ content="text/html; charset=iso-8859-1">
         which indicates the platform under which Shen is running.
         For Common Lisp this is &quot;Common Lisp&quot;. The
         global <strong>*implementation* </strong>is bound to the
-        implementation; e.g. &quot;CLisp 2.45&quot;. <strong>*port*</strong>
+        implementation; e.g. &quot;CLisp&quot; and <strong>*release*</strong>
+        to the release of the platform e.g. 2.45. <strong>*port*</strong>
         and <strong>*porters*</strong> are bound to the port
         version on that platform and the authors of the port. The
         variable <strong>*stinput*</strong> is bound to the
-        standard input stream. <strong>*home-directory* </strong>is
+        standard input stream and <strong>*stoutput*</strong> to
+        the standard output stream. <strong>*home-directory* </strong>is
         bound to a string which denotes the directory relative to
         which all files are read or written. <strong>*version*</strong>
-        is bound to a string detailing the release.<strong>
+        is bound to a string detailing the release of Shen.<strong>
         *maximum-print-sequence-size* </strong>determines the
         maximum size to which a sequence is fully printed. <strong>*printer*
         </strong>is bound to the list of functions used to print
         off any output. <strong>*macros* </strong>contains the
         list of current macros. </font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">There is a
-                motion to include <strong>*stoutput*</strong> to
-                this list. As of November 2011, this has not been
-                finalised.</font></td>
-            </tr>
-        </table>
         <p align="left"><a name="Property Lists and Hashing"></a><font
         size="3" face="Verdana"><strong>Property Vectors and
         Hashing</strong></font></p>
@@ -2460,8 +2425,8 @@ content="text/html; charset=iso-8859-1">
         time equal to the difference of their values. As such <strong>get-time</strong>
         can be used to measure the wall time elapsed between
         calls. The exact value of the results returned is
-        implementation dependent as are the number of places
-        used.</font></p>
+        implementation dependent as are the number of places used
+        but the basic unit of measure should be seconds.</font></p>
         <p align="left"><font size="2" face="Verdana">It is
         optional to set this function to record not real time,
         but run time; that is the actual CPU time. The argument <strong>run</strong>
@@ -2485,14 +2450,6 @@ content="text/html; charset=iso-8859-1">
         provided whether run time or real time is being measured.
         If an argument is not supported then an appropriate error
         should be raised.</font></p>
-        <table border="1" cellpadding="5">
-            <tr>
-                <td><font size="2" face="Verdana">There is a
-                motion to include a compulsory argument that
-                returns Coordinated Universal Time, as of
-                November 2011, this has not yet been finalised.</font></td>
-            </tr>
-        </table>
         <p align="left"><a name="Comments"></a><font size="3"
         face="Verdana"><strong>Comments in Shen</strong></font></p>
         <p align="left"><font size="2" face="Verdana">One flaw in
@@ -2705,7 +2662,7 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">eval-without-macros</font></td>
+                <td><font size="2" face="Verdana">eval-kl</font></td>
                 <td align="center" width="40%">&nbsp;</td>
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
@@ -3980,7 +3937,7 @@ normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
                 <td valign="top" width="40%"><font size="2"
                 face="Verdana">11. Runs under CL only.</font></td>
                 <td valign="top"><font size="2" face="Verdana">11.
-                Runs under CL, Javascript, and Scheme (2011).</font></td>
+                Runs under CL, Javascript, and Clojure (2012).</font></td>
             </tr>
             <tr>
                 <td><font size="2" face="Verdana">12. Pattern

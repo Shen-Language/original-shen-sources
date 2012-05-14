@@ -78,3 +78,10 @@ sequent compiler corrected to work with !
 input+ declared extra special and not special
 y-or-n? fixed
 synonyms work over declarations
+
+Shen 4.0
+
+eval-without-macros eliminated by the simpler eval-kl
+*stoutput* becomes standard output stream
+printing of large vectors corrected
+thaw removed from primitives.lsp

@@ -63,3 +63,5 @@
 (DEFUN shen-+string? (X) (IF (AND (STRINGP X) (NOT (STRING-EQUAL X "")))
                             'true
                             'false))
+
+(DEFUN thaw (F) (FUNCALL F))

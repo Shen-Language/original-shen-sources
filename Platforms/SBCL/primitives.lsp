@@ -65,41 +65,11 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
           (cn "bar!" (shen-process-intern (tlstr S))))
          (T (cn (pos S 0) (shen-process-intern (tlstr S))))))          
 
-(DEFUN eval-without-macros (X) 
-  (EVAL (shen-kl-to-lisp NIL (shen-elim-define X))))
-
-(DEFUN eval-without-macros (X) 
-  (EVAL (shen-kl-to-lisp NIL (shen-elim-define (shen-proc-input+ X)))))
-
-;(DEFUN shen-elim-define (X) 
- ; (COND ((AND (CONSP X) (EQ (CAR X) 'define))  
-  ;       (COMPILE (EVAL (shen-kl-to-lisp NIL (shen-shen->kl ;(CADR X) (CDDR X))))))
- ;       ((CONSP X) (MAPCAR 'shen-elim-define X))
-   ;     (T X)))
-
-;; Vasil's patch for defective 2.49
-(DEFUN shen-elim-define (X)
- (COND ((AND (CONSP X) (EQ (CAR X) 'define))
-         (LET ((F (EVAL (shen-kl-to-lisp NIL (shen-shen->kl (CADR X)
-(CDDR X))))))
-           (WITH-OUTPUT-TO-STRING (*ERROR-OUTPUT*)
-               (COMPILE F))
-               F))
-       ((CONSP X) (MAPCAR 'shen-elim-define X))
-       (T X)))
-
-(DEFUN shen-proc-input+ (X)
-  (COND ((AND (CONSP X) (EQ (CAR X) 'input+))
-         (LIST (CAR X) (CADR X) (shen-iter-cons (CADDR X))))
-        ((CONSP X) (MAPCAR 'shen-proc-input+ X))
-        (T X)))
-
-(DEFUN shen-iter-cons (X)
-  (IF (CONSP X) 
-      (LIST 'cons 
-            (shen-iter-cons (CAR X)) 
-            (shen-iter-cons (CDR X)))
-      X))
+(DEFUN eval-kl (X) 
+ (LET ((E (EVAL (shen-kl-to-lisp NIL X))))
+      (IF (AND (CONSP X) (EQ (CAR X) 'defun))
+          (COMPILE E)
+          E)))
                           
 (DEFMACRO lambda (X Y) `(FUNCTION (LAMBDA (,X) ,Y)))
 
@@ -125,8 +95,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
         (T NIL)))
   
 (DEFMACRO freeze (X) `(FUNCTION (LAMBDA () ,X)))
-
-(DEFUN thaw (X) (FUNCALL X))
 
 (DEFUN absvector (N) (MAKE-ARRAY N :INITIAL-ELEMENT 'fail!))
 
@@ -249,5 +217,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (SETF *STANDARD-TWO-WAY* (MAKE-TWO-WAY-STREAM *STANDARD-INPUT* *STANDARD-OUTPUT*))
 (SETQ *stinput* *STANDARD-TWO-WAY*)
+(SETQ *stoutput* *STANDARD-OUTPUT*)
 
 (DEFUN number? (N) (IF (NUMBERP N) 'true 'false))

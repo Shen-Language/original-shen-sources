@@ -1,8 +1,24 @@
+(define thaw 
+  F -> (F))
+
 (define eval
   X -> (let Macroexpand (walk (function macroexpand) X)
             (if (packaged? Macroexpand)
                 (map (function eval-without-macros) (package-contents Macroexpand))
                 (eval-without-macros Macroexpand))))
+
+(define eval-without-macros 
+  X -> (eval-kl (elim-define (proc-input+ X)))) 
+
+(define proc-input+ 
+  [input+ Colon Type] -> [input+ Colon (rcons_form Type)]
+  [X | Y] -> (map (function proc-input+) [X | Y])
+  X -> X) 
+  
+(define elim-define
+  [define F | Rest] -> (shen->kl F Rest)
+  [X | Y] -> (map (function elim-define) [X | Y])
+  X -> X)
                 
 (define packaged?
   [package P E | _] -> true

@@ -64,4 +64,6 @@
                             'true
                             'false))
 
+(DEFUN thaw (F) (FUNCALL F))
+
 
