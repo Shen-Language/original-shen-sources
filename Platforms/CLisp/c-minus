@@ -1,0 +1,232 @@
+(define read-as-unit-strings
+   {string --> (list string)}
+     File -> (map n->string (read-file-as-bytelist File)))
+
+(defcc <c-minus-program>
+   <ws> <aux> <ws> <main> <ws> := (append <statements> <main>);)
+
+(defcc <aux>
+   <statement> <ws> <semi-colon> <ws> <aux>;
+   <function> <ws> <semi-colon> <ws> <aux>; 
+   <e>;)
+
+(defcc <semi-colon>
+   -*- := (if (= -*- ";") -*- (fail));)
+
+(defcc <ws>
+   "/" "*" <comment> <ws> := skip;
+   <space> <ws> := skip;
+   <tab> <ws> := skip;
+   <newline> <ws> := skip;
+   <e> := skip;)
+  
+(defcc <comment>
+  "*" "/" ;
+  -*- <comment>;)
+    
+(defcc <space>
+  -*- := (if (= (string->n -*-) 32) -*- (fail));)
+  
+(defcc <tab>
+  -*- := (if (= (string->n -*-) 9) -*- (fail));)
+  
+(defcc <newline>
+  -*- := (if (element? (string->n -*-) [10 13]) -*- (fail));)
+
+(defcc <statement>
+    <declaration>; 
+    <print>; 
+     <assignment>; 
+     <control>;  
+     <compound>;    
+     <while>;    
+     <for>;)
+	 
+(defcc <declaration>
+   <ws> <type> <space> <ws> <variables> 
+          := [declare <type> | <variables>];)
+
+(defcc <type>
+   "i" "n" "t" := int;
+   "c" "h" "a" "r" := char;
+   "f" "l" "o" "a" "t" := float;
+   "d" "o" "u" "b" "l" "e" := double;)  
+
+(defcc <variables>  
+   <variable> <ws> "," <ws> <variables> := [<variable> | <variables>];
+   <variable> := [<variable>];)  
+
+(defcc <variable>
+  <alpha> <alphanumeric> := (intern (@s <alpha> <alphanumeric>)); )
+
+(defcc <alphanumeric>
+  <alpha> <alphanumeric> := (@s <alpha> <alphanumeric>);
+  <numeric> <alphanumeric> := (@s <numeric> <alphanumeric>);
+  <e> := "";)
+
+(defcc <alpha>
+  -*- := (let N (string->n -*-)
+             (if (or (and (>= N 65) (<= N 90)) 
+                       (and (>= N 97) (<= N 122)) 
+                       (= 95 N))
+                 -*-     
+                 (fail)));)
+
+(defcc <numeric> 
+   -*- := (let N (string->n -*-)
+            (if (and (>= N 48) (<= N 57))
+                -*- 
+                (fail)));)
+   
+(defcc <print>
+   <printf> <ws> "(" <ws> <string> <ws> <exprs> <ws> ")";
+   <printf> <ws> "(" <ws> <string> <ws> ")";)
+
+(defcc <printf>
+   "p" "r" "i" "n" "t" "f"  := printf;)
+
+(defcc <string>
+   "c#34;" <stringstuff> "c#34;" := <stringstuff>;)
+
+(defcc <stringstuff>
+   "/" "n" <stringstuff> := (@s "c#13;" <stringstuff>);
+   "/" "i" <stringstuff> := (@s "~A" <stringstuff>);
+   <ndq> <stringstuff> := (@s <ndq> <stringstuff>);
+   <e> := "";)
+
+(defcc <ndq> 
+    -*- := (if (= "c#34;" -*-) (fail) -*-);)
+
+(defcc <assignment>
+    <variable> <ws> "=" <ws> <expr> := [= <variable> <expr>];)
+
+(defcc <expr>
+    <atomic>;  <complex>;)
+
+(defcc <atomic>
+   <variable>;
+   <float>;
+   <int> := (int <int> (- (length <int>) 1) *);
+   <char>;)
+   
+(define int
+  {(list number) --> number --> (number --> number --> number) --> number}
+   [] _ _ -> 0
+   [N | Ns] Expt Op -> (+ (Op N (expt 10 Expt)) (int Ns (- Expt 1) Op)))    
+
+(define expt
+  _ 0 -> 1
+  M N -> (* M (expt M (- N 1))))
+  
+(define digit
+   { string --> number }
+   "0" -> 0
+   "1" -> 1
+   "2" -> 2
+   "3" -> 3
+   "4" -> 4
+   "5" -> 5
+   "6" -> 6
+   "7" -> 7
+   "8" -> 8
+   "9" -> 9)
+   
+(defcc <int> 
+   <numeric> <int> := [(digit <numeric>) | <int>];
+   <numeric> := [(digit <numeric>)];)
+
+(defcc <float>
+  <int1> "." <int2> := (+ (int <int1> (- (length <int1>) 1) *)
+                          (int (reverse <int2>) (length <int2>) /));)
+
+(defcc <int1>
+   <int>;)
+   
+(defcc <int2>
+   <int>;)
+   
+(defcc <char>
+   "'" <alpha> "'" := (@p char <alpha>);
+   "'" <numeric> "'" := (@p number <numeric>); )
+   
+(defcc <complex>
+   "(" <ws> <expr_1> <ws> <infix> <ws> <expr_2> ")"
+     := [<infix> <expr_1> <expr_2>];
+   "(" <ws> <prefix> <ws> <exprs> <ws> ")"
+    := [(intern <prefix>) | <exprs>];)
+
+(defcc <expr_1>
+    <expr>;)
+
+(defcc <expr_2>
+     <expr>;)
+
+(defcc <infix>
+  "&" "&" := and;
+  "|" "|" := or;
+  ">" := >;
+  "<" := <;
+  ">" := >=;
+  "<" := <=;
+  "=" "=" := equals;  
+   "*" := *;
+   "+" := +;
+   "-" := -;
+   "/" := /;)
+
+(defcc <prefix>
+    "-" := "-";
+   <alpha> <alphanumeric> := (@s <alpha> <alphanumeric>);)
+   
+(defcc <exprs>
+ <expr> <ws> "," <ws> <exprs> := [<expr> | <exprs>];
+ <expr> := [<expr>];)
+   
+(defcc <control>
+   <if_then_else>;
+   <if_then>;)
+
+(defcc <if_then_else>
+   <if> <ws> <expr> 
+        <ws> "t" "h" "e" "n" 
+         <ws> <statement_1> 
+         <ws> "e" "l" "s" "e" <ws> <statement_2>
+         := [if <expr> then <statement_1> else <statement_2>];)
+
+(defcc <if_then>
+   "i" "f" <ws> <expr> <ws> <then> <ws> <statement>
+    := [if <expr> <statement>];)
+
+(defcc <statement_1>
+   <statement>;)
+
+(defcc <statement_2>
+    <statement>;)
+
+(defcc <compound> 
+   "{" <ws> <statements> <ws> "}" := [compound | <statements>];)
+
+(defcc <statements>
+   <statement> <semi-colon> <statements> 
+                       := [<statement> | <statements>];
+   <statement> := [<statement>];)
+   
+(defcc <while>
+    "w" "h" "i" "l" "e" <ws> <expr> <ws> <statement> := [while <expr> <statement>];)
+   
+(defcc <for> 
+   "f" "o" "r" <ws> "(" <initial> <ws> ";" <ws> <final> <ws> ";" <ws> <step> <ws>
+   ";" <ws> <statement> <ws> ")" := [for <initial> <final> <step> <statement>];)
+
+(defcc <initial>
+    <ws> <variable> <ws> "=" <ws> <expr> := [= <variable> <expr>];)
+
+(defcc <final>
+    <expr>;)
+
+(defcc <step>
+   <ws> <variable> <ws> "=" <ws> <expr> := [= <variable> <expr>];)
+   
+(define test
+   NonTerminal String -> (compile NonTerminal (explode String)))
+  

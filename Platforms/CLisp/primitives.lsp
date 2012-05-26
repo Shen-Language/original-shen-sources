@@ -66,7 +66,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN eval-kl (X) 
  (LET ((E (EVAL (shen-kl-to-lisp NIL X))))
       (IF (AND (CONSP X) (EQ (CAR X) 'defun))
-          (COMPILE E)
+          (COMPILE E) 
           E)))
                  
 (DEFMACRO lambda (X Y) `(FUNCTION (LAMBDA (,X) ,Y)))

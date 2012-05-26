@@ -85,3 +85,8 @@ eval-without-macros eliminated by the simpler eval-kl
 *stoutput* becomes standard output stream
 printing of large vectors corrected
 thaw removed from primitives.lsp
+
+Shen 4.1
+
+y-or-n? fixed
+compiler warnings suppressed in CLisp
