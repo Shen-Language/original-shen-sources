@@ -37,95 +37,64 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
        (SETQ R (READ In NIL NIL)) 
        (PUSH R Rs))))
 
-(DEFUN shen-kl-to-lisp (V78 V79)
- (BLOCK NIL
-  (IF (MEMBER V79 V78) (RETURN V79)
-   (TAGBODY
-    (IF (CONSP V79)
-     (LET ((Car112 (CAR V79)) (Cdr113 (CDR V79)))
-      (TAGBODY
-       (IF (EQ 'type Car112)
-        (IF (CONSP Cdr113)
-         (LET ((Cdr85 (CDR Cdr113)))
-          (IF (CONSP Cdr85)
-           (IF (NULL (CDR Cdr85)) (RETURN (shen-kl-to-lisp V78 (CAR Cdr113)))
-            (GO tag81))
-           (GO tag81)))
-         (GO tag81)))
-       tag81
-       (TAGBODY
-        (IF (EQ 'lambda Car112)
-         (IF (CONSP Cdr113)
-          (LET ((Car90 (CAR Cdr113)) (Cdr91 (CDR Cdr113)))
-           (IF (CONSP Cdr91)
-            (IF (NULL (CDR Cdr91))
-             (RETURN
-              (CONS 'FUNCTION
-               (CONS
-                (CONS 'LAMBDA
-                 (CONS (CONS Car90 NIL)
-                  (CONS (shen-kl-to-lisp (CONS Car90 V78) (CAR Cdr91)) NIL)))
-                NIL)))
-             (GO tag86))
-            (GO tag86)))
-          (GO tag86)))
-        tag86
-        (TAGBODY
-         (IF (EQ 'let Car112)
-          (IF (CONSP Cdr113)
-           (LET ((Car98 (CAR Cdr113)) (Cdr99 (CDR Cdr113)))
-            (IF (CONSP Cdr99)
-             (LET ((Cdr97 (CDR Cdr99)))
-              (IF (CONSP Cdr97)
-               (IF (NULL (CDR Cdr97))
-                (RETURN
-                 (CONS 'LET
-                  (CONS
-                   (CONS (CONS Car98 (CONS (shen-kl-to-lisp V78 (CAR Cdr99)) NIL))
-                    NIL)
-                   (CONS (shen-kl-to-lisp (CONS Car98 V78) (CAR Cdr97)) NIL))))
-                (GO tag92))
-               (GO tag92)))
-             (GO tag92)))
-           (GO tag92)))
-         tag92
-         (TAGBODY
-          (IF (EQ 'defun Car112)
-           (IF (CONSP Cdr113)
-            (LET ((Cdr107 (CDR Cdr113)))
-             (IF (CONSP Cdr107)
-              (LET ((Car105 (CAR Cdr107)) (Cdr106 (CDR Cdr107)))
-               (IF (CONSP Cdr106)
-                (IF (NULL (CDR Cdr106))
-                 (RETURN
-                  (CONS 'DEFUN
-                   (CONS (CAR Cdr113)
-                    (CONS Car105
-                     (CONS (shen-kl-to-lisp Car105 (CAR Cdr106)) NIL)))))
-                 (GO tag100))
-                (GO tag100)))
-              (GO tag100)))
-            (GO tag100)))
-          tag100
-          (IF (EQ 'cond Car112)
-           (RETURN (CONS 'COND (MAPCAR #'(LAMBDA (C) (shen-cond_code V78 C)) (shen-insert-default Cdr113))   ))
-           (IF (MEMBER Car112 V78)
-            (RETURN
-             (shen-higher-order-code Car112
-              (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V78 Y)) Cdr113)))
-            (IF (CONSP Car112)
-             (RETURN
-              (shen-higher-order-code (shen-kl-to-lisp V78 Car112)
-               (MAPCAR #'(LAMBDA (W) (shen-kl-to-lisp V78 W)) Cdr113)))
-             (IF (SYMBOLP Car112)
-              (RETURN
-               (shen-assemble-application Car112
-                (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V78 Y)) Cdr113)))
-              (GO tag80)))))))))))
-    tag80
-    (IF (AND (SYMBOLP V79) (NOT (NULL V79)))
-     (RETURN (CONS 'QUOTE (CONS V79 NIL))) (RETURN V79))))))      
+(DEFUN shen-kl-to-lisp (V12 V13)
+ (COND ((MEMBER V13 V12) V13)
+  ((AND (CONSP V13) (EQ 'type (CAR V13)) (CONSP (CDR V13))
+    (CONSP (CDR (CDR V13))) (NULL (CDR (CDR (CDR V13)))))
+   (shen-kl-to-lisp V12 (CAR (CDR V13))))
+  ((AND (CONSP V13) (EQ 'lambda (CAR V13)) (CONSP (CDR V13))
+    (CONSP (CDR (CDR V13))) (NULL (CDR (CDR (CDR V13)))))
+   (LET ((X14 (CDR V13)))
+    (LET ((V (shen-rectify-t (CAR X14))))
+     (CONS 'FUNCTION
+      (CONS
+       (CONS 'LAMBDA
+        (CONS (CONS V NIL)
+         (CONS
+          (shen-kl-to-lisp (CONS V V12)
+           (shen-rectify-t-body V (CAR X14) (CAR (CDR X14))))
+          NIL)))
+       NIL)))))
+  ((AND (CONSP V13) (EQ 'let (CAR V13)) (CONSP (CDR V13))
+    (CONSP (CDR (CDR V13))) (CONSP (CDR (CDR (CDR V13))))
+    (NULL (CDR (CDR (CDR (CDR V13))))))
+   (LET ((X15 (CDR V13)))
+    (LET ((V (shen-rectify-t (CAR X15))))
+     (CONS 'LET
+      (CONS (CONS (CONS V (CONS (shen-kl-to-lisp V12 (CAR (CDR X15))) NIL)) NIL)
+       (CONS
+        (shen-kl-to-lisp (CONS V V12)
+         (shen-rectify-t-body V (CAR X15) (CAR (CDR (CDR X15)))))
+        NIL))))))
+  ((AND (CONSP V13) (EQ 'defun (CAR V13)) (CONSP (CDR V13))
+    (CONSP (CDR (CDR V13))) (CONSP (CDR (CDR (CDR V13))))
+    (NULL (CDR (CDR (CDR (CDR V13))))))
+   (LET ((X16 (CDR V13)))
+    (CONS 'DEFUN
+     (CONS (CAR X16)
+      (CONS (CAR (CDR X16))
+       (CONS (shen-kl-to-lisp (CAR (CDR X16)) (CAR (CDR (CDR X16)))) NIL))))))
+  ((AND (CONSP V13) (EQ 'cond (CAR V13)))
+   (CONS 'COND
+    (MAPCAR #'(LAMBDA (C) (shen-cond_code V12 C)) (shen-insert-default (CDR V13)))))
+  ((AND (CONSP V13) (MEMBER (CAR V13) V12))
+   (shen-higher-order-code (CAR V13)
+    (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V12 Y)) (CDR V13))))
+  ((AND (CONSP V13) (CONSP (CAR V13)))
+   (shen-higher-order-code (shen-kl-to-lisp V12 (CAR V13))
+    (MAPCAR #'(LAMBDA (W) (shen-kl-to-lisp V12 W)) (CDR V13))))
+  ((AND (CONSP V13) (SYMBOLP (CAR V13)))
+   (shen-assemble-application (CAR V13)
+    (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V12 Y)) (CDR V13))))
+  ((NULL V13) NIL)
+  ((SYMBOLP V13) (CONS 'QUOTE (CONS V13 NIL)))
+  (T V13)))
+  
+(DEFUN shen-rectify-t (V22) (COND ((EQ V22 T) 'Var1957343) (T V22)))
 
+(DEFUN shen-rectify-t-body (V23 V24 V25)
+ (COND ((EQ V24 V23) V25) (T (SUBST V23 V24 V25))))  
+  
 (DEFUN shen-insert-default (V1)
  (BLOCK NIL
   (IF (NULL V1)

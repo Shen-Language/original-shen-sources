@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 4.0<br>
+                doc 4.1<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -165,9 +165,6 @@ content="text/html; charset=iso-8859-1">
                     size="2" face="Verdana"><br>
                     </font><a href="#Comments"><font size="2"
                     face="Verdana">Comments</font></a><font
-                    size="2" face="Verdana"><br>
-                    </font><a href="#Extracting Code"><font
-                    size="2" face="Verdana">Extracting Code</font></a><font
                     size="2" face="Verdana"><br>
                     </font><a href="#Special Forms"><font
                     size="2" face="Verdana">Special Forms</font></a><font
@@ -1090,7 +1087,8 @@ content="text/html; charset=iso-8859-1">
         K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y
         | Z<br>
         &lt;alpha&gt; := = | - | * | / | + | _ | ? | $ | ! | @ |
-        ~ | &gt; | &lt; | &amp; | % | ' | #| ` | ; | : | { | }</font></p>
+        ~ | . | &gt; | &lt; | &amp; | % | ' | #| ` | ; | : | { |
+        }</font></p>
         <p align="left"><font size="2" face="Verdana">&lt;digit&gt;
         := 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9</font></p>
         <p align="left"><font size="2" face="Verdana">As in Qi, a
@@ -1738,8 +1736,8 @@ content="text/html; charset=iso-8859-1">
         there are only 4 primitive functions concerned with
         vectors.</font></p>
         <p align="left"><font size="2" face="Verdana">1. <strong>absvector
-        </strong>- which creates an absolute vector with N
-        addresses.<br>
+        </strong>- which creates an absolute (platform) vector
+        with N addresses.<br>
         2. <strong>address-&gt;</strong> - which destructively
         places an element E into a vector address N in vector V
         and returns the resultant vector.<br>
@@ -2102,7 +2100,7 @@ content="text/html; charset=iso-8859-1">
         </strong>is not a primitive in K</font><font size="2"
         face="Symbol">l</font><font size="2" face="Verdana">, but
         <strong>eval-kl</strong> is.</font></p>
-        <p align="left"><font size="2" face="Verdana"> <strong>eval</strong>
+        <p align="left"><font size="2" face="Verdana"><strong>eval</strong>
         in Shen applied to an an expression E returns the
         expression E' that results from evaluating the expression
         E'' where E'' results from E by the replacement of all
@@ -2290,10 +2288,8 @@ content="text/html; charset=iso-8859-1">
         complex numbers.<br>
         3. E number notation is allowed.<br>
         4. +,-,/,* are 2-place and operate on floats and
-        integers. Float contagion is used; if one argument is a
-        float, then the result is a float. / applied to two
-        integers A and B produces an integer if B is a divisor of
-        A otherwise a float.<br>
+        integers. / applied to two integers A and B produces an
+        integer if B is a divisor of A otherwise a float.<br>
         5. &gt;=, &lt;, &lt;=, &gt;, = operate over all numbers
         (&gt; 3.5 3) is meaningful and true. (= 1 1.0) is true.<br>
         6. The maximum size of any integer or float and the
@@ -2331,9 +2327,9 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><font size="2" face="Verdana">Shen uses
         simple cancellation when reading signs; thus --3 is read
         as 3 and ---3 as -3. +3 is just 3. Note (- 3) returns a
-        closure that subtracts its argument from 3. Any number is
-        treated as a token; so for instance [f 5a] will be parsed
-        as [f 5 a] (since 5a cannot be a symbol).</font></p>
+        closure that subtracts its argument from 3. Any fronting
+        number is treated as a token; so for instance [f 5a] will
+        be parsed as [f 5 a] (since 5a cannot be a symbol).</font></p>
         <p align="left"><font size="2" face="Verdana">The maximum
         size of any number and the precision of the arithmetic
         are platform dependent. However the minimum of double
@@ -2394,11 +2390,12 @@ content="text/html; charset=iso-8859-1">
         If we want to say that 1.0 is not an integer and 1 is, we
         commit an error, because 1.0 = 1; unless we mean by
         'integer' an expression which is applied to the
-        representation itself i.e. '1.0'. In which case the
-        expression 'integer' is predicated of something which is
-        a numeral, in computing terms, a string. In Shen, the <strong>integer?</strong>
-        test is taken as predicating of numbers and 1.0 is
-        treated as an integer.</font></p>
+        representation itself (as in the BNF above) i.e. '1.0'.
+        In which case the expression 'integer' is predicated of
+        something which is a numeral, in computing terms, a
+        string. In Shen, the <strong>integer?</strong> test is
+        taken as predicating of numbers and 1.0 is treated as an
+        integer.</font></p>
         <p align="left"><font size="2" face="Verdana">The integer
         test in Shen runs in log time and is predicated on the
         following 'equations'</font></p>
@@ -2456,60 +2453,10 @@ content="text/html; charset=iso-8859-1">
         Qi II and Qi I was that comments were made using \ .....
         \ which meant that comments could not themselves be
         commented out and the syntax clashed with that for
-        characters which also used \. Shen follows the C/C++
-        convention of starting comments with <strong>\*</strong>
-        and ending with <strong>*\</strong>. Comments can include
-        comments.</font></p>
-        <p align="left"><a name="Extracting Code"></a><font
-        size="3" face="Verdana"><strong>Extracting Code</strong></font></p>
-        <p align="left"><font size="2" face="Verdana">The <strong>dump
-        </strong>function translates and dumps the code generated
-        from a Shen file. This is a 2 place function that
-        receives the name of a Shen file as a string and the
-        desired object language as a string. It is a requirement
-        that K</font><font size="2" face="Symbol">l</font><font
-        size="2" face="Verdana"> code can be generated from this
-        command, but no other languages are mandatory. The object
-        code is placed in a file of the same name but with an
-        extension corresponding to the name of the object
-        language and the corresponding string returned. </font></p>
-        <p align="left"><font size="2" face="Verdana">As of
-        September 2011, the following conventions are used for
-        the second argument</font></p>
-        <div align="center"><center><table border="1"
-        cellpadding="2">
-            <tr>
-                <td align="center"><font size="2" face="Verdana"><strong>Extension</strong></font></td>
-                <td><font size="2" face="Verdana"><strong>Language
-                </strong></font></td>
-                <td><font size="2" face="Verdana"><strong>Must be
-                supported?</strong></font></td>
-            </tr>
-            <tr>
-                <td align="center"><font size="1" face="Verdana">&quot;kl&quot;
-                </font></td>
-                <td><font size="2" face="Verdana">K</font><font
-                size="2" face="Symbol">l</font></td>
-                <td><font size="2" face="Verdana">yes</font></td>
-            </tr>
-            <tr>
-                <td align="center"><font size="2" face="Verdana">&quot;cl&quot;</font></td>
-                <td><font size="2" face="Verdana">Common Lisp</font></td>
-                <td><font size="2" face="Verdana">no</font></td>
-            </tr>
-            <tr>
-                <td align="center"><font size="2" face="Verdana">&quot;scm&quot;
-                </font></td>
-                <td><font size="2" face="Verdana">Scheme</font></td>
-                <td><font size="2" face="Verdana">no</font></td>
-            </tr>
-            <tr>
-                <td align="center"><font size="2" face="Verdana">&quot;js&quot;</font></td>
-                <td><font size="2" face="Verdana">Javascript</font></td>
-                <td><font size="2" face="Verdana">no</font></td>
-            </tr>
-        </table>
-        </center></div><p align="left"><a name="Special Forms"></a><font
+        characters which also used \. Shen follows the convention
+        of starting comments with <strong>\*</strong> and ending
+        with <strong>*\</strong>. Comments can include comments.</font></p>
+        <p align="left"><a name="Special Forms"></a><font
         size="3" face="Verdana"><strong>Special Forms</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The
         following are all </font><a

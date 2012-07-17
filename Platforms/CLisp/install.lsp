@@ -4,7 +4,7 @@
 ;(PROCLAIM '(OPTIMIZE (SPEED 3) (SAFETY 3)))
  (PROCLAIM '(OPTIMIZE (DEBUG 0) (SPEED 0) (SAFETY 3)))
 ;(PROCLAIM '(OPTIMIZE (DEBUG 0) (SPEED 0) (SAFETY 3) (SPACE 0)))
-(SETQ SYSTEM::*COMPILE-WARNINGS* NIL) 
+(SETQ CUSTOM:*COMPILE-WARNINGS* NIL) 
 (SETQ *COMPILE-VERBOSE* NIL)  
 
 (IN-PACKAGE :CL-USER)
@@ -71,7 +71,7 @@
 (MAPC 'clisp-install '("toplevel.kl" "core.kl" "sys.kl" "sequent.kl" "yacc.kl"
                        "reader.kl" "prolog.kl" "track.kl" "load.kl" "writer.kl"
                        "macros.kl" "declarations.kl" "types.kl" 
-                       "t-star.kl" "printer.kl"))
+                       "t-star.kl"))
 
 (COMPILE-FILE "overwrite.lsp")
 (LOAD "overwrite.fas")

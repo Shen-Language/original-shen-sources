@@ -65,7 +65,7 @@
 (MAPC 'sbcl-install '("toplevel.kl" "core.kl" "sys.kl" "sequent.kl" "yacc.kl"
                        "reader.kl" "prolog.kl" "track.kl" "load.kl" "writer.kl"
                        "macros.kl" "declarations.kl" "types.kl" 
-                       "t-star.kl" "printer.kl"))
+                       "t-star.kl"))
 
 (COMPILE-FILE "overwrite.lsp")
 (LOAD "overwrite.fasl")

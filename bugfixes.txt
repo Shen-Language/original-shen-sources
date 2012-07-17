@@ -90,3 +90,10 @@ Shen 4.1
 
 y-or-n? fixed
 compiler warnings suppressed in CLisp
+
+Shen 4.2
+
+T can be used as a variable
+vectors do not print in reverse
+*standard-output* works
+map and remove tail recrsive
