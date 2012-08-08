@@ -148,7 +148,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))
         ((SYMBOLP X) (shen-process-string (SYMBOL-NAME X)))
         ((NUMBERP X) (shen-process-number (FORMAT NIL "~A" X)))
-        ((ATOM X) (FORMAT NIL "~S" X))
+        ((STRINGP X) (FORMAT NIL "~S" X))
         (T (ERROR "~S is not an atom; str cannot convert it to a string.~%" X))))
 
 (DEFUN shen-process-number (S)

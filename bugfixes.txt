@@ -96,4 +96,12 @@ Shen 4.2
 T can be used as a variable
 vectors do not print in reverse
 *standard-output* works
-map and remove tail recrsive
+map and remove tail recursive
+
+Shen 5.0
+
+type of intern corrected
+adjoin given a type
+protect introduced for free variables
+\ removed as escape character
+str changed STRINGP for ATOM

@@ -1,1 +1,3 @@
 Shen.bat runs the executable.
+
+note for installers - new versions of CLisp produce spurious warnings that we cannot silence
