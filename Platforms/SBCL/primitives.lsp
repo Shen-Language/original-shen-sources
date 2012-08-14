@@ -186,9 +186,12 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 ;(DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
    
 (DEFUN get-time (Time) 
-  (IF (EQ Time 'run)
-      (* 1.0 (/ (GET-INTERNAL-RUN-TIME) INTERNAL-TIME-UNITS-PER-SECOND))
-      (ERROR "get-time does not understand the parameter ~A~%" Time)))
+  (COND ((EQ Time 'run)
+         (* 1.0 (/ (GET-INTERNAL-RUN-TIME) 
+                   INTERNAL-TIME-UNITS-PER-SECOND)))
+        ((EQ Time 'unix)
+                     (- (GET-UNIVERSAL-TIME) 2208988800))
+        (T (ERROR "get-time does not understand the parameter ~A~%" Time))))
 
 (DEFUN multiply (X Y) 
   (* (double-precision X)(double-precision Y)))

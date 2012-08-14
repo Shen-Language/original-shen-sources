@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 5.0<br>
+                doc 6.0<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -1183,14 +1183,14 @@ content="text/html; charset=iso-8859-1">
         fail in the manner described above.</font></p>
         <p align="left"><font size="2" face="Verdana">The third
         solution is to provide '<strong>function</strong>' as a
-        means of disambiguation and this is what Shen and KLambda
-        do. Hence any symbol S which is an argument to an
-        application is treated as innocent. But if S is enclosed
-        as in '(function S)', the whole expression denotes a
-        function. <em><u>Hence to write portable Shen; one should
-        avoid writing an expression like '</u></em><u>(map
-        reverse [[1 2] [2 3] [3 4]])</u><em><u>' and write </u></em><u>'(map
-        (function reverse) [[1 2] [2 3] [3 4]])'</u>. The former
+        means of disambiguation and this is what Shen does. Hence
+        any symbol S which is an argument to an application is
+        treated as innocent. But if S is enclosed as in
+        '(function S)', the whole expression denotes a function. <em><u>Hence
+        to write portable Shen; one should avoid writing an
+        expression like '</u></em><u>(map reverse [[1 2] [2 3] [3
+        4]])</u><em><u>' and write </u></em><u>'(map (function
+        reverse) [[1 2] [2 3] [3 4]])'</u>. The former
         construction will certainly work under a Common Lisp
         platform, but the latter will run under Common Lisp and
         platforms outside the Lisp family.</font></p>
