@@ -1,0 +1,128 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Lazy evaluation &mdash; Learn Shen</title>
+    
+    <link rel="stylesheet" href="_static/shen.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '',
+        VERSION:     '3.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Learn Shen" href="index.html" />
+    <link rel="next" title="Lists" href="lists.html" />
+    <link rel="prev" title="I/O" href="io.html" /> 
+  </head>
+  <body><div id="wrapper"><div id="main">
+<div id="header">
+  <a href="/">Home</a> |
+  <a href="/learn-shen/index.html">Learn Shen</a> |
+  <a href="/community.html">Community</a>
+</div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="lazy-evaluation">
+<span id="lazy-eval"></span><h1>Lazy evaluation<a class="headerlink" href="#lazy-evaluation" title="Permalink to this headline">¶</a></h1>
+<p>Shen provides on-demand type secure <a class="reference external" href="http://en.wikipedia.org/wiki/Lazy_evaluation">lazy evaluation</a>; the function <tt class="docutils literal"><span class="pre">freeze</span></tt> freezes a computation returning a lazy object which can be evaluated at will by the function <tt class="docutils literal"><span class="pre">thaw</span></tt>.</p>
+<div class="highlight-shen"><pre>(2-) (freeze (factorial 8))
+#&lt;FUNCTION :LAMBDA NIL (factorial 8)&gt;
+
+(3-) (thaw (freeze (factorial 8)))
+40320</pre>
+</div>
+<p class="rubric">Detailed Reference</p>
+<ul class="simple">
+<li><a class="reference external" href="http://www.shenlanguage.org/Documentation/Reference/FPQi/page153.htm">FPQi p153-154</a></li>
+</ul>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+<p class="logo"><a href="index.html"><img class="logo" src="_static/malcolm_logo_grey.png" alt="Logo"/></a></p><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="abstractions.html">Abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">Applications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="assignments.html">Assignments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backtracking.html">Backtracking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="booleans.html">Booleans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comments.html">Comments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiler_compiler.html">Compiler-compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="functions/functions.html">Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="functions/functions_defining.html">Defining Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functions/functions_higher_order.html">Higher Order Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functions/functions_pattern_matching.html">Pattern Matching</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hashing.html">Hashing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">I/O</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="">Lazy evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="macros.html">Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metaprogramming.html">Metaprogramming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numbers.html">Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prolog.html">Prolog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property_lists.html">Property Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="repl.html">REPL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streams.html">Streams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbols.html">Symbols</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="types/types.html">Types</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="types/types_basic.html">Basic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types/types_functions.html">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types/types_synonyms.html">Synonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types/types_sequent_calculus.html">Sequent calculus</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vectors.html">Vectors</a></li>
+</ul>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div></div></div>
+<div id="footer">
+
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="lists.html" title="Lists"
+             accesskey="N">next</a></li>
+        <li class="right" >
+          <a href="io.html" title="I/O"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Learn Shen</a> &raquo;</li> 
+      </ul>
+    </div><div class="footer">
+    Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.1.2.
+    <a class="show-source" href="_sources/lazy_eval.txt" rel="nofollow">Show this page's source</a>
+  </div>
+</div>
+  </body>
+</html>

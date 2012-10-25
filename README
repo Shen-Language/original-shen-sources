@@ -1,0 +1,37 @@
+Shen currently runs under
+
+CLisp
+SBCL
+Javascript 
+and Clojure
+
+The directory Platforms includes all these ports.
+
+CLisp (Platforms/CLisp)
+
+The CLisp platform is ready installed under Windows; to use it just click on the Shen executable.  If you are using Linux etc. you need to have a copy of CLisp running in the
+directory Platforms/CLisp.  Copy the contents of the KLambda directory into the CLisp directory and enter CLisp; type (load "install.lsp").  This should create an executable file which you can execute by the command
+
+clisp.exe -M Shen.mem -q
+
+SBCL (Platforms/CLisp)
+
+The SBCL platform is ready installed under Windows; to use it just click on the Shen executable.  If you are using Linux etc. you need to have a copy of SBCL running in the
+directory Platforms/SBCL.  Copy the contents of the KLambda directory into the SBCL directory and enter CLisp; type (load "install.lsp").  This should create an executable file which you can execute by clicking on it.
+
+Javascript (Platforms/Javascript)
+
+This is installed under Windows. If you use SpiderMonkey[1] type in your terminal
+
+		js -f shen.js 
+	
+If you use V8[2] type
+
+		d8 -f shen.js
+
+Clojure (Platforms/Clojure)
+
+Type java -jar shen.clj-0.1.2-standalone.jar to execute.
+
+Mark Tarver 
+16-03-2012
