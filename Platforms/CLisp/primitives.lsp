@@ -94,7 +94,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   
 (DEFMACRO freeze (X) `(FUNCTION (LAMBDA () ,X)))
 
-(DEFUN absvector (N) (MAKE-ARRAY N :INITIAL-ELEMENT 'fail!))
+(DEFUN absvector (N) (MAKE-ARRAY N))
 
 (DEFUN absvector? (X) (IF (ARRAYP X) 'true 'false))
 

@@ -125,3 +125,9 @@ hush removed
 failure object printed as ...
 *dump* removed
 all globals initialised in declare.shen
+
+Shen 7.1
+
+write-file corrected
+get-time given arity
+unix systemfed

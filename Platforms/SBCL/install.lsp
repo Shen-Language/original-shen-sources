@@ -9,7 +9,7 @@
 (SETQ *language* "Common Lisp")
 (SETQ *implementation* "SBCL")
 (SETQ *porters* "Mark Tarver")
-(SETQ *release* "1.0.22")
+(SETQ *release* "1.1.1")
 (SETQ *port* 1.2)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
