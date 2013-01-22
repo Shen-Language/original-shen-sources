@@ -105,12 +105,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN <-address (Vector N) (AREF Vector N))
         
 (DEFUN pr (X S) 
-   (WRITE-STRING (shen-printer-routines X *printer*) S))
-
-(DEFUN shen-printer-routines (X Routines)
-  (IF (NULL Routines)
-      X
-      (shen-printer-routines (FUNCALL (CAR Routines) X) (CDR Routines))))
+  (WRITE-STRING X S)
+  (FORCE-OUTPUT S)
+  X)
 
 (DEFUN read-byte (S) 
   (IF (CHAR-STREAM? S) 
