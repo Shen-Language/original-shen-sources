@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 8.0<br>
+                doc 9.0<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -97,6 +97,9 @@ content="text/html; charset=iso-8859-1">
                     size="2" face="Verdana"><br>
                     </font><a href="#Prolog"><font size="2"
                     face="Verdana">Prolog</font></a><font
+                    size="2" face="Verdana"><br>
+                    </font><a href="#Shen-YACC II"><font size="2"
+                    face="Verdana">Shen-YACC II</font></a><font
                     size="2" face="Verdana"><br>
                     </font><a href="#Strings"><font size="2"
                     face="Verdana">Strings and Bytes</font></a><font
@@ -201,28 +204,21 @@ content="text/html; charset=iso-8859-1">
         Spilsbury. </font></p>
         <p align="left"><a name="Shen_and_Qi"></a><font size="3"
         face="Verdana"><strong>Shen and Qi </strong></font></p>
-        <p align="left"><font size="2" face="Verdana">Shen is
+        <p align="left"><font size="2" face="Verdana">Shen was
         directly derived from Qi. Qi is a hypermodern functional
         language that offers many features not currently
-        available under other functional platforms. For an
-        introduction to Qi see </font><a
-        href="http://www.lambdassociates.org"><font size="2"
-        face="Verdana">www.lambdassociates.org</font></a><font
-        size="2" face="Verdana">.</font></p>
+        available under other functional platforms. </font></p>
         <p align="left"><font size="2" face="Verdana">Qi was
         written solely to run under Common Lisp. The motive for
         Shen came from the observation that the implementation of
         Qi used only 15% of the system functions described in <em>Common
         Lisp: the Language</em>. </font></p>
         <p align="left"><font size="2" face="Verdana">The Shen
-        mission is to develop an ultra-portable version of Qi
+        mission was to develop an ultra-portable version of Qi
         that can run under a wide variety of platforms and which
-        incorporates missing features in Qi such as streams. The
-        targeted platforms are CL, Clojure, NewLisp, Emacs Lisp,
-        ECL, Scheme, Javascript and Python as well as C/C++, DVM,
-        CLR or the JVM. This approach involved rewriting and
-        redesigning Qi to fit within the smallest feasible
-        instruction set. </font></p>
+        incorporates missing features in Qi such as streams. This
+        approach involved rewriting and redesigning Qi to fit
+        within the smallest feasible instruction set. </font></p>
         <p align="left"><a name="Kl"></a><font size="3"
         face="Verdana"><strong>K</strong></font><font size="3"
         face="Symbol"><strong>l</strong></font><font size="3"
@@ -393,11 +389,8 @@ content="text/html; charset=iso-8859-1">
         produce conforms to the language standard</u>. </font></p>
         <p><font size="2" face="Verdana">This standard is fixed
         by Dr Mark Tarver and is described in the latest <strong>Shen
-        doc</strong> document. Essentially the standard is
-        exactly that of Qi in <em>Functional Programming in Qi</em>
-        (second edition) modulo the changes described in that
-        document. Eventually the standard will be fixed in a new
-        edition <em>The Book of Shen</em>.</font></p>
+        doc</strong> document. The standard in detail is largely
+        explained in <em>The Book of Shen</em>.</font></p>
         <p><font size="2" face="Verdana">The motivation for these
         restrictions is simple. We want to build a community
         around a reliable standard platform that people can
@@ -1061,9 +1054,9 @@ content="text/html; charset=iso-8859-1">
         b&gt;<br>
         ...............)</strong></font></p>
         <p align="left"><font size="2" face="Verdana">and which
-        is equivalent to (if &lt;test a&gt; &lt;result a&gt; (if
-        &lt;test b&gt; &lt;result b&gt; ....)). If no cases apply
-        an error is returned.</font></p>
+        is equivalent to <strong>(if &lt;test a&gt; &lt;result
+        a&gt; (if &lt;test b&gt; &lt;result b&gt; ....))</strong>.
+        If no cases apply an error is returned.</font></p>
         <p align="left"><a name="The Syntax of Symbols"></a><font
         size="3" face="Verdana"><strong>The Syntax of Symbols</strong></font></p>
         <p align="left"><font size="2" face="Verdana">In Shen an
@@ -1101,8 +1094,8 @@ content="text/html; charset=iso-8859-1">
         <strong>} ; , :</strong>) by inserting whitespace; <strong>{a</strong>
         <strong>--&gt; b}</strong> is read as <strong>{ a --&gt;
         b }</strong> and <strong>foo;</strong> as <strong>foo ;</strong>.
-        It is possible to use <strong>intern</strong> to create
-        composite symbols containing these characters.</font></p>
+        It may be possible to use <strong>intern</strong> to
+        create composite symbols containing these characters.</font></p>
         <p align="left"><a
         name="The Semantics of Symbols in Shen and KLambda"></a><font
         size="3" face="Verdana"><strong>The Semantics of Symbols
@@ -1200,32 +1193,42 @@ content="text/html; charset=iso-8859-1">
         exist to avoid the usual danger of overwriting when two
         programmers accidently choose the same symbols in their
         programs to identify different values. The polyadic
-        function <strong>package</strong> has the form (package S
-        L E<sub>1</sub> ... E<sub>n</sub>) where</font></p>
-        <p align="left"><font size="2" face="Verdana">1. S is a
-        symbol beginning in lowercase which is the name of a
-        package; (e.g mypackage).<br>
-        2. A list L (possibly empty) of non-variable symbols. <br>
-        3. E<sub>1</sub> ... E<sub>n</sub> are a series of Shen
-        expressions.</font></p>
+        function <strong>package</strong> has the form <strong>(package
+        S L E</strong><sub><strong>1</strong></sub><strong> ... E</strong><sub><strong>n</strong></sub><strong>)
+        </strong>where</font></p>
+        <p align="left"><font size="2" face="Verdana">1. <strong>S</strong>
+        is a symbol beginning in lowercase which is the name of a
+        package; (e.g <strong>mypackage</strong>).<br>
+        2. A list <strong>L</strong> (possibly empty) of
+        non-variable symbols. <br>
+        3.<strong> E</strong><sub><strong>1</strong></sub><strong>
+        ... E</strong><sub><strong>n</strong></sub> are a series
+        of Shen expressions.</font></p>
         <p align="left"><font size="2" face="Verdana">The Shen
-        reader prepends the package symbol before all the symbols
-        when evaluating E<sub>1</sub> ... E<sub>n </sub>apart
-        from those symbols which are </font></p>
+        reader prepends the package symbol followed by dot (<strong>.</strong>)
+        before all the symbols when evaluating <strong>E</strong><sub><strong>1</strong></sub><strong>
+        ... E</strong><sub><strong>n</strong> </sub>apart from
+        those symbols which are <strong>external</strong>, which
+        are</font></p>
         <p align="left"><font size="2" face="Verdana">(a) symbols
-        listed as belonging to the system (such as -&gt;, define,
-        cons, append etc) or ...<br>
+        listed as belonging to the system (such as <strong>-&gt;</strong>,
+        <strong>define</strong>, <strong>cons</strong>, <strong>append</strong>
+        etc) or ... These are in fact the external symbols of the
+        Shen package in which Shen is coded and may be called up
+        by the expression <strong>(external shen)</strong>. <br>
         (b) symbols which are variables or ...<br>
-        (c) ... symbols which are listed in L or .....<br>
-        (d) ... symbols internal to the Shen package or ....<br>
+        (c) ... symbols which are listed in <strong>L</strong> or
+        .....<br>
+        (d) ... symbols internal to the Shen package (<strong>shen</strong>)
+        or ....<br>
         (e) ... symbols consisting entirely of underscores or
         entirely of equals signs.</font></p>
         <p align="left"><font size="2" face="Verdana">Symbols
         which are prepended we say are <strong>internal</strong>
         (to the package). Symbols which are not are <strong>external</strong>.
         </font></p>
-        <p align="left"><font size="2" face="Verdana">Hence
-        (package mypackage [main] (define main ...) ....) will
+        <p align="left"><font size="2" face="Verdana">Hence <strong>(package
+        mypackage [main] (define main ...) ....)</strong> will
         cause Shen to make all user functions read in its scope
         to be internal to <strong>mypackage</strong> apart from
         the symbol <strong>main</strong> which will be external. </font></p>
@@ -1233,19 +1236,15 @@ content="text/html; charset=iso-8859-1">
         philosophy of Shen is that once a programmer has decided
         a symbol is internal to a package and is hidden from view
         that decision cannot be overridden except by changing the
-        definition of the package. Hence the complexities of
-        IMPORT and EXPORT found in Common Lisp are not reproduced
-        in Shen. You cannot be 'in' a package in Shen within the
-        REPL. It is possible to declare a package in a package.</font></p>
+        definition of the package. Hence the complexities of <strong>IMPORT</strong>
+        and <strong>EXPORT</strong> found in Common Lisp are not
+        reproduced in Shen. You cannot be 'in' a package in Shen
+        within the REPL. It is possible to declare a package in a
+        package.</font></p>
         <p align="left"><font size="2" face="Verdana">The <strong>null
         package</strong> written <strong>(package null ....)</strong>
         has no effect on its contents. This used in certain
         advanced applications involving reader macros.</font></p>
-        <p align="left"><font size="2" face="Verdana">All the
-        code for Shen, which is written in Shen, is contained in
-        the package 'shen-', apart from those functions and
-        symbols which are part of the specification of the
-        language.</font></p>
         <p align="left"><font size="2" face="Verdana">The
         function <strong>external</strong> takes a package name
         and returns the list of all those symbols which have been
@@ -1254,6 +1253,21 @@ content="text/html; charset=iso-8859-1">
         invoked twice with external symbol lists L<sub>1</sub>
         and L<sub>2</sub>, then (external P) will return the
         union of L<sub>1</sub> and L<sub>2</sub>.</font></p>
+        <p align="left"><font size="2" face="Verdana">Note that
+        Shen will allow you to reference symbols that are
+        internal to a package by citing the package name (e.g. <strong>mypackage.foo</strong>).
+        However the package must have been created by the package
+        command and if mypackage has not been loaded then <strong>package
+        mypackage has not been used </strong>will appear as an
+        error message.</font></p>
+        <p align="left"><font size="2" face="Verdana">Symbols
+        which are external to the Shen package may not be
+        redefined; the user cannot redefine <strong>append</strong>
+        for instance. The function <strong>systemf </strong>applied
+        to any symbol gives that symbol the authority of an
+        external symbol of the Shen package and the functional
+        definition attached to that symbol cannot thereafter be
+        overwritten.</font></p>
         <p align="left"><a name="Prolog"></a><font size="3"
         face="Verdana"><strong>Prolog</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
@@ -1390,6 +1404,39 @@ content="text/html; charset=iso-8859-1">
                 <td><font size="2" face="Verdana">Prolog cut</font></td>
             </tr>
         </table>
+        <p align="left"><a name="Shen-YACC II"></a><font size="3"
+        face="Verdana"><strong>Shen-YACC II</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">Shen
+        contains a YACC, just as Qi II, but the syntax was
+        modified in 9.0 to bring it closer to Shen. In addition
+        Shen-YACC II was provided a type theory which meant that
+        Shen-YACC programs could themselves be typechecked, a
+        feature that was lacking in Qi-YACC and Shen-YACC I. This
+        section briefly describes the differences.</font></p>
+        <p align="left"><font size="2" face="Verdana">The <strong>-*-</strong>
+        (ditto <strong>-s-</strong> and <strong>-o-</strong>)
+        indicating the head of the input stream is gone from YACC
+        II and just as in Shen variables mark the position of
+        isolated elements. This makes for a more powerful and
+        flexible notation. The use of <strong>(fail)</strong> in
+        a semantic action to trigger backtracking is dropped in
+        favour of a guard. Thus the following tests a list of
+        numbers to determine if the list is binary</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(defcc
+        &lt;binary?&gt;<br>
+        {(list number) ==&gt; boolean}<br>
+        X &lt;binary?&gt; := true where (element? X [0 1]);<br>
+        X := true where (element? X [0 1]);<br>
+        &lt;e&gt; := false;)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">The <strong>==&gt;</strong>
+        is used instead of <strong>--&gt;</strong> to mesh with <strong>compile
+        </strong>which has the type <strong>(((list A) ==&gt; B)
+        --&gt; ((list A) --&gt; (((list A) --&gt; B) --&gt; B)))</strong>.<strong>
+        </strong>If the third argument is missing from <strong>compile</strong>
+        then the Shen reader automatically inserts an error
+        function which is raised if the parse fails. Thus <strong>(compile
+        (function &lt;binary?&gt;) [1 0 1 1 0])</strong> will
+        return <strong>true : boolean</strong>.</font></p>
         <p align="left"><a name="Strings"></a><font size="3"
         face="Verdana"><strong>Strings, Bytes and Unicode</strong></font></p>
         <p align="left"><font size="2" face="Verdana">A string in
@@ -1555,21 +1602,22 @@ content="text/html; charset=iso-8859-1">
         is an error to apply hd or tl to anything but a list. </strong></font></p>
         <p align="left"><font size="2" face="Verdana">There is
         the question of how to treat the application of <strong>hd</strong>
-        to the empty list []. Ideally this should produce an
-        error. In Common Lisp the CAR of the empty list is the
-        empty list. Actually coding <strong>hd</strong> so that
-        it returns an error in Common Lisp requires encoding a
-        non-empty list test into the definition of <strong>hd</strong>.
+        to the empty list <strong>[]</strong>. Ideally this
+        should produce an error. In Common Lisp the CAR of the
+        empty list is the empty list. Actually coding <strong>hd</strong>
+        so that it returns an error in Common Lisp requires
+        encoding a non-empty list test into the definition of <strong>hd</strong>.
         This is generally unnecessarily expensive in such a
         heavily utilised function, because often the programmer
         knows before applying <strong>hd</strong> that the list
         is non-empty. Hence in Shen <strong>hd</strong> does not
-        presuppose a CONSP test and the result of applying<strong>
-        hd </strong>to the empty list is platform dependent. For
-        implementors building K</font><font size="2"
-        face="Symbol">l</font><font size="2" face="Verdana"> from
-        scratch we recommend raising an error, as applying <strong>hd</strong>
-        to the empty list is a deprecated operation.</font></p>
+        presuppose a non-empty list test and the result of
+        applying<strong> hd </strong>to the empty list is
+        platform dependent. For implementors building K</font><font
+        size="2" face="Symbol">l</font><font size="2"
+        face="Verdana"> from scratch we recommend raising an
+        error, as applying <strong>hd</strong> to the empty list
+        is a deprecated operation.</font></p>
         <p align="left"><font size="2" face="Verdana">For that
         reason in Shen, <strong>hd</strong> is not given a type
         since its behaviour is type unpredictable. There is a
@@ -1581,22 +1629,23 @@ content="text/html; charset=iso-8859-1">
         observations apply to <strong>tl</strong> which if
         applied to the empty list in Common Lisp produces an
         empty list. In other languages, an error may arise. Hence
-        by parity of reasoning, the result of (tl ()) is platform
-        dependent and there is no type for <strong>tl</strong>.
-        There is a function <strong>tail</strong> of type (list
-        A) --&gt; (list A) in Shen which is well-behaved and
-        which does make a CONSP test and which raises an error if
-        applied to the empty list. </font></p>
+        by parity of reasoning, the result of <strong>(tl ())</strong>
+        is platform dependent and there is no type for <strong>tl</strong>.
+        There is a function <strong>tail</strong> of type <strong>(list
+        A) --&gt; (list A)</strong> in Shen which is well-behaved
+        and which does make a non-empty list test and which
+        raises an error if applied to the empty list. </font></p>
         <p align="left"><font size="2" face="Verdana">Note that <strong>cons</strong>
-        applied to A and B where B is not a list provides a
+        applied to X and Y where Y is not a list provides a
         result which is called a <strong>dotted pair</strong>. <em><u>This
         form of application is needed in Shen in the internals of
         Shen Prolog</u></em>. In Shen <strong>cons </strong>does
         have a type because the type checker is capable of
         failing dotted pair applications as type insecure. Hence
-        the type of <strong>cons</strong> is A --&gt; (list A)
-        --&gt; (list A). In Shen, the dotted pair (cons a b) is
-        printed off as [a | b].</font></p>
+        the type of <strong>cons</strong> is <strong>A --&gt;
+        (list A) --&gt; (list A)</strong>. In Shen, the dotted
+        pair <strong>(cons a b)</strong> is printed off as <strong>[a
+        | b]</strong>.</font></p>
         <p align="left"><a name="Characters"></a><font size="3"
         face="Verdana"><strong>Characters</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen does
@@ -1695,7 +1744,8 @@ content="text/html; charset=iso-8859-1">
         </u></strong><strong>(open file File Direction) : (stream
         Direction);</strong></font></p>
         <p align="left"><font size="2" face="Verdana">where the
-        inhabitants of the type direction are 'in' and 'out'.</font></p>
+        inhabitants of the type <strong>direction</strong> are
+        'in' and 'out'.</font></p>
         <p align="left"><a name="Reader Macros"></a><font
         size="3" face="Verdana"><strong> Reader Macros</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The Shen
@@ -1866,14 +1916,14 @@ content="text/html; charset=iso-8859-1">
         size="2" face="Verdana">syntactic fiction</font></a><font
         size="2" face="Verdana"> maintained by the Shen reader. <strong>(@v
         1 2 3 &lt;&gt;) </strong>is parsed as <strong>(@v 1 (@ v
-        2 (@v 3 &lt;&gt;)))</strong> exactly in the manner of @p.</font></p>
+        2 (@v 3 &lt;&gt;)))</strong> exactly in the manner of <strong>@p</strong>.</font></p>
         <p align="left"><font size="2" face="Verdana">The
-        semantics of @v is as follows: given <strong>(@v X Y)</strong>,
-        if Y is a standard vector of size <strong>N</strong>,
-        then @v creates and outputs a new vector V of size N+1
-        and places <strong>X</strong> in the first position of V,
-        copying the Ith element of <strong>Y</strong> to the I+1
-        element of V. </font></p>
+        semantics of <strong>@v</strong> is as follows: given <strong>(@v
+        X Y)</strong>, if Y is a standard vector of size <strong>N</strong>,
+        then <strong>@v</strong> creates and outputs a new vector
+        V of size N+1 and places <strong>X</strong> in the first
+        position of V, copying the Ith element of <strong>Y</strong>
+        to the I+1 element of V. </font></p>
         <p align="left"><font size="2" face="Verdana">Shen
         accepts pattern-matching using <strong>@v</strong>. The
         following function adds 1 to every element of a vector</font></p>
@@ -2140,10 +2190,7 @@ content="text/html; charset=iso-8859-1">
         Effectively <strong>freeze</strong> returns a <em>continuation</em>;
         defined by Wikipedia as &quot;[the reification of] an <i>instance</i>
         of a computational process at a given point in the
-        process's execution&quot; see </font><a
-        href="http://www.lambdassociates.org/Book/page153.htm"><font
-        size="2" face="Verdana">http://www.lambdassociates.org/Book/page153.htm</font></a><font
-        size="2" face="Verdana">. The counterpart to <strong>freeze</strong>
+        process's execution&quot;. The counterpart to <strong>freeze</strong>
         is the function <strong>thaw</strong> which unfreezes the
         computation and returns the evaluated result. <strong>thaw</strong>
         is not primitive being readily defined in K</font><font
@@ -2346,12 +2393,12 @@ content="text/html; charset=iso-8859-1">
         bignums, fixnums etc. There is already a <strong>standard
         maths library</strong> developed by Dr Willi Riha which
         will load in a range of numeric functions including
-        trigonometric functions and complex numbers. There may be
-        packages which offer a richer range of types for numbers
-        (fixnum and bignum etc.) with much greater scope for
-        optimisation within the compiler and which are platform
-        specific. However these will be plugins, not in the
-        language standard or in the standard maths library. </font></p>
+        trigonometric functions. There may be packages which
+        offer a richer range of types for numbers (fixnum and
+        bignum etc.) with much greater scope for optimisation
+        within the compiler and which are platform specific.
+        However these will be plugins, not in the language
+        standard or in the standard maths library. </font></p>
         <p align="left"><font size="2" face="Verdana">Shen uses
         simple cancellation when reading signs; thus --3 is read
         as 3 and ---3 as -3. +3 is just 3. Note (- 3) returns a
@@ -2621,12 +2668,6 @@ content="text/html; charset=iso-8859-1">
             <tr>
                 <td><font size="2" face="Verdana">defprolog</font></td>
                 <td>&nbsp;</td>
-                <td><font size="2" face="Verdana">see above</font></td>
-            </tr>
-            <tr>
-                <td><font size="2" face="Verdana">dump</font></td>
-                <td align="center"><font size="2" face="Verdana">string
-                --&gt; string --&gt; string</font></td>
                 <td><font size="2" face="Verdana">see above</font></td>
             </tr>
             <tr>
@@ -3841,8 +3882,8 @@ normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
         Shen is actually richer in system functions than Qi II
         under Common Lisp and more powerful.</font></p>
         <p align="left"><font size="2" face="Verdana">The
-        following table summarises the differences as of November
-        2011.</font></p>
+        following table summarises the differences as of February
+        2013.</font></p>
         <table border="1">
             <tr>
                 <td align="center" valign="top" width="40%"><font
@@ -3951,6 +3992,12 @@ normal;mso-layout-grid-align:none;text-autospace:none"><span style="font-size:
                 <td valign="top"><font size="2" face="Verdana">15.
                 Free $ universal license. No non-standard forks.
                 Any implementation must meet Shen standard.</font></td>
+            </tr>
+            <tr>
+                <td><font size="2" face="Verdana">16. Shen-YACC
+                is type secure</font></td>
+                <td><font size="2" face="Verdana">16. Qi-YACC is
+                not type secure.</font></td>
             </tr>
         </table>
         </td>

@@ -17,7 +17,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN boot (File)
   (LET* ((SourceCode (openfile File))
          (ObjectCode (MAPCAR 
-                       (FUNCTION (LAMBDA (X) (shen-kl-to-lisp NIL X))) SourceCode)))
+                       (FUNCTION (LAMBDA (X) (shen.kl-to-lisp NIL X))) SourceCode)))
         (DELETE-FILE (FORMAT NIL "~A.lsp" File))
         (writefile (FORMAT NIL "~A.lsp" File) ObjectCode)))
 
@@ -37,34 +37,34 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
        (SETQ R (READ In NIL NIL)) 
        (PUSH R Rs))))
 
-(DEFUN shen-kl-to-lisp (V12 V13)
+(DEFUN shen.kl-to-lisp (V12 V13)
  (COND ((MEMBER V13 V12) V13)
   ((AND (CONSP V13) (EQ 'type (CAR V13)) (CONSP (CDR V13))
     (CONSP (CDR (CDR V13))) (NULL (CDR (CDR (CDR V13)))))
-   (shen-kl-to-lisp V12 (CAR (CDR V13))))
+   (shen.kl-to-lisp V12 (CAR (CDR V13))))
   ((AND (CONSP V13) (EQ 'lambda (CAR V13)) (CONSP (CDR V13))
     (CONSP (CDR (CDR V13))) (NULL (CDR (CDR (CDR V13)))))
    (LET ((X14 (CDR V13)))
-    (LET ((V (shen-rectify-t (CAR X14))))
+    (LET ((V (shen.rectify-t (CAR X14))))
      (CONS 'FUNCTION
       (CONS
        (CONS 'LAMBDA
         (CONS (CONS V NIL)
          (CONS
-          (shen-kl-to-lisp (CONS V V12)
-           (shen-rectify-t-body V (CAR X14) (CAR (CDR X14))))
+          (shen.kl-to-lisp (CONS V V12)
+           (shen.rectify-t-body V (CAR X14) (CAR (CDR X14))))
           NIL)))
        NIL)))))
   ((AND (CONSP V13) (EQ 'let (CAR V13)) (CONSP (CDR V13))
     (CONSP (CDR (CDR V13))) (CONSP (CDR (CDR (CDR V13))))
     (NULL (CDR (CDR (CDR (CDR V13))))))
    (LET ((X15 (CDR V13)))
-    (LET ((V (shen-rectify-t (CAR X15))))
+    (LET ((V (shen.rectify-t (CAR X15))))
      (CONS 'LET
-      (CONS (CONS (CONS V (CONS (shen-kl-to-lisp V12 (CAR (CDR X15))) NIL)) NIL)
+      (CONS (CONS (CONS V (CONS (shen.kl-to-lisp V12 (CAR (CDR X15))) NIL)) NIL)
        (CONS
-        (shen-kl-to-lisp (CONS V V12)
-         (shen-rectify-t-body V (CAR X15) (CAR (CDR (CDR X15)))))
+        (shen.kl-to-lisp (CONS V V12)
+         (shen.rectify-t-body V (CAR X15) (CAR (CDR (CDR X15)))))
         NIL))))))
   ((AND (CONSP V13) (EQ 'defun (CAR V13)) (CONSP (CDR V13))
     (CONSP (CDR (CDR V13))) (CONSP (CDR (CDR (CDR V13))))
@@ -73,29 +73,29 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (CONS 'DEFUN
      (CONS (CAR X16)
       (CONS (CAR (CDR X16))
-       (CONS (shen-kl-to-lisp (CAR (CDR X16)) (CAR (CDR (CDR X16)))) NIL))))))
+       (CONS (shen.kl-to-lisp (CAR (CDR X16)) (CAR (CDR (CDR X16)))) NIL))))))
   ((AND (CONSP V13) (EQ 'cond (CAR V13)))
    (CONS 'COND
-    (MAPCAR #'(LAMBDA (C) (shen-cond_code V12 C)) (shen-insert-default (CDR V13)))))
+    (MAPCAR #'(LAMBDA (C) (shen.cond_code V12 C)) (shen.insert-default (CDR V13)))))
   ((AND (CONSP V13) (MEMBER (CAR V13) V12))
-   (shen-higher-order-code (CAR V13)
-    (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V12 Y)) (CDR V13))))
+   (shen.higher-order-code (CAR V13)
+    (MAPCAR #'(LAMBDA (Y) (shen.kl-to-lisp V12 Y)) (CDR V13))))
   ((AND (CONSP V13) (CONSP (CAR V13)))
-   (shen-higher-order-code (shen-kl-to-lisp V12 (CAR V13))
-    (MAPCAR #'(LAMBDA (W) (shen-kl-to-lisp V12 W)) (CDR V13))))
+   (shen.higher-order-code (shen.kl-to-lisp V12 (CAR V13))
+    (MAPCAR #'(LAMBDA (W) (shen.kl-to-lisp V12 W)) (CDR V13))))
   ((AND (CONSP V13) (SYMBOLP (CAR V13)))
-   (shen-assemble-application (CAR V13)
-    (MAPCAR #'(LAMBDA (Y) (shen-kl-to-lisp V12 Y)) (CDR V13))))
+   (shen.assemble-application (CAR V13)
+    (MAPCAR #'(LAMBDA (Y) (shen.kl-to-lisp V12 Y)) (CDR V13))))
   ((NULL V13) NIL)
   ((SYMBOLP V13) (CONS 'QUOTE (CONS V13 NIL)))
   (T V13)))
   
-(DEFUN shen-rectify-t (V22) (COND ((EQ V22 T) 'Var1957343) (T V22)))
+(DEFUN shen.rectify-t (V22) (COND ((EQ V22 T) 'Var1957343) (T V22)))
 
-(DEFUN shen-rectify-t-body (V23 V24 V25)
+(DEFUN shen.rectify-t-body (V23 V24 V25)
  (COND ((EQ V24 V23) V25) (T (SUBST V23 V24 V25))))  
   
-(DEFUN shen-insert-default (V1)
+(DEFUN shen.insert-default (V1)
  (BLOCK NIL
   (IF (NULL V1)
    (RETURN
@@ -113,17 +113,17 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
          (GO tag2)))
        (GO tag2))))
     tag2
-    (IF (CONSP V1) (RETURN (CONS (CAR V1) (shen-insert-default (CDR V1))))
-     (RETURN (ERROR "shen-insert-default has failed")))))))     
+    (IF (CONSP V1) (RETURN (CONS (CAR V1) (shen.insert-default (CDR V1))))
+     (RETURN (ERROR "shen.insert-default has failed")))))))     
     
-(DEFUN shen-higher-order-code (V3394 V3395)
+(DEFUN shen.higher-order-code (V3394 V3395)
  (CONS 'let
   (CONS 'Args
    (CONS (CONS 'LIST V3395)
     (CONS
      (CONS 'let
       (CONS 'NewF
-       (CONS (CONS 'shen-maplispsym (CONS V3394 NIL))
+       (CONS (CONS 'shen.maplispsym (CONS V3394 NIL))
         (CONS
          (CONS 'trap-error
           (CONS (CONS 'APPLY (CONS 'NewF (CONS 'Args NIL)))
@@ -133,12 +133,12 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
               (CONS
                (CONS 'COND
                 (CONS
-                 (CONS (CONS 'shen-arity-error? (CONS V3394 (CONS 'Args NIL)))
+                 (CONS (CONS 'shen.arity-error? (CONS V3394 (CONS 'Args NIL)))
                   (CONS
-                   (CONS 'shen-funcall
+                   (CONS 'shen.funcall
                     (CONS
                      (CONS 'EVAL
-                      (CONS (CONS 'shen-nest-lambda (CONS V3394 (CONS 'NewF NIL)))
+                      (CONS (CONS 'shen.nest-lambda (CONS V3394 (CONS 'NewF NIL)))
                        NIL))
                      (CONS 'Args NIL)))
                    NIL))
@@ -147,7 +147,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                    (CONS 'EQ
                     (CONS 'NewF (CONS (CONS 'QUOTE (CONS 'or NIL)) NIL)))
                    (CONS
-                    (CONS 'shen-funcall
+                    (CONS 'shen.funcall
                      (CONS
                       (CONS 'lambda
                        (CONS 'X1
@@ -163,7 +163,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                     (CONS 'EQ
                      (CONS 'NewF (CONS (CONS 'QUOTE (CONS 'and NIL)) NIL)))
                     (CONS
-                     (CONS 'shen-funcall
+                     (CONS 'shen.funcall
                       (CONS
                        (CONS 'lambda
                         (CONS 'X1
@@ -180,7 +180,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                       (CONS 'NewF
                        (CONS (CONS 'QUOTE (CONS 'trap-error NIL)) NIL)))
                      (CONS
-                      (CONS 'shen-funcall
+                      (CONS 'shen.funcall
                        (CONS
                         (CONS 'lambda
                          (CONS 'X1
@@ -194,55 +194,55 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                       NIL))
                     (CONS
                      (CONS
-                      (CONS 'shen-bad-lambda-call? (CONS 'NewF (CONS 'Args NIL)))
-                      (CONS (CONS 'shen-funcall (CONS 'NewF (CONS 'Args NIL))) NIL))
+                      (CONS 'shen.bad-lambda-call? (CONS 'NewF (CONS 'Args NIL)))
+                      (CONS (CONS 'shen.funcall (CONS 'NewF (CONS 'Args NIL))) NIL))
                      (CONS
-                      (CONS T (CONS (CONS 'shen-relay-error (CONS 'E NIL)) NIL))
+                      (CONS T (CONS (CONS 'shen.relay-error (CONS 'E NIL)) NIL))
                       NIL)))))))
                NIL)))
             NIL)))
          NIL))))
      NIL)))))
 
-(DEFUN shen-relay-error (E) (error-to-string (ERROR E)))
+(DEFUN shen.relay-error (E) (error-to-string (ERROR E)))
 
-(DEFUN shen-funcall (V34 V35)
+(DEFUN shen.funcall (V34 V35)
  (COND ((NULL V35) V34)
-  ((CONSP V35) (shen-funcall (FUNCALL V34 (CAR V35)) (CDR V35)))
-  (T (ERROR "shen-funcall has failed~%"))))
+  ((CONSP V35) (shen.funcall (FUNCALL V34 (CAR V35)) (CDR V35)))
+  (T (ERROR "shen.funcall has failed~%"))))
 
-(DEFUN shen-arity-error? (V36 V37)
+(DEFUN shen.arity-error? (V36 V37)
    (AND (SYMBOLP V36) (> (trap-error (arity V36) #'(LAMBDA (E) -1)) (LIST-LENGTH V37))))
 
-(DEFUN shen-bad-lambda-call? (F Args) (AND (FUNCTIONP F) (NOT (= (LIST-LENGTH Args) 1))))
+(DEFUN shen.bad-lambda-call? (F Args) (AND (FUNCTIONP F) (NOT (= (LIST-LENGTH Args) 1))))
 
-(DEFUN shen-nest-lambda (F NewF) (shen-nest-lambda-help NewF (trap-error (arity F) #'(LAMBDA (E) -1))))
+(DEFUN shen.nest-lambda (F NewF) (shen.nest-lambda-help NewF (trap-error (arity F) #'(LAMBDA (E) -1))))
 
-(DEFUN shen-nest-lambda-help (V18 V19)
+(DEFUN shen.nest-lambda-help (V18 V19)
  (COND ((ZEROP V19) V18)
   (T
    (LET ((X (GENSYM "Y")))
     (CONS 'lambda
-     (CONS X (CONS (shen-nest-lambda-help (shen-add-p V18 X) (1- V19)) NIL)))))))
+     (CONS X (CONS (shen.nest-lambda-help (shen.add-p V18 X) (1- V19)) NIL)))))))
 
-(DEFUN shen-add-p (V41 V42)
+(DEFUN shen.add-p (V41 V42)
  (COND ((CONSP V41) (APPEND V41 (CONS V42 NIL)))
   (T (CONS V41 (CONS V42 NIL)))))
 
-(DEFUN shen-cond_code (V43 V44)
+(DEFUN shen.cond_code (V43 V44)
  (COND
   ((AND (CONSP V44) (CONSP (CDR V44)) (NULL (CDR (CDR V44))))
    (CONS (shen_lisp_test V43 (CAR V44))
-    (CONS (shen-kl-to-lisp V43 (CAR (CDR V44))) NIL)))
-  (T (ERROR "shen-cond_code has failed~%"))))
+    (CONS (shen.kl-to-lisp V43 (CAR (CDR V44))) NIL)))
+  (T (ERROR "shen.cond_code has failed~%"))))
 
 (DEFUN shen_lisp_test (V47 V48)
  (COND ((EQ 'true V48) T)
   ((AND (CONSP V48) (EQ 'and (CAR V48)))
-   (CONS 'AND (MAPCAR #'(LAMBDA (X) (shen-wrap (shen-kl-to-lisp V47 X))) (CDR V48))))
-  (T (shen-wrap (shen-kl-to-lisp V47 V48)))))
+   (CONS 'AND (MAPCAR #'(LAMBDA (X) (shen.wrap (shen.kl-to-lisp V47 X))) (CDR V48))))
+  (T (shen.wrap (shen.kl-to-lisp V47 V48)))))
 
-(DEFUN shen-wrap (V494)
+(DEFUN shen.wrap (V494)
  (COND
   ((AND (CONSP V494)
     (AND (EQ 'cons? (CAR V494))
@@ -265,17 +265,17 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
      (AND (CONSP (CDR V494))
       (AND (CONSP (CDR (CDR V494))) (NULL (CDR (CDR (CDR V494))))))))
    (CONS 'AND
-    (CONS (shen-wrap (CAR (CDR V494))) (CONS (shen-wrap (CAR (CDR (CDR V494)))) NIL))))
+    (CONS (shen.wrap (CAR (CDR V494))) (CONS (shen.wrap (CAR (CDR (CDR V494)))) NIL))))
   ((AND (CONSP V494)
     (AND (EQ 'or (CAR V494))
      (AND (CONSP (CDR V494))
       (AND (CONSP (CDR (CDR V494))) (NULL (CDR (CDR (CDR V494))))))))
    (CONS 'OR
-    (CONS (shen-wrap (CAR (CDR V494))) (CONS (shen-wrap (CAR (CDR (CDR V494)))) NIL))))
+    (CONS (shen.wrap (CAR (CDR V494))) (CONS (shen.wrap (CAR (CDR (CDR V494)))) NIL))))
   ((AND (CONSP V494)
     (AND (EQ 'not (CAR V494))
      (AND (CONSP (CDR V494)) (NULL (CDR (CDR V494))))))
-   (CONS 'NOT (CONS (shen-wrap (CAR (CDR V494))) NIL)))
+   (CONS 'NOT (CONS (shen.wrap (CAR (CDR V494))) NIL)))
   ((AND (CONSP V494)
     (AND (EQ 'equal? (CAR V494))
      (AND (CONSP (CDR V494))
@@ -343,9 +343,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
     (AND (EQ 'equal? (CAR V494))
      (AND (CONSP (CDR V494))
       (AND (CONSP (CDR (CDR V494))) (NULL (CDR (CDR (CDR V494))))))))
-   (CONS 'shen-ABSEQUAL (CDR V494)))
+   (CONS 'shen.ABSEQUAL (CDR V494)))
   ((AND (CONSP V494)
-    (AND (EQ 'shen-+string? (CAR V494))
+    (AND (EQ 'shen.+string? (CAR V494))
      (AND (CONSP (CDR V494))
       (AND (CONSP (CAR (CDR V494)))
        (AND (EQ 'tlstr (CAR (CAR (CDR V494))))
@@ -357,7 +357,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
      (CONS 'STRING-EQUAL (CONS (LIST 'tlstr (CAR (CDR (CAR (CDR V494))))) (CONS "" NIL)))
      NIL)))
   ((AND (CONSP V494)
-    (AND (EQ 'shen-pvar? (CAR V494))
+    (AND (EQ 'shen.pvar? (CAR V494))
      (AND (CONSP (CDR V494)) (NULL (CDR (CDR V494))))))
    (CONS 'AND
     (CONS (CONS 'ARRAYP (CDR V494))
@@ -365,7 +365,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
       (CONS
        (CONS 'EQ
         (CONS (CONS 'AREF (CONS (CAR (CDR V494)) (CONS 0 NIL)))
-         (CONS (CONS 'QUOTE (CONS 'shen-pvar NIL)) NIL)))
+         (CONS (CONS 'QUOTE (CONS 'shen.pvar NIL)) NIL)))
        NIL)))))
   ((AND (CONSP V494)
     (AND (EQ 'tuple? (CAR V494))
@@ -376,7 +376,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
       (CONS
        (CONS 'EQ
         (CONS (CONS 'AREF (CONS (CAR (CDR V494)) (CONS 0 NIL)))
-         (CONS (CONS 'QUOTE (CONS 'shen-tuple NIL)) NIL)))
+         (CONS (CONS 'QUOTE (CONS 'shen.tuple NIL)) NIL)))
        NIL)))))
   ((AND (CONSP V494)
     (AND (EQ 'greater? (CAR V494))
@@ -398,13 +398,13 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
      (AND (CONSP (CDR V494))
       (AND (CONSP (CDR (CDR V494))) (NULL (CDR (CDR (CDR V494))))))))
    (CONS '<= (CDR V494)))
-  (T (CONS 'shen-wrapper (CONS V494 NIL)))))                    
+  (T (CONS 'shen.wrapper (CONS V494 NIL)))))                    
 
-(DEFUN shen-wrapper (V50)
+(DEFUN shen.wrapper (V50)
  (COND ((EQ 'true V50) T) ((EQ 'false V50) NIL)
   (T (ERROR "boolean expected: not ~S~%" V50))))
 
-(DEFUN shen-assemble-application (V4815 V4816)
+(DEFUN shen.assemble-application (V4815 V4816)
  (BLOCK NIL
   (TAGBODY
    (IF (EQ 'hd V4815)
@@ -450,7 +450,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
             (LET ((Cdr4843 (CDR Cdr4844)))
              (IF (CONSP Cdr4843)
               (IF (NULL (CDR Cdr4843))
-               (RETURN (CONS 'IF (CONS (shen-wrap (CAR V4816)) Cdr4844)))
+               (RETURN (CONS 'IF (CONS (shen.wrap (CAR V4816)) Cdr4844)))
                (GO tag4838))
               (GO tag4838)))
             (GO tag4838)))
@@ -550,17 +550,17 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
               (GO tag4870)))
             tag4870
             (RETURN
-             (LET ((NewF (shen-maplispsym V4815)))
+             (LET ((NewF (shen.maplispsym V4815)))
               (LET ((Arity (trap-error (arity V4815) #'(LAMBDA (E) -1))))
                (IF
                 (OR (= Arity (LENGTH V4816))
                  (= Arity -1))
                 (CONS NewF V4816)
-                (CONS 'shen-funcall
-                 (CONS (shen-nest-lambda V4815 NewF)
+                (CONS 'shen.funcall
+                 (CONS (shen.nest-lambda V4815 NewF)
                   (CONS (CONS 'LIST V4816) NIL)))))))))))))))))))
 
-(DEFUN shen-maplispsym (V53)
+(DEFUN shen.maplispsym (V53)
  (COND ((EQ '= V53) 'equal?) 
        ((EQ '> V53) 'greater?)
        ((EQ '< V53) 'less?) 

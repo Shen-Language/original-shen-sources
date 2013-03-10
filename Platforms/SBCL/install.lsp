@@ -73,6 +73,6 @@
 
 (MAPC 'FMAKUNBOUND '(boot writefile openfile))
 
-(SAVE-LISP-AND-DIE "Shen.exe" :EXECUTABLE T :TOPLEVEL 'shen-shen)
+(SAVE-LISP-AND-DIE "Shen.exe" :EXECUTABLE T :TOPLEVEL 'shen.shen)
 
-(shen-shen)
+(shen.shen)

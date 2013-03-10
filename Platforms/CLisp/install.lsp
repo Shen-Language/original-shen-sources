@@ -12,11 +12,9 @@
 (SETQ *language* "Common Lisp")
 (SETQ *implementation* "CLisp")
 (SETQ *release* "2.49")
-(SETQ *port* 1.2)
+(SETQ *port* 1.3)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
-
-;(DEFUN function (X) (SYMBOL-FUNCTION (shen-maplispsym X)))
 
 (DEFUN clisp-install (File)
   (LET* ((Read (read-in-kl File))
@@ -78,6 +76,6 @@
 
 (MAPC 'FMAKUNBOUND '(boot writefile openfile))
 
-(EXT:SAVEINITMEM "Shen.mem" :INIT-FUNCTION 'shen-shen)
+(EXT:SAVEINITMEM "Shen.mem" :INIT-FUNCTION 'shen.shen)
 
 (QUIT)

@@ -131,3 +131,18 @@ Shen 7.1
 write-file corrected
 get-time given arity
 unix systemfed
+
+Shen 8.0
+
+zero place functions brought in
+read-from-string brought in
+
+Shen 9.0
+
+ps given a type
+concat has no type
+string->symbol introduced
+stinput, stoutput, inferences 0 place
+Shen-YACC II brought in - types and guards
+compiler warnings and print hangs removed from SBCL
+printer refactored

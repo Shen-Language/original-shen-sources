@@ -1,1 +1,0 @@
-lisp.exe -M Shen.mem -q 
