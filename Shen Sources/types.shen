@@ -57,7 +57,7 @@
 (define declare
   F A -> (let Record (set *signedfuncs* (adjoin F (value *signedfuncs*)))
               Variancy (trap-error (variancy-test F A) (/. E skip))
-              Type (rcons_form (normalise-type A))
+              Type (rcons_form (demodulate A))
               F* (concat type-signature-of- F)
               Parameters (parameters 1)       
               Clause [[F* (protect X)] :- [[unify! (protect X) Type]]]
@@ -69,14 +69,14 @@
               Eval (eval-without-macros ShenDef)
               F)) 
 
-(define normalise-type
-  X -> (fix (function normalise-type-help) X))
+(define demodulate
+  X -> (fix (function demodh) X))
   
-(define normalise-type-help
-  [X | Y] -> (normalise-X (map (function normalise-type-help) [X | Y]))
-  X -> (normalise-X X))
+(define demodh
+  [X | Y] -> (map (function demodh) [X | Y])
+  X -> (demod-atom X))
                  
-(define normalise-X
+(define demod-atom
   X -> (let Val (assoc X (value *synonyms*))
            (if (empty? Val)
                X

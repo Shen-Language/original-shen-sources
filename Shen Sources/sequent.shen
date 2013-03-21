@@ -116,7 +116,7 @@
   X := skip 	where (= X (intern ","));)
 
 (defcc <formula>
-   <expr> : <type> := [(curry <expr>) : (normalise-type <type>)];
+   <expr> : <type> := [(curry <expr>) : (demodulate <type>)];
    <expr> := <expr>;)
 
 (defcc <type>
@@ -254,7 +254,7 @@
 
 (define synonyms-help
   [] -> synonyms
-  [S1 S2 | S] -> (do (pushnew [S1 | S2] *synonyms*)
+  [S1 S2 | S] -> (do (pushnew [S1 | (curry-type S2)] *synonyms*)
                      (synonyms-help S))
   _ -> (error "odd number of synonyms~%" []))
   

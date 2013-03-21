@@ -71,7 +71,8 @@
                (compile (function <st_input>) Bytelist (function read-error))))
 
 (define read-error
-  Bytes -> (error "read error here:~%~% ~A~%" (compress-50 50 Bytes)))
+  [[Byte | Bytes] _] -> (error "read error here:~%~% ~A~%" (compress-50 50 [Byte | Bytes]))
+  _ -> (error "read error~%"))
 
 (define compress-50
   _ [] -> ""

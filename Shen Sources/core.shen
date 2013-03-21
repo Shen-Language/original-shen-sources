@@ -73,7 +73,7 @@
   F -> (element? F (get (intern "shen") external-symbols)))
 
 (defcc <signature>
-  { <signature-help> } := (normalise-type (curry-type <signature-help>));)
+  { <signature-help> } := (demodulate (curry-type <signature-help>));)
 
 (define curry-type
   [A --> B --> | C] -> (curry-type [A --> [B --> | C]])
@@ -87,8 +87,8 @@
  <e> := [];)
 
 (defcc <rules>
-  <rule> <rules> := [<rule> | <rules>];
-  <rule> := [<rule>];)
+  <rule> <rules> := [(linearise <rule>) | <rules>];
+  <rule> := [(linearise <rule>)];)
   
 (defcc <rule>
   <patterns> -> <action> where <guard> := [<patterns> [where <guard> <action>]];
@@ -150,8 +150,8 @@
   Name Rules -> (let Arity (aritycheck Name Rules)
                      Free (map (/. Rule (free_variable_check Name Rule)) Rules)
                      Variables (parameters Arity)
-                     Linear (map (function linearise) (strip-protect Rules))
-                     Abstractions (map (function abstract_rule) Linear)
+                     Strip (map (function strip-protect) Rules)
+                     Abstractions (map (function abstract_rule) Strip)
                      Applications 
                        (map (/. X (application_build Variables X))
                             Abstractions)

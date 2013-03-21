@@ -57,7 +57,7 @@
 (define typecheck
   X A -> (let Curry (curry X) 
               ProcessN (start-new-prolog-process)
-              Type (insert-prolog-variables (normalise-type (curry-type A)) ProcessN)
+              Type (insert-prolog-variables (demodulate (curry-type A)) ProcessN)
               Continuation (freeze (return Type ProcessN void))
               (t* [Curry : Type] [] ProcessN Continuation)))
             
@@ -123,7 +123,7 @@
   (mode [open file FileName Direction] -) [stream Direction] Hyp 
    <-- ! (th* FileName string Hyp);
   (mode [type X A] -) B Hyp <-- ! (unify A B) (th* X A Hyp);
-  (mode [input+ : A] -) B Hyp <-- (bind C (normalise-type A)) (unify B C);
+  (mode [input+ : A] -) B Hyp <-- (bind C (demodulate A)) (unify B C);
   (mode [where P X] -) A Hyp <-- ! (th* P boolean Hyp) 
                                  ! 
                                  (th* X A [[P : verified] | Hyp]);
@@ -144,10 +144,14 @@
               (udefs* [X : A] Hyp Datatypes);)
 
 (defprolog t*-hyps
-    (mode [[[cons X Y] : (mode [list A] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : [list A]] | Hyp]);
-    (mode [[[@p X Y] : (mode [A * B] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : B] | Hyp]);
-    (mode [[[@v X Y] : (mode [vector A] +)] | Hyp] -) Out <-- (bind Out [[X : A] [Y : [vector A]] | Hyp]); 
-    (mode [[[@s X Y] : (mode string +)] | Hyp] -) Out <-- (bind Out [[X : string] [Y : string] | Hyp]);
+    (mode [[[cons X Y] : (mode [list A] +)] | Hyp] -) Out 
+    <-- (bind Out [[X : A] [Y : [list A]] | Hyp]);
+    (mode [[[@p X Y] : (mode [A * B] +)] | Hyp] -) Out 
+    <-- (bind Out [[X : A] [Y : B] | Hyp]);
+    (mode [[[@v X Y] : (mode [vector A] +)] | Hyp] -) Out 
+    <-- (bind Out [[X : A] [Y : [vector A]] | Hyp]); 
+    (mode [[[@s X Y] : (mode string +)] | Hyp] -) Out 
+    <-- (bind Out [[X : string] [Y : string] | Hyp]);
     (mode [X | Hyp] -) Out <-- (bind Out [X | NewHyps]) (t*-hyps Hyp NewHyps);) 
              
 (define show
@@ -222,128 +226,88 @@
    (@s "&&" _) -> true   
    _ -> false)
 
-\* Prove a conclusion from the hypothesis list. *\    
-           
 (defprolog by_hypothesis
  X A (mode [[Y : B] | _] -) <-- (identical X Y) (unify! A B);
  X A (mode [_ | Hyp] -) <-- (by_hypothesis X A Hyp);)                 
 
-\* Establish the type of a function. *\
-      
 (defprolog t*-def
-  (mode [define F | X] -) A Hyp <-- (bind Sig+Rules (compile (function <sig+rules>) X []))
-                                     (bind Error (if (= Sig+Rules (fail))
-                                                     (errordef F)
-                                                     skip))
-                                     (bind Sig (hd Sig+Rules))
-                                     (bind Rules (tl Sig+Rules))
-                                     (bind Vars (extract_vars Sig))
-                                     (bind Sig&& (placeholders Sig Vars))
-                                     !
-                                     (t*-rules Rules Sig&& 1 F [[F : Sig&&] | Hyp])
-                                     (bind Declare (declare F Sig))
-                                     (unify! A Sig);)  
+  (mode [define F | X] -) A Hyp <-- (t*-defh (compile (function <sig+rules>) X) F A Hyp);)
 
-\* Parse the def into its parts - a signature and the body of the definition. *\          
+(defprolog t*-defh
+  (mode [Sig | Rules] -) F A Hyp <-- (t*-defhh Sig (ue Sig) F A Hyp Rules);)
+
+(defprolog t*-defhh 
+  Sig Sig&& F A Hyp Rules <-- (t*-rules Rules Sig&& 1 F [[F : Sig&&] | Hyp])
+                              (memo F Sig A);)
+
+(defprolog memo
+  F A A <-- (bind Jnk (declare F A));)  
+
 (defcc <sig+rules>
-  <signature> <trules> := [<signature> | <trules>];) 
-  
-\* Replace the variables by place holders. *\
-(define placeholders
-  [X | Y] Vs -> (map (/. Z (placeholders Z Vs)) [X | Y])
-  X Vs -> (concat && X)        where (element? X Vs)
-  X _ -> X)    
+  <signature> <rules> := [<signature> | <rules>];)
 
-(defcc <trules>
-  <trule> <trules> := [<trule> | <trules>];
-  <trule> := [<trule>];)
-  
-(defcc <trule>
-  <patterns> <arrow> <action> <guard?> 
-     := (let Vars (extract_vars <patterns>)
-             Patterns (placeholders <patterns> Vars) 
-             Action (placeholders (curry <action>) Vars)
-             Guard (placeholders (curry <guard?>) Vars)
-             (form-rule Patterns <arrow> Action Guard));)
-
-(define form-rule
-  Patterns forward Action Guard -> [Patterns (if (= Guard skip)
-                                                 Action
-                                                 [where Guard Action])]
-  Patterns backward [[fail-if F] X] Guard -> [Patterns (if (= Guard skip)
-                                                         [where [not [F X]] X]
-                                                         [where [[and Guard] [not [F X]]] X])]
-  Patterns backward Action Guard -> [Patterns (if (= Guard skip)
-                                                  [where [not [[== Action] [fail]]] Action]
-                                                  [where [[and Guard] [not [[== Action] [fail]]]] Action])])
-                                                  
-(defcc <guard?>
-  where <guard> := <guard>;
-  <e> := skip;)
-   
-(defcc <arrow>
-  -> := forward; 
-  <- := backward;)                                                       
-                         
-\* Error message if def does not parse. *\                                
-(define errordef
-  F -> (error "syntax error in ~A~%" F))
-
-\* Establish the type of the rules of a function *\
+(define ue
+  [X | Y] -> (map (function ue) [X | Y])
+  X -> (concat && X)        where (variable? X)
+  X -> X)
 
 (defprolog t*-rules
   (mode [] -) _ _ _ _ <--;
-  (mode [Rule | Rules] -) A N F Hyp <-- (t*-rule Rule A N F Hyp) ! (bind M (+ N 1))  (t*-rules Rules A M F Hyp);) 
-                                                            
-\* Establish the type of a rule of a function *\
-            
-(defprolog t*-rule
-   Rule A N F Hyp <-- (t*-ruleh Rule A Hyp);
-   _ _ N F _ <-- (bind Error (type-insecure-rule-error-message N F));)
-                                
-(defprolog t*-ruleh
-  (mode [[] Result] -) [--> A] Hyp <-- ! (th* Result A Hyp);
-  (mode [Patterns Result] -) A Hyp <-- (t*-patterns Patterns A NewHyp B)
-                                         !
-                                        (conc NewHyp Hyp AllHyp)
+  (mode [[[] Action] | Rules] -) (mode [--> A] -) N F Hyp 
+  <-- (t*-rule [[] (ue Action)] A Hyp) 
+      !
+      (t*-rules Rules A (+ N 1) F Hyp);
+  (mode [Rule | Rules] -) A N F Hyp <-- (t*-rule (ue Rule) A Hyp) 
                                         !
-                                        (th* Result B AllHyp);)                     
+                                        (t*-rules Rules A (+ N 1) F Hyp);
+  _ _ N F _ <-- (bind Err (error "type error in rule ~A of ~A" N F));)
+    
+(defprolog t*-rule
+  (mode [[] Action] -) A Hyp <-- ! (t*-action (curry Action) A Hyp);
+  (mode [[Pattern | Patterns] Action] -) (mode [A --> B] -) Hyp 
+   <-- (t*-pattern Pattern A)
+       !
+       (t*-rule [Patterns Action] B [[Pattern : A] | Hyp]);) 
 
-(define type-insecure-rule-error-message
-  N F -> (error "type error in rule ~A of ~A~%" N F))  
+(defprolog t*-action
+  (mode [where P Action] -) A Hyp 
+  <-- ! (t* [P : boolean] Hyp) ! (t*-action Action A [[P : verified] | Hyp]);
+  (mode [choicepoint! [[fail-if F] Action]] -) A Hyp 
+  <-- ! (t*-action [where [not [F Action]] Action] A Hyp);
+  (mode [choicepoint! Action] -) A Hyp 
+  <-- ! (t*-action [where [not [[= Action] [fail]]] Action] A Hyp);
+  Action A Hyp <-- (t* [Action : A] Hyp);) 
 
-\* Establish that each pattern meets type constraints *\               
-                         
-(defprolog t*-patterns
-  (mode [] -) B [] B <--;
-  (mode [Pattern | Patterns] -) (mode [A --> B] -) [[Pattern : A] | Hyp] C
-                      <-- (t*-assume Pattern Assume) !
-                           (th* Pattern A Assume) !
-                           (t*-patterns Patterns B Hyp C);) 
-                             
-\* Generate the assumptions for each pattern. *\                         
+(defprolog t*-pattern
+  Pattern A <-- (tms->hyp (ues Pattern) Hyp) ! (t* [Pattern : A] Hyp);)
 
-(defprolog t*-assume
-   (mode [X | Y] -) Assume <-- ! 
-                              (t*-assume X A1) 
-                              (t*-assume Y A2) 
-                              (bind Assume (append A1 A2));
-   X Out <-- (fwhen (placeholder? X)) (bind Out [[X : A]]);
-   _ [] <--;)
-   
-(defprolog conc
- (mode [] -) X Out <-- (bind Out X);
- (mode [X | Y] -) W Out <-- (bind Out [X | Z]) (conc Y W Z);)   
+(define ues
+  X -> [X]   where (ue? X)
+  [X | Y] -> (union (ues X) (ues Y))
+  _ -> [])
+
+(define ue?
+  X -> (and (symbol? X) (ue-h? (str X))))
+
+(define ue-h?
+  (@s "&&" _) -> true
+  _ -> false)
+
+(defprolog tms->hyp
+  (mode [] -) [] <--;
+  (mode [Tm | Tms] -) [[Tm : A] | Hyp] <-- (tms->hyp Tms Hyp);)   
+
+(defprolog findall
+  Pattern Literal X <-- (bind A (gensym a)) 
+                        (bind B (set A [])) 
+                        (findallhelp Pattern Literal X A);)
   
 (defprolog findallhelp
   Pattern Literal X A <-- (call Literal) (remember A Pattern) (when false);
   _ _ X A <-- (bind X (value A));)
 
 (defprolog remember
-  A Pattern <-- (is B (set A [Pattern | (value A)]));) 
-  
-(defprolog findall
-  Pattern Literal X <-- (bind A (gensym a)) (bind B (set A [])) (shen-findallhelp Pattern Literal X A);)  
+  A Pattern <-- (is B (set A [Pattern | (value A)]));)   
 
 (defprolog t*-defcc
  (mode [defcc F { [list A] ==> B } | Rest] -) C Hyp 

@@ -146,3 +146,9 @@ stinput, stoutput, inferences 0 place
 Shen-YACC II brought in - types and guards
 compiler warnings and print hangs removed from SBCL
 printer refactored
+
+Shen 9.1
+
+read-error fixed
+type checking demodulation fixed
+type checker refactored
