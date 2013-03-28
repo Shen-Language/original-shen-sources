@@ -209,22 +209,12 @@
 (define placeholder
   -> (gensym &&))                                                          
 
-\* base types *\              
-
 (defprolog base
   X number <-- (fwhen (number? X));
   X boolean <-- (fwhen (boolean? X));
   X string <-- (fwhen (string? X));
-  X symbol <-- (fwhen (symbol? X)) (fwhen (not (placeholder? X)));
+  X symbol <-- (fwhen (symbol? X)) (fwhen (not (ue? X)));
   (mode [] -) [list A] <--;)   
-            
-\* Recognisor for placeholders - symbols which stand for arbitrary objects. *\
-(define placeholder?
-   S -> (and (symbol? S) (placeholder-help? (str S))))
-   
-(define placeholder-help?
-   (@s "&&" _) -> true   
-   _ -> false)
 
 (defprolog by_hypothesis
  X A (mode [[Y : B] | _] -) <-- (identical X Y) (unify! A B);
@@ -250,6 +240,18 @@
   [X | Y] -> (map (function ue) [X | Y])
   X -> (concat && X)        where (variable? X)
   X -> X)
+
+(define ues
+  X -> [X]   where (ue? X)
+  [X | Y] -> (union (ues X) (ues Y))
+  _ -> [])
+
+(define ue?
+  X -> (and (symbol? X) (ue-h? (str X))))
+
+(define ue-h?
+  (@s "&&" _) -> true
+  _ -> false)
 
 (defprolog t*-rules
   (mode [] -) _ _ _ _ <--;
@@ -281,18 +283,6 @@
 (defprolog t*-pattern
   Pattern A <-- (tms->hyp (ues Pattern) Hyp) ! (t* [Pattern : A] Hyp);)
 
-(define ues
-  X -> [X]   where (ue? X)
-  [X | Y] -> (union (ues X) (ues Y))
-  _ -> [])
-
-(define ue?
-  X -> (and (symbol? X) (ue-h? (str X))))
-
-(define ue-h?
-  (@s "&&" _) -> true
-  _ -> false)
-
 (defprolog tms->hyp
   (mode [] -) [] <--;
   (mode [Tm | Tms] -) [[Tm : A] | Hyp] <-- (tms->hyp Tms Hyp);)   
@@ -311,11 +301,11 @@
 
 (defprolog t*-defcc
  (mode [defcc F { [list A] ==> B } | Rest] -) C Hyp 
-    <-- (bind Sig (placeholders [[list A] ==> B] (extract_vars [[list A] ==> B])))
+    <-- (bind Sig (ue [[list A] ==> B]))
         (bind ListA&& (hd Sig))
         (bind B&& (hd (tl (tl Sig))))
         (bind Rest& (plug-wildcards Rest))
-        (bind Rest&& (placeholders Rest& (extract_vars Rest&)))
+        (bind Rest&& (ue Rest&))
         (get-rules Rules Rest&&)
         !
         (tc-rules F Rules ListA&& B&& [[F : Sig] | Hyp] 1)
@@ -361,11 +351,7 @@
       
 (defprolog syntax-hyps
   (mode [] -) SynHyps SynHyps A <--;
-  (mode [[X | Y] | Z] -) Hyps SynHyps A <-- ! 
-                                            (conc [X | Y] Z W) 
-                                            ! 
-                                            (syntax-hyps W Hyps SynHyps A);
-  (mode [X | Y] -) Hyps [[X : A] | SynHyps] A <-- (when (placeholder? X))
+  (mode [X | Y] -) Hyps [[X : A] | SynHyps] A <-- (when (ue? X))
                                                   !
                                                   (syntax-hyps Y Hyps SynHyps A);
   (mode [_ | Y] -) Hyps SynHyps A <-- (syntax-hyps Y Hyps SynHyps A);)  

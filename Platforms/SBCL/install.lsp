@@ -10,7 +10,7 @@
 (SETQ *implementation* "SBCL")
 (SETQ *porters* "Mark Tarver")
 (SETQ *release* "1.1.1")
-(SETQ *port* 1.2)
+(SETQ *port* 1.4)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
 

@@ -152,3 +152,11 @@ Shen 9.1
 read-error fixed
 type checking demodulation fixed
 type checker refactored
+
+shen 9.2
+
+absvector given arity
+in systemfed
+absvectro redefined for CL
+pr redefined for CL
+duplicated rcons form removed

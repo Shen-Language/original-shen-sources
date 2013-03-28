@@ -93,8 +93,8 @@
    F -> (trap-error (get F arity) (/. E -1)))
                             
  (initialise_arity_table 
-  [adjoin 2 and 2 append 2 arity 1 assoc 2 boolean? 1 cd 1 compile 3 concat 2 cons 2 cons? 1 cn 2 
-   declare 2 destroy 1 difference 2 do 2 element? 2 empty? 1 enable-type-theory 1 interror 2 eval 1 
+  [absvector 1 adjoin 2 and 2 append 2 arity 1 assoc 2 boolean? 1 cd 1 compile 3 concat 2 cons 2 cons? 1 
+   cn 2 declare 2 destroy 1 difference 2 do 2 element? 2 empty? 1 enable-type-theory 1 interror 2 eval 1 
    eval-kl 1 explode 1 external 1 fail-if 2 fail 0 fix 2 findall 5 freeze 1 fst 1 gensym 1 get 3 
    get-time 1 address-> 3 <-address 2 <-vector 2 > 2 >= 2 = 2 hd 1 hdv 1 hdstr 1 head 1 if 3 integer? 1
    identical 4 inferences 0 intersection 2 length 1 lineread 0 load 1 < 2 <= 2 vector 1 macroexpand 1 
@@ -126,7 +126,7 @@
       preclude-all-but ps prolog? protect profile-results profile print pr pos package output out or 
       open occurrences occurs-check n->string number? number null nth not nl mode macro macroexpand
       maxinferences mapcan map make-string load loaded list lineread limit length let lazy lambda is 
-      intersection inferences intern integer? input input+ include include-all-but if identical head 
+      intersection inferences intern integer? input input+ include include-all-but in if identical head 
       hd hdv hdstr hash get get-time gensym function fst freeze fix file fail fail-if fwhen findall 
       false enable-type-theory explode external exception eval-kl eval error-to-string error empty? 
       element? do difference destroy defun define defmacro defcc defprolog declare datatype cut cn 

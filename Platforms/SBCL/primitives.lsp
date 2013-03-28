@@ -96,7 +96,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   
 (DEFMACRO freeze (X) `(FUNCTION (LAMBDA () ,X)))
 
-(DEFUN absvector (N) (MAKE-ARRAY N :INITIAL-ELEMENT 'fail!))
+(DEFUN absvector (N) (MAKE-ARRAY (LIST N)))
 
 (DEFUN absvector? (X) (IF (ARRAYP X) 'true 'false))
 
@@ -105,9 +105,10 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN <-address (Vector N) (AREF Vector N))
         
 (DEFUN pr (X S) 
-  (WRITE-STRING X S)
-  (FORCE-OUTPUT S)
-  X)
+      (WRITE-STRING X S) 
+      (WHEN (OR (EQ S *stoutput*) (EQ S *stinput*)) 
+        (FORCE-OUTPUT S)) 
+      X) 
 
 (DEFUN read-byte (S) 
   (IF (CHAR-STREAM? S) 
@@ -142,12 +143,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 (DEFUN n->string (N) (FORMAT NIL "~C" (CODE-CHAR N)))
 
 (DEFUN string->n (S) (CHAR-CODE (CAR (COERCE S 'LIST))))
-
-;(DEFUN str (X) (COND ((NULL X) (ERROR "[] is not an atom in ;Shen; str cannot convert it to a string.~%"))
-                     ;((SYMBOLP X) (STRING X)) 
-                     ;((ATOM X) (FORMAT NIL "~S" X))
-                    ; (T (ERROR "~S is not an atom; str cannot ;convert it to a string.~%" X))))
-
 
 (DEFUN str (X) 
   (COND ((NULL X) (ERROR "[] is not an atom in Shen; str cannot convert it to a string.~%"))

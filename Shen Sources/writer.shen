@@ -89,11 +89,14 @@
   String [Arg | Args] -> (mkstr-r [insert Arg String] Args))
 
 (define insert
-  _ "" -> ""
-  Arg (@s "~A" S) -> (app Arg S a)
-  Arg (@s "~R" S) -> (app Arg S r)
-  Arg (@s "~S" S) -> (app Arg S s)
-  Arg (@s S Ss) -> (cn S (insert Arg Ss)))
+  Arg String -> (insert-h Arg String ""))
+
+(define insert-h
+  _ "" String -> String
+  Arg (@s "~A" S) String -> (cn String (app Arg S a))
+  Arg (@s "~R" S) String -> (cn String (app Arg S r))
+  Arg (@s "~S" S) String -> (cn String (app Arg S s))
+  Arg (@s S Ss) String -> (insert-h Arg Ss (cn String S)))
   
 (define app
   Arg String Mode -> (cn (arg->str Arg Mode) String))

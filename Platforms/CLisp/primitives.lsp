@@ -94,7 +94,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
   
 (DEFMACRO freeze (X) `(FUNCTION (LAMBDA () ,X)))
 
-(DEFUN absvector (N) (MAKE-ARRAY N))
+(DEFUN absvector (N) (MAKE-ARRAY (LIST N)))
 
 (DEFUN absvector? (X) (IF (ARRAYP X) 'true 'false))
 
@@ -109,7 +109,11 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN string->n (S) (CHAR-CODE (CAR (COERCE S 'LIST))))
         
-(DEFUN pr (X S) (WRITE-STRING X S))
+(DEFUN pr (X S) 
+      (WRITE-STRING X S) 
+      (WHEN (OR (EQ S *stoutput*) (EQ S *stinput*)) 
+        (FORCE-OUTPUT S)) 
+      X) 
 
 (DEFUN read-byte (S) 
   (IF (CHAR-STREAM? S) 
@@ -121,13 +125,17 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN open (Type String Direction)
    (LET ((Path (FORMAT NIL "~A~A" *home-directory* String)))
-        (COND ((EQ Type 'file) (file-stream Path Direction))
+        (COND ((EQ Type 'file) (shen.file-stream Path Direction))
               (T (ERROR "invalid stream type")))))
 
-(DEFUN file-stream (String Direction)
-     (COND ((EQ Direction 'in) (OPEN String :DIRECTION :INPUT :ELEMENT-TYPE 'UNSIGNED-BYTE))
-           ((EQ Direction 'out) (OPEN String :DIRECTION :OUTPUT)) 
-           (T (ERROR "invalid direction"))))
+ (DEFUN shen.file-stream (String Direction) 
+      (COND ((EQ Direction 'in) 
+             (OPEN String :DIRECTION :INPUT 
+                          :ELEMENT-TYPE 'UNSIGNED-BYTE)) 
+            ((EQ Direction 'out) 
+             (OPEN String :DIRECTION :OUTPUT 
+                          :IF-EXISTS :SUPERSEDE)) 
+            (T (ERROR "invalid direction")))) 
 
 (DEFUN type (X MyType) (DECLARE (IGNORE MyType)) X)
 

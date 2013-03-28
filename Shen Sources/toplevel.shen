@@ -66,7 +66,7 @@
 (define version
   S -> (set *version* S))
 
-(version "version 9.1")
+(version "version 9.2")
 
 (define credits
  -> (do (output "~%Shen 2010, copyright (C) 2010 Mark Tarver~%")
