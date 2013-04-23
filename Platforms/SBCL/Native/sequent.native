@@ -1,0 +1,749 @@
+
+"**********************************************************************************
+*                           The License						                                      *
+* 										                                                                  *
+* The user is free to produce commercial applications with the software, to 	          *
+* distribute these applications in source or binary  form, and to charge monies         *
+* for them as he sees fit and in concordance with the laws of the land subject 	        *
+* to the following license.							                                                *
+*										                                                                    * 
+* 1. The license applies to all the software and all derived software and 	            *
+*    must appear on such.							                                                  *
+*										                                                                    *
+* 2. It is illegal to distribute the software without this license attached	            *
+*    to it and use of the software implies agreement with the license as such.          *
+*    It is illegal for anyone who is not the copyright holder to tamper with 	          *
+*    or change the license.							                                                *
+*										                                                                    *
+* 3. Neither the names of Lambda Associates or the copyright holder may be used         *
+*    to endorse or promote products built using the software without specific 	        *
+*    prior written permission from the copyright holder.		                            *
+*										                                                                    *
+* 4. That possession of this license does not confer on the copyright holder 	          *
+*    any special contractual obligation towards the user. That in no event 	            * 
+*    shall the copyright holder be liable for any direct, indirect, incidental,        *   
+*    special, exemplary or consequential damages (including but not limited             *
+*    to procurement of substitute goods or services, loss of use, data, 	              * 
+*    interruption), however caused and on any theory of liability, whether in	          * 
+*    contract, strict liability or tort (including negligence) arising in any         	*
+*    way out of the use of the software, even if advised of the possibility of         	*
+*    such damage.						                                                        		* 
+*										                                                                    *
+* 5. It is permitted for the user to change the software, for the purpose of 	          *
+*    improving performance, correcting an error, or porting to a new platform, 	        *
+*    and distribute the derived version of Shen provided the resulting program 	        *
+*    conforms in all respects to the Shen standard and is issued under that             * 
+*    title. The user must make it clear with his distribution that he/she is 	          *
+*    the author of the changes and what these changes are and why. 		                  *
+*										                                                                    *
+* 6. Derived versions of this software in whatever form are subject to the same         *
+*    restrictions. In particular it is not permitted to make derived copies of          *
+*    this software which do not conform to the Shen standard or appear under a          *
+*    different title.								                                                    *
+*										                                                                    *
+*    It is permitted to distribute versions of Shen which incorporate libraries,        *
+*    graphics or other facilities which are not part of the Shen standard.	            *
+*										                                                                    *
+* For an explication of this license see www.shenlanguage.org/license.htm which         *
+* explains this license in full.                                                        *
+*				 						                                                                    *
+*****************************************************************************************
+"
+
+(DEFUN shen.datatype-error (V1605)
+  (COND
+   ((AND (CONSP V1605) (AND (CONSP (CDR V1605)) (NULL (CDR (CDR V1605)))))
+    (simple-error
+     (cn "datatype syntax error here:
+
+ "
+         (shen.app (shen.next-50 50 (CAR V1605)) "
+"
+          'shen.a))))
+   (T (shen.sys-error 'shen.datatype-error))))
+
+(DEFUN shen.<datatype-rules> (V1610)
+  (LET ((Result
+         (LET ((Parse_shen.<datatype-rule> (shen.<datatype-rule> V1610)))
+           (IF (NOT (EQ (fail) Parse_shen.<datatype-rule>))
+               (LET ((Parse_shen.<datatype-rules>
+                      (shen.<datatype-rules> Parse_shen.<datatype-rule>)))
+                 (IF (NOT (EQ (fail) Parse_shen.<datatype-rules>))
+                     (shen.pair (CAR Parse_shen.<datatype-rules>)
+                      (CONS (shen.hdtl Parse_shen.<datatype-rule>)
+                            (shen.hdtl Parse_shen.<datatype-rules>)))
+                     (fail)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_<e> (<e> V1610)))
+                 (IF (NOT (EQ (fail) Parse_<e>))
+                     (shen.pair (CAR Parse_<e>) NIL)
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<datatype-rule> (V1615)
+  (LET ((Result
+         (LET ((Parse_shen.<side-conditions> (shen.<side-conditions> V1615)))
+           (IF (NOT (EQ (fail) Parse_shen.<side-conditions>))
+               (LET ((Parse_shen.<premises>
+                      (shen.<premises> Parse_shen.<side-conditions>)))
+                 (IF (NOT (EQ (fail) Parse_shen.<premises>))
+                     (LET ((Parse_shen.<singleunderline>
+                            (shen.<singleunderline> Parse_shen.<premises>)))
+                       (IF (NOT (EQ (fail) Parse_shen.<singleunderline>))
+                           (LET ((Parse_shen.<conclusion>
+                                  (shen.<conclusion>
+                                   Parse_shen.<singleunderline>)))
+                             (IF (NOT (EQ (fail) Parse_shen.<conclusion>))
+                                 (shen.pair (CAR Parse_shen.<conclusion>)
+                                  (shen.sequent 'shen.single
+                                   (CONS
+                                    (shen.hdtl Parse_shen.<side-conditions>)
+                                    (CONS (shen.hdtl Parse_shen.<premises>)
+                                          (CONS
+                                           (shen.hdtl Parse_shen.<conclusion>)
+                                           NIL)))))
+                                 (fail)))
+                           (fail)))
+                     (fail)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_shen.<side-conditions>
+                      (shen.<side-conditions> V1615)))
+                 (IF (NOT (EQ (fail) Parse_shen.<side-conditions>))
+                     (LET ((Parse_shen.<premises>
+                            (shen.<premises> Parse_shen.<side-conditions>)))
+                       (IF (NOT (EQ (fail) Parse_shen.<premises>))
+                           (LET ((Parse_shen.<doubleunderline>
+                                  (shen.<doubleunderline>
+                                   Parse_shen.<premises>)))
+                             (IF (NOT (EQ (fail) Parse_shen.<doubleunderline>))
+                                 (LET ((Parse_shen.<conclusion>
+                                        (shen.<conclusion>
+                                         Parse_shen.<doubleunderline>)))
+                                   (IF (NOT
+                                        (EQ (fail) Parse_shen.<conclusion>))
+                                       (shen.pair (CAR Parse_shen.<conclusion>)
+                                        (shen.sequent 'shen.double
+                                         (CONS
+                                          (shen.hdtl
+                                           Parse_shen.<side-conditions>)
+                                          (CONS
+                                           (shen.hdtl Parse_shen.<premises>)
+                                           (CONS
+                                            (shen.hdtl Parse_shen.<conclusion>)
+                                            NIL)))))
+                                       (fail)))
+                                 (fail)))
+                           (fail)))
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<side-conditions> (V1620)
+  (LET ((Result
+         (LET ((Parse_shen.<side-condition> (shen.<side-condition> V1620)))
+           (IF (NOT (EQ (fail) Parse_shen.<side-condition>))
+               (LET ((Parse_shen.<side-conditions>
+                      (shen.<side-conditions> Parse_shen.<side-condition>)))
+                 (IF (NOT (EQ (fail) Parse_shen.<side-conditions>))
+                     (shen.pair (CAR Parse_shen.<side-conditions>)
+                      (CONS (shen.hdtl Parse_shen.<side-condition>)
+                            (shen.hdtl Parse_shen.<side-conditions>)))
+                     (fail)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_<e> (<e> V1620)))
+                 (IF (NOT (EQ (fail) Parse_<e>))
+                     (shen.pair (CAR Parse_<e>) NIL)
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<side-condition> (V1625)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1625)) (EQ 'if (CAR (CAR V1625))))
+             (LET ((Parse_shen.<expr>
+                    (shen.<expr>
+                     (shen.pair (CDR (CAR V1625)) (shen.hdtl V1625)))))
+               (IF (NOT (EQ (fail) Parse_shen.<expr>))
+                   (shen.pair (CAR Parse_shen.<expr>)
+                    (CONS 'if (CONS (shen.hdtl Parse_shen.<expr>) NIL)))
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (IF (AND (CONSP (CAR V1625)) (EQ 'let (CAR (CAR V1625))))
+                   (LET ((Parse_shen.<variable?>
+                          (shen.<variable?>
+                           (shen.pair (CDR (CAR V1625)) (shen.hdtl V1625)))))
+                     (IF (NOT (EQ (fail) Parse_shen.<variable?>))
+                         (LET ((Parse_shen.<expr>
+                                (shen.<expr> Parse_shen.<variable?>)))
+                           (IF (NOT (EQ (fail) Parse_shen.<expr>))
+                               (shen.pair (CAR Parse_shen.<expr>)
+                                (CONS 'let
+                                      (CONS (shen.hdtl Parse_shen.<variable?>)
+                                            (CONS (shen.hdtl Parse_shen.<expr>)
+                                                  NIL))))
+                               (fail)))
+                         (fail)))
+                   (fail))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<variable?> (V1630)
+  (LET ((Result
+         (IF (CONSP (CAR V1630))
+             (LET ((Parse_X (CAR (CAR V1630))))
+               (IF (shen.wrapper (variable? Parse_X))
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1630)) (shen.hdtl V1630)))
+                    Parse_X)
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<expr> (V1635)
+  (LET ((Result
+         (IF (CONSP (CAR V1635))
+             (LET ((Parse_X (CAR (CAR V1635))))
+               (IF (NOT
+                    (OR
+                     (shen.wrapper
+                      (element? Parse_X (CONS '>> (CONS '|;| NIL))))
+                     (OR (shen.wrapper (shen.singleunderline? Parse_X))
+                         (shen.wrapper (shen.doubleunderline? Parse_X)))))
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1635)) (shen.hdtl V1635)))
+                    (shen.remove-bar Parse_X))
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.remove-bar (V1636)
+  (COND
+   ((AND (CONSP V1636)
+         (AND (CONSP (CDR V1636))
+              (AND (CONSP (CDR (CDR V1636)))
+                   (AND (NULL (CDR (CDR (CDR V1636))))
+                        (EQ (CAR (CDR V1636)) 'bar!)))))
+    (CONS (CAR V1636) (CAR (CDR (CDR V1636)))))
+   ((CONSP V1636)
+    (CONS (shen.remove-bar (CAR V1636)) (shen.remove-bar (CDR V1636))))
+   (T V1636)))
+
+(DEFUN shen.<premises> (V1641)
+  (LET ((Result
+         (LET ((Parse_shen.<premise> (shen.<premise> V1641)))
+           (IF (NOT (EQ (fail) Parse_shen.<premise>))
+               (LET ((Parse_shen.<semicolon-symbol>
+                      (shen.<semicolon-symbol> Parse_shen.<premise>)))
+                 (IF (NOT (EQ (fail) Parse_shen.<semicolon-symbol>))
+                     (LET ((Parse_shen.<premises>
+                            (shen.<premises> Parse_shen.<semicolon-symbol>)))
+                       (IF (NOT (EQ (fail) Parse_shen.<premises>))
+                           (shen.pair (CAR Parse_shen.<premises>)
+                            (CONS (shen.hdtl Parse_shen.<premise>)
+                                  (shen.hdtl Parse_shen.<premises>)))
+                           (fail)))
+                     (fail)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_<e> (<e> V1641)))
+                 (IF (NOT (EQ (fail) Parse_<e>))
+                     (shen.pair (CAR Parse_<e>) NIL)
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<semicolon-symbol> (V1646)
+  (LET ((Result
+         (IF (CONSP (CAR V1646))
+             (LET ((Parse_X (CAR (CAR V1646))))
+               (IF (EQ Parse_X '|;|)
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1646)) (shen.hdtl V1646)))
+                    'shen.skip)
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<premise> (V1651)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1651)) (EQ '! (CAR (CAR V1651))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1651)) (shen.hdtl V1651)))
+              '!)
+             (fail))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_shen.<formulae> (shen.<formulae> V1651)))
+                 (IF (NOT (EQ (fail) Parse_shen.<formulae>))
+                     (IF (AND (CONSP (CAR Parse_shen.<formulae>))
+                              (EQ '>> (CAR (CAR Parse_shen.<formulae>))))
+                         (LET ((Parse_shen.<formula>
+                                (shen.<formula>
+                                 (shen.pair (CDR (CAR Parse_shen.<formulae>))
+                                  (shen.hdtl Parse_shen.<formulae>)))))
+                           (IF (NOT (EQ (fail) Parse_shen.<formula>))
+                               (shen.pair (CAR Parse_shen.<formula>)
+                                (shen.sequent (shen.hdtl Parse_shen.<formulae>)
+                                 (shen.hdtl Parse_shen.<formula>)))
+                               (fail)))
+                         (fail))
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (LET ((Result
+                     (LET ((Parse_shen.<formula> (shen.<formula> V1651)))
+                       (IF (NOT (EQ (fail) Parse_shen.<formula>))
+                           (shen.pair (CAR Parse_shen.<formula>)
+                            (shen.sequent NIL
+                             (shen.hdtl Parse_shen.<formula>)))
+                           (fail)))))
+                (IF (EQ Result (fail))
+                    (fail)
+                    Result))
+              Result))
+        Result)))
+
+(DEFUN shen.<conclusion> (V1656)
+  (LET ((Result
+         (LET ((Parse_shen.<formulae> (shen.<formulae> V1656)))
+           (IF (NOT (EQ (fail) Parse_shen.<formulae>))
+               (IF (AND (CONSP (CAR Parse_shen.<formulae>))
+                        (EQ '>> (CAR (CAR Parse_shen.<formulae>))))
+                   (LET ((Parse_shen.<formula>
+                          (shen.<formula>
+                           (shen.pair (CDR (CAR Parse_shen.<formulae>))
+                            (shen.hdtl Parse_shen.<formulae>)))))
+                     (IF (NOT (EQ (fail) Parse_shen.<formula>))
+                         (LET ((Parse_shen.<semicolon-symbol>
+                                (shen.<semicolon-symbol> Parse_shen.<formula>)))
+                           (IF (NOT (EQ (fail) Parse_shen.<semicolon-symbol>))
+                               (shen.pair (CAR Parse_shen.<semicolon-symbol>)
+                                (shen.sequent (shen.hdtl Parse_shen.<formulae>)
+                                 (shen.hdtl Parse_shen.<formula>)))
+                               (fail)))
+                         (fail)))
+                   (fail))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_shen.<formula> (shen.<formula> V1656)))
+                 (IF (NOT (EQ (fail) Parse_shen.<formula>))
+                     (LET ((Parse_shen.<semicolon-symbol>
+                            (shen.<semicolon-symbol> Parse_shen.<formula>)))
+                       (IF (NOT (EQ (fail) Parse_shen.<semicolon-symbol>))
+                           (shen.pair (CAR Parse_shen.<semicolon-symbol>)
+                            (shen.sequent NIL
+                             (shen.hdtl Parse_shen.<formula>)))
+                           (fail)))
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.sequent (V1657 V1658) (@p V1657 V1658))
+
+(DEFUN shen.<formulae> (V1663)
+  (LET ((Result
+         (LET ((Parse_shen.<formula> (shen.<formula> V1663)))
+           (IF (NOT (EQ (fail) Parse_shen.<formula>))
+               (LET ((Parse_shen.<comma-symbol>
+                      (shen.<comma-symbol> Parse_shen.<formula>)))
+                 (IF (NOT (EQ (fail) Parse_shen.<comma-symbol>))
+                     (LET ((Parse_shen.<formulae>
+                            (shen.<formulae> Parse_shen.<comma-symbol>)))
+                       (IF (NOT (EQ (fail) Parse_shen.<formulae>))
+                           (shen.pair (CAR Parse_shen.<formulae>)
+                            (CONS (shen.hdtl Parse_shen.<formula>)
+                                  (shen.hdtl Parse_shen.<formulae>)))
+                           (fail)))
+                     (fail)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_shen.<formula> (shen.<formula> V1663)))
+                 (IF (NOT (EQ (fail) Parse_shen.<formula>))
+                     (shen.pair (CAR Parse_shen.<formula>)
+                      (CONS (shen.hdtl Parse_shen.<formula>) NIL))
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (LET ((Result
+                     (LET ((Parse_<e> (<e> V1663)))
+                       (IF (NOT (EQ (fail) Parse_<e>))
+                           (shen.pair (CAR Parse_<e>) NIL)
+                           (fail)))))
+                (IF (EQ Result (fail))
+                    (fail)
+                    Result))
+              Result))
+        Result)))
+
+(DEFUN shen.<comma-symbol> (V1668)
+  (LET ((Result
+         (IF (CONSP (CAR V1668))
+             (LET ((Parse_X (CAR (CAR V1668))))
+               (IF (shen.ABSEQUAL Parse_X (intern ","))
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1668)) (shen.hdtl V1668)))
+                    'shen.skip)
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<formula> (V1673)
+  (LET ((Result
+         (LET ((Parse_shen.<expr> (shen.<expr> V1673)))
+           (IF (NOT (EQ (fail) Parse_shen.<expr>))
+               (IF (AND (CONSP (CAR Parse_shen.<expr>))
+                        (EQ '|:| (CAR (CAR Parse_shen.<expr>))))
+                   (LET ((Parse_shen.<type>
+                          (shen.<type>
+                           (shen.pair (CDR (CAR Parse_shen.<expr>))
+                            (shen.hdtl Parse_shen.<expr>)))))
+                     (IF (NOT (EQ (fail) Parse_shen.<type>))
+                         (shen.pair (CAR Parse_shen.<type>)
+                          (CONS (shen.curry (shen.hdtl Parse_shen.<expr>))
+                                (CONS '|:|
+                                      (CONS
+                                       (shen.demodulate
+                                        (shen.hdtl Parse_shen.<type>))
+                                       NIL))))
+                         (fail)))
+                   (fail))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (LET ((Result
+               (LET ((Parse_shen.<expr> (shen.<expr> V1673)))
+                 (IF (NOT (EQ (fail) Parse_shen.<expr>))
+                     (shen.pair (CAR Parse_shen.<expr>)
+                      (shen.hdtl Parse_shen.<expr>))
+                     (fail)))))
+          (IF (EQ Result (fail))
+              (fail)
+              Result))
+        Result)))
+
+(DEFUN shen.<type> (V1678)
+  (LET ((Result
+         (LET ((Parse_shen.<expr> (shen.<expr> V1678)))
+           (IF (NOT (EQ (fail) Parse_shen.<expr>))
+               (shen.pair (CAR Parse_shen.<expr>)
+                (shen.curry-type (shen.hdtl Parse_shen.<expr>)))
+               (fail)))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<doubleunderline> (V1683)
+  (LET ((Result
+         (IF (CONSP (CAR V1683))
+             (LET ((Parse_X (CAR (CAR V1683))))
+               (IF (shen.wrapper (shen.doubleunderline? Parse_X))
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1683)) (shen.hdtl V1683)))
+                    Parse_X)
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<singleunderline> (V1688)
+  (LET ((Result
+         (IF (CONSP (CAR V1688))
+             (LET ((Parse_X (CAR (CAR V1688))))
+               (IF (shen.wrapper (shen.singleunderline? Parse_X))
+                   (shen.pair
+                    (CAR (shen.pair (CDR (CAR V1688)) (shen.hdtl V1688)))
+                    Parse_X)
+                   (fail)))
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.singleunderline? (V1689)
+  (and (symbol? V1689) (shen.sh? (str V1689))))
+
+(DEFUN shen.sh? (V1690)
+  (COND ((EQUAL "_" V1690) 'true)
+        (T (and (equal? (pos V1690 0) "_") (shen.sh? (tlstr V1690))))))
+
+(DEFUN shen.doubleunderline? (V1691)
+  (and (symbol? V1691) (shen.dh? (str V1691))))
+
+(DEFUN shen.dh? (V1692)
+  (COND ((EQUAL "=" V1692) 'true)
+        (T (and (equal? (pos V1692 0) "=") (shen.dh? (tlstr V1692))))))
+
+(DEFUN shen.process-datatype (V1693 V1694)
+  (shen.remember-datatype
+   (shen.s-prolog (shen.rules->horn-clauses V1693 V1694))))
+
+(DEFUN shen.remember-datatype (V1699)
+  (COND
+   ((CONSP V1699)
+    (do (set 'shen.*datatypes* (adjoin (CAR V1699) shen.*datatypes*))
+        (do (set 'shen.*alldatatypes* (adjoin (CAR V1699) shen.*alldatatypes*))
+            (CAR V1699))))
+   (T (shen.sys-error 'shen.remember-datatype))))
+
+(DEFUN shen.rules->horn-clauses (V1702 V1703)
+  (COND ((NULL V1703) NIL)
+        ((AND (CONSP V1703)
+              (AND
+               (AND (ARRAYP (CAR V1703)) (NOT (STRINGP (CAR V1703)))
+                    (EQ (AREF (CAR V1703) 0) 'shen.tuple))
+               (EQ 'shen.single (fst (CAR V1703)))))
+         (CONS (shen.rule->horn-clause V1702 (snd (CAR V1703)))
+               (shen.rules->horn-clauses V1702 (CDR V1703))))
+        ((AND (CONSP V1703)
+              (AND
+               (AND (ARRAYP (CAR V1703)) (NOT (STRINGP (CAR V1703)))
+                    (EQ (AREF (CAR V1703) 0) 'shen.tuple))
+               (EQ 'shen.double (fst (CAR V1703)))))
+         (shen.rules->horn-clauses V1702
+          (APPEND (shen.double->singles (snd (CAR V1703))) (CDR V1703))))
+        (T (shen.sys-error 'shen.rules->horn-clauses))))
+
+(DEFUN shen.double->singles (V1704)
+  (CONS (shen.right-rule V1704) (CONS (shen.left-rule V1704) NIL)))
+
+(DEFUN shen.right-rule (V1705) (@p 'shen.single V1705))
+
+(DEFUN shen.left-rule (V1706)
+  (COND
+   ((AND (CONSP V1706)
+         (AND (CONSP (CDR V1706))
+              (AND (CONSP (CDR (CDR V1706)))
+                   (AND
+                    (AND (ARRAYP (CAR (CDR (CDR V1706))))
+                         (NOT (STRINGP (CAR (CDR (CDR V1706)))))
+                         (EQ (AREF (CAR (CDR (CDR V1706))) 0) 'shen.tuple))
+                    (AND (NULL (fst (CAR (CDR (CDR V1706)))))
+                         (NULL (CDR (CDR (CDR V1706)))))))))
+    (LET ((Q (gensym 'Qv)))
+      (LET ((NewConclusion (@p (CONS (snd (CAR (CDR (CDR V1706)))) NIL) Q)))
+        (LET ((NewPremises
+               (CONS (@p (map 'shen.right->left (CAR (CDR V1706))) Q) NIL)))
+          (@p 'shen.single
+              (CONS (CAR V1706)
+                    (CONS NewPremises (CONS NewConclusion NIL))))))))
+   (T (shen.sys-error 'shen.left-rule))))
+
+(DEFUN shen.right->left (V1711)
+  (COND
+   ((AND
+     (AND (ARRAYP V1711) (NOT (STRINGP V1711)) (EQ (AREF V1711 0) 'shen.tuple))
+     (NULL (fst V1711)))
+    (snd V1711))
+   (T
+    (simple-error "syntax error with ==========
+"))))
+
+(DEFUN shen.rule->horn-clause (V1712 V1713)
+  (COND
+   ((AND (CONSP V1713)
+         (AND (CONSP (CDR V1713))
+              (AND (CONSP (CDR (CDR V1713)))
+                   (AND
+                    (AND (ARRAYP (CAR (CDR (CDR V1713))))
+                         (NOT (STRINGP (CAR (CDR (CDR V1713)))))
+                         (EQ (AREF (CAR (CDR (CDR V1713))) 0) 'shen.tuple))
+                    (NULL (CDR (CDR (CDR V1713))))))))
+    (CONS (shen.rule->horn-clause-head V1712 (snd (CAR (CDR (CDR V1713)))))
+          (CONS '|:-|
+                (CONS
+                 (shen.rule->horn-clause-body (CAR V1713) (CAR (CDR V1713))
+                  (fst (CAR (CDR (CDR V1713)))))
+                 NIL))))
+   (T (shen.sys-error 'shen.rule->horn-clause))))
+
+(DEFUN shen.rule->horn-clause-head (V1714 V1715)
+  (CONS V1714 (CONS (shen.mode-ify V1715) (CONS 'Context_1957 NIL))))
+
+(DEFUN shen.mode-ify (V1716)
+  (COND
+   ((AND (CONSP V1716)
+         (AND (CONSP (CDR V1716))
+              (AND (EQ '|:| (CAR (CDR V1716)))
+                   (AND (CONSP (CDR (CDR V1716)))
+                        (NULL (CDR (CDR (CDR V1716))))))))
+    (CONS 'mode
+          (CONS
+           (CONS (CAR V1716)
+                 (CONS '|:|
+                       (CONS
+                        (CONS 'mode
+                              (CONS (CAR (CDR (CDR V1716))) (CONS '+ NIL)))
+                        NIL)))
+           (CONS '- NIL))))
+   (T V1716)))
+
+(DEFUN shen.rule->horn-clause-body (V1717 V1718 V1719)
+  (LET ((Variables (map 'shen.extract_vars V1719)))
+    (LET ((Predicates (map #'(LAMBDA (X) (gensym 'shen.cl)) V1719)))
+      (LET ((SearchLiterals
+             (shen.construct-search-literals Predicates Variables 'Context_1957
+              'Context1_1957)))
+        (LET ((SearchClauses
+               (shen.construct-search-clauses Predicates V1719 Variables)))
+          (LET ((SideLiterals (shen.construct-side-literals V1717)))
+            (LET ((PremissLiterals
+                   (map
+                    #'(LAMBDA (X)
+                        (shen.construct-premiss-literal X (empty? V1719)))
+                    V1718)))
+              (APPEND SearchLiterals
+                      (APPEND SideLiterals PremissLiterals)))))))))
+
+(DEFUN shen.construct-search-literals (V1724 V1725 V1726 V1727)
+  (COND ((AND (NULL V1724) (NULL V1725)) NIL)
+        (T (shen.csl-help V1724 V1725 V1726 V1727))))
+
+(DEFUN shen.csl-help (V1730 V1731 V1732 V1733)
+  (COND
+   ((AND (NULL V1730) (NULL V1731))
+    (CONS (CONS 'bind (CONS 'ContextOut_1957 (CONS V1732 NIL))) NIL))
+   ((AND (CONSP V1730) (CONSP V1731))
+    (CONS (CONS (CAR V1730) (CONS V1732 (CONS V1733 (CAR V1731))))
+          (shen.csl-help (CDR V1730) (CDR V1731) V1733 (gensym 'Context))))
+   (T (shen.sys-error 'shen.csl-help))))
+
+(DEFUN shen.construct-search-clauses (V1734 V1735 V1736)
+  (COND ((AND (NULL V1734) (AND (NULL V1735) (NULL V1736))) 'shen.skip)
+        ((AND (CONSP V1734) (AND (CONSP V1735) (CONSP V1736)))
+         (do (shen.construct-search-clause (CAR V1734) (CAR V1735) (CAR V1736))
+             (shen.construct-search-clauses (CDR V1734) (CDR V1735)
+              (CDR V1736))))
+        (T (shen.sys-error 'shen.construct-search-clauses))))
+
+(DEFUN shen.construct-search-clause (V1737 V1738 V1739)
+  (shen.s-prolog
+   (CONS (shen.construct-base-search-clause V1737 V1738 V1739)
+         (CONS (shen.construct-recursive-search-clause V1737 V1738 V1739)
+               NIL))))
+
+(DEFUN shen.construct-base-search-clause (V1740 V1741 V1742)
+  (CONS
+   (CONS V1740
+         (CONS (CONS (shen.mode-ify V1741) 'In_1957) (CONS 'In_1957 V1742)))
+   (CONS '|:-| (CONS NIL NIL))))
+
+(DEFUN shen.construct-recursive-search-clause (V1743 V1744 V1745)
+  (CONS
+   (CONS V1743
+         (CONS (CONS 'Assumption_1957 'Assumptions_1957)
+               (CONS (CONS 'Assumption_1957 'Out_1957) V1745)))
+   (CONS '|:-|
+         (CONS
+          (CONS (CONS V1743 (CONS 'Assumptions_1957 (CONS 'Out_1957 V1745)))
+                NIL)
+          NIL))))
+
+(DEFUN shen.construct-side-literals (V1750)
+  (COND ((NULL V1750) NIL)
+        ((AND (CONSP V1750)
+              (AND (CONSP (CAR V1750))
+                   (AND (EQ 'if (CAR (CAR V1750)))
+                        (AND (CONSP (CDR (CAR V1750)))
+                             (NULL (CDR (CDR (CAR V1750))))))))
+         (CONS (CONS 'when (CDR (CAR V1750)))
+               (shen.construct-side-literals (CDR V1750))))
+        ((AND (CONSP V1750)
+              (AND (CONSP (CAR V1750))
+                   (AND (EQ 'let (CAR (CAR V1750)))
+                        (AND (CONSP (CDR (CAR V1750)))
+                             (AND (CONSP (CDR (CDR (CAR V1750))))
+                                  (NULL (CDR (CDR (CDR (CAR V1750))))))))))
+         (CONS (CONS 'is (CDR (CAR V1750)))
+               (shen.construct-side-literals (CDR V1750))))
+        ((CONSP V1750) (shen.construct-side-literals (CDR V1750)))
+        (T (shen.sys-error 'shen.construct-side-literals))))
+
+(DEFUN shen.construct-premiss-literal (V1755 V1756)
+  (COND
+   ((AND (ARRAYP V1755) (NOT (STRINGP V1755)) (EQ (AREF V1755 0) 'shen.tuple))
+    (CONS 'shen.t*
+          (CONS (shen.recursive_cons_form (snd V1755))
+                (CONS (shen.construct-context V1756 (fst V1755)) NIL))))
+   ((EQ '! V1755) (CONS 'cut (CONS 'Throwcontrol NIL)))
+   (T (shen.sys-error 'shen.construct-premiss-literal))))
+
+(DEFUN shen.construct-context (V1757 V1758)
+  (COND ((AND (EQ 'true V1757) (NULL V1758)) 'Context_1957)
+        ((AND (EQ 'false V1757) (NULL V1758)) 'ContextOut_1957)
+        ((CONSP V1758)
+         (CONS 'cons
+               (CONS (shen.recursive_cons_form (CAR V1758))
+                     (CONS (shen.construct-context V1757 (CDR V1758)) NIL))))
+        (T (shen.sys-error 'shen.construct-context))))
+
+(DEFUN shen.recursive_cons_form (V1759)
+  (COND
+   ((CONSP V1759)
+    (CONS 'cons
+          (CONS (shen.recursive_cons_form (CAR V1759))
+                (CONS (shen.recursive_cons_form (CDR V1759)) NIL))))
+   (T V1759)))
+
+(DEFUN preclude (V1760)
+  (LET ((FilterDatatypes
+         (set 'shen.*datatypes* (difference shen.*datatypes* V1760))))
+    shen.*datatypes*))
+
+(DEFUN include (V1761)
+  (LET ((ValidTypes (intersection V1761 shen.*alldatatypes*)))
+    (LET ((NewDatatypes
+           (set 'shen.*datatypes* (union ValidTypes shen.*datatypes*))))
+      shen.*datatypes*)))
+
+(DEFUN preclude-all-but (V1762)
+  (preclude (difference shen.*alldatatypes* V1762)))
+
+(DEFUN include-all-but (V1763) (include (difference shen.*alldatatypes* V1763)))
+
+(DEFUN shen.synonyms-help (V1768)
+  (COND ((NULL V1768) 'synonyms)
+        ((AND (CONSP V1768) (CONSP (CDR V1768)))
+         (do
+          (shen.pushnew (CONS (CAR V1768) (shen.curry-type (CAR (CDR V1768))))
+           'shen.*synonyms*)
+          (shen.synonyms-help (CDR (CDR V1768)))))
+        (T
+         (simple-error
+          (cn "odd number of synonyms
+"
+              "")))))
+
+(DEFUN shen.pushnew (V1769 V1770)
+  (IF (shen.wrapper (element? V1769 (value V1770)))
+      (value V1770)
+      (set V1770 (CONS V1769 (value V1770)))))
+

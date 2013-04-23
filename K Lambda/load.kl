@@ -47,36 +47,36 @@
 * explains this license in full.                                                        *
 *				 						                                                                    *
 *****************************************************************************************
-"(defun load (V808) (let Load (let Start (get-time run) (let Result (shen.load-help (value shen.*tc*) (read-file V808)) (let Finish (get-time run) (let Time (- Finish Start) (let Message (pr (cn "
+"(defun load (V810) (let Load (let Start (get-time run) (let Result (shen.load-help (value shen.*tc*) (read-file V810)) (let Finish (get-time run) (let Time (- Finish Start) (let Message (shen.prhush (cn "
 run time: " (cn (str Time) " secs
-")) (stoutput)) Result))))) (let Infs (if (value shen.*tc*) (pr (cn "
+")) (stoutput)) Result))))) (let Infs (if (value shen.*tc*) (shen.prhush (cn "
 typechecked in " (shen.app (inferences) " inferences
 " shen.a)) (stoutput)) shen.skip) loaded)))
 
-(defun shen.load-help (V813 V814) (cond ((= false V813) (map (lambda X (pr (shen.app (shen.eval-without-macros X) "
-" shen.s) (stoutput))) V814)) (true (let RemoveSynonyms (mapcan shen.remove-synonyms V814) (let Table (mapcan shen.typetable RemoveSynonyms) (let Assume (map shen.assumetype Table) (trap-error (map shen.typecheck-and-load RemoveSynonyms) (lambda E (shen.unwind-types E Table)))))))))
+(defun shen.load-help (V815 V816) (cond ((= false V815) (map (lambda X (shen.prhush (shen.app (shen.eval-without-macros X) "
+" shen.s) (stoutput))) V816)) (true (let RemoveSynonyms (mapcan shen.remove-synonyms V816) (let Table (mapcan shen.typetable RemoveSynonyms) (let Assume (map shen.assumetype Table) (trap-error (map shen.typecheck-and-load RemoveSynonyms) (lambda E (shen.unwind-types E Table)))))))))
 
-(defun shen.remove-synonyms (V815) (cond ((and (cons? V815) (= shen.synonyms-help (hd V815))) (do (eval V815) ())) (true (cons V815 ()))))
+(defun shen.remove-synonyms (V817) (cond ((and (cons? V817) (= shen.synonyms-help (hd V817))) (do (eval V817) ())) (true (cons V817 ()))))
 
-(defun shen.typecheck-and-load (V816) (do (nl 1) (shen.typecheck-and-evaluate V816 (gensym A))))
+(defun shen.typecheck-and-load (V818) (do (nl 1) (shen.typecheck-and-evaluate V818 (gensym A))))
 
-(defun shen.typetable (V825) (cond ((and (cons? V825) (and (= define (hd V825)) (cons? (tl V825)))) (let Sig (compile shen.<sig+rest> (tl (tl V825)) ()) (if (= Sig (fail)) (simple-error (shen.app (hd (tl V825)) " lacks a proper signature.
-" shen.a)) (cons (cons (hd (tl V825)) Sig) ())))) ((and (cons? V825) (and (= defcc (hd V825)) (and (cons? (tl V825)) (and (cons? (tl (tl V825))) (and (= { (hd (tl (tl V825)))) (and (cons? (tl (tl (tl V825)))) (and (cons? (hd (tl (tl (tl V825))))) (and (= list (hd (hd (tl (tl (tl V825)))))) (and (cons? (tl (hd (tl (tl (tl V825)))))) (and (= () (tl (tl (hd (tl (tl (tl V825))))))) (and (cons? (tl (tl (tl (tl V825))))) (and (= ==> (hd (tl (tl (tl (tl V825)))))) (and (cons? (tl (tl (tl (tl (tl V825)))))) (and (cons? (tl (tl (tl (tl (tl (tl V825))))))) (= } (hd (tl (tl (tl (tl (tl (tl V825)))))))))))))))))))))) (cons (cons (hd (tl V825)) (cons (hd (tl (tl (tl V825)))) (cons ==> (cons (hd (tl (tl (tl (tl (tl V825)))))) ())))) ())) ((and (cons? V825) (and (= defcc (hd V825)) (cons? (tl V825)))) (simple-error (shen.app (hd (tl V825)) " lacks a proper signature.
+(defun shen.typetable (V827) (cond ((and (cons? V827) (and (= define (hd V827)) (cons? (tl V827)))) (let Sig (compile shen.<sig+rest> (tl (tl V827)) ()) (if (= Sig (fail)) (simple-error (shen.app (hd (tl V827)) " lacks a proper signature.
+" shen.a)) (cons (cons (hd (tl V827)) Sig) ())))) ((and (cons? V827) (and (= defcc (hd V827)) (and (cons? (tl V827)) (and (cons? (tl (tl V827))) (and (= { (hd (tl (tl V827)))) (and (cons? (tl (tl (tl V827)))) (and (cons? (hd (tl (tl (tl V827))))) (and (= list (hd (hd (tl (tl (tl V827)))))) (and (cons? (tl (hd (tl (tl (tl V827)))))) (and (= () (tl (tl (hd (tl (tl (tl V827))))))) (and (cons? (tl (tl (tl (tl V827))))) (and (= ==> (hd (tl (tl (tl (tl V827)))))) (and (cons? (tl (tl (tl (tl (tl V827)))))) (and (cons? (tl (tl (tl (tl (tl (tl V827))))))) (= } (hd (tl (tl (tl (tl (tl (tl V827)))))))))))))))))))))) (cons (cons (hd (tl V827)) (cons (hd (tl (tl (tl V827)))) (cons ==> (cons (hd (tl (tl (tl (tl (tl V827)))))) ())))) ())) ((and (cons? V827) (and (= defcc (hd V827)) (cons? (tl V827)))) (simple-error (shen.app (hd (tl V827)) " lacks a proper signature.
 " shen.a))) (true ())))
 
-(defun shen.assumetype (V826) (cond ((cons? V826) (declare (hd V826) (tl V826))) (true (shen.sys-error shen.assumetype))))
+(defun shen.assumetype (V828) (cond ((cons? V828) (declare (hd V828) (tl V828))) (true (shen.sys-error shen.assumetype))))
 
-(defun shen.unwind-types (V831 V832) (cond ((= () V832) (simple-error (error-to-string V831))) ((and (cons? V832) (cons? (hd V832))) (do (shen.remtype (hd (hd V832))) (shen.unwind-types V831 (tl V832)))) (true (shen.sys-error shen.unwind-types))))
+(defun shen.unwind-types (V833 V834) (cond ((= () V834) (simple-error (error-to-string V833))) ((and (cons? V834) (cons? (hd V834))) (do (shen.remtype (hd (hd V834))) (shen.unwind-types V833 (tl V834)))) (true (shen.sys-error shen.unwind-types))))
 
-(defun shen.remtype (V833) (do (set shen.*signedfuncs* (remove V833 (value shen.*signedfuncs*))) V833))
+(defun shen.remtype (V835) (do (set shen.*signedfuncs* (remove V835 (value shen.*signedfuncs*))) V835))
 
-(defun shen.<sig+rest> (V838) (let Result (let Parse_shen.<signature> (shen.<signature> V838) (if (not (= (fail) Parse_shen.<signature>)) (let Parse_shen.<any> (shen.<any> Parse_shen.<signature>) (if (not (= (fail) Parse_shen.<any>)) (shen.pair (hd Parse_shen.<any>) (shen.hdtl Parse_shen.<signature>)) (fail))) (fail))) (if (= Result (fail)) (fail) Result)))
+(defun shen.<sig+rest> (V840) (let Result (let Parse_shen.<signature> (shen.<signature> V840) (if (not (= (fail) Parse_shen.<signature>)) (let Parse_<!> (<!> Parse_shen.<signature>) (if (not (= (fail) Parse_<!>)) (shen.pair (hd Parse_<!>) (shen.hdtl Parse_shen.<signature>)) (fail))) (fail))) (if (= Result (fail)) (fail) Result)))
 
-(defun write-to-file (V839 V840) (let Stream (open file V839 out) (let String (if (string? V840) (shen.app V840 "
+(defun write-to-file (V841 V842) (let Stream (open file V841 out) (let String (if (string? V842) (shen.app V842 "
 
-" shen.a) (shen.app V840 "
+" shen.a) (shen.app V842 "
 
-" shen.s)) (let Write (pr String Stream) (let Close (close Stream) V840)))))
+" shen.s)) (let Write (pr String Stream) (let Close (close Stream) V842)))))
 
 
 
