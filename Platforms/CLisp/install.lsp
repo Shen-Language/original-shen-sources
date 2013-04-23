@@ -1,9 +1,7 @@
 ;;CLisp Installation Windows
 ;;install and wipe away the junk
 
-;(PROCLAIM '(OPTIMIZE (SPEED 3) (SAFETY 3)))
- (PROCLAIM '(OPTIMIZE (DEBUG 0) (SPEED 0) (SAFETY 3)))
-;(PROCLAIM '(OPTIMIZE (DEBUG 0) (SPEED 0) (SAFETY 3) (SPACE 0)))
+(PROCLAIM '(OPTIMIZE (DEBUG 0) (SPEED 0) (SAFETY 3)))
 (SETQ CUSTOM:*COMPILE-WARNINGS* NIL) 
 (SETQ *COMPILE-VERBOSE* NIL)  
 
@@ -22,13 +20,28 @@
          (Delete (DELETE-FILE Intermediate))
          (Write (write-out-kl Intermediate Read)))
         (boot Intermediate)
-        (COMPILE-FILE (FORMAT NIL "~A.lsp" Intermediate))
-        (LOAD (FORMAT NIL "~A.fas" Intermediate))   
-        (DELETE-FILE Intermediate)
-        (DELETE-FILE (FORMAT NIL "~A.lsp" Intermediate))
-        (DELETE-FILE (FORMAT NIL "~A.fas" Intermediate))
-        (DELETE-FILE (FORMAT NIL "~A.lib" Intermediate))
-        (DELETE-FILE File))) 
+        (LET ((Lisp (FORMAT NIL "~A.lsp" Intermediate)))
+             (COMPILE-FILE Lisp)
+             (LOAD (FORMAT NIL "~A.fas" Intermediate))   
+             (DELETE-FILE Intermediate)
+             (move-file Lisp)
+             (DELETE-FILE (FORMAT NIL "~A.fas" Intermediate))
+             (DELETE-FILE (FORMAT NIL "~A.lib" Intermediate))
+             (DELETE-FILE File)))) 
+
+(DEFUN move-file (Lisp) 
+  (LET ((Rename (native-name Lisp)))
+       (IF (PROBE-FILE Rename) (DELETE-FILE Rename))
+       (RENAME-FILE Lisp Rename)))
+
+(DEFUN native-name (Lisp) 
+   (FORMAT NIL "Native/~{~C~}.native" 
+          (nn-h (COERCE Lisp 'LIST)))) 
+
+(DEFUN nn-h (Lisp)
+  (IF (CHAR-EQUAL (CAR Lisp) #\.)
+      NIL
+      (CONS (CAR Lisp) (nn-h (CDR Lisp)))))
 
 (DEFUN read-in-kl (File)
  (WITH-OPEN-FILE (In File :DIRECTION :INPUT)
@@ -51,7 +64,9 @@
 (COMPILE 'flip)
    
 (DEFUN write-out-kl (File Chars)
-  (WITH-OPEN-FILE (Out File :DIRECTION :OUTPUT :IF-EXISTS :OVERWRITE :IF-DOES-NOT-EXIST :CREATE)
+  (WITH-OPEN-FILE (Out File :DIRECTION :OUTPUT 
+                            :IF-EXISTS :OVERWRITE 
+                            :IF-DOES-NOT-EXIST :CREATE)
    (FORMAT Out "~{~C~}" Chars)))
 
 (COMPILE 'write-out-kl)

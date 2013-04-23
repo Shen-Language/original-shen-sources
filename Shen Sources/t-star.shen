@@ -75,10 +75,10 @@
   F -> (element? F (value *extraspecial*)))
                
 (defprolog t* 
-          _ _ <-- (fwhen (maxinfexceeded?)) (bind Error (errormaxinfs));
-          (mode fail -) _ <-- ! (prolog-failure);
-          (mode [X : A] -) Hyp <-- (fwhen (type-theory-enabled?)) ! (th* X A Hyp);
-          P Hyp <-- (show P Hyp) (bind Datatypes (value *datatypes*)) (udefs* P Hyp Datatypes);) 
+  _ _ <-- (fwhen (maxinfexceeded?)) (bind Error (errormaxinfs));
+  (mode fail -) _ <-- ! (prolog-failure);
+  (mode [X : A] -) Hyp <-- (fwhen (type-theory-enabled?)) ! (th* X A Hyp);
+  P Hyp <-- (show P Hyp) (bind Datatypes (value *datatypes*)) (udefs* P Hyp Datatypes);) 
 
 (define type-theory-enabled?
   -> (value *shen-type-theory-enabled?*)) 
@@ -124,10 +124,7 @@
    <-- ! (th* FileName string Hyp);
   (mode [type X A] -) B Hyp <-- ! (unify A B) (th* X A Hyp);
   (mode [input+ : A] -) B Hyp <-- (bind C (demodulate A)) (unify B C);
-  (mode [where P X] -) A Hyp <-- ! (th* P boolean Hyp) 
-                                 ! 
-                                 (th* X A [[P : verified] | Hyp]);
-  (mode [set Var Val] -) A Hyp <-- ! (th* [value Var] A Hyp) (th* Val A Hyp);
+  (mode [set Var Val] -) A Hyp <-- ! (th* Var symbol Hyp) ! (th* [value Var] A Hyp) (th* Val A Hyp);
   (mode [<-sem F] -) C Hyp <-- ! 
                                (th* F [A ==> B] Hyp)
                                !

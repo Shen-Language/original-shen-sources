@@ -10,7 +10,7 @@
 (SETQ *implementation* "SBCL")
 (SETQ *porters* "Mark Tarver")
 (SETQ *release* "1.1.1")
-(SETQ *port* 1.4)
+(SETQ *port* 1.5)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
 
@@ -20,11 +20,25 @@
          (Write (write-out-kl Intermediate Read)))
         (boot Intermediate)
         (COMPILE-FILE (FORMAT NIL "~A.lsp" Intermediate))
-   			(LOAD (FORMAT NIL "~A.fasl" Intermediate))
+   	(LOAD (FORMAT NIL "~A.fasl" Intermediate))
         (DELETE-FILE Intermediate)
-	(DELETE-FILE (FORMAT NIL "~A.lsp" Intermediate))
+	(move-file (FORMAT NIL "~A.lsp" Intermediate))
 	(DELETE-FILE (FORMAT NIL "~A.fasl" Intermediate))
-      (DELETE-FILE File)  )) 
+      (DELETE-FILE File)  ))
+
+(DEFUN move-file (Lisp) 
+  (LET ((Rename (native-name Lisp)))
+       (IF (PROBE-FILE Rename) (DELETE-FILE Rename))
+       (RENAME-FILE Lisp Rename)))
+
+(DEFUN native-name (Lisp) 
+   (FORMAT NIL "Native/~{~C~}.native" 
+          (nn-h (COERCE Lisp 'LIST)))) 
+
+(DEFUN nn-h (Lisp)
+  (IF (CHAR-EQUAL (CAR Lisp) #\.)
+      NIL
+      (CONS (CAR Lisp) (nn-h (CDR Lisp))))) 
 
 (DEFUN read-in-kl (File)
  (WITH-OPEN-FILE (In File :DIRECTION :INPUT)

@@ -66,10 +66,11 @@
 (define version
   S -> (set *version* S))
 
-(version "version 9.2")
+(version "version 10")
 
 (define credits
  -> (do (output "~%Shen 2010, copyright (C) 2010 Mark Tarver~%")
+        (output "released under the Shen license~%")
         (output "www.shenlanguage.org, ~A~%" (value *version*)) 
         (output "running under ~A, implementation: ~A" (value *language*) (value *implementation*))
         (output "~%port ~A ported by ~A~%" (value *port*) (value *porters*))))

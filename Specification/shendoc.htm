@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 9.0<br>
+                doc 10<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -185,10 +185,6 @@ content="text/html; charset=iso-8859-1">
                     size="2" face="Verdana">Functions Present in
                     Shen; not in Qi II</font></a><font size="2"
                     face="Verdana"><br>
-                    </font><a href="#Semantic Equations for Shen"><font
-                    size="2" face="Verdana">Semantic Equations
-                    for Shen</font></a><font size="2"
-                    face="Verdana"><br>
                     </font><a href="#Shen and Qi: differences"><font
                     size="2" face="Verdana">Shen and Qi II:
                     differences at a glance</font></a></p>
@@ -268,7 +264,7 @@ content="text/html; charset=iso-8859-1">
         size="2" face="Verdana"> is very portable over different
         platforms. In place of Common Lisp's 1150 pages of
         specification, K</font><font size="2" face="Symbol">l</font><font
-        size="2" face="Verdana"> requires only 45 system
+        size="2" face="Verdana"> requires only 46 system
         functions. It is much easier to develop a stand-alone
         implementation of K</font><font size="2" face="Symbol">l</font><font
         size="2" face="Verdana"> than to build a complete version
@@ -1414,19 +1410,9 @@ content="text/html; charset=iso-8859-1">
         numbers to determine if the list is binary</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>(defcc
         &lt;binary?&gt;<br>
-        {(list number) ==&gt; boolean}<br>
         X &lt;binary?&gt; := true where (element? X [0 1]);<br>
         X := true where (element? X [0 1]);<br>
         &lt;e&gt; := false;)</strong></font></p>
-        <p align="left"><font size="2" face="Verdana">The <strong>==&gt;</strong>
-        is used instead of <strong>--&gt;</strong> to mesh with <strong>compile
-        </strong>which has the type <strong>(((list A) ==&gt; B)
-        --&gt; ((list A) --&gt; (((list A) --&gt; B) --&gt; B)))</strong>.<strong>
-        </strong>If the third argument is missing from <strong>compile</strong>
-        then the Shen reader automatically inserts an error
-        function which is raised if the parse fails. Thus <strong>(compile
-        (function &lt;binary?&gt;) [1 0 1 1 0])</strong> will
-        return <strong>true : boolean</strong>.</font></p>
         <p align="left"><a name="Strings"></a><font size="3"
         face="Verdana"><strong>Strings, Bytes and Unicode</strong></font></p>
         <p align="left"><font size="2" face="Verdana">A string in
@@ -2111,15 +2097,18 @@ content="text/html; charset=iso-8859-1">
         non-standard vector has no associated print function then
         it is printed off as a normal vector but with the 0th
         element included.</font></p>
-        <p align="left"><font size="2" face="Verdana">The global <strong>*printer*
-        </strong>is set by default to the empty list. This global
-        is tied into the <strong>pr</strong> function and the
-        contents are applied in order to the input of this
-        function before printing. As such, it affects the
-        printing of <em>all</em> outputs. Functions placed in
-        this global should always be of type string --&gt;
-        string. The print representation of the failure object is
-        <strong>...</strong> (three dots).</font></p>
+        <p align="left"><font size="2" face="Verdana">The print
+        representation of the failure object is <strong>...</strong>
+        (three dots).</font></p>
+        <p align="left"><font size="2" face="Verdana">The global
+        variable <strong>*hush*</strong> is set by default to <strong>false</strong>.
+        If set to <strong>true</strong> then all messages printed
+        from <strong>output</strong> and <strong>print</strong>
+        are disabled, through messages using <strong>pr</strong>
+        will still be printed to the target stream. Effectively
+        this disables system reports from Shen and all printing
+        is then driven by the user. This feature was suggested by
+        Ramil Farkshatov as an aid to diagnostics.</font></p>
         <p align="left"><a name="Generic Functions"></a><font
         size="3" face="Verdana"><strong>Generic Functions</strong></font></p>
         <p align="left"><font size="2" face="Verdana">This
@@ -2247,7 +2236,9 @@ content="text/html; charset=iso-8859-1">
         maximum size to which a sequence is fully printed. <strong>*printer*
         </strong>is bound to the list of functions used to print
         off any output. <strong>*macros* </strong>contains the
-        list of current macros. </font></p>
+        list of current macros. <strong>*hush*</strong> is bound
+        to a boolean, by default <strong>false</strong>, and
+        regulates printing.</font></p>
         <p align="left"><a name="Property Lists and Hashing"></a><font
         size="3" face="Verdana"><strong>Property Vectors and
         Hashing</strong></font></p>
@@ -2519,7 +2510,10 @@ content="text/html; charset=iso-8859-1">
         commented out and the syntax clashed with that for
         characters which also used \. Shen follows the convention
         of starting comments with <strong>\*</strong> and ending
-        with <strong>*\</strong>. Comments can include comments.</font></p>
+        with <strong>*\</strong>. </font></p>
+        <p align="left"><font size="2" face="Verdana">Version 10
+        allows for single line comments -\\ will blank out all
+        the input before the next RETURN or newline.</font></p>
         <p align="left"><a name="Special Forms"></a><font
         size="3" face="Verdana"><strong>Special Forms</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The
@@ -2868,44 +2862,7 @@ content="text/html; charset=iso-8859-1">
                 standard vectors</font></td>
             </tr>
         </table>
-        </center></div><p align="left"><a
-        name="Semantic Equations for Shen"></a><font size="3"
-        face="Verdana"><strong>Specification for K</strong></font><font
-        size="3" face="Symbol"><strong>l</strong></font><font
-        size="3" face="Verdana"><strong> Primitives</strong></font></p>
-        <p align="left">&nbsp;</p>
-        <hr>
-        <p class="line874"
-        style="color: rgb(0, 0, 0); font-family: Arial, 'Lucida Grande', sans-serif; font-size: 16px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);"><strong>i</strong><font
-        size="2" face="Verdana"><strong>ntern</strong></font></p>
-        <p class="line867"
-        style="color: rgb(0, 0, 0); font-family: Arial, 'Lucida Grande', sans-serif; font-size: 16px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);"><font
-        size="2" face="Verdana"><strong>Type:</strong>&nbsp;none</font></p>
-        <p class="line867"
-        style="color: rgb(0, 0, 0); font-family: Arial, 'Lucida Grande', sans-serif; font-size: 16px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);"><font
-        size="2" face="Verdana"><strong>Description:</strong>
-        extracts a symbol or boolean from a string.</font></p>
-        <p class="line867"
-        style="color: rgb(0, 0, 0); font-family: Arial, 'Lucida Grande', sans-serif; font-size: 16px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);"><font
-        size="2" face="Verdana"><strong>Required:</strong>&nbsp;<strong>intern</strong>
-        satisfies the equation</font></p>
-        <p align="center" class="line862"
-        style="margin: 0.25em 0px;"><font size="2" face="Verdana">forall
-        <em>x</em> (<em>x&nbsp;</em>: boolean v <em>x</em> :
-        symbol) </font>=&gt; <font size="2" face="Verdana">(intern
-        (str&nbsp;<em>x</em>)) =&nbsp;<em>x</em></font></p>
-        <p class="line867"
-        style="color: rgb(0, 0, 0); font-family: Arial, 'Lucida Grande', sans-serif; font-size: 16px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);"><font
-        size="2" face="Verdana"><strong>Optional:</strong>&nbsp;In
-        some platforms intern will also map an embedded number to
-        a number; i.e. (intern &quot;123&quot;) = 123. Note that
-        Shen reads certain symbols of special significance (viz.
-        { } ; , :) by inserting whitespace; {a --&gt; b} is read
-        as { a --&gt; b } and foo; as foo ;. It may be possible
-        to use intern to create composite objects containing
-        these characters which do not qualify as Shen symbols.</font></p>
-        <p align="left"><font size="2" face="Verdana">.</font></p>
-        <p class="MsoNormal"><o:p>&nbsp;</o:p><a
+        </center></div><p class="MsoNormal"><o:p>&nbsp;</o:p><a
         name="Shen and Qi: differences"></a><font size="3"
         face="Verdana"><strong>Shen and Qi II: differences at a
         glance</strong></font></p>

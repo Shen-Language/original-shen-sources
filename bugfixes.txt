@@ -160,3 +160,9 @@ in systemfed
 absvectro redefined for CL
 pr redefined for CL
 duplicated rcons form removed
+
+shen 10
+
+\\ single line comments enabled
+intern, tlstr given arities
+?x removed from YACC

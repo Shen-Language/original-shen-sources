@@ -55,8 +55,11 @@
 
 (define print 
   X -> (let String (insert X "~S")
-            Print (pr String (stoutput))
+            Print (prhush String (stoutput))
             X)) 
+
+(define prhush
+  String Stream -> (if (value *hush*) String (pr String Stream)))
 
 (define mkstr
   String Args -> (mkstr-l (proc-nl String) Args)   where (string? String)

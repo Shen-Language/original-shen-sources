@@ -165,6 +165,7 @@
 (declare profile-results [A --> symbol]) 
 (declare protect [symbol --> symbol])
 (declare preclude-all-but [[list symbol] --> [list symbol]])
+(declare prhush [string --> [[stream out] --> string]])
 (declare ps [symbol --> [list unit]])
 (declare read-byte [[stream in] --> number])
 (declare read-file-as-bytelist [string --> [list number]])

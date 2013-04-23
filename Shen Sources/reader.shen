@@ -229,9 +229,6 @@
 (defcc <strc>
   Byte := (n->string Byte)	where (not (= Byte 34));)
   
-(defcc <backslash>
-  Byte := (n->string Byte)	where (= Byte 92);)
-  
 (defcc <number>
    <minus> <number> := (- 0 <number>);
    <plus> <number> := <number>;
@@ -301,20 +298,35 @@
   <st_input> := <st_input>;)
 
 (defcc <comment>
-  <backslash> <times> <any> <times> <backslash> := skip;)  
+  <singleline> := skip;
+  <multiline> := skip;)
+
+(defcc <singleline>
+  <backslash> <backslash> <anysingle> <return> := skip;)
+
+(defcc <backslash>
+  92 := skip;)
+
+(defcc <anysingle>
+   <non-return> <anysingle> := skip;
+   <e> := skip;)
+
+(defcc <non-return>
+   X :=  skip   where (not (element? X [10 13]));)
+
+(defcc <return>
+  X  := skip  where (element? X [10 13]);)
  
+(defcc <multiline>
+  <backslash> <times> <anymulti> := skip;)
+
 (defcc <times>
-  Byte := Byte    where (= Byte 42);)       
+  42 := skip;)       
 
-(defcc <any>
-  <comment> <any> := skip;
-  <blah> <any> := skip;
-  <e> := skip;)
-
-(define <blah>
-  [[42 92 | _] | _] -> (fail)
-  [[_ | Y] _] -> [Y skip]
-  _ -> (fail)) 
+(defcc <anymulti>
+  <comment> <anymulti> := skip;
+  <times> <backslash> := skip;
+  X <anymulti> := skip;)
 
 (defcc <whitespaces>
   <whitespace> <whitespaces> := skip;

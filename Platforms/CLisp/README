@@ -1,3 +1,7 @@
-Shen.bat runs the executable.
+Shen.bat runs the executable under Windows
 
-note for installers - new versions of CLisp produce spurious warnings that we cannot silence
+To install, copy the contents of the KLambda directory into this directory.  Make sure there is a directory Native in this folder.  Fire up CLisp and type (load "install.lsp").  An executable Shen image is created.
+The Lisp sources from Shen will be found in Native.
+
+Mark Tarver
+

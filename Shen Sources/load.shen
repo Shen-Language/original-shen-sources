@@ -97,7 +97,7 @@
   F -> (do (set *signedfuncs* (remove F (value *signedfuncs*))) F))       
                 
 (defcc <sig+rest>
-  <signature> <any> := <signature>;) 
+  <signature> <!> := <signature>;) 
                    
 (define write-to-file
    File Text -> (let Stream (open file File out)

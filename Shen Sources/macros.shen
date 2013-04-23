@@ -72,7 +72,7 @@
   X -> X)
   
 (define output-macro
-  [output String | Args] -> [pr (mkstr String Args) [stoutput]]
+  [output String | Args] -> [prhush (mkstr String Args) [stoutput]]
   X -> X)  
 
 (define make-string-macro
@@ -173,7 +173,7 @@
                              (protect Result) Process
                              (protect Finish) [get-time run]
                              (protect Time) [- (protect Finish) (protect Start)]
-                             (protect Message) [pr [cn "c#10;run time: " 
+                             (protect Message) [prhush [cn "c#10;run time: " 
                                                        [cn [str (protect Time)] 
                                                            " secsc#10;"]]
                                                    [stoutput]] 
