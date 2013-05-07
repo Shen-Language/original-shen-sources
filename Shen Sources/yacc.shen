@@ -113,7 +113,7 @@
                        (jump_stream [S | Syntax] Stream Semantics)
                        (if (list_stream? S)    
                            (list_stream (decons S) Syntax Stream Semantics)
-	                         (error "~A is not legal syntax~%" S)))))))	       
+	                   (error "~A is not legal syntax~%" S)))))))	       
 
 (define list_stream?
   [_ | _] -> true
@@ -141,8 +141,12 @@
    
 (define grammar_symbol?
   S -> (and (symbol? S) 
-            (let Cs (explode S) 
-                (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))				
+            (let Cs (strip-pathname (explode S)) 
+                (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))
+
+(define strip-pathname
+  Cs -> Cs 		where (not (element? "." Cs))
+  [_ | Cs] -> (strip-pathname Cs))				
   
 (define recursive_descent 
   [S | Syntax] Stream Semantics -> (let Test [S Stream]

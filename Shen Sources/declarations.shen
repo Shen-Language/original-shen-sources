@@ -68,7 +68,7 @@
 (set *home-directory* "")
 (set *alphabet* [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z])
 (set *special* [@p @s @v cons lambda let type where set open])  
-(set *extraspecial* [define process-datatype input+ defcc])
+(set *extraspecial* [define process-datatype input+ defcc read+])
 (set *spy* false)
 (set *datatypes* [])
 (set *alldatatypes* [])
@@ -122,7 +122,7 @@
       <- -> <e> == = >= > /. =! $ - / * + <= < >> <> ==> y-or-n? write-to-file where when warn version             verified variable? value vector-> <-vector vector vector? unspecialise untrack unit unix union unify 
       unify! unprofile undefmacro return type tuple? true trap-error track time thaw tc? tc tl tlstr tlv 
       tail systemf synonyms symbol symbol? string->symbol subst string? string->n stream string stinput 
-      stoutput step spy specialise snd simple-error set save str run reverse remove read read-file 
+      stoutput step spy specialise snd simple-error set save str run reverse remove read read+ read-file 
       read-file-as-bytelist read-file-as-string read-byte read-from-string quit put preclude 
       preclude-all-but ps prolog? protect profile-results profile print pr pos package output out or 
       open occurrences occurs-check n->string number? number null nth not nl mode macro macroexpand

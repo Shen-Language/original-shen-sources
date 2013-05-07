@@ -1,91 +1,3 @@
-Shen 1.9
-
-     bug                         files
-
-'findall' arity inserted     declarations.shen
-'hdv' arity inserted         declarations.shen
-'hdstr' defined              sys.shen
-'hdstr' given type           types.shen
-'hdstr' arity inserted       declarations.shen
-'intern' given type          types.shen
-'write-to-file' type 
- corrected to 
- A --> string --> A          types.shen
-'core' removed               load.shen, declare.shen
-'str' behaviour corrected    primitives.lsp
-'intern' behaviour corrected primitives.lsp
-'random' removed             sys.shen, declare.shen, types.shen
-"\\\\" changed to "\\"       reader.shen
-sys-print effectively        printer.shen
-redundant - changed
-to X -> X (prob. removed
-in 2.0)
-
-Shen 1.10
-
-'str' behaviour corrected    primitives.lsp
-'macroexpand' revised        macros.shen
-'defmacro-macro' revised     defmacro-macro
-
-Shen 1.11
-
-'ebr' corrected for 'let'    core.shen
-
-Shen 1.12
-
-'floor' function corrected; not defined for negative numbers   sys.shen
-'ceiling' function added sys.shen,types.shen, declare.shen
-'random' removed  sys.shen
-'mod' function removed - transferred to maths library sys.shen, types.shen, declare.shen
--o- corrected from 'Stream'  yacc,shen
-
-Shen 1.13
-'error' type renamed 'exception'             types.shen, declarations.shen
-'sqrt' defining to raise error for - numbers sys.shen
-
-Shen 1.14
-
-integer? redefined works on bignums sys.shen
-floor, ceiling, average removed     sys.shen
-function removed as primitive, becomes a macro    primitives.lsp, macros.shen
-
-Shen 2.0
-
-double precision installed
-
-
-Shen 2.1
-
-'do' given arity, signatures for sqrt, average, mod etc. removed
-
-Shen 3.1 
-
-'average' removed as a system function, 
-'tuple?' corrected to work.
-@s replaces @v in reduce in core.shen
-@v corrected to work with non-compact vectors
-
-Shen 3.2
-
-'pr' given an arity
-show-assumptions corrected
-'apply' removed
-'run' given sysfunc status
-! removed from Horn clause for input+
-input+ code inserted in eval-without-macros
-prolog-failure inserted into type checker
-sequent compiler corrected to work with !
-input+ declared extra special and not special
-y-or-n? fixed
-synonyms work over declarations
-
-Shen 4.0
-
-eval-without-macros eliminated by the simpler eval-kl
-*stoutput* becomes standard output stream
-printing of large vectors corrected
-thaw removed from primitives.lsp
-
 Shen 4.1
 
 y-or-n? fixed
@@ -157,7 +69,7 @@ shen 9.2
 
 absvector given arity
 in systemfed
-absvectro redefined for CL
+absvector redefined for CL
 pr redefined for CL
 duplicated rcons form removed
 
@@ -166,3 +78,8 @@ shen 10
 \\ single line comments enabled
 intern, tlstr given arities
 ?x removed from YACC
+
+shen 10.1
+
+preclude etc. fixed
+defcc works in packages

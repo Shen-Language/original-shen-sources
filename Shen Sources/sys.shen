@@ -68,6 +68,7 @@
 
 (define proc-input+ 
   [input+ Colon Type] -> [input+ Colon (rcons_form Type)]
+  [read+ Colon Type] -> [read+ Colon (rcons_form Type)]
   [X | Y] -> (map (function proc-input+) [X | Y])
   X -> X) 
   
@@ -465,6 +466,14 @@
                      (do (output "input is not of type ~R: please re-enter " Type)
                          (input+ : Type))
                      (eval Input))))
+
+(define read+ 
+  _ Type -> (let Input (read)
+                 Check (typecheck (rcons_form Input) Type)
+                 (if (= false Check)
+                     (do (output "input is not of type ~R: please re-enter " Type)
+                         (read+ : Type))
+                     Input)))
 
 (define bound? 
   Sym -> (and (symbol? Sym) 

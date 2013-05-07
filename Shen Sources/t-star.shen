@@ -124,6 +124,7 @@
    <-- ! (th* FileName string Hyp);
   (mode [type X A] -) B Hyp <-- ! (unify A B) (th* X A Hyp);
   (mode [input+ : A] -) B Hyp <-- (bind C (demodulate A)) (unify B C);
+  (mode [read+ : A] -) B Hyp <-- (bind C (demodulate A)) (unify B C);
   (mode [set Var Val] -) A Hyp <-- ! (th* Var symbol Hyp) ! (th* [value Var] A Hyp) (th* Val A Hyp);
   (mode [<-sem F] -) C Hyp <-- ! 
                                (th* F [A ==> B] Hyp)

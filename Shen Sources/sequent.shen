@@ -238,19 +238,25 @@
   X -> X) 
 
 (define preclude
+  Types -> (preclude-h (map (function intern-type) Types)))
+
+(define preclude-h
    Types -> (let FilterDatatypes (set *datatypes* (difference (value *datatypes*) Types))
                  (value *datatypes*)))
-             
+
 (define include
+  Types -> (include-h (map (function intern-type) Types)))
+             
+(define include-h
    Types -> (let ValidTypes (intersection Types (value *alldatatypes*))
                  NewDatatypes (set *datatypes* (union ValidTypes (value *datatypes*)))
                  (value *datatypes*)))
 
 (define preclude-all-but
-  Types -> (preclude (difference (value *alldatatypes*) Types)))
+  Types -> (preclude-h (difference (value *alldatatypes*) (map (function intern-type) Types))))
 
 (define include-all-but
-  Types -> (include (difference (value *alldatatypes*) Types)))
+  Types -> (include-h (difference (value *alldatatypes*) (map (function intern-type) Types))))
 
 (define synonyms-help
   [] -> synonyms

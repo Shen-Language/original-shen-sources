@@ -102,10 +102,13 @@
   
 (define datatype-macro
   [datatype F | Rules] 
-   -> [process-datatype (intern (cn "type#" (str F)))
+   -> [process-datatype (intern-type F)
         [compile [function <datatype-rules>] 
                  (rcons_form Rules) [function datatype-error]]]
   X -> X)
+
+(define intern-type
+  F -> (intern (cn "type#" (str F))))
 
 (define defmacro-macro
   [defmacro F | Rules] -> (let Macro [define F | (append Rules [(protect X) -> (protect X)])]

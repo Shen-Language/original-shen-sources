@@ -123,7 +123,7 @@
   _ _ 0 -> "... etc"
   [X] Mode _ -> (arg->str X Mode)
   [X | Y] Mode N -> (@s (arg->str X Mode) " " (iter-list Y Mode (- N 1)))
-  X Mode N -> (@s " | " (arg->str X Mode)))
+  X Mode N -> (@s "| " (arg->str X Mode)))
   
 (define str->str
   S a -> S
