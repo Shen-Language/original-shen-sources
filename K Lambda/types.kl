@@ -47,18 +47,18 @@
 * explains this license in full.                                                        *
 *				 						                                                                    *
 *****************************************************************************************
-"(defun declare (V2100 V2101) (let Record (set shen.*signedfuncs* (adjoin V2100 (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2100 V2101) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2101)) (let F* (concat shen.type-signature-of- V2100) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2100)))))))))))
+"(defun declare (V2131 V2132) (let Record (set shen.*signedfuncs* (cons (cons V2131 V2132) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2131 V2132) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2132)) (let F* (concat shen.type-signature-of- V2131) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2131)))))))))))
 
-(defun shen.demodulate (V2102) (fix shen.demodh V2102))
+(defun shen.demodulate (V2133) (fix shen.demodh V2133))
 
-(defun shen.demodh (V2103) (cond ((cons? V2103) (map shen.demodh V2103)) (true (shen.demod-atom V2103))))
+(defun shen.demodh (V2134) (cond ((cons? V2134) (map shen.demodh V2134)) (true (shen.demod-atom V2134))))
 
-(defun shen.demod-atom (V2104) (let Val (assoc V2104 (value shen.*synonyms*)) (if (empty? Val) V2104 (tl Val))))
+(defun shen.demod-atom (V2135) (let Val (assoc V2135 (value shen.*synonyms*)) (if (empty? Val) V2135 (tl Val))))
 
-(defun shen.variancy-test (V2105 V2106) (let TypeF (shen.typecheck V2105 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2106) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2105 " may create errors
+(defun shen.variancy-test (V2136 V2137) (let TypeF (shen.typecheck V2136 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2137) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2136 " may create errors
 " shen.a)) (stoutput)))) shen.skip)))
 
-(defun shen.variant? (V2115 V2116) (cond ((= V2116 V2115) true) ((and (cons? V2115) (and (cons? V2116) (= (hd V2116) (hd V2115)))) (shen.variant? (tl V2115) (tl V2116))) ((and (cons? V2115) (and (cons? V2116) (and (shen.pvar? (hd V2115)) (variable? (hd V2116))))) (shen.variant? (subst shen.a (hd V2115) (tl V2115)) (subst shen.a (hd V2116) (tl V2116)))) ((and (cons? V2115) (and (cons? (hd V2115)) (and (cons? V2116) (cons? (hd V2116))))) (shen.variant? (append (hd V2115) (tl V2115)) (append (hd V2116) (tl V2116)))) (true false)))
+(defun shen.variant? (V2146 V2147) (cond ((= V2147 V2146) true) ((and (cons? V2146) (and (cons? V2147) (= (hd V2147) (hd V2146)))) (shen.variant? (tl V2146) (tl V2147))) ((and (cons? V2146) (and (cons? V2147) (and (shen.pvar? (hd V2146)) (variable? (hd V2147))))) (shen.variant? (subst shen.a (hd V2146) (tl V2146)) (subst shen.a (hd V2147) (tl V2147)))) ((and (cons? V2146) (and (cons? (hd V2146)) (and (cons? V2147) (cons? (hd V2147))))) (shen.variant? (append (hd V2146) (tl V2146)) (append (hd V2147) (tl V2147)))) (true false)))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
 
@@ -177,6 +177,8 @@
 (declare occurrences (cons A (cons --> (cons (cons B (cons --> (cons number ()))) ()))))
 
 (declare occurs-check (cons symbol (cons --> (cons boolean ()))))
+
+(declare optimise (cons symbol (cons --> (cons boolean ()))))
 
 (declare or (cons boolean (cons --> (cons (cons boolean (cons --> (cons boolean ()))) ()))))
 

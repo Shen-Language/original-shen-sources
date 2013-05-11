@@ -50,10 +50,10 @@
 *****************************************************************************************
 "
 
-(DEFUN load (V810)
+(DEFUN load (V829)
   (LET ((Load
          (LET ((Start (get-time 'run)))
-           (LET ((Result (shen.load-help shen.*tc* (read-file V810))))
+           (LET ((Result (shen.load-help shen.*tc* (read-file V829))))
              (LET ((Finish (get-time 'run)))
                (LET ((Time (subtract Finish Start)))
                  (LET ((Message
@@ -76,9 +76,9 @@ typechecked in "
                'shen.skip)))
       'loaded)))
 
-(DEFUN shen.load-help (V815 V816)
+(DEFUN shen.load-help (V834 V835)
   (COND
-   ((EQ 'false V815)
+   ((EQ 'false V834)
     (map
      #'(LAMBDA (X)
          (shen.prhush
@@ -86,67 +86,67 @@ typechecked in "
 "
            'shen.s)
           (stoutput)))
-     V816))
+     V835))
    (T
-    (LET ((RemoveSynonyms (mapcan 'shen.remove-synonyms V816)))
+    (LET ((RemoveSynonyms (mapcan 'shen.remove-synonyms V835)))
       (LET ((Table (mapcan 'shen.typetable RemoveSynonyms)))
         (LET ((Assume (map 'shen.assumetype Table)))
           (trap-error (map 'shen.typecheck-and-load RemoveSynonyms)
                       #'(LAMBDA (E) (shen.unwind-types E Table)))))))))
 
-(DEFUN shen.remove-synonyms (V817)
+(DEFUN shen.remove-synonyms (V836)
   (COND
-   ((AND (CONSP V817) (EQ 'shen.synonyms-help (CAR V817)))
-    (do (eval V817) NIL))
-   (T (CONS V817 NIL))))
+   ((AND (CONSP V836) (EQ 'shen.synonyms-help (CAR V836)))
+    (do (eval V836) NIL))
+   (T (CONS V836 NIL))))
 
-(DEFUN shen.typecheck-and-load (V818)
-  (do (nl 1) (shen.typecheck-and-evaluate V818 (gensym 'A))))
+(DEFUN shen.typecheck-and-load (V837)
+  (do (nl 1) (shen.typecheck-and-evaluate V837 (gensym 'A))))
 
-(DEFUN shen.typetable (V827)
+(DEFUN shen.typetable (V846)
   (COND
-   ((AND (CONSP V827) (AND (EQ 'define (CAR V827)) (CONSP (CDR V827))))
-    (LET ((Sig (compile 'shen.<sig+rest> (CDR (CDR V827)) NIL)))
+   ((AND (CONSP V846) (AND (EQ 'define (CAR V846)) (CONSP (CDR V846))))
+    (LET ((Sig (compile 'shen.<sig+rest> (CDR (CDR V846)) NIL)))
       (IF (EQ Sig (fail))
           (simple-error
-           (shen.app (CAR (CDR V827)) " lacks a proper signature.
+           (shen.app (CAR (CDR V846)) " lacks a proper signature.
 "
             'shen.a))
-          (CONS (CONS (CAR (CDR V827)) Sig) NIL))))
-   ((AND (CONSP V827)
-         (AND (EQ 'defcc (CAR V827))
-              (AND (CONSP (CDR V827))
-                   (AND (CONSP (CDR (CDR V827)))
-                        (AND (EQ '{ (CAR (CDR (CDR V827))))
-                             (AND (CONSP (CDR (CDR (CDR V827))))
-                                  (AND (CONSP (CAR (CDR (CDR (CDR V827)))))
+          (CONS (CONS (CAR (CDR V846)) Sig) NIL))))
+   ((AND (CONSP V846)
+         (AND (EQ 'defcc (CAR V846))
+              (AND (CONSP (CDR V846))
+                   (AND (CONSP (CDR (CDR V846)))
+                        (AND (EQ '{ (CAR (CDR (CDR V846))))
+                             (AND (CONSP (CDR (CDR (CDR V846))))
+                                  (AND (CONSP (CAR (CDR (CDR (CDR V846)))))
                                        (AND
                                         (EQ 'list
-                                            (CAR (CAR (CDR (CDR (CDR V827))))))
+                                            (CAR (CAR (CDR (CDR (CDR V846))))))
                                         (AND
                                          (CONSP
-                                          (CDR (CAR (CDR (CDR (CDR V827))))))
+                                          (CDR (CAR (CDR (CDR (CDR V846))))))
                                          (AND
                                           (NULL
                                            (CDR
                                             (CDR
-                                             (CAR (CDR (CDR (CDR V827)))))))
+                                             (CAR (CDR (CDR (CDR V846)))))))
                                           (AND
-                                           (CONSP (CDR (CDR (CDR (CDR V827)))))
+                                           (CONSP (CDR (CDR (CDR (CDR V846)))))
                                            (AND
                                             (EQ '==>
                                                 (CAR
-                                                 (CDR (CDR (CDR (CDR V827))))))
+                                                 (CDR (CDR (CDR (CDR V846))))))
                                             (AND
                                              (CONSP
                                               (CDR
-                                               (CDR (CDR (CDR (CDR V827))))))
+                                               (CDR (CDR (CDR (CDR V846))))))
                                              (AND
                                               (CONSP
                                                (CDR
                                                 (CDR
                                                  (CDR
-                                                  (CDR (CDR (CDR V827)))))))
+                                                  (CDR (CDR (CDR V846)))))))
                                               (EQ '}
                                                   (CAR
                                                    (CDR
@@ -155,37 +155,45 @@ typechecked in "
                                                       (CDR
                                                        (CDR
                                                         (CDR
-                                                         V827))))))))))))))))))))))
+                                                         V846))))))))))))))))))))))
     (CONS
-     (CONS (CAR (CDR V827))
-           (CONS (CAR (CDR (CDR (CDR V827))))
+     (CONS (CAR (CDR V846))
+           (CONS (CAR (CDR (CDR (CDR V846))))
                  (CONS '==>
-                       (CONS (CAR (CDR (CDR (CDR (CDR (CDR V827)))))) NIL))))
+                       (CONS (CAR (CDR (CDR (CDR (CDR (CDR V846)))))) NIL))))
      NIL))
-   ((AND (CONSP V827) (AND (EQ 'defcc (CAR V827)) (CONSP (CDR V827))))
+   ((AND (CONSP V846) (AND (EQ 'defcc (CAR V846)) (CONSP (CDR V846))))
     (simple-error
-     (shen.app (CAR (CDR V827)) " lacks a proper signature.
+     (shen.app (CAR (CDR V846)) " lacks a proper signature.
 "
       'shen.a)))
    (T NIL)))
 
-(DEFUN shen.assumetype (V828)
-  (COND ((CONSP V828) (declare (CAR V828) (CDR V828)))
+(DEFUN shen.assumetype (V847)
+  (COND ((CONSP V847) (declare (CAR V847) (CDR V847)))
         (T (shen.sys-error 'shen.assumetype))))
 
-(DEFUN shen.unwind-types (V833 V834)
-  (COND ((NULL V834) (simple-error (error-to-string V833)))
-        ((AND (CONSP V834) (CONSP (CAR V834)))
-         (do (shen.remtype (CAR (CAR V834)))
-             (shen.unwind-types V833 (CDR V834))))
+(DEFUN shen.unwind-types (V852 V853)
+  (COND ((NULL V853) (simple-error (error-to-string V852)))
+        ((AND (CONSP V853) (CONSP (CAR V853)))
+         (do (shen.remtype (CAR (CAR V853)))
+             (shen.unwind-types V852 (CDR V853))))
         (T (shen.sys-error 'shen.unwind-types))))
 
-(DEFUN shen.remtype (V835)
-  (do (set 'shen.*signedfuncs* (remove V835 shen.*signedfuncs*)) V835))
+(DEFUN shen.remtype (V854)
+  (set 'shen.*signedfuncs* (shen.removetype V854 shen.*signedfuncs*)))
 
-(DEFUN shen.<sig+rest> (V840)
+(DEFUN shen.removetype (V859 V860)
+  (COND ((NULL V860) NIL)
+        ((AND (CONSP V860)
+              (AND (CONSP (CAR V860)) (shen.ABSEQUAL (CAR (CAR V860)) V859)))
+         (shen.removetype (CAR (CAR V860)) (CDR V860)))
+        ((CONSP V860) (CONS (CAR V860) (shen.removetype V859 (CDR V860))))
+        (T (shen.sys-error 'shen.removetype))))
+
+(DEFUN shen.<sig+rest> (V866)
   (LET ((Result
-         (LET ((Parse_shen.<signature> (shen.<signature> V840)))
+         (LET ((Parse_shen.<signature> (shen.<signature> V866)))
            (IF (NOT (EQ (fail) Parse_shen.<signature>))
                (LET ((Parse_<!> (<!> Parse_shen.<signature>)))
                  (IF (NOT (EQ (fail) Parse_<!>))
@@ -197,19 +205,19 @@ typechecked in "
         (fail)
         Result)))
 
-(DEFUN write-to-file (V841 V842)
-  (LET ((Stream (open 'file V841 'out)))
+(DEFUN write-to-file (V867 V868)
+  (LET ((Stream (open 'file V867 'out)))
     (LET ((String
-           (IF (STRINGP V842)
-               (shen.app V842 "
+           (IF (STRINGP V868)
+               (shen.app V868 "
 
 "
                 'shen.a)
-               (shen.app V842 "
+               (shen.app V868 "
 
 "
                 'shen.s))))
       (LET ((Write (pr String Stream)))
         (LET ((Close (close Stream)))
-          V842)))))
+          V868)))))
 
