@@ -94,7 +94,12 @@
   E [[F | _] | Table] -> (do (remtype F) (unwind-types E Table)))
 
 (define remtype
-  F -> (do (set *signedfuncs* (remove F (value *signedfuncs*))) F))       
+  F -> (set *signedfuncs* (removetype F (value *signedfuncs*)))) 
+
+(define removetype
+  _ [] -> []
+  F [[F | _] | Table] -> (removetype F Table)
+  F [Entry | Table] -> [Entry | (removetype F Table)])      
                 
 (defcc <sig+rest>
   <signature> <!> := <signature>;) 

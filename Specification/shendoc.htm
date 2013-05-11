@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 10<br>
+                doc 11<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -980,6 +980,18 @@ content="text/html; charset=iso-8859-1">
         size="2" face="Symbol">l</font><font size="2"
         face="Verdana"> into languages which don't respect this
         rule (like CL) - see the document on porting.</font></p>
+        <p align="left"><font size="2" face="Verdana">Note in
+        Shen 8.0, typed zero place functions were introduced.
+        Here is <strong>pi</strong> as a constant.</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(define
+        pi<br>
+        {--&gt; number}<br>
+        -&gt; 3.142)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">In K</font><font
+        size="2" face="Symbol">l</font><font size="2"
+        face="Verdana"> </font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(defun
+        pi () 3.142)</strong></font></p>
         <p><a name="Kl and the Shen Evaluator"></a><font size="3"
         face="Verdana"><strong>K</strong></font><font size="3"
         face="Symbol"><strong>l </strong></font><font size="3"
@@ -2199,21 +2211,26 @@ content="text/html; charset=iso-8859-1">
         to which any implementation of K</font><font size="2"
         face="Symbol">l</font><font size="2" face="Verdana"> uses
         the information provided by this annotation will depend
-        on the platform and the implementation. Note that later
-        versions of the Shen compiler will automatically generate
-        copious <strong>type</strong> annotations in K</font><font
-        size="2" face="Symbol">l</font><font size="2"
-        face="Verdana"> which can be used by K</font><font
+        on the platform and the implementation. Shen 11 and later
+        will, if required, automatically generate copious <strong>type</strong>
+        annotations in K</font><font size="2" face="Symbol">l</font><font
+        size="2" face="Verdana"> which can be used by K</font><font
         size="2" face="Symbol">l</font><font size="2"
         face="Verdana"> implementors or platform providers of
-        Shen to optimise the resultant code.</font></p>
-        <p align="left"><font size="2" face="Verdana">Note in
-        Shen 8.0, typed zero place functions were introduced.
-        Here is <strong>pi</strong> as a constant.</font></p>
+        Shen to optimise the resultant code. The command <strong>(optimise
+        +)</strong> enables this feature. The default is <strong>(optimise
+        -)</strong>.</font></p>
+        <p align="left"><font size="2" face="Verdana">Optimisation
+        of the type declarations in a type checked Shen function
+        F is expected to preserve the I/O features of F only with
+        respect to type secure input. Thus </font></p>
         <p align="left"><font size="2" face="Verdana"><strong>(define
-        pi<br>
-        {--&gt; number}<br>
-        -&gt; 3.142)</strong></font></p>
+        =n<br>
+        {number --&gt; number}<br>
+        N N -&gt; true<br>
+        _ _ -&gt; false)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">may return
+        an error on non-numeric inputs when optimised.</font></p>
         <p align="left"><a name="External Global Variables"></a><font
         size="3" face="Verdana"><strong>External Global Variables</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The

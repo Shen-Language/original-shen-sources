@@ -55,7 +55,7 @@
 (package shen. []
 
 (define declare
-  F A -> (let Record (set *signedfuncs* (adjoin F (value *signedfuncs*)))
+  F A -> (let Record (set *signedfuncs* [[F | A] | (value *signedfuncs*)])
               Variancy (trap-error (variancy-test F A) (/. E skip))
               Type (rcons_form (demodulate A))
               F* (concat type-signature-of- F)
@@ -155,6 +155,7 @@
 (declare number? [A --> boolean])
 (declare occurrences [A --> [B --> number]])
 (declare occurs-check [symbol --> boolean])
+(declare optimise [symbol --> boolean])
 (declare or [boolean --> [boolean --> boolean]]) 
 (declare pos [string --> [number --> string]])
 (declare pr [string --> [[stream out] --> string]])

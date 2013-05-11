@@ -84,6 +84,7 @@
 (set *call* 0)
 (set *infs* 0)
 (set *hush* false)
+(set *optimise* false)
 
 (define initialise_arity_table
   [] -> []
@@ -100,7 +101,7 @@
    get-time 1 address-> 3 <-address 2 <-vector 2 > 2 >= 2 = 2 hd 1 hdv 1 hdstr 1 head 1 if 3 integer? 1
    intern 1 identical 4 inferences 0 intersection 2 length 1 lineread 0 load 1 < 2 <= 2 vector 1
    macroexpand 1 map 2 mapcan 2 maxinferences 1 not 1 nth 2 n->string 1 number? 1 occurs-check 1 
-   occurrences 2 occurs-check 1 or 2 package 3 pos 2 print 1 profile 1 profile-results 0 pr 2 ps 1 
+   occurrences 2 occurs-check 1 optimise 1 or 2 package 3 pos 2 print 1 profile 1 profile-results 0 pr 2 ps 1 
    preclude 1 preclude-all-but 1 protect 1 address-> 3 put 4 reassemble 2 read-file-as-string 1 read-file 1 
    read-byte 1 read-from-string 1 remove 2 reverse 1 set 2 simple-error 1 snd 1 specialise 1 spy 1 
    step 1 stinput 0 stoutput 0 string->n 1 string->symbol 1 string? 1 strong-warning 1 subst 3 sum 1

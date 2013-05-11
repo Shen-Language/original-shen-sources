@@ -197,7 +197,7 @@
 
 \* Does the function have a type? *\
 (define typedf?
-   F -> (element? F (value *signedfuncs*)))
+   F -> (cons? (assoc F (value *signedfuncs*))))
 
 \* The name of the Horn clause containing the signature of F. *\
 (define sigf 

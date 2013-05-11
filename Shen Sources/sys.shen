@@ -502,4 +502,13 @@
   S -> (let Symbol (intern S)
           (if (symbol? Symbol)
               Symbol
-              (error "cannot intern ~S to a symbol" S)))))
+              (error "cannot intern ~S to a symbol" S))))
+
+(define optimise
+  + -> (set *optimise* true)
+  - -> (set *optimise* false)
+  _ -> (error "optimise expects a + or a -.~%")))
+
+
+
+

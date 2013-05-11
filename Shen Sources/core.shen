@@ -258,9 +258,47 @@
    -> (let Arity (store-arity Name (length Variables))
            Reduce (map (function reduce) Applications)
            CondExpression (cond-expression Name Variables Reduce)
-           KL [defun Name Variables CondExpression]
+           TypeTable (if (value *optimise*) (typextable (get-type Name) Variables) skip)
+           TypedCondExpression (if (value *optimise*) (assign-types Variables TypeTable CondExpression) CondExpression)
+           KL [defun Name Variables TypedCondExpression] 
            KL))
+           
+(define get-type
+  [_ | _] -> skip
+  F -> (let FType (assoc F (value *signedfuncs*))
+            (if (empty? FType)
+                skip
+                (tl FType))))           
 
+(define typextable
+  [A --> B] [V | Vs] -> (if (variable? A) 
+                            (typextable B Vs)
+                            [[V | A] | (typextable B Vs)])
+  _ _ -> [])
+
+(define assign-types
+  Bound Table [let X Y Z] -> [let X 
+                                 (assign-types Bound Table Y) 
+                                 (assign-types [X | Bound] Table Z)]
+  Bound Table [lambda X Y] 
+              -> [lambda X (assign-types [X | Bound] Table Y)]     
+  Bound Table [cond | X] -> [cond | (map (/. Y [(assign-types Bound Table (hd Y)) 
+                                                (assign-types Bound Table (hd (tl Y)))]) X)]                           
+  Bound Table [F | X] -> (let NewTable (typextable (get-type F) X)
+                              [F | (map (/. Y (assign-types Bound (append Table NewTable) Y)) X)])
+
+  Bound Table Atom -> (let AtomType (assoc Atom Table)
+                         (cases (cons? AtomType) [type Atom (tl AtomType)]
+                                (element? Atom Bound) Atom
+                                true (atom-type Atom))))
+                             
+(define atom-type
+  Atom -> (cases (string? Atom) [type Atom string]
+                 (number? Atom) [type Atom number]                                
+                 (boolean? Atom) [type Atom boolean]
+                 (symbol? Atom) [type Atom symbol]
+                 true Atom))
+                 
 (define store-arity
   _ _ -> skip    where (value *installing-kl*)
   F Arity -> (put F arity Arity))
