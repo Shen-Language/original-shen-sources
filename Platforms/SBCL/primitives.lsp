@@ -75,7 +75,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFMACRO let (X Y Z) `(LET ((,X ,Y)) ,Z))
 
-(DEFUN equal? (X Y) (IF (shen.ABSEQUAL X Y) 'true 'false))
+(DEFUN shen.equal? (X Y) 
+   (IF (shen.ABSEQUAL X Y) 'true 'false))
 
 (DEFUN shen.ABSEQUAL (X Y)
   (COND ((AND (CONSP X) (CONSP Y) (shen.ABSEQUAL (CAR X) (CAR Y))) 
@@ -189,32 +190,34 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                      (- (GET-UNIVERSAL-TIME) 2208988800))
         (T (ERROR "get-time does not understand the parameter ~A~%" Time))))
 
-(DEFUN multiply (X Y) 
-  (* (double-precision X)(double-precision Y)))
+(DEFUN shen.multiply (X Y) 
+  (* (shen.double-precision X)(shen.double-precision Y)))
 
-(DEFUN add (X Y) 
-  (+ (double-precision X)(double-precision Y)))
+(DEFUN shen.add (X Y) 
+  (+ (shen.double-precision X)(shen.double-precision Y)))
 
-(DEFUN subtract (X Y) 
-  (- (double-precision X)(double-precision Y)))
+(DEFUN shen.subtract (X Y) 
+  (- (shen.double-precision X)(shen.double-precision Y)))
 
-(DEFUN divide (X Y) 
-  (LET ((Div (/ (double-precision X)
-                (double-precision Y))))
+(DEFUN shen.divide (X Y) 
+  (LET ((Div (/ (shen.double-precision X)
+                (shen.double-precision Y))))
                       (IF (INTEGERP Div)
                            Div
                           (* (COERCE 1.0 'DOUBLE-FLOAT) Div))))
 
-(DEFUN double-precision (X)
+(DEFUN shen.double-precision (X)
   (IF (INTEGERP X) X (COERCE X 'DOUBLE-FLOAT)))
 
-(DEFUN greater? (X Y) (IF (> X Y) 'true 'false))
+(DEFUN shen.greater? (X Y) (IF (> X Y) 'true 'false))
 
-(DEFUN less? (X Y) (IF (< X Y) 'true 'false))
+(DEFUN shen.less? (X Y) (IF (< X Y) 'true 'false))
 
-(DEFUN greater-than-or-equal-to? (X Y) (IF (>= X Y) 'true 'false))
+(DEFUN shen.greater-than-or-equal-to? (X Y) 
+	(IF (>= X Y) 'true 'false))
 
-(DEFUN less-than-or-equal-to? (X Y) (IF (<= X Y) 'true 'false))
+(DEFUN shen.less-than-or-equal-to? (X Y) 
+	(IF (<= X Y) 'true 'false))
 
 (SETF *STANDARD-TWO-WAY* (MAKE-TWO-WAY-STREAM *STANDARD-INPUT* *STANDARD-OUTPUT*))
 (SETQ *stinput* *STANDARD-TWO-WAY*)

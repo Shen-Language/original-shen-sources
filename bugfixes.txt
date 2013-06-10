@@ -83,3 +83,9 @@ shen 10.1
 
 preclude etc. fixed
 defcc works in packages
+
+Shen 12
+
+kill added to Shen-YACC
+defmacro returns unit to type checker
+equal?, greater? ... etc. placed in shen package
