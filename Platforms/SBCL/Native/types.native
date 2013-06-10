@@ -50,15 +50,15 @@
 *****************************************************************************************
 "
 
-(DEFUN declare (V2131 V2132)
+(DEFUN declare (V2107 V2108)
   (LET ((Record
          (set 'shen.*signedfuncs*
-              (CONS (CONS V2131 V2132) shen.*signedfuncs*))))
+              (CONS (CONS V2107 V2108) shen.*signedfuncs*))))
     (LET ((Variancy
-           (trap-error (shen.variancy-test V2131 V2132)
+           (trap-error (shen.variancy-test V2107 V2108)
                        #'(LAMBDA (E) 'shen.skip))))
-      (LET ((Type (shen.rcons_form (shen.demodulate V2132))))
-        (LET ((F* (concat 'shen.type-signature-of- V2131)))
+      (LET ((Type (shen.rcons_form (shen.demodulate V2108))))
+        (LET ((F* (concat 'shen.type-signature-of- V2107)))
           (LET ((Parameters (shen.parameters 1)))
             (LET ((Clause
                    (CONS (CONS F* (CONS 'X NIL))
@@ -78,52 +78,52 @@
                                                     (CONS 'Continuation NIL))
                                               (CONS '-> (CONS Code NIL))))))))
                     (LET ((Eval (shen.eval-without-macros ShenDef)))
-                      V2131)))))))))))
+                      V2107)))))))))))
 
-(DEFUN shen.demodulate (V2133) (fix 'shen.demodh V2133))
+(DEFUN shen.demodulate (V2109) (fix 'shen.demodh V2109))
 
-(DEFUN shen.demodh (V2134)
-  (COND ((CONSP V2134) (map 'shen.demodh V2134)) (T (shen.demod-atom V2134))))
+(DEFUN shen.demodh (V2110)
+  (COND ((CONSP V2110) (map 'shen.demodh V2110)) (T (shen.demod-atom V2110))))
 
-(DEFUN shen.demod-atom (V2135)
-  (LET ((Val (assoc V2135 shen.*synonyms*)))
+(DEFUN shen.demod-atom (V2111)
+  (LET ((Val (assoc V2111 shen.*synonyms*)))
     (IF (NULL Val)
-        V2135
+        V2111
         (CDR Val))))
 
-(DEFUN shen.variancy-test (V2136 V2137)
-  (LET ((TypeF (shen.typecheck V2136 'B)))
+(DEFUN shen.variancy-test (V2112 V2113)
+  (LET ((TypeF (shen.typecheck V2112 'B)))
     (LET ((Check
            (IF (EQ 'symbol TypeF)
                'shen.skip
-               (IF (shen.wrapper (shen.variant? TypeF V2137))
+               (IF (shen.wrapper (shen.variant? TypeF V2113))
                    'shen.skip
                    (shen.prhush
                     (cn "warning: changing the type of "
-                        (shen.app V2136 " may create errors
+                        (shen.app V2112 " may create errors
 "
                                   'shen.a))
                     (stoutput))))))
       'shen.skip)))
 
-(DEFUN shen.variant? (V2146 V2147)
-  (COND ((shen.ABSEQUAL V2147 V2146) 'true)
-        ((AND (CONSP V2146)
-              (AND (CONSP V2147) (shen.ABSEQUAL (CAR V2147) (CAR V2146))))
-         (shen.variant? (CDR V2146) (CDR V2147)))
-        ((AND (CONSP V2146)
-              (AND (CONSP V2147)
+(DEFUN shen.variant? (V2122 V2123)
+  (COND ((shen.ABSEQUAL V2123 V2122) 'true)
+        ((AND (CONSP V2122)
+              (AND (CONSP V2123) (shen.ABSEQUAL (CAR V2123) (CAR V2122))))
+         (shen.variant? (CDR V2122) (CDR V2123)))
+        ((AND (CONSP V2122)
+              (AND (CONSP V2123)
                    (AND
-                    (AND (ARRAYP (CAR V2146)) (NOT (STRINGP (CAR V2146)))
-                         (EQ (AREF (CAR V2146) 0) 'shen.pvar))
-                    (shen.wrapper (variable? (CAR V2147))))))
-         (shen.variant? (subst 'shen.a (CAR V2146) (CDR V2146))
-          (subst 'shen.a (CAR V2147) (CDR V2147))))
-        ((AND (CONSP V2146)
-              (AND (CONSP (CAR V2146))
-                   (AND (CONSP V2147) (CONSP (CAR V2147)))))
-         (shen.variant? (APPEND (CAR V2146) (CDR V2146))
-          (APPEND (CAR V2147) (CDR V2147))))
+                    (AND (ARRAYP (CAR V2122)) (NOT (STRINGP (CAR V2122)))
+                         (EQ (AREF (CAR V2122) 0) 'shen.pvar))
+                    (shen.wrapper (variable? (CAR V2123))))))
+         (shen.variant? (subst 'shen.a (CAR V2122) (CDR V2122))
+          (subst 'shen.a (CAR V2123) (CDR V2123))))
+        ((AND (CONSP V2122)
+              (AND (CONSP (CAR V2122))
+                   (AND (CONSP V2123) (CONSP (CAR V2123)))))
+         (shen.variant? (APPEND (CAR V2122) (CDR V2122))
+          (APPEND (CAR V2123) (CDR V2123))))
         (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
@@ -327,6 +327,8 @@
                     (CONS '--> (CONS (CONS 'list (CONS 'A NIL)) NIL)))
               NIL))))
 
+(declare 'kill (CONS '--> (CONS 'A NIL)))
+
 (declare 'length
  (CONS (CONS 'list (CONS 'A NIL)) (CONS '--> (CONS 'number NIL))))
 
@@ -490,7 +492,7 @@
 
 (declare 'tc (CONS 'symbol (CONS '--> (CONS 'boolean NIL))))
 
-(declare 'tc? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
+(declare 'tc? (CONS '--> (CONS 'boolean NIL)))
 
 (declare 'thaw (CONS (CONS 'lazy (CONS 'A NIL)) (CONS '--> (CONS 'A NIL))))
 

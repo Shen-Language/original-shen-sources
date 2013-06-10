@@ -99,14 +99,14 @@
 
 "
 
-(DEFUN thaw (V1802)
+(DEFUN thaw (V1782)
  (let Args (LIST)
-  (let NewF (shen.maplispsym V1802)
+  (let NewF (shen.maplispsym V1782)
    (trap-error (APPLY NewF Args)
     (lambda E
      (COND
-      ((shen.arity-error? V1802 Args)
-       (shen.funcall (EVAL (shen.nest-lambda V1802 NewF)) Args))
+      ((shen.arity-error? V1782 Args)
+       (shen.funcall (EVAL (shen.nest-lambda V1782 NewF)) Args))
       ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
       ((EQ NewF 'and) (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
       ((EQ NewF 'trap-error)
@@ -114,83 +114,93 @@
       ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
       (T (shen.relay-error E))))))))
 
-(DEFUN eval (V1803)
- (LET ((Macroexpand (shen.walk #'(LAMBDA (V1800) (macroexpand V1800)) V1803)))
+(DEFUN eval (V1783)
+ (LET ((Macroexpand (shen.walk #'(LAMBDA (V1780) (macroexpand V1780)) V1783)))
   (IF (shen.wrapper (shen.packaged? Macroexpand))
    (map 'shen.eval-without-macros (shen.package-contents Macroexpand))
    (shen.eval-without-macros Macroexpand))))
 
-(DEFUN shen.eval-without-macros (V1804)
- (eval-kl (shen.elim-define (shen.proc-input+ V1804))))
+(DEFUN shen.eval-without-macros (V1784)
+ (eval-kl (shen.elim-def (shen.proc-input+ V1784))))
 
-(DEFUN shen.proc-input+ (V1805)
+(DEFUN shen.proc-input+ (V1785)
  (COND
-  ((AND (CONSP V1805)
-    (AND (EQ 'input+ (CAR V1805))
-     (AND (CONSP (CDR V1805))
-      (AND (CONSP (CDR (CDR V1805))) (NULL (CDR (CDR (CDR V1805))))))))
+  ((AND (CONSP V1785)
+    (AND (EQ 'input+ (CAR V1785))
+     (AND (CONSP (CDR V1785))
+      (AND (CONSP (CDR (CDR V1785))) (NULL (CDR (CDR (CDR V1785))))))))
    (CONS 'input+
-    (CONS (CAR (CDR V1805))
-     (CONS (shen.rcons_form (CAR (CDR (CDR V1805)))) NIL))))
-  ((AND (CONSP V1805)
-    (AND (EQ 'read+ (CAR V1805))
-     (AND (CONSP (CDR V1805))
-      (AND (CONSP (CDR (CDR V1805))) (NULL (CDR (CDR (CDR V1805))))))))
+    (CONS (CAR (CDR V1785))
+     (CONS (shen.rcons_form (CAR (CDR (CDR V1785)))) NIL))))
+  ((AND (CONSP V1785)
+    (AND (EQ 'read+ (CAR V1785))
+     (AND (CONSP (CDR V1785))
+      (AND (CONSP (CDR (CDR V1785))) (NULL (CDR (CDR (CDR V1785))))))))
    (CONS 'read+
-    (CONS (CAR (CDR V1805))
-     (CONS (shen.rcons_form (CAR (CDR (CDR V1805)))) NIL))))
-  ((CONSP V1805) (map 'shen.proc-input+ V1805)) (T V1805)))
+    (CONS (CAR (CDR V1785))
+     (CONS (shen.rcons_form (CAR (CDR (CDR V1785)))) NIL))))
+  ((CONSP V1785) (map 'shen.proc-input+ V1785)) (T V1785)))
 
-(DEFUN shen.elim-define (V1806)
+(DEFUN shen.elim-def (V1786)
  (COND
-  ((AND (CONSP V1806) (AND (EQ 'define (CAR V1806)) (CONSP (CDR V1806))))
-   (shen.shen->kl (CAR (CDR V1806)) (CDR (CDR V1806))))
-  ((AND (CONSP V1806) (AND (EQ 'defcc (CAR V1806)) (CONSP (CDR V1806))))
-   (shen.elim-define (shen.yacc V1806)))
-  ((CONSP V1806) (map 'shen.elim-define V1806)) (T V1806)))
+  ((AND (CONSP V1786) (AND (EQ 'define (CAR V1786)) (CONSP (CDR V1786))))
+   (shen.shen->kl (CAR (CDR V1786)) (CDR (CDR V1786))))
+  ((AND (CONSP V1786) (AND (EQ 'defmacro (CAR V1786)) (CONSP (CDR V1786))))
+   (LET ((Default (CONS 'X (CONS '-> (CONS 'X NIL)))))
+    (LET
+     ((Def
+       (shen.elim-def
+        (CONS 'define
+         (CONS (CAR (CDR V1786)) (APPEND (CDR (CDR V1786)) Default))))))
+     (LET ((MacroAdd (shen.add-macro (CAR (CDR V1786))))) Def))))
+  ((AND (CONSP V1786) (AND (EQ 'defcc (CAR V1786)) (CONSP (CDR V1786))))
+   (shen.elim-def (shen.yacc V1786)))
+  ((CONSP V1786) (map 'shen.elim-def V1786)) (T V1786)))
 
-(DEFUN shen.packaged? (V1813)
+(DEFUN shen.add-macro (V1787) (set '*macros* (adjoin V1787 *macros*)))
+
+(DEFUN shen.packaged? (V1794)
  (COND
-  ((AND (CONSP V1813)
-    (AND (EQ 'package (CAR V1813))
-     (AND (CONSP (CDR V1813)) (CONSP (CDR (CDR V1813))))))
+  ((AND (CONSP V1794)
+    (AND (EQ 'package (CAR V1794))
+     (AND (CONSP (CDR V1794)) (CONSP (CDR (CDR V1794))))))
    'true)
   (T 'false)))
 
-(DEFUN external (V1814)
- (trap-error (get V1814 'shen.external-symbols *property-vector*)
+(DEFUN external (V1795)
+ (trap-error (get V1795 'shen.external-symbols *property-vector*)
   #'(LAMBDA (E)
      (simple-error
       (cn "package "
-       (shen.app V1814
+       (shen.app V1795
         " has not been used.
 "
         'shen.a))))))
 
-(DEFUN shen.package-contents (V1817)
+(DEFUN shen.package-contents (V1798)
  (COND
-  ((AND (CONSP V1817)
-    (AND (EQ 'package (CAR V1817))
-     (AND (CONSP (CDR V1817))
-      (AND (EQ 'null (CAR (CDR V1817))) (CONSP (CDR (CDR V1817)))))))
-   (CDR (CDR (CDR V1817))))
-  ((AND (CONSP V1817)
-    (AND (EQ 'package (CAR V1817))
-     (AND (CONSP (CDR V1817)) (CONSP (CDR (CDR V1817))))))
-   (shen.packageh (CAR (CDR V1817)) (CAR (CDR (CDR V1817)))
-    (CDR (CDR (CDR V1817)))))
+  ((AND (CONSP V1798)
+    (AND (EQ 'package (CAR V1798))
+     (AND (CONSP (CDR V1798))
+      (AND (EQ 'null (CAR (CDR V1798))) (CONSP (CDR (CDR V1798)))))))
+   (CDR (CDR (CDR V1798))))
+  ((AND (CONSP V1798)
+    (AND (EQ 'package (CAR V1798))
+     (AND (CONSP (CDR V1798)) (CONSP (CDR (CDR V1798))))))
+   (shen.packageh (CAR (CDR V1798)) (CAR (CDR (CDR V1798)))
+    (CDR (CDR (CDR V1798)))))
   (T (shen.sys-error 'shen.package-contents))))
 
-(DEFUN shen.walk (V1818 V1819)
+(DEFUN shen.walk (V1799 V1800)
  (COND
-  ((CONSP V1819)
-   (let Args (LIST (map #'(LAMBDA (Z) (shen.walk V1818 Z)) V1819))
-    (let NewF (shen.maplispsym V1818)
+  ((CONSP V1800)
+   (let Args (LIST (map #'(LAMBDA (Z) (shen.walk V1799 Z)) V1800))
+    (let NewF (shen.maplispsym V1799)
      (trap-error (APPLY NewF Args)
       (lambda E
        (COND
-        ((shen.arity-error? V1818 Args)
-         (shen.funcall (EVAL (shen.nest-lambda V1818 NewF)) Args))
+        ((shen.arity-error? V1799 Args)
+         (shen.funcall (EVAL (shen.nest-lambda V1799 NewF)) Args))
         ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
         ((EQ NewF 'and)
          (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -199,13 +209,13 @@
         ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
         (T (shen.relay-error E))))))))
   (T
-   (let Args (LIST V1819)
-    (let NewF (shen.maplispsym V1818)
+   (let Args (LIST V1800)
+    (let NewF (shen.maplispsym V1799)
      (trap-error (APPLY NewF Args)
       (lambda E
        (COND
-        ((shen.arity-error? V1818 Args)
-         (shen.funcall (EVAL (shen.nest-lambda V1818 NewF)) Args))
+        ((shen.arity-error? V1799 Args)
+         (shen.funcall (EVAL (shen.nest-lambda V1799 NewF)) Args))
         ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
         ((EQ NewF 'and)
          (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -214,16 +224,16 @@
         ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
         (T (shen.relay-error E))))))))))
 
-(DEFUN compile (V1820 V1821 V1822)
+(DEFUN compile (V1801 V1802 V1803)
  (LET
   ((O
-    (let Args (LIST (CONS V1821 (CONS NIL NIL)))
-     (let NewF (shen.maplispsym V1820)
+    (let Args (LIST (CONS V1802 (CONS NIL NIL)))
+     (let NewF (shen.maplispsym V1801)
       (trap-error (APPLY NewF Args)
        (lambda E
         (COND
-         ((shen.arity-error? V1820 Args)
-          (shen.funcall (EVAL (shen.nest-lambda V1820 NewF)) Args))
+         ((shen.arity-error? V1801 Args)
+          (shen.funcall (EVAL (shen.nest-lambda V1801 NewF)) Args))
          ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
          ((EQ NewF 'and)
           (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -233,12 +243,12 @@
          (T (shen.relay-error E)))))))))
   (IF (OR (EQ (fail) O) (NOT (NULL (CAR O))))
    (let Args (LIST O)
-    (let NewF (shen.maplispsym V1822)
+    (let NewF (shen.maplispsym V1803)
      (trap-error (APPLY NewF Args)
       (lambda E
        (COND
-        ((shen.arity-error? V1822 Args)
-         (shen.funcall (EVAL (shen.nest-lambda V1822 NewF)) Args))
+        ((shen.arity-error? V1803 Args)
+         (shen.funcall (EVAL (shen.nest-lambda V1803 NewF)) Args))
         ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
         ((EQ NewF 'and)
          (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -248,16 +258,16 @@
         (T (shen.relay-error E)))))))
    (shen.hdtl O))))
 
-(DEFUN fail-if (V1823 V1824)
+(DEFUN fail-if (V1804 V1805)
  (IF
   (shen.wrapper
-   (let Args (LIST V1824)
-    (let NewF (shen.maplispsym V1823)
+   (let Args (LIST V1805)
+    (let NewF (shen.maplispsym V1804)
      (trap-error (APPLY NewF Args)
       (lambda E
        (COND
-        ((shen.arity-error? V1823 Args)
-         (shen.funcall (EVAL (shen.nest-lambda V1823 NewF)) Args))
+        ((shen.arity-error? V1804 Args)
+         (shen.funcall (EVAL (shen.nest-lambda V1804 NewF)) Args))
         ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
         ((EQ NewF 'and)
          (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -265,84 +275,84 @@
          (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
         ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
         (T (shen.relay-error E))))))))
-  (fail) V1824))
+  (fail) V1805))
 
-(DEFUN @s (V1825 V1826) (cn V1825 V1826))
+(DEFUN @s (V1806 V1807) (cn V1806 V1807))
 
-(DEFUN tc? (V1831) shen.*tc*)
+(DEFUN tc? NIL shen.*tc*)
 
-(DEFUN ps (V1832)
- (trap-error (get V1832 'shen.source *property-vector*)
+(DEFUN ps (V1808)
+ (trap-error (get V1808 'shen.source *property-vector*)
   #'(LAMBDA (E)
      (simple-error
-      (shen.app V1832
+      (shen.app V1808
        " not found.
 "
        'shen.a)))))
 
 (DEFUN stinput NIL *stinput*)
 
-(DEFUN shen.+vector? (V1833)
- (and (absvector? V1833) (greater? (<-address V1833 0) 0)))
+(DEFUN shen.+vector? (V1809)
+ (and (absvector? V1809) (shen.greater? (<-address V1809 0) 0)))
 
-(DEFUN vector (V1834)
- (LET ((Vector (absvector (1+ V1834))))
-  (LET ((ZeroStamp (address-> Vector 0 V1834)))
+(DEFUN vector (V1810)
+ (LET ((Vector (absvector (1+ V1810))))
+  (LET ((ZeroStamp (address-> Vector 0 V1810)))
    (LET
     ((Standard
-      (IF (shen.ABSEQUAL V1834 0) ZeroStamp
-       (shen.fillvector ZeroStamp 1 V1834 (fail)))))
+      (IF (shen.ABSEQUAL V1810 0) ZeroStamp
+       (shen.fillvector ZeroStamp 1 V1810 (fail)))))
     Standard))))
 
-(DEFUN shen.fillvector (V1835 V1836 V1837 V1838)
- (COND ((shen.ABSEQUAL V1837 V1836) (address-> V1835 V1837 V1838))
-  (T (shen.fillvector (address-> V1835 V1836 V1838) (1+ V1836) V1837 V1838))))
+(DEFUN shen.fillvector (V1811 V1812 V1813 V1814)
+ (COND ((shen.ABSEQUAL V1813 V1812) (address-> V1811 V1813 V1814))
+  (T (shen.fillvector (address-> V1811 V1812 V1814) (1+ V1812) V1813 V1814))))
 
-(DEFUN vector? (V1840)
- (and (absvector? V1840)
-  (trap-error (greater-than-or-equal-to? (<-address V1840 0) 0)
+(DEFUN vector? (V1816)
+ (and (absvector? V1816)
+  (trap-error (shen.greater-than-or-equal-to? (<-address V1816 0) 0)
    #'(LAMBDA (E) 'false))))
 
-(DEFUN vector-> (V1841 V1842 V1843)
- (IF (shen.ABSEQUAL V1842 0)
+(DEFUN vector-> (V1817 V1818 V1819)
+ (IF (shen.ABSEQUAL V1818 0)
   (simple-error
    "cannot access 0th element of a vector
 ")
-  (address-> V1841 V1842 V1843)))
+  (address-> V1817 V1818 V1819)))
 
-(DEFUN <-vector (V1844 V1845)
- (IF (shen.ABSEQUAL V1845 0)
+(DEFUN <-vector (V1820 V1821)
+ (IF (shen.ABSEQUAL V1821 0)
   (simple-error
    "cannot access 0th element of a vector
 ")
-  (LET ((VectorElement (<-address V1844 V1845)))
+  (LET ((VectorElement (<-address V1820 V1821)))
    (IF (EQ VectorElement (fail))
     (simple-error
      "vector element not found
 ")
     VectorElement))))
 
-(DEFUN shen.posint? (V1846)
- (and (integer? V1846) (greater-than-or-equal-to? V1846 0)))
+(DEFUN shen.posint? (V1822)
+ (and (integer? V1822) (shen.greater-than-or-equal-to? V1822 0)))
 
-(DEFUN limit (V1847) (<-address V1847 0))
+(DEFUN limit (V1823) (<-address V1823 0))
 
-(DEFUN symbol? (V1848)
+(DEFUN symbol? (V1824)
  (COND
-  ((OR (shen.wrapper (boolean? V1848)) (OR (NUMBERP V1848) (STRINGP V1848)))
+  ((OR (shen.wrapper (boolean? V1824)) (OR (NUMBERP V1824) (STRINGP V1824)))
    'false)
   (T
-   (trap-error (LET ((String (str V1848))) (shen.analyse-symbol? String))
+   (trap-error (LET ((String (str V1824))) (shen.analyse-symbol? String))
     #'(LAMBDA (E) 'false)))))
 
-(DEFUN shen.analyse-symbol? (V1849)
+(DEFUN shen.analyse-symbol? (V1825)
  (COND
-  ((shen.wrapper (shen.+string? V1849))
-   (and (shen.alpha? (pos V1849 0)) (shen.alphanums? (tlstr V1849))))
+  ((shen.wrapper (shen.+string? V1825))
+   (and (shen.alpha? (pos V1825 0)) (shen.alphanums? (tlstr V1825))))
   (T (shen.sys-error 'shen.analyse-symbol?))))
 
-(DEFUN shen.alpha? (V1850)
- (element? V1850
+(DEFUN shen.alpha? (V1826)
+ (element? V1826
   (CONS "A"
    (CONS "B"
     (CONS "C"
@@ -426,16 +436,16 @@
                                                                              "."
                                                                              NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(DEFUN shen.alphanums? (V1851)
- (COND ((EQUAL "" V1851) 'true)
-  ((shen.wrapper (shen.+string? V1851))
-   (and (shen.alphanum? (pos V1851 0)) (shen.alphanums? (tlstr V1851))))
+(DEFUN shen.alphanums? (V1827)
+ (COND ((EQUAL "" V1827) 'true)
+  ((shen.wrapper (shen.+string? V1827))
+   (and (shen.alphanum? (pos V1827 0)) (shen.alphanums? (tlstr V1827))))
   (T (shen.sys-error 'shen.alphanums?))))
 
-(DEFUN shen.alphanum? (V1852) (or (shen.alpha? V1852) (shen.digit? V1852)))
+(DEFUN shen.alphanum? (V1828) (or (shen.alpha? V1828) (shen.digit? V1828)))
 
-(DEFUN shen.digit? (V1853)
- (element? V1853
+(DEFUN shen.digit? (V1829)
+ (element? V1829
   (CONS "1"
    (CONS "2"
     (CONS "3"
@@ -443,22 +453,22 @@
       (CONS "5"
        (CONS "6" (CONS "7" (CONS "8" (CONS "9" (CONS "0" NIL))))))))))))
 
-(DEFUN variable? (V1854)
+(DEFUN variable? (V1830)
  (COND
-  ((OR (shen.wrapper (boolean? V1854)) (OR (NUMBERP V1854) (STRINGP V1854)))
+  ((OR (shen.wrapper (boolean? V1830)) (OR (NUMBERP V1830) (STRINGP V1830)))
    'false)
   (T
-   (trap-error (LET ((String (str V1854))) (shen.analyse-variable? String))
+   (trap-error (LET ((String (str V1830))) (shen.analyse-variable? String))
     #'(LAMBDA (E) 'false)))))
 
-(DEFUN shen.analyse-variable? (V1855)
+(DEFUN shen.analyse-variable? (V1831)
  (COND
-  ((shen.wrapper (shen.+string? V1855))
-   (and (shen.uppercase? (pos V1855 0)) (shen.alphanums? (tlstr V1855))))
+  ((shen.wrapper (shen.+string? V1831))
+   (and (shen.uppercase? (pos V1831 0)) (shen.alphanums? (tlstr V1831))))
   (T (shen.sys-error 'shen.analyse-variable?))))
 
-(DEFUN shen.uppercase? (V1856)
- (element? V1856
+(DEFUN shen.uppercase? (V1832)
+ (element? V1832
   (CONS "A"
    (CONS "B"
     (CONS "C"
@@ -485,122 +495,123 @@
                          (CONS "X"
                           (CONS "Y" (CONS "Z" NIL))))))))))))))))))))))))))))
 
-(DEFUN gensym (V1857) (concat V1857 (INCF shen.*gensym*)))
+(DEFUN gensym (V1833) (concat V1833 (INCF shen.*gensym*)))
 
-(DEFUN concat (V1858 V1859) (intern (cn (str V1858) (str V1859))))
+(DEFUN concat (V1834 V1835) (intern (cn (str V1834) (str V1835))))
 
-(DEFUN @p (V1860 V1861)
+(DEFUN @p (V1836 V1837)
  (LET ((Vector (absvector 3)))
   (LET ((Tag (address-> Vector 0 'shen.tuple)))
-   (LET ((Fst (address-> Vector 1 V1860)))
-    (LET ((Snd (address-> Vector 2 V1861))) Vector)))))
+   (LET ((Fst (address-> Vector 1 V1836)))
+    (LET ((Snd (address-> Vector 2 V1837))) Vector)))))
 
-(DEFUN fst (V1862) (<-address V1862 1))
+(DEFUN fst (V1838) (<-address V1838 1))
 
-(DEFUN snd (V1863) (<-address V1863 2))
+(DEFUN snd (V1839) (<-address V1839 2))
 
-(DEFUN tuple? (V1864)
- (trap-error (and (absvector? V1864) (equal? 'shen.tuple (<-address V1864 0)))
+(DEFUN tuple? (V1840)
+ (trap-error
+  (and (absvector? V1840) (shen.equal? 'shen.tuple (<-address V1840 0)))
   #'(LAMBDA (E) 'false)))
 
-(DEFUN append (V1865 V1866)
- (COND ((NULL V1865) V1866)
-  ((CONSP V1865) (CONS (CAR V1865) (APPEND (CDR V1865) V1866)))
+(DEFUN append (V1841 V1842)
+ (COND ((NULL V1841) V1842)
+  ((CONSP V1841) (CONS (CAR V1841) (APPEND (CDR V1841) V1842)))
   (T (shen.sys-error 'append))))
 
-(DEFUN @v (V1867 V1868)
- (LET ((Limit (limit V1868)))
+(DEFUN @v (V1843 V1844)
+ (LET ((Limit (limit V1844)))
   (LET ((NewVector (vector (1+ Limit))))
-   (LET ((X+NewVector (vector-> NewVector 1 V1867)))
+   (LET ((X+NewVector (vector-> NewVector 1 V1843)))
     (IF (shen.ABSEQUAL Limit 0) X+NewVector
-     (shen.@v-help V1868 1 Limit X+NewVector))))))
+     (shen.@v-help V1844 1 Limit X+NewVector))))))
 
-(DEFUN shen.@v-help (V1869 V1870 V1871 V1872)
+(DEFUN shen.@v-help (V1845 V1846 V1847 V1848)
  (COND
-  ((shen.ABSEQUAL V1871 V1870)
-   (shen.copyfromvector V1869 V1872 V1871 (1+ V1871)))
+  ((shen.ABSEQUAL V1847 V1846)
+   (shen.copyfromvector V1845 V1848 V1847 (1+ V1847)))
   (T
-   (shen.@v-help V1869 (1+ V1870) V1871
-    (shen.copyfromvector V1869 V1872 V1870 (1+ V1870))))))
+   (shen.@v-help V1845 (1+ V1846) V1847
+    (shen.copyfromvector V1845 V1848 V1846 (1+ V1846))))))
 
-(DEFUN shen.copyfromvector (V1874 V1875 V1876 V1877)
- (trap-error (vector-> V1875 V1877 (<-vector V1874 V1876))
-  #'(LAMBDA (E) V1875)))
+(DEFUN shen.copyfromvector (V1850 V1851 V1852 V1853)
+ (trap-error (vector-> V1851 V1853 (<-vector V1850 V1852))
+  #'(LAMBDA (E) V1851)))
 
-(DEFUN hdv (V1878)
- (trap-error (<-vector V1878 1)
+(DEFUN hdv (V1854)
+ (trap-error (<-vector V1854 1)
   #'(LAMBDA (E)
      (simple-error
       (cn "hdv needs a non-empty vector as an argument; not "
-       (shen.app V1878
+       (shen.app V1854
         "
 "
         'shen.s))))))
 
-(DEFUN tlv (V1879)
- (LET ((Limit (limit V1879)))
+(DEFUN tlv (V1855)
+ (LET ((Limit (limit V1855)))
   (IF (shen.ABSEQUAL Limit 0)
    (simple-error
     "cannot take the tail of the empty vector
 ")
    (IF (shen.ABSEQUAL Limit 1) (vector 0)
     (LET ((NewVector (vector (1- Limit))))
-     (shen.tlv-help V1879 2 Limit (vector (1- Limit))))))))
+     (shen.tlv-help V1855 2 Limit (vector (1- Limit))))))))
 
-(DEFUN shen.tlv-help (V1880 V1881 V1882 V1883)
+(DEFUN shen.tlv-help (V1856 V1857 V1858 V1859)
  (COND
-  ((shen.ABSEQUAL V1882 V1881)
-   (shen.copyfromvector V1880 V1883 V1882 (1- V1882)))
+  ((shen.ABSEQUAL V1858 V1857)
+   (shen.copyfromvector V1856 V1859 V1858 (1- V1858)))
   (T
-   (shen.tlv-help V1880 (1+ V1881) V1882
-    (shen.copyfromvector V1880 V1883 V1881 (1- V1881))))))
+   (shen.tlv-help V1856 (1+ V1857) V1858
+    (shen.copyfromvector V1856 V1859 V1857 (1- V1857))))))
 
-(DEFUN assoc (V1893 V1894)
- (COND ((NULL V1894) NIL)
-  ((AND (CONSP V1894)
-    (AND (CONSP (CAR V1894)) (shen.ABSEQUAL (CAR (CAR V1894)) V1893)))
-   (CAR V1894))
-  ((CONSP V1894) (assoc V1893 (CDR V1894))) (T (shen.sys-error 'assoc))))
+(DEFUN assoc (V1869 V1870)
+ (COND ((NULL V1870) NIL)
+  ((AND (CONSP V1870)
+    (AND (CONSP (CAR V1870)) (shen.ABSEQUAL (CAR (CAR V1870)) V1869)))
+   (CAR V1870))
+  ((CONSP V1870) (assoc V1869 (CDR V1870))) (T (shen.sys-error 'assoc))))
 
-(DEFUN boolean? (V1900)
- (COND ((EQ 'true V1900) 'true) ((EQ 'false V1900) 'true) (T 'false)))
+(DEFUN boolean? (V1876)
+ (COND ((EQ 'true V1876) 'true) ((EQ 'false V1876) 'true) (T 'false)))
 
-(DEFUN nl (V1901)
- (COND ((shen.ABSEQUAL 0 V1901) 0)
+(DEFUN nl (V1877)
+ (COND ((shen.ABSEQUAL 0 V1877) 0)
   (T
    (do
     (shen.prhush
      "
 "
      (stoutput))
-    (nl (1- V1901))))))
+    (nl (1- V1877))))))
 
-(DEFUN difference (V1904 V1905)
- (COND ((NULL V1904) NIL)
-  ((CONSP V1904)
-   (IF (shen.wrapper (element? (CAR V1904) V1905))
-    (difference (CDR V1904) V1905)
-    (CONS (CAR V1904) (difference (CDR V1904) V1905))))
+(DEFUN difference (V1880 V1881)
+ (COND ((NULL V1880) NIL)
+  ((CONSP V1880)
+   (IF (shen.wrapper (element? (CAR V1880) V1881))
+    (difference (CDR V1880) V1881)
+    (CONS (CAR V1880) (difference (CDR V1880) V1881))))
   (T (shen.sys-error 'difference))))
 
-(DEFUN do (V1906 V1907) V1907)
+(DEFUN do (V1882 V1883) V1883)
 
-(DEFUN element? (V1916 V1917)
- (COND ((NULL V1917) 'false)
-  ((AND (CONSP V1917) (shen.ABSEQUAL (CAR V1917) V1916)) 'true)
-  ((CONSP V1917) (element? V1916 (CDR V1917))) (T (shen.sys-error 'element?))))
+(DEFUN element? (V1892 V1893)
+ (COND ((NULL V1893) 'false)
+  ((AND (CONSP V1893) (shen.ABSEQUAL (CAR V1893) V1892)) 'true)
+  ((CONSP V1893) (element? V1892 (CDR V1893))) (T (shen.sys-error 'element?))))
 
-(DEFUN empty? (V1923) (COND ((NULL V1923) 'true) (T 'false)))
+(DEFUN empty? (V1899) (COND ((NULL V1899) 'true) (T 'false)))
 
-(DEFUN fix (V1924 V1925)
- (shen.fix-help V1924 V1925
-  (let Args (LIST V1925)
-   (let NewF (shen.maplispsym V1924)
+(DEFUN fix (V1900 V1901)
+ (shen.fix-help V1900 V1901
+  (let Args (LIST V1901)
+   (let NewF (shen.maplispsym V1900)
     (trap-error (APPLY NewF Args)
      (lambda E
       (COND
-       ((shen.arity-error? V1924 Args)
-        (shen.funcall (EVAL (shen.nest-lambda V1924 NewF)) Args))
+       ((shen.arity-error? V1900 Args)
+        (shen.funcall (EVAL (shen.nest-lambda V1900 NewF)) Args))
        ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
        ((EQ NewF 'and) (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
        ((EQ NewF 'trap-error)
@@ -608,17 +619,17 @@
        ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
        (T (shen.relay-error E)))))))))
 
-(DEFUN shen.fix-help (V1932 V1933 V1934)
- (COND ((shen.ABSEQUAL V1934 V1933) V1934)
+(DEFUN shen.fix-help (V1908 V1909 V1910)
+ (COND ((shen.ABSEQUAL V1910 V1909) V1910)
   (T
-   (shen.fix-help V1932 V1934
-    (let Args (LIST V1934)
-     (let NewF (shen.maplispsym V1932)
+   (shen.fix-help V1908 V1910
+    (let Args (LIST V1910)
+     (let NewF (shen.maplispsym V1908)
       (trap-error (APPLY NewF Args)
        (lambda E
         (COND
-         ((shen.arity-error? V1932 Args)
-          (shen.funcall (EVAL (shen.nest-lambda V1932 NewF)) Args))
+         ((shen.arity-error? V1908 Args)
+          (shen.funcall (EVAL (shen.nest-lambda V1908 NewF)) Args))
          ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
          ((EQ NewF 'and)
           (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -627,107 +638,108 @@
          ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
          (T (shen.relay-error E)))))))))))
 
-(DEFUN put (V1936 V1937 V1938 V1939)
- (LET ((N (hash V1936 (limit V1939))))
-  (LET ((Entry (trap-error (<-vector V1939 N) #'(LAMBDA (E) NIL))))
+(DEFUN put (V1912 V1913 V1914 V1915)
+ (LET ((N (hash V1912 (limit V1915))))
+  (LET ((Entry (trap-error (<-vector V1915 N) #'(LAMBDA (E) NIL))))
    (LET
     ((Change
-      (vector-> V1939 N (shen.change-pointer-value V1936 V1937 V1938 Entry))))
-    V1938))))
+      (vector-> V1915 N (shen.change-pointer-value V1912 V1913 V1914 Entry))))
+    V1914))))
 
-(DEFUN shen.change-pointer-value (V1942 V1943 V1944 V1945)
- (COND ((NULL V1945) (CONS (CONS (CONS V1942 (CONS V1943 NIL)) V1944) NIL))
-  ((AND (CONSP V1945)
-    (AND (CONSP (CAR V1945))
-     (AND (CONSP (CAR (CAR V1945)))
-      (AND (CONSP (CDR (CAR (CAR V1945))))
-       (AND (NULL (CDR (CDR (CAR (CAR V1945)))))
-        (AND (shen.ABSEQUAL (CAR (CDR (CAR (CAR V1945)))) V1943)
-         (shen.ABSEQUAL (CAR (CAR (CAR V1945))) V1942)))))))
-   (CONS (CONS (CAR (CAR V1945)) V1944) (CDR V1945)))
-  ((CONSP V1945)
-   (CONS (CAR V1945)
-    (shen.change-pointer-value V1942 V1943 V1944 (CDR V1945))))
+(DEFUN shen.change-pointer-value (V1918 V1919 V1920 V1921)
+ (COND ((NULL V1921) (CONS (CONS (CONS V1918 (CONS V1919 NIL)) V1920) NIL))
+  ((AND (CONSP V1921)
+    (AND (CONSP (CAR V1921))
+     (AND (CONSP (CAR (CAR V1921)))
+      (AND (CONSP (CDR (CAR (CAR V1921))))
+       (AND (NULL (CDR (CDR (CAR (CAR V1921)))))
+        (AND (shen.ABSEQUAL (CAR (CDR (CAR (CAR V1921)))) V1919)
+         (shen.ABSEQUAL (CAR (CAR (CAR V1921))) V1918)))))))
+   (CONS (CONS (CAR (CAR V1921)) V1920) (CDR V1921)))
+  ((CONSP V1921)
+   (CONS (CAR V1921)
+    (shen.change-pointer-value V1918 V1919 V1920 (CDR V1921))))
   (T (shen.sys-error 'shen.change-pointer-value))))
 
-(DEFUN get (V1948 V1949 V1950)
- (LET ((N (hash V1948 (limit V1950))))
+(DEFUN get (V1924 V1925 V1926)
+ (LET ((N (hash V1924 (limit V1926))))
   (LET
    ((Entry
-     (trap-error (<-vector V1950 N)
+     (trap-error (<-vector V1926 N)
       #'(LAMBDA (E)
          (simple-error
           "pointer not found
 ")))))
-   (LET ((Result (assoc (CONS V1948 (CONS V1949 NIL)) Entry)))
+   (LET ((Result (assoc (CONS V1924 (CONS V1925 NIL)) Entry)))
     (IF (NULL Result)
      (simple-error
       "value not found
 ")
      (CDR Result))))))
 
-(DEFUN hash (V1951 V1952)
+(DEFUN hash (V1927 V1928)
  (LET
   ((Hash
     (shen.mod
-     (shen.sum (map #'(LAMBDA (V1801) (string->n V1801)) (explode V1951)))
-     V1952)))
+     (shen.sum (map #'(LAMBDA (V1781) (string->n V1781)) (explode V1927)))
+     V1928)))
   (IF (shen.ABSEQUAL 0 Hash) 1 Hash)))
 
-(DEFUN shen.mod (V1953 V1954)
- (shen.modh V1953 (shen.multiples V1953 (CONS V1954 NIL))))
+(DEFUN shen.mod (V1929 V1930)
+ (shen.modh V1929 (shen.multiples V1929 (CONS V1930 NIL))))
 
-(DEFUN shen.multiples (V1955 V1956)
- (COND ((AND (CONSP V1956) (> (CAR V1956) V1955)) (CDR V1956))
-  ((CONSP V1956) (shen.multiples V1955 (CONS (multiply 2 (CAR V1956)) V1956)))
+(DEFUN shen.multiples (V1931 V1932)
+ (COND ((AND (CONSP V1932) (> (CAR V1932) V1931)) (CDR V1932))
+  ((CONSP V1932)
+   (shen.multiples V1931 (CONS (shen.multiply 2 (CAR V1932)) V1932)))
   (T (shen.sys-error 'shen.multiples))))
 
-(DEFUN shen.modh (V1959 V1960)
- (COND ((shen.ABSEQUAL 0 V1959) 0) ((NULL V1960) V1959)
-  ((AND (CONSP V1960) (> (CAR V1960) V1959))
-   (IF (NULL (CDR V1960)) V1959 (shen.modh V1959 (CDR V1960))))
-  ((CONSP V1960) (shen.modh (subtract V1959 (CAR V1960)) V1960))
+(DEFUN shen.modh (V1935 V1936)
+ (COND ((shen.ABSEQUAL 0 V1935) 0) ((NULL V1936) V1935)
+  ((AND (CONSP V1936) (> (CAR V1936) V1935))
+   (IF (NULL (CDR V1936)) V1935 (shen.modh V1935 (CDR V1936))))
+  ((CONSP V1936) (shen.modh (shen.subtract V1935 (CAR V1936)) V1936))
   (T (shen.sys-error 'shen.modh))))
 
-(DEFUN shen.sum (V1961)
- (COND ((NULL V1961) 0)
-  ((CONSP V1961) (add (CAR V1961) (shen.sum (CDR V1961))))
+(DEFUN shen.sum (V1937)
+ (COND ((NULL V1937) 0)
+  ((CONSP V1937) (shen.add (CAR V1937) (shen.sum (CDR V1937))))
   (T (shen.sys-error 'shen.sum))))
 
-(DEFUN head (V1968)
- (COND ((CONSP V1968) (CAR V1968))
+(DEFUN head (V1944)
+ (COND ((CONSP V1944) (CAR V1944))
   (T (simple-error "head expects a non-empty list"))))
 
-(DEFUN tail (V1975)
- (COND ((CONSP V1975) (CDR V1975))
+(DEFUN tail (V1951)
+ (COND ((CONSP V1951) (CDR V1951))
   (T (simple-error "tail expects a non-empty list"))))
 
-(DEFUN hdstr (V1976) (pos V1976 0))
+(DEFUN hdstr (V1952) (pos V1952 0))
 
-(DEFUN intersection (V1979 V1980)
- (COND ((NULL V1979) NIL)
-  ((CONSP V1979)
-   (IF (shen.wrapper (element? (CAR V1979) V1980))
-    (CONS (CAR V1979) (intersection (CDR V1979) V1980))
-    (intersection (CDR V1979) V1980)))
+(DEFUN intersection (V1955 V1956)
+ (COND ((NULL V1955) NIL)
+  ((CONSP V1955)
+   (IF (shen.wrapper (element? (CAR V1955) V1956))
+    (CONS (CAR V1955) (intersection (CDR V1955) V1956))
+    (intersection (CDR V1955) V1956)))
   (T (shen.sys-error 'intersection))))
 
-(DEFUN reverse (V1981) (shen.reverse_help V1981 NIL))
+(DEFUN reverse (V1957) (shen.reverse_help V1957 NIL))
 
-(DEFUN shen.reverse_help (V1982 V1983)
- (COND ((NULL V1982) V1983)
-  ((CONSP V1982) (shen.reverse_help (CDR V1982) (CONS (CAR V1982) V1983)))
+(DEFUN shen.reverse_help (V1958 V1959)
+ (COND ((NULL V1958) V1959)
+  ((CONSP V1958) (shen.reverse_help (CDR V1958) (CONS (CAR V1958) V1959)))
   (T (shen.sys-error 'shen.reverse_help))))
 
-(DEFUN union (V1984 V1985)
- (COND ((NULL V1984) V1985)
-  ((CONSP V1984)
-   (IF (shen.wrapper (element? (CAR V1984) V1985)) (union (CDR V1984) V1985)
-    (CONS (CAR V1984) (union (CDR V1984) V1985))))
+(DEFUN union (V1960 V1961)
+ (COND ((NULL V1960) V1961)
+  ((CONSP V1960)
+   (IF (shen.wrapper (element? (CAR V1960) V1961)) (union (CDR V1960) V1961)
+    (CONS (CAR V1960) (union (CDR V1960) V1961))))
   (T (shen.sys-error 'union))))
 
-(DEFUN y-or-n? (V1986)
- (LET ((Message (shen.prhush (shen.proc-nl V1986) (stoutput))))
+(DEFUN y-or-n? (V1962)
+ (LET ((Message (shen.prhush (shen.proc-nl V1962) (stoutput))))
   (LET ((Y-or-N (shen.prhush " (y/n) " (stoutput))))
    (LET ((Input (shen.app (input) "" 'shen.s)))
     (IF (EQUAL "y" Input) 'true
@@ -737,41 +749,41 @@
         "please answer y or n
 "
         (stoutput))
-       (y-or-n? V1986))))))))
+       (y-or-n? V1962))))))))
 
-(DEFUN not (V1987) (IF (shen.wrapper V1987) 'false 'true))
+(DEFUN not (V1963) (IF (shen.wrapper V1963) 'false 'true))
 
-(DEFUN subst (V1996 V1997 V1998)
- (COND ((shen.ABSEQUAL V1998 V1997) V1996)
-  ((CONSP V1998)
-   (CONS (subst V1996 V1997 (CAR V1998)) (subst V1996 V1997 (CDR V1998))))
-  (T V1998)))
+(DEFUN subst (V1972 V1973 V1974)
+ (COND ((shen.ABSEQUAL V1974 V1973) V1972)
+  ((CONSP V1974)
+   (CONS (subst V1972 V1973 (CAR V1974)) (subst V1972 V1973 (CDR V1974))))
+  (T V1974)))
 
-(DEFUN explode (V2000) (shen.explode-h (shen.app V2000 "" 'shen.a)))
+(DEFUN explode (V1976) (shen.explode-h (shen.app V1976 "" 'shen.a)))
 
-(DEFUN shen.explode-h (V2001)
- (COND ((EQUAL "" V2001) NIL)
-  ((shen.wrapper (shen.+string? V2001))
-   (CONS (pos V2001 0) (shen.explode-h (tlstr V2001))))
+(DEFUN shen.explode-h (V1977)
+ (COND ((EQUAL "" V1977) NIL)
+  ((shen.wrapper (shen.+string? V1977))
+   (CONS (pos V1977 0) (shen.explode-h (tlstr V1977))))
   (T (shen.sys-error 'shen.explode-h))))
 
-(DEFUN cd (V2002)
- (set '*home-directory* (IF (EQUAL V2002 "") "" (shen.app V2002 "/" 'shen.a))))
+(DEFUN cd (V1978)
+ (set '*home-directory* (IF (EQUAL V1978 "") "" (shen.app V1978 "/" 'shen.a))))
 
-(DEFUN map (V2003 V2004) (shen.map-h V2003 V2004 NIL))
+(DEFUN map (V1979 V1980) (shen.map-h V1979 V1980 NIL))
 
-(DEFUN shen.map-h (V2007 V2008 V2009)
- (COND ((NULL V2008) (REVERSE V2009))
-  ((CONSP V2008)
-   (shen.map-h V2007 (CDR V2008)
+(DEFUN shen.map-h (V1983 V1984 V1985)
+ (COND ((NULL V1984) (REVERSE V1985))
+  ((CONSP V1984)
+   (shen.map-h V1983 (CDR V1984)
     (CONS
-     (let Args (LIST (CAR V2008))
-      (let NewF (shen.maplispsym V2007)
+     (let Args (LIST (CAR V1984))
+      (let NewF (shen.maplispsym V1983)
        (trap-error (APPLY NewF Args)
         (lambda E
          (COND
-          ((shen.arity-error? V2007 Args)
-           (shen.funcall (EVAL (shen.nest-lambda V2007 NewF)) Args))
+          ((shen.arity-error? V1983 Args)
+           (shen.funcall (EVAL (shen.nest-lambda V1983 NewF)) Args))
           ((EQ NewF 'or)
            (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
           ((EQ NewF 'and)
@@ -780,52 +792,52 @@
            (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
           ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
           (T (shen.relay-error E)))))))
-     V2009)))
+     V1985)))
   (T (shen.sys-error 'shen.map-h))))
 
-(DEFUN length (V2010) (shen.length-h V2010 0))
+(DEFUN length (V1986) (shen.length-h V1986 0))
 
-(DEFUN shen.length-h (V2011 V2012)
- (COND ((NULL V2011) V2012) (T (shen.length-h (CDR V2011) (1+ V2012)))))
+(DEFUN shen.length-h (V1987 V1988)
+ (COND ((NULL V1987) V1988) (T (shen.length-h (CDR V1987) (1+ V1988)))))
 
-(DEFUN occurrences (V2021 V2022)
- (COND ((shen.ABSEQUAL V2022 V2021) 1)
-  ((CONSP V2022)
-   (add (occurrences V2021 (CAR V2022)) (occurrences V2021 (CDR V2022))))
+(DEFUN occurrences (V1997 V1998)
+ (COND ((shen.ABSEQUAL V1998 V1997) 1)
+  ((CONSP V1998)
+   (shen.add (occurrences V1997 (CAR V1998)) (occurrences V1997 (CDR V1998))))
   (T 0)))
 
-(DEFUN nth (V2030 V2031)
- (COND ((AND (shen.ABSEQUAL 1 V2030) (CONSP V2031)) (CAR V2031))
-  ((CONSP V2031) (nth (1- V2030) (CDR V2031))) (T (shen.sys-error 'nth))))
+(DEFUN nth (V2006 V2007)
+ (COND ((AND (shen.ABSEQUAL 1 V2006) (CONSP V2007)) (CAR V2007))
+  ((CONSP V2007) (nth (1- V2006) (CDR V2007))) (T (shen.sys-error 'nth))))
 
-(DEFUN integer? (V2032)
- (and (number? V2032)
-  (LET ((Abs (shen.abs V2032)))
+(DEFUN integer? (V2008)
+ (and (number? V2008)
+  (LET ((Abs (shen.abs V2008)))
    (shen.integer-test? Abs (shen.magless Abs 1)))))
 
-(DEFUN shen.abs (V2033) (IF (> V2033 0) V2033 (subtract 0 V2033)))
+(DEFUN shen.abs (V2009) (IF (> V2009 0) V2009 (shen.subtract 0 V2009)))
 
-(DEFUN shen.magless (V2034 V2035)
- (LET ((Nx2 (multiply V2035 2)))
-  (IF (> Nx2 V2034) V2035 (shen.magless V2034 Nx2))))
+(DEFUN shen.magless (V2010 V2011)
+ (LET ((Nx2 (shen.multiply V2011 2)))
+  (IF (> Nx2 V2010) V2011 (shen.magless V2010 Nx2))))
 
-(DEFUN shen.integer-test? (V2039 V2040)
- (COND ((shen.ABSEQUAL 0 V2039) 'true) ((> 1 V2039) 'false)
+(DEFUN shen.integer-test? (V2015 V2016)
+ (COND ((shen.ABSEQUAL 0 V2015) 'true) ((> 1 V2015) 'false)
   (T
-   (LET ((Abs-N (subtract V2039 V2040)))
-    (IF (> 0 Abs-N) (integer? V2039) (shen.integer-test? Abs-N V2040))))))
+   (LET ((Abs-N (shen.subtract V2015 V2016)))
+    (IF (> 0 Abs-N) (integer? V2015) (shen.integer-test? Abs-N V2016))))))
 
-(DEFUN mapcan (V2043 V2044)
- (COND ((NULL V2044) NIL)
-  ((CONSP V2044)
+(DEFUN mapcan (V2019 V2020)
+ (COND ((NULL V2020) NIL)
+  ((CONSP V2020)
    (APPEND
-    (let Args (LIST (CAR V2044))
-     (let NewF (shen.maplispsym V2043)
+    (let Args (LIST (CAR V2020))
+     (let NewF (shen.maplispsym V2019)
       (trap-error (APPLY NewF Args)
        (lambda E
         (COND
-         ((shen.arity-error? V2043 Args)
-          (shen.funcall (EVAL (shen.nest-lambda V2043 NewF)) Args))
+         ((shen.arity-error? V2019 Args)
+          (shen.funcall (EVAL (shen.nest-lambda V2019 NewF)) Args))
          ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
          ((EQ NewF 'and)
           (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
@@ -833,30 +845,30 @@
           (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
          ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
          (T (shen.relay-error E)))))))
-    (mapcan V2043 (CDR V2044))))
+    (mapcan V2019 (CDR V2020))))
   (T (shen.sys-error 'mapcan))))
 
-(DEFUN read-file-as-bytelist (V2045)
- (LET ((Stream (open 'file V2045 'in)))
+(DEFUN read-file-as-bytelist (V2021)
+ (LET ((Stream (open 'file V2021 'in)))
   (LET ((Byte (read-byte Stream)))
    (LET ((Bytes (shen.read-file-as-bytelist-help Stream Byte NIL)))
     (LET ((Close (close Stream))) (REVERSE Bytes))))))
 
-(DEFUN shen.read-file-as-bytelist-help (V2046 V2047 V2048)
- (COND ((shen.ABSEQUAL -1 V2047) V2048)
+(DEFUN shen.read-file-as-bytelist-help (V2022 V2023 V2024)
+ (COND ((shen.ABSEQUAL -1 V2023) V2024)
   (T
-   (shen.read-file-as-bytelist-help V2046 (read-byte V2046)
-    (CONS V2047 V2048)))))
+   (shen.read-file-as-bytelist-help V2022 (read-byte V2022)
+    (CONS V2023 V2024)))))
 
-(DEFUN read-file-as-string (V2049)
- (LET ((Stream (open 'file V2049 'in)))
+(DEFUN read-file-as-string (V2025)
+ (LET ((Stream (open 'file V2025 'in)))
   (shen.rfas-h Stream (read-byte Stream) "")))
 
-(DEFUN shen.rfas-h (V2050 V2051 V2052)
- (COND ((shen.ABSEQUAL -1 V2051) (do (close V2050) V2052))
-  (T (shen.rfas-h V2050 (read-byte V2050) (cn V2052 (n->string V2051))))))
+(DEFUN shen.rfas-h (V2026 V2027 V2028)
+ (COND ((shen.ABSEQUAL -1 V2027) (do (close V2026) V2028))
+  (T (shen.rfas-h V2026 (read-byte V2026) (cn V2028 (n->string V2027))))))
 
-(DEFUN == (V2061 V2062) (COND ((shen.ABSEQUAL V2062 V2061) 'true) (T 'false)))
+(DEFUN == (V2037 V2038) (COND ((shen.ABSEQUAL V2038 V2037) 'true) (T 'false)))
 
 (DEFUN abort NIL (simple-error ""))
 
@@ -864,58 +876,58 @@
 
 (DEFUN input NIL (eval (read)))
 
-(DEFUN input+ (V2068 V2069)
+(DEFUN input+ (V2044 V2045)
  (LET ((Input (read)))
-  (LET ((Check (shen.typecheck Input V2069)))
+  (LET ((Check (shen.typecheck Input V2045)))
    (IF (EQ 'false Check)
     (do
      (shen.prhush
       (cn "input is not of type "
-       (shen.app V2069 ": please re-enter " 'shen.r))
+       (shen.app V2045 ": please re-enter " 'shen.r))
       (stoutput))
-     (input+ '|:| V2069))
+     (input+ '|:| V2045))
     (eval Input)))))
 
-(DEFUN read+ (V2074 V2075)
+(DEFUN read+ (V2050 V2051)
  (LET ((Input (read)))
-  (LET ((Check (shen.typecheck (shen.rcons_form Input) V2075)))
+  (LET ((Check (shen.typecheck (shen.rcons_form Input) V2051)))
    (IF (EQ 'false Check)
     (do
      (shen.prhush
       (cn "input is not of type "
-       (shen.app V2075 ": please re-enter " 'shen.r))
+       (shen.app V2051 ": please re-enter " 'shen.r))
       (stoutput))
-     (read+ '|:| V2075))
+     (read+ '|:| V2051))
     Input))))
 
-(DEFUN bound? (V2076)
- (and (symbol? V2076)
+(DEFUN bound? (V2052)
+ (and (symbol? V2052)
   (LET
    ((Val
-     (trap-error (value V2076) #'(LAMBDA (E) 'shen.this-symbol-is-unbound))))
-   (IF (EQ Val 'shen.this-symbol-is-unbound) 'false 'true))))
+     (trap-error (value V2052) #'(LAMBDA (E) 'shen.this-symbol-is-unbound))))
+   (IF (shen.ABSEQUAL Val 'shen.this-symbol-is-unbound) 'false 'true))))
 
-(DEFUN shen.string->bytes (V2077)
- (COND ((EQUAL "" V2077) NIL)
-  (T (CONS (string->n (pos V2077 0)) (shen.string->bytes (tlstr V2077))))))
+(DEFUN shen.string->bytes (V2053)
+ (COND ((EQUAL "" V2053) NIL)
+  (T (CONS (string->n (pos V2053 0)) (shen.string->bytes (tlstr V2053))))))
 
-(DEFUN maxinferences (V2078) (set 'shen.*maxinferences* V2078))
+(DEFUN maxinferences (V2054) (set 'shen.*maxinferences* V2054))
 
 (DEFUN inferences NIL shen.*infs*)
 
-(DEFUN protect (V2079) V2079)
+(DEFUN protect (V2055) V2055)
 
 (DEFUN stoutput NIL *stoutput*)
 
-(DEFUN string->symbol (V2080)
- (LET ((Symbol (intern V2080)))
+(DEFUN string->symbol (V2056)
+ (LET ((Symbol (intern V2056)))
   (IF (shen.wrapper (symbol? Symbol)) Symbol
    (simple-error
-    (cn "cannot intern " (shen.app V2080 " to a symbol" 'shen.s))))))
+    (cn "cannot intern " (shen.app V2056 " to a symbol" 'shen.s))))))
 
-(DEFUN shen.optimise (V2085)
- (COND ((EQ '+ V2085) (set 'shen.*optimise* 'true))
-  ((EQ '- V2085) (set 'shen.*optimise* 'false))
+(DEFUN shen.optimise (V2061)
+ (COND ((EQ '+ V2061) (set 'shen.*optimise* 'true))
+  ((EQ '- V2061) (set 'shen.*optimise* 'false))
   (T
    (simple-error
     "optimise expects a + or a -.

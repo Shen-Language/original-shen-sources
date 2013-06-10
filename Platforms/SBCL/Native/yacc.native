@@ -50,27 +50,27 @@
 *****************************************************************************************
 "
 
-(DEFUN shen.yacc (V2150)
+(DEFUN shen.yacc (V2126)
   (COND
-   ((AND (CONSP V2150)
-         (AND (EQ 'defcc (CAR V2150))
-              (AND (CONSP (CDR V2150))
-                   (AND (CONSP (CDR (CDR V2150)))
-                        (AND (EQ '{ (CAR (CDR (CDR V2150))))
-                             (AND (CONSP (CDR (CDR (CDR V2150))))
-                                  (AND (CONSP (CDR (CDR (CDR (CDR V2150)))))
+   ((AND (CONSP V2126)
+         (AND (EQ 'defcc (CAR V2126))
+              (AND (CONSP (CDR V2126))
+                   (AND (CONSP (CDR (CDR V2126)))
+                        (AND (EQ '{ (CAR (CDR (CDR V2126))))
+                             (AND (CONSP (CDR (CDR (CDR V2126))))
+                                  (AND (CONSP (CDR (CDR (CDR (CDR V2126)))))
                                        (AND
                                         (EQ '==>
                                             (CAR
-                                             (CDR (CDR (CDR (CDR V2150))))))
+                                             (CDR (CDR (CDR (CDR V2126))))))
                                         (AND
                                          (CONSP
-                                          (CDR (CDR (CDR (CDR (CDR V2150))))))
+                                          (CDR (CDR (CDR (CDR (CDR V2126))))))
                                          (AND
                                           (CONSP
                                            (CDR
                                             (CDR
-                                             (CDR (CDR (CDR (CDR V2150)))))))
+                                             (CDR (CDR (CDR (CDR V2126)))))))
                                           (EQ '}
                                               (CAR
                                                (CDR
@@ -79,202 +79,213 @@
                                                   (CDR
                                                    (CDR
                                                     (CDR
-                                                     V2150))))))))))))))))))
+                                                     V2126))))))))))))))))))
     (shen.yacc
      (CONS 'defcc
-           (CONS (CAR (CDR V2150))
-                 (CDR (CDR (CDR (CDR (CDR (CDR (CDR V2150)))))))))))
-   ((AND (CONSP V2150) (AND (EQ 'defcc (CAR V2150)) (CONSP (CDR V2150))))
-    (shen.yacc->shen (CAR (CDR V2150)) (CDR (CDR V2150))))
+           (CONS (CAR (CDR V2126))
+                 (CDR (CDR (CDR (CDR (CDR (CDR (CDR V2126)))))))))))
+   ((AND (CONSP V2126) (AND (EQ 'defcc (CAR V2126)) (CONSP (CDR V2126))))
+    (shen.yacc->shen (CAR (CDR V2126)) (CDR (CDR V2126))))
    (T (shen.sys-error 'shen.yacc))))
 
-(DEFUN shen.yacc->shen (V2151 V2152)
-  (CONS 'define
-        (CONS V2151
-              (shen.yacc_cases
-               (map 'shen.cc_body (shen.split_cc_rules V2152 NIL))))))
+(DEFUN shen.yacc->shen (V2127 V2128)
+  (LET ((CCRules (shen.split_cc_rules V2128 NIL)))
+    (LET ((CCBody (map 'shen.cc_body CCRules)))
+      (LET ((YaccCases (shen.yacc_cases CCBody)))
+        (LET ((CatchKill (shen.catchkill YaccCases)))
+          (CONS 'define
+                (CONS V2127
+                      (CONS 'Stream (CONS '-> (CONS CatchKill NIL))))))))))
 
-(DEFUN shen.yacc_cases (V2153)
-  (APPEND
-   (mapcan #'(LAMBDA (Case) (CONS 'Stream (CONS '<- (CONS Case NIL)))) V2153)
-   (CONS '_ (CONS '-> (CONS (CONS 'fail NIL) NIL)))))
-
-(DEFUN shen.first_n (V2158 V2159)
-  (COND ((shen.ABSEQUAL 0 V2158) NIL) ((NULL V2159) NIL)
-        ((CONSP V2159)
-         (CONS (CAR V2159) (shen.first_n (1- V2158) (CDR V2159))))
-        (T (shen.sys-error 'shen.first_n))))
-
-(DEFUN shen.split_cc_rules (V2160 V2161)
-  (COND ((AND (NULL V2160) (NULL V2161)) NIL)
-        ((NULL V2160) (CONS (shen.split_cc_rule (REVERSE V2161) NIL) NIL))
-        ((AND (CONSP V2160) (EQ '|;| (CAR V2160)))
-         (CONS (shen.split_cc_rule (REVERSE V2161) NIL)
-               (shen.split_cc_rules (CDR V2160) NIL)))
-        ((CONSP V2160)
-         (shen.split_cc_rules (CDR V2160) (CONS (CAR V2160) V2161)))
+(DEFUN shen.split_cc_rules (V2129 V2130)
+  (COND ((AND (NULL V2129) (NULL V2130)) NIL)
+        ((NULL V2129) (CONS (shen.split_cc_rule (REVERSE V2130) NIL) NIL))
+        ((AND (CONSP V2129) (EQ '|;| (CAR V2129)))
+         (CONS (shen.split_cc_rule (REVERSE V2130) NIL)
+               (shen.split_cc_rules (CDR V2129) NIL)))
+        ((CONSP V2129)
+         (shen.split_cc_rules (CDR V2129) (CONS (CAR V2129) V2130)))
         (T (shen.sys-error 'shen.split_cc_rules))))
 
-(DEFUN shen.split_cc_rule (V2162 V2163)
+(DEFUN shen.split_cc_rule (V2131 V2132)
   (COND
-   ((AND (CONSP V2162)
-         (AND (EQ '|:=| (CAR V2162))
-              (AND (CONSP (CDR V2162)) (NULL (CDR (CDR V2162))))))
-    (CONS (REVERSE V2163) (CDR V2162)))
-   ((AND (CONSP V2162)
-         (AND (EQ '|:=| (CAR V2162))
-              (AND (CONSP (CDR V2162))
-                   (AND (CONSP (CDR (CDR V2162)))
-                        (AND (EQ 'where (CAR (CDR (CDR V2162))))
-                             (AND (CONSP (CDR (CDR (CDR V2162))))
-                                  (NULL (CDR (CDR (CDR (CDR V2162)))))))))))
-    (CONS (REVERSE V2163)
+   ((AND (CONSP V2131)
+         (AND (EQ '|:=| (CAR V2131))
+              (AND (CONSP (CDR V2131)) (NULL (CDR (CDR V2131))))))
+    (CONS (REVERSE V2132) (CDR V2131)))
+   ((AND (CONSP V2131)
+         (AND (EQ '|:=| (CAR V2131))
+              (AND (CONSP (CDR V2131))
+                   (AND (CONSP (CDR (CDR V2131)))
+                        (AND (EQ 'where (CAR (CDR (CDR V2131))))
+                             (AND (CONSP (CDR (CDR (CDR V2131))))
+                                  (NULL (CDR (CDR (CDR (CDR V2131)))))))))))
+    (CONS (REVERSE V2132)
           (CONS
            (CONS 'where
-                 (CONS (CAR (CDR (CDR (CDR V2162))))
-                       (CONS (CAR (CDR V2162)) NIL)))
+                 (CONS (CAR (CDR (CDR (CDR V2131))))
+                       (CONS (CAR (CDR V2131)) NIL)))
            NIL)))
-   ((NULL V2162)
+   ((NULL V2131)
     (do (shen.prhush "warning: " (stoutput))
         (do
          (map #'(LAMBDA (X) (shen.prhush (shen.app X " " 'shen.a) (stoutput)))
-              (REVERSE V2163))
+              (REVERSE V2132))
          (do
           (shen.prhush "has no semantics.
 "
            (stoutput))
           (shen.split_cc_rule
-           (CONS '|:=| (CONS (shen.default_semantics (REVERSE V2163)) NIL))
-           V2163)))))
-   ((CONSP V2162) (shen.split_cc_rule (CDR V2162) (CONS (CAR V2162) V2163)))
+           (CONS '|:=| (CONS (shen.default_semantics (REVERSE V2132)) NIL))
+           V2132)))))
+   ((CONSP V2131) (shen.split_cc_rule (CDR V2131) (CONS (CAR V2131) V2132)))
    (T (shen.sys-error 'shen.split_cc_rule))))
 
-(DEFUN shen.default_semantics (V2164)
-  (COND ((NULL V2164) NIL)
-        ((AND (CONSP V2164) (shen.wrapper (shen.grammar_symbol? (CAR V2164))))
+(DEFUN shen.default_semantics (V2133)
+  (COND ((NULL V2133) NIL)
+        ((AND (CONSP V2133) (shen.wrapper (shen.grammar_symbol? (CAR V2133))))
          (CONS 'append
-               (CONS (CAR V2164)
-                     (CONS (shen.default_semantics (CDR V2164)) NIL))))
-        ((CONSP V2164)
+               (CONS (CAR V2133)
+                     (CONS (shen.default_semantics (CDR V2133)) NIL))))
+        ((CONSP V2133)
          (CONS 'cons
-               (CONS (CAR V2164)
-                     (CONS (shen.default_semantics (CDR V2164)) NIL))))
+               (CONS (CAR V2133)
+                     (CONS (shen.default_semantics (CDR V2133)) NIL))))
         (T (shen.sys-error 'shen.default_semantics))))
 
-(DEFUN shen.cc_body (V2165)
+(DEFUN shen.grammar_symbol? (V2134)
+  (and (symbol? V2134)
+       (LET ((Cs (shen.strip-pathname (explode V2134))))
+         (and (shen.equal? (CAR Cs) "<")
+              (shen.equal? (CAR (REVERSE Cs)) ">")))))
+
+(DEFUN shen.yacc_cases (V2135)
+  (COND ((AND (CONSP V2135) (NULL (CDR V2135))) (CAR V2135))
+        ((CONSP V2135)
+         (LET ((P 'YaccParse))
+           (CONS 'let
+                 (CONS P
+                       (CONS (CAR V2135)
+                             (CONS
+                              (CONS 'if
+                                    (CONS
+                                     (CONS '=
+                                           (CONS P
+                                                 (CONS (CONS 'fail NIL) NIL)))
+                                     (CONS (shen.yacc_cases (CDR V2135))
+                                           (CONS P NIL))))
+                              NIL))))))
+        (T (shen.sys-error 'shen.yacc_cases))))
+
+(DEFUN shen.cc_body (V2136)
   (COND
-   ((AND (CONSP V2165) (AND (CONSP (CDR V2165)) (NULL (CDR (CDR V2165)))))
-    (shen.syntax (CAR V2165) 'Stream (CAR (CDR V2165))))
+   ((AND (CONSP V2136) (AND (CONSP (CDR V2136)) (NULL (CDR (CDR V2136)))))
+    (shen.syntax (CAR V2136) 'Stream (CAR (CDR V2136))))
    (T (shen.sys-error 'shen.cc_body))))
 
-(DEFUN shen.syntax (V2166 V2167 V2168)
+(DEFUN shen.syntax (V2137 V2138 V2139)
   (COND
-   ((AND (NULL V2166)
-         (AND (CONSP V2168)
-              (AND (EQ 'where (CAR V2168))
-                   (AND (CONSP (CDR V2168))
-                        (AND (CONSP (CDR (CDR V2168)))
-                             (NULL (CDR (CDR (CDR V2168)))))))))
+   ((AND (NULL V2137)
+         (AND (CONSP V2139)
+              (AND (EQ 'where (CAR V2139))
+                   (AND (CONSP (CDR V2139))
+                        (AND (CONSP (CDR (CDR V2139)))
+                             (NULL (CDR (CDR (CDR V2139)))))))))
     (CONS 'if
-          (CONS (shen.semantics (CAR (CDR V2168)))
+          (CONS (shen.semantics (CAR (CDR V2139)))
                 (CONS
                  (CONS 'shen.pair
-                       (CONS (CONS 'hd (CONS V2167 NIL))
-                             (CONS (shen.semantics (CAR (CDR (CDR V2168))))
+                       (CONS (CONS 'hd (CONS V2138 NIL))
+                             (CONS (shen.semantics (CAR (CDR (CDR V2139))))
                                    NIL)))
                  (CONS (CONS 'fail NIL) NIL)))))
-   ((NULL V2166)
+   ((NULL V2137)
     (CONS 'shen.pair
-          (CONS (CONS 'hd (CONS V2167 NIL))
-                (CONS (shen.semantics V2168) NIL))))
-   ((CONSP V2166)
-    (IF (shen.wrapper (shen.grammar_symbol? (CAR V2166)))
-        (shen.recursive_descent V2166 V2167 V2168)
-        (IF (shen.wrapper (variable? (CAR V2166)))
-            (shen.variable-match V2166 V2167 V2168)
-            (IF (shen.wrapper (shen.terminal? (CAR V2166)))
-                (shen.check_stream V2166 V2167 V2168)
-                (IF (shen.wrapper (shen.jump_stream? (CAR V2166)))
-                    (shen.jump_stream V2166 V2167 V2168)
-                    (IF (shen.wrapper (shen.list_stream? (CAR V2166)))
-                        (shen.list_stream (shen.decons (CAR V2166)) (CDR V2166)
-                         V2167 V2168)
+          (CONS (CONS 'hd (CONS V2138 NIL))
+                (CONS (shen.semantics V2139) NIL))))
+   ((CONSP V2137)
+    (IF (shen.wrapper (shen.grammar_symbol? (CAR V2137)))
+        (shen.recursive_descent V2137 V2138 V2139)
+        (IF (shen.wrapper (variable? (CAR V2137)))
+            (shen.variable-match V2137 V2138 V2139)
+            (IF (shen.wrapper (shen.jump_stream? (CAR V2137)))
+                (shen.jump_stream V2137 V2138 V2139)
+                (IF (shen.wrapper (shen.terminal? (CAR V2137)))
+                    (shen.check_stream V2137 V2138 V2139)
+                    (IF (shen.wrapper (shen.list_stream? (CAR V2137)))
+                        (shen.list_stream (shen.decons (CAR V2137)) (CDR V2137)
+                         V2138 V2139)
                         (simple-error
-                         (shen.app (CAR V2166) " is not legal syntax
+                         (shen.app (CAR V2137) " is not legal syntax
 "
                           'shen.a))))))))
    (T (shen.sys-error 'shen.syntax))))
 
-(DEFUN shen.list_stream? (V2177) (COND ((CONSP V2177) 'true) (T 'false)))
+(DEFUN shen.list_stream? (V2148) (COND ((CONSP V2148) 'true) (T 'false)))
 
-(DEFUN shen.decons (V2178)
+(DEFUN shen.decons (V2149)
   (COND
-   ((AND (CONSP V2178)
-         (AND (EQ 'cons (CAR V2178))
-              (AND (CONSP (CDR V2178))
-                   (AND (CONSP (CDR (CDR V2178)))
-                        (NULL (CDR (CDR (CDR V2178))))))))
-    (CONS (CAR (CDR V2178)) (shen.decons (CAR (CDR (CDR V2178))))))
-   (T V2178)))
+   ((AND (CONSP V2149)
+         (AND (EQ 'cons (CAR V2149))
+              (AND (CONSP (CDR V2149))
+                   (AND (CONSP (CDR (CDR V2149)))
+                        (NULL (CDR (CDR (CDR V2149))))))))
+    (CONS (CAR (CDR V2149)) (shen.decons (CAR (CDR (CDR V2149))))))
+   (T V2149)))
 
-(DEFUN shen.list_stream (V2179 V2180 V2181 V2182)
+(DEFUN shen.list_stream (V2150 V2151 V2152 V2153)
   (LET ((Test
          (CONS 'and
-               (CONS (CONS 'cons? (CONS (CONS 'hd (CONS V2181 NIL)) NIL))
+               (CONS (CONS 'cons? (CONS (CONS 'hd (CONS V2152 NIL)) NIL))
                      (CONS
                       (CONS 'cons?
                             (CONS
-                             (CONS 'hd (CONS (CONS 'hd (CONS V2181 NIL)) NIL))
+                             (CONS 'hd (CONS (CONS 'hd (CONS V2152 NIL)) NIL))
                              NIL))
                       NIL)))))
     (LET ((Action
            (CONS 'shen.snd-or-fail
                  (CONS
-                  (shen.syntax V2179
+                  (shen.syntax V2150
                    (CONS 'shen.pair
                          (CONS
-                          (CONS 'hd (CONS (CONS 'hd (CONS V2181 NIL)) NIL))
-                          (CONS (CONS 'shen.hdtl (CONS V2181 NIL)) NIL)))
+                          (CONS 'hd (CONS (CONS 'hd (CONS V2152 NIL)) NIL))
+                          (CONS (CONS 'shen.hdtl (CONS V2152 NIL)) NIL)))
                    (CONS 'shen.leave!
                          (CONS
-                          (shen.syntax V2180
+                          (shen.syntax V2151
                            (CONS 'shen.pair
                                  (CONS
                                   (CONS 'tl
-                                        (CONS (CONS 'hd (CONS V2181 NIL)) NIL))
-                                  (CONS (CONS 'shen.hdtl (CONS V2181 NIL))
+                                        (CONS (CONS 'hd (CONS V2152 NIL)) NIL))
+                                  (CONS (CONS 'shen.hdtl (CONS V2152 NIL))
                                         NIL)))
-                           V2182)
+                           V2153)
                           NIL)))
                   NIL))))
       (LET ((Else (CONS 'fail NIL)))
         (CONS 'if (CONS Test (CONS Action (CONS Else NIL))))))))
 
-(DEFUN shen.snd-or-fail (V2189)
+(DEFUN shen.snd-or-fail (V2160)
   (COND
-   ((AND (CONSP V2189) (AND (CONSP (CDR V2189)) (NULL (CDR (CDR V2189)))))
-    (CAR (CDR V2189)))
+   ((AND (CONSP V2160) (AND (CONSP (CDR V2160)) (NULL (CDR (CDR V2160)))))
+    (CAR (CDR V2160)))
    (T (fail))))
 
-(DEFUN shen.grammar_symbol? (V2190)
-  (and (symbol? V2190)
-       (LET ((Cs (shen.strip-pathname (explode V2190))))
-         (and (equal? (CAR Cs) "<") (equal? (CAR (REVERSE Cs)) ">")))))
-
-(DEFUN shen.strip-pathname (V2195)
-  (COND ((NOT (shen.wrapper (element? "." V2195))) V2195)
-        ((CONSP V2195) (shen.strip-pathname (CDR V2195)))
+(DEFUN shen.strip-pathname (V2165)
+  (COND ((NOT (shen.wrapper (element? "." V2165))) V2165)
+        ((CONSP V2165) (shen.strip-pathname (CDR V2165)))
         (T (shen.sys-error 'shen.strip-pathname))))
 
-(DEFUN shen.recursive_descent (V2196 V2197 V2198)
+(DEFUN shen.recursive_descent (V2166 V2167 V2168)
   (COND
-   ((CONSP V2196)
-    (LET ((Test (CONS (CAR V2196) (CONS V2197 NIL))))
+   ((CONSP V2166)
+    (LET ((Test (CONS (CAR V2166) (CONS V2167 NIL))))
       (LET ((Action
-             (shen.syntax (CDR V2196) (concat 'Parse_ (CAR V2196)) V2198)))
+             (shen.syntax (CDR V2166) (concat 'Parse_ (CAR V2166)) V2168)))
         (LET ((Else (CONS 'fail NIL)))
           (CONS 'let
-                (CONS (concat 'Parse_ (CAR V2196))
+                (CONS (concat 'Parse_ (CAR V2166))
                       (CONS Test
                             (CONS
                              (CONS 'if
@@ -285,109 +296,126 @@
                                                  (CONS (CONS 'fail NIL)
                                                        (CONS
                                                         (concat 'Parse_
-                                                                (CAR V2196))
+                                                                (CAR V2166))
                                                         NIL)))
                                            NIL))
                                     (CONS Action (CONS Else NIL))))
                              NIL))))))))
    (T (shen.sys-error 'shen.recursive_descent))))
 
-(DEFUN shen.variable-match (V2199 V2200 V2201)
+(DEFUN shen.variable-match (V2169 V2170 V2171)
   (COND
-   ((CONSP V2199)
-    (LET ((Test (CONS 'cons? (CONS (CONS 'hd (CONS V2200 NIL)) NIL))))
+   ((CONSP V2169)
+    (LET ((Test (CONS 'cons? (CONS (CONS 'hd (CONS V2170 NIL)) NIL))))
       (LET ((Action
              (CONS 'let
-                   (CONS (concat 'Parse_ (CAR V2199))
+                   (CONS (concat 'Parse_ (CAR V2169))
                          (CONS
-                          (CONS 'hd (CONS (CONS 'hd (CONS V2200 NIL)) NIL))
+                          (CONS 'hd (CONS (CONS 'hd (CONS V2170 NIL)) NIL))
                           (CONS
-                           (shen.syntax (CDR V2199)
+                           (shen.syntax (CDR V2169)
                             (CONS 'shen.pair
                                   (CONS
                                    (CONS 'tl
-                                         (CONS (CONS 'hd (CONS V2200 NIL))
+                                         (CONS (CONS 'hd (CONS V2170 NIL))
                                                NIL))
-                                   (CONS (CONS 'shen.hdtl (CONS V2200 NIL))
+                                   (CONS (CONS 'shen.hdtl (CONS V2170 NIL))
                                          NIL)))
-                            V2201)
+                            V2171)
                            NIL))))))
         (LET ((Else (CONS 'fail NIL)))
           (CONS 'if (CONS Test (CONS Action (CONS Else NIL))))))))
    (T (shen.sys-error 'shen.variable-match))))
 
-(DEFUN shen.terminal? (V2210)
-  (COND ((CONSP V2210) 'false) ((shen.wrapper (variable? V2210)) 'false)
+(DEFUN shen.terminal? (V2180)
+  (COND ((CONSP V2180) 'false) ((shen.wrapper (variable? V2180)) 'false)
         (T 'true)))
 
-(DEFUN shen.jump_stream? (V2215) (COND ((EQ V2215 '_) 'true) (T 'false)))
+(DEFUN shen.jump_stream? (V2185) (COND ((EQ V2185 '_) 'true) (T 'false)))
 
-(DEFUN shen.check_stream (V2216 V2217 V2218)
+(DEFUN shen.check_stream (V2186 V2187 V2188)
   (COND
-   ((CONSP V2216)
+   ((CONSP V2186)
     (LET ((Test
            (CONS 'and
-                 (CONS (CONS 'cons? (CONS (CONS 'hd (CONS V2217 NIL)) NIL))
+                 (CONS (CONS 'cons? (CONS (CONS 'hd (CONS V2187 NIL)) NIL))
                        (CONS
                         (CONS '=
-                              (CONS (CAR V2216)
+                              (CONS (CAR V2186)
                                     (CONS
                                      (CONS 'hd
-                                           (CONS (CONS 'hd (CONS V2217 NIL))
+                                           (CONS (CONS 'hd (CONS V2187 NIL))
                                                  NIL))
                                      NIL)))
                         NIL)))))
       (LET ((Action
-             (shen.syntax (CDR V2216)
+             (shen.syntax (CDR V2186)
               (CONS 'shen.pair
-                    (CONS (CONS 'tl (CONS (CONS 'hd (CONS V2217 NIL)) NIL))
-                          (CONS (CONS 'shen.hdtl (CONS V2217 NIL)) NIL)))
-              V2218)))
+                    (CONS (CONS 'tl (CONS (CONS 'hd (CONS V2187 NIL)) NIL))
+                          (CONS (CONS 'shen.hdtl (CONS V2187 NIL)) NIL)))
+              V2188)))
         (LET ((Else (CONS 'fail NIL)))
           (CONS 'if (CONS Test (CONS Action (CONS Else NIL))))))))
    (T (shen.sys-error 'shen.check_stream))))
 
-(DEFUN shen.jump_stream (V2219 V2220 V2221)
+(DEFUN shen.jump_stream (V2189 V2190 V2191)
   (COND
-   ((CONSP V2219)
-    (LET ((Test (CONS 'cons? (CONS (CONS 'hd (CONS V2220 NIL)) NIL))))
+   ((CONSP V2189)
+    (LET ((Test (CONS 'cons? (CONS (CONS 'hd (CONS V2190 NIL)) NIL))))
       (LET ((Action
-             (shen.syntax (CDR V2219)
+             (shen.syntax (CDR V2189)
               (CONS 'shen.pair
-                    (CONS (CONS 'tl (CONS (CONS 'hd (CONS V2220 NIL)) NIL))
-                          (CONS (CONS 'shen.hdtl (CONS V2220 NIL)) NIL)))
-              V2221)))
+                    (CONS (CONS 'tl (CONS (CONS 'hd (CONS V2190 NIL)) NIL))
+                          (CONS (CONS 'shen.hdtl (CONS V2190 NIL)) NIL)))
+              V2191)))
         (LET ((Else (CONS 'fail NIL)))
           (CONS 'if (CONS Test (CONS Action (CONS Else NIL))))))))
    (T (shen.sys-error 'shen.jump_stream))))
 
-(DEFUN shen.semantics (V2222)
+(DEFUN shen.semantics (V2192)
   (COND
-   ((AND (CONSP V2222)
-         (AND (EQ 'shen.leave! (CAR V2222))
-              (AND (CONSP (CDR V2222)) (NULL (CDR (CDR V2222))))))
-    (CAR (CDR V2222)))
-   ((NULL V2222) NIL)
-   ((shen.wrapper (shen.grammar_symbol? V2222))
-    (CONS 'shen.hdtl (CONS (concat 'Parse_ V2222) NIL)))
-   ((shen.wrapper (variable? V2222)) (concat 'Parse_ V2222))
-   ((CONSP V2222) (map 'shen.semantics V2222)) (T V2222)))
+   ((AND (CONSP V2192)
+         (AND (EQ 'shen.leave! (CAR V2192))
+              (AND (CONSP (CDR V2192)) (NULL (CDR (CDR V2192))))))
+    (CAR (CDR V2192)))
+   ((NULL V2192) NIL)
+   ((shen.wrapper (shen.grammar_symbol? V2192))
+    (CONS 'shen.hdtl (CONS (concat 'Parse_ V2192) NIL)))
+   ((shen.wrapper (variable? V2192)) (concat 'Parse_ V2192))
+   ((CONSP V2192) (map 'shen.semantics V2192)) (T V2192)))
 
 (DEFUN fail () 'shen.fail!)
 
-(DEFUN shen.pair (V2223 V2224) (CONS V2223 (CONS V2224 NIL)))
+(DEFUN shen.pair (V2193 V2194) (CONS V2193 (CONS V2194 NIL)))
 
-(DEFUN shen.hdtl (V2225) (CAR (CDR V2225)))
+(DEFUN shen.hdtl (V2195) (CAR (CDR V2195)))
 
-(DEFUN <!> (V2232)
+(DEFUN <!> (V2202)
   (COND
-   ((AND (CONSP V2232) (AND (CONSP (CDR V2232)) (NULL (CDR (CDR V2232)))))
-    (CONS NIL (CONS (CAR V2232) NIL)))
+   ((AND (CONSP V2202) (AND (CONSP (CDR V2202)) (NULL (CDR (CDR V2202)))))
+    (CONS NIL (CONS (CAR V2202) NIL)))
    (T (fail))))
 
-(DEFUN <e> (V2237)
+(DEFUN <e> (V2207)
   (COND
-   ((AND (CONSP V2237) (AND (CONSP (CDR V2237)) (NULL (CDR (CDR V2237)))))
-    (CONS (CAR V2237) (CONS NIL NIL)))
+   ((AND (CONSP V2207) (AND (CONSP (CDR V2207)) (NULL (CDR (CDR V2207)))))
+    (CONS (CAR V2207) (CONS NIL NIL)))
    (T (shen.sys-error '<e>))))
+
+(DEFUN shen.catchkill (V2208)
+  (CONS 'trap-error
+        (CONS V2208
+              (CONS
+               (CONS 'lambda
+                     (CONS 'E
+                           (CONS (CONS 'shen.analyse-kill (CONS 'E NIL)) NIL)))
+               NIL))))
+
+(DEFUN shen.analyse-kill (V2209)
+  (LET ((String (error-to-string V2209)))
+    (IF (EQUAL String "Shen YACC kill")
+        (fail)
+        (simple-error String))))
+
+(DEFUN kill () (simple-error "Shen YACC kill"))
 

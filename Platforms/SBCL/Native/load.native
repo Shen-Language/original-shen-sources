@@ -55,7 +55,7 @@
          (LET ((Start (get-time 'run)))
            (LET ((Result (shen.load-help shen.*tc* (read-file V829))))
              (LET ((Finish (get-time 'run)))
-               (LET ((Time (subtract Finish Start)))
+               (LET ((Time (shen.subtract Finish Start)))
                  (LET ((Message
                         (shen.prhush
                          (cn "

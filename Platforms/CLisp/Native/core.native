@@ -616,7 +616,7 @@
   ((Result
     (IF (CONSP (CAR V667))
      (LET ((Parse_X (CAR (CAR V667))))
-      (IF (EQ Parse_X '_)
+      (IF (shen.ABSEQUAL Parse_X '_)
        (shen.pair (CAR (shen.pair (CDR (CAR V667)) (shen.hdtl V667)))
         (gensym 'Parse_Y))
        (fail)))
@@ -710,7 +710,7 @@
  (COND
   ((AND (CONSP V709)
     (AND (CONSP (CDR V709))
-     (AND (NULL (CDR (CDR V709))) (EQ (CAR V709) 'protect))))
+     (AND (NULL (CDR (CDR V709))) (shen.ABSEQUAL (CAR V709) 'protect))))
    NIL)
   ((AND (shen.wrapper (variable? V709))
     (NOT (shen.wrapper (element? V709 V708))))
@@ -753,7 +753,7 @@
  (COND
   ((AND (CONSP V715)
     (AND (CONSP (CDR V715))
-     (AND (NULL (CDR (CDR V715))) (EQ (CAR V715) 'protect))))
+     (AND (NULL (CDR (CDR V715))) (shen.ABSEQUAL (CAR V715) 'protect))))
    (CAR (CDR V715)))
   ((CONSP V715)
    (CONS (shen.strip-protect (CAR V715)) (shen.strip-protect (CDR V715))))

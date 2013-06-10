@@ -52,51 +52,51 @@
 
 (DEFUN lineread () (shen.lineread-loop (read-byte (stinput)) NIL))
 
-(DEFUN shen.lineread-loop (V1329 V1330)
-  (COND ((shen.ABSEQUAL V1329 (shen.hat)) (simple-error "line read aborted"))
+(DEFUN shen.lineread-loop (V1309 V1310)
+  (COND ((shen.ABSEQUAL V1309 (shen.hat)) (simple-error "line read aborted"))
         ((shen.wrapper
-          (element? V1329
+          (element? V1309
                     (CONS (shen.newline) (CONS (shen.carriage-return) NIL))))
          (LET ((Line
-                (compile 'shen.<st_input> V1330 #'(LAMBDA (E) 'shen.nextline))))
+                (compile 'shen.<st_input> V1310 #'(LAMBDA (E) 'shen.nextline))))
            (IF (OR (EQ Line 'shen.nextline) (NULL Line))
                (shen.lineread-loop (read-byte (stinput))
-                (APPEND V1330 (CONS V1329 NIL)))
+                (APPEND V1310 (CONS V1309 NIL)))
                Line)))
         (T
          (shen.lineread-loop (read-byte (stinput))
-          (APPEND V1330 (CONS V1329 NIL))))))
+          (APPEND V1310 (CONS V1309 NIL))))))
 
-(DEFUN read-file (V1331)
-  (LET ((Bytelist (read-file-as-bytelist V1331)))
+(DEFUN read-file (V1311)
+  (LET ((Bytelist (read-file-as-bytelist V1311)))
     (compile 'shen.<st_input> Bytelist 'shen.read-error)))
 
-(DEFUN shen.read-error (V1338)
+(DEFUN shen.read-error (V1318)
   (COND
-   ((AND (CONSP V1338)
-         (AND (CONSP (CAR V1338))
-              (AND (CONSP (CDR V1338)) (NULL (CDR (CDR V1338))))))
+   ((AND (CONSP V1318)
+         (AND (CONSP (CAR V1318))
+              (AND (CONSP (CDR V1318)) (NULL (CDR (CDR V1318))))))
     (simple-error
      (cn "read error here:
 
  "
-         (shen.app (shen.compress-50 50 (CAR V1338)) "
+         (shen.app (shen.compress-50 50 (CAR V1318)) "
 "
           'shen.a))))
    (T
     (simple-error "read error
 "))))
 
-(DEFUN shen.compress-50 (V1343 V1344)
-  (COND ((NULL V1344) "") ((shen.ABSEQUAL 0 V1343) "")
-        ((CONSP V1344)
-         (cn (n->string (CAR V1344))
-             (shen.compress-50 (1- V1343) (CDR V1344))))
+(DEFUN shen.compress-50 (V1323 V1324)
+  (COND ((NULL V1324) "") ((shen.ABSEQUAL 0 V1323) "")
+        ((CONSP V1324)
+         (cn (n->string (CAR V1324))
+             (shen.compress-50 (1- V1323) (CDR V1324))))
         (T (shen.sys-error 'shen.compress-50))))
 
-(DEFUN shen.<st_input> (V1349)
+(DEFUN shen.<st_input> (V1329)
   (LET ((Result
-         (LET ((Parse_shen.<lsb> (shen.<lsb> V1349)))
+         (LET ((Parse_shen.<lsb> (shen.<lsb> V1329)))
            (IF (NOT (EQ (fail) Parse_shen.<lsb>))
                (LET ((Parse_shen.<st_input1>
                       (shen.<st_input1> Parse_shen.<lsb>)))
@@ -121,7 +121,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<lrb> (shen.<lrb> V1349)))
+               (LET ((Parse_shen.<lrb> (shen.<lrb> V1329)))
                  (IF (NOT (EQ (fail) Parse_shen.<lrb>))
                      (LET ((Parse_shen.<st_input1>
                             (shen.<st_input1> Parse_shen.<lrb>)))
@@ -145,7 +145,7 @@
                      (fail)))))
           (IF (EQ Result (fail))
               (LET ((Result
-                     (LET ((Parse_shen.<lcurly> (shen.<lcurly> V1349)))
+                     (LET ((Parse_shen.<lcurly> (shen.<lcurly> V1329)))
                        (IF (NOT (EQ (fail) Parse_shen.<lcurly>))
                            (LET ((Parse_shen.<st_input>
                                   (shen.<st_input> Parse_shen.<lcurly>)))
@@ -158,7 +158,7 @@
                            (fail)))))
                 (IF (EQ Result (fail))
                     (LET ((Result
-                           (LET ((Parse_shen.<rcurly> (shen.<rcurly> V1349)))
+                           (LET ((Parse_shen.<rcurly> (shen.<rcurly> V1329)))
                              (IF (NOT (EQ (fail) Parse_shen.<rcurly>))
                                  (LET ((Parse_shen.<st_input>
                                         (shen.<st_input> Parse_shen.<rcurly>)))
@@ -171,7 +171,7 @@
                                  (fail)))))
                       (IF (EQ Result (fail))
                           (LET ((Result
-                                 (LET ((Parse_shen.<bar> (shen.<bar> V1349)))
+                                 (LET ((Parse_shen.<bar> (shen.<bar> V1329)))
                                    (IF (NOT (EQ (fail) Parse_shen.<bar>))
                                        (LET ((Parse_shen.<st_input>
                                               (shen.<st_input>
@@ -189,7 +189,7 @@
                             (IF (EQ Result (fail))
                                 (LET ((Result
                                        (LET ((Parse_shen.<semicolon>
-                                              (shen.<semicolon> V1349)))
+                                              (shen.<semicolon> V1329)))
                                          (IF (NOT
                                               (EQ (fail)
                                                   Parse_shen.<semicolon>))
@@ -209,7 +209,7 @@
                                   (IF (EQ Result (fail))
                                       (LET ((Result
                                              (LET ((Parse_shen.<colon>
-                                                    (shen.<colon> V1349)))
+                                                    (shen.<colon> V1329)))
                                                (IF (NOT
                                                     (EQ (fail)
                                                         Parse_shen.<colon>))
@@ -237,7 +237,7 @@
                                         (IF (EQ Result (fail))
                                             (LET ((Result
                                                    (LET ((Parse_shen.<colon>
-                                                          (shen.<colon> V1349)))
+                                                          (shen.<colon> V1329)))
                                                      (IF (NOT
                                                           (EQ (fail)
                                                               Parse_shen.<colon>))
@@ -268,7 +268,7 @@
                                                   (LET ((Result
                                                          (LET ((Parse_shen.<colon>
                                                                 (shen.<colon>
-                                                                 V1349)))
+                                                                 V1329)))
                                                            (IF (NOT
                                                                 (EQ (fail)
                                                                     Parse_shen.<colon>))
@@ -292,7 +292,7 @@
                                                         (LET ((Result
                                                                (LET ((Parse_shen.<comma>
                                                                       (shen.<comma>
-                                                                       V1349)))
+                                                                       V1329)))
                                                                  (IF (NOT
                                                                       (EQ
                                                                        (fail)
@@ -319,7 +319,7 @@
                                                               (LET ((Result
                                                                      (LET ((Parse_shen.<comment>
                                                                             (shen.<comment>
-                                                                             V1349)))
+                                                                             V1329)))
                                                                        (IF (NOT
                                                                             (EQ
                                                                              (fail)
@@ -343,7 +343,7 @@
                                                                     (LET ((Result
                                                                            (LET ((Parse_shen.<atom>
                                                                                   (shen.<atom>
-                                                                                   V1349)))
+                                                                                   V1329)))
                                                                              (IF (NOT
                                                                                   (EQ
                                                                                    (fail)
@@ -372,7 +372,7 @@
                                                                           (LET ((Result
                                                                                  (LET ((Parse_shen.<whitespaces>
                                                                                         (shen.<whitespaces>
-                                                                                         V1349)))
+                                                                                         V1329)))
                                                                                    (IF (NOT
                                                                                         (EQ
                                                                                          (fail)
@@ -397,7 +397,7 @@
                                                                                 (LET ((Result
                                                                                        (LET ((Parse_<e>
                                                                                               (<e>
-                                                                                               V1349)))
+                                                                                               V1329)))
                                                                                          (IF (NOT
                                                                                               (EQ
                                                                                                (fail)
@@ -426,9 +426,49 @@
               Result))
         Result)))
 
-(DEFUN shen.<lsb> (V1354)
+(DEFUN shen.<lsb> (V1334)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1354)) (shen.ABSEQUAL 91 (CAR (CAR V1354))))
+         (IF (AND (CONSP (CAR V1334)) (shen.ABSEQUAL 91 (CAR (CAR V1334))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1334)) (shen.hdtl V1334)))
+                        'shen.skip)
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<rsb> (V1339)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1339)) (shen.ABSEQUAL 93 (CAR (CAR V1339))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1339)) (shen.hdtl V1339)))
+                        'shen.skip)
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<lcurly> (V1344)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1344)) (shen.ABSEQUAL 123 (CAR (CAR V1344))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1344)) (shen.hdtl V1344)))
+                        'shen.skip)
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<rcurly> (V1349)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1349)) (shen.ABSEQUAL 125 (CAR (CAR V1349))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1349)) (shen.hdtl V1349)))
+                        'shen.skip)
+             (fail))))
+    (IF (EQ Result (fail))
+        (fail)
+        Result)))
+
+(DEFUN shen.<bar> (V1354)
+  (LET ((Result
+         (IF (AND (CONSP (CAR V1354)) (shen.ABSEQUAL 124 (CAR (CAR V1354))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1354)) (shen.hdtl V1354)))
                         'shen.skip)
              (fail))))
@@ -436,9 +476,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<rsb> (V1359)
+(DEFUN shen.<semicolon> (V1359)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1359)) (shen.ABSEQUAL 93 (CAR (CAR V1359))))
+         (IF (AND (CONSP (CAR V1359)) (shen.ABSEQUAL 59 (CAR (CAR V1359))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1359)) (shen.hdtl V1359)))
                         'shen.skip)
              (fail))))
@@ -446,9 +486,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<lcurly> (V1364)
+(DEFUN shen.<colon> (V1364)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1364)) (shen.ABSEQUAL 123 (CAR (CAR V1364))))
+         (IF (AND (CONSP (CAR V1364)) (shen.ABSEQUAL 58 (CAR (CAR V1364))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1364)) (shen.hdtl V1364)))
                         'shen.skip)
              (fail))))
@@ -456,9 +496,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<rcurly> (V1369)
+(DEFUN shen.<comma> (V1369)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1369)) (shen.ABSEQUAL 125 (CAR (CAR V1369))))
+         (IF (AND (CONSP (CAR V1369)) (shen.ABSEQUAL 44 (CAR (CAR V1369))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1369)) (shen.hdtl V1369)))
                         'shen.skip)
              (fail))))
@@ -466,9 +506,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<bar> (V1374)
+(DEFUN shen.<equal> (V1374)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1374)) (shen.ABSEQUAL 124 (CAR (CAR V1374))))
+         (IF (AND (CONSP (CAR V1374)) (shen.ABSEQUAL 61 (CAR (CAR V1374))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1374)) (shen.hdtl V1374)))
                         'shen.skip)
              (fail))))
@@ -476,9 +516,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<semicolon> (V1379)
+(DEFUN shen.<minus> (V1379)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1379)) (shen.ABSEQUAL 59 (CAR (CAR V1379))))
+         (IF (AND (CONSP (CAR V1379)) (shen.ABSEQUAL 45 (CAR (CAR V1379))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1379)) (shen.hdtl V1379)))
                         'shen.skip)
              (fail))))
@@ -486,9 +526,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<colon> (V1384)
+(DEFUN shen.<lrb> (V1384)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1384)) (shen.ABSEQUAL 58 (CAR (CAR V1384))))
+         (IF (AND (CONSP (CAR V1384)) (shen.ABSEQUAL 40 (CAR (CAR V1384))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1384)) (shen.hdtl V1384)))
                         'shen.skip)
              (fail))))
@@ -496,9 +536,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<comma> (V1389)
+(DEFUN shen.<rrb> (V1389)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1389)) (shen.ABSEQUAL 44 (CAR (CAR V1389))))
+         (IF (AND (CONSP (CAR V1389)) (shen.ABSEQUAL 41 (CAR (CAR V1389))))
              (shen.pair (CAR (shen.pair (CDR (CAR V1389)) (shen.hdtl V1389)))
                         'shen.skip)
              (fail))))
@@ -506,63 +546,23 @@
         (fail)
         Result)))
 
-(DEFUN shen.<equal> (V1394)
+(DEFUN shen.<atom> (V1394)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1394)) (shen.ABSEQUAL 61 (CAR (CAR V1394))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1394)) (shen.hdtl V1394)))
-                        'shen.skip)
-             (fail))))
-    (IF (EQ Result (fail))
-        (fail)
-        Result)))
-
-(DEFUN shen.<minus> (V1399)
-  (LET ((Result
-         (IF (AND (CONSP (CAR V1399)) (shen.ABSEQUAL 45 (CAR (CAR V1399))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1399)) (shen.hdtl V1399)))
-                        'shen.skip)
-             (fail))))
-    (IF (EQ Result (fail))
-        (fail)
-        Result)))
-
-(DEFUN shen.<lrb> (V1404)
-  (LET ((Result
-         (IF (AND (CONSP (CAR V1404)) (shen.ABSEQUAL 40 (CAR (CAR V1404))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1404)) (shen.hdtl V1404)))
-                        'shen.skip)
-             (fail))))
-    (IF (EQ Result (fail))
-        (fail)
-        Result)))
-
-(DEFUN shen.<rrb> (V1409)
-  (LET ((Result
-         (IF (AND (CONSP (CAR V1409)) (shen.ABSEQUAL 41 (CAR (CAR V1409))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1409)) (shen.hdtl V1409)))
-                        'shen.skip)
-             (fail))))
-    (IF (EQ Result (fail))
-        (fail)
-        Result)))
-
-(DEFUN shen.<atom> (V1414)
-  (LET ((Result
-         (LET ((Parse_shen.<str> (shen.<str> V1414)))
+         (LET ((Parse_shen.<str> (shen.<str> V1394)))
            (IF (NOT (EQ (fail) Parse_shen.<str>))
                (shen.pair (CAR Parse_shen.<str>)
                           (shen.control-chars (shen.hdtl Parse_shen.<str>)))
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<number> (shen.<number> V1414)))
+               (LET ((Parse_shen.<number> (shen.<number> V1394)))
                  (IF (NOT (EQ (fail) Parse_shen.<number>))
                      (shen.pair (CAR Parse_shen.<number>)
                                 (shen.hdtl Parse_shen.<number>))
                      (fail)))))
           (IF (EQ Result (fail))
               (LET ((Result
-                     (LET ((Parse_shen.<sym> (shen.<sym> V1414)))
+                     (LET ((Parse_shen.<sym> (shen.<sym> V1394)))
                        (IF (NOT (EQ (fail) Parse_shen.<sym>))
                            (shen.pair (CAR Parse_shen.<sym>)
                                       (IF (EQUAL (shen.hdtl Parse_shen.<sym>)
@@ -577,23 +577,23 @@
               Result))
         Result)))
 
-(DEFUN shen.control-chars (V1415)
-  (COND ((NULL V1415) "")
-        ((AND (CONSP V1415)
-              (AND (EQUAL "c" (CAR V1415))
-                   (AND (CONSP (CDR V1415)) (EQUAL "#" (CAR (CDR V1415))))))
-         (LET ((CodePoint (shen.code-point (CDR (CDR V1415)))))
-           (LET ((AfterCodePoint (shen.after-codepoint (CDR (CDR V1415)))))
+(DEFUN shen.control-chars (V1395)
+  (COND ((NULL V1395) "")
+        ((AND (CONSP V1395)
+              (AND (EQUAL "c" (CAR V1395))
+                   (AND (CONSP (CDR V1395)) (EQUAL "#" (CAR (CDR V1395))))))
+         (LET ((CodePoint (shen.code-point (CDR (CDR V1395)))))
+           (LET ((AfterCodePoint (shen.after-codepoint (CDR (CDR V1395)))))
              (@s (n->string (shen.decimalise CodePoint))
                  (shen.control-chars AfterCodePoint)))))
-        ((CONSP V1415) (@s (CAR V1415) (shen.control-chars (CDR V1415))))
+        ((CONSP V1395) (@s (CAR V1395) (shen.control-chars (CDR V1395))))
         (T (shen.sys-error 'shen.control-chars))))
 
-(DEFUN shen.code-point (V1418)
-  (COND ((AND (CONSP V1418) (EQUAL ";" (CAR V1418))) "")
-        ((AND (CONSP V1418)
+(DEFUN shen.code-point (V1398)
+  (COND ((AND (CONSP V1398) (EQUAL ";" (CAR V1398))) "")
+        ((AND (CONSP V1398)
               (shen.wrapper
-               (element? (CAR V1418)
+               (element? (CAR V1398)
                          (CONS "0"
                                (CONS "1"
                                      (CONS "2"
@@ -609,50 +609,50 @@
                                                                            (CONS
                                                                             "0"
                                                                             NIL))))))))))))))
-         (CONS (CAR V1418) (shen.code-point (CDR V1418))))
+         (CONS (CAR V1398) (shen.code-point (CDR V1398))))
         (T
          (simple-error
           (cn "code point parse error "
-              (shen.app V1418 "
+              (shen.app V1398 "
 "
                'shen.a))))))
 
-(DEFUN shen.after-codepoint (V1423)
-  (COND ((NULL V1423) NIL)
-        ((AND (CONSP V1423) (EQUAL ";" (CAR V1423))) (CDR V1423))
-        ((CONSP V1423) (shen.after-codepoint (CDR V1423)))
+(DEFUN shen.after-codepoint (V1403)
+  (COND ((NULL V1403) NIL)
+        ((AND (CONSP V1403) (EQUAL ";" (CAR V1403))) (CDR V1403))
+        ((CONSP V1403) (shen.after-codepoint (CDR V1403)))
         (T (shen.sys-error 'shen.after-codepoint))))
 
-(DEFUN shen.decimalise (V1424)
-  (shen.pre (REVERSE (shen.digits->integers V1424)) 0))
+(DEFUN shen.decimalise (V1404)
+  (shen.pre (REVERSE (shen.digits->integers V1404)) 0))
 
-(DEFUN shen.digits->integers (V1429)
+(DEFUN shen.digits->integers (V1409)
   (COND
-   ((AND (CONSP V1429) (EQUAL "0" (CAR V1429)))
-    (CONS 0 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "1" (CAR V1429)))
-    (CONS 1 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "2" (CAR V1429)))
-    (CONS 2 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "3" (CAR V1429)))
-    (CONS 3 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "4" (CAR V1429)))
-    (CONS 4 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "5" (CAR V1429)))
-    (CONS 5 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "6" (CAR V1429)))
-    (CONS 6 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "7" (CAR V1429)))
-    (CONS 7 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "8" (CAR V1429)))
-    (CONS 8 (shen.digits->integers (CDR V1429))))
-   ((AND (CONSP V1429) (EQUAL "9" (CAR V1429)))
-    (CONS 9 (shen.digits->integers (CDR V1429))))
+   ((AND (CONSP V1409) (EQUAL "0" (CAR V1409)))
+    (CONS 0 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "1" (CAR V1409)))
+    (CONS 1 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "2" (CAR V1409)))
+    (CONS 2 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "3" (CAR V1409)))
+    (CONS 3 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "4" (CAR V1409)))
+    (CONS 4 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "5" (CAR V1409)))
+    (CONS 5 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "6" (CAR V1409)))
+    (CONS 6 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "7" (CAR V1409)))
+    (CONS 7 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "8" (CAR V1409)))
+    (CONS 8 (shen.digits->integers (CDR V1409))))
+   ((AND (CONSP V1409) (EQUAL "9" (CAR V1409)))
+    (CONS 9 (shen.digits->integers (CDR V1409))))
    (T NIL)))
 
-(DEFUN shen.<sym> (V1434)
+(DEFUN shen.<sym> (V1414)
   (LET ((Result
-         (LET ((Parse_shen.<alpha> (shen.<alpha> V1434)))
+         (LET ((Parse_shen.<alpha> (shen.<alpha> V1414)))
            (IF (NOT (EQ (fail) Parse_shen.<alpha>))
                (LET ((Parse_shen.<alphanums>
                       (shen.<alphanums> Parse_shen.<alpha>)))
@@ -666,9 +666,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<alphanums> (V1439)
+(DEFUN shen.<alphanums> (V1419)
   (LET ((Result
-         (LET ((Parse_shen.<alphanum> (shen.<alphanum> V1439)))
+         (LET ((Parse_shen.<alphanum> (shen.<alphanum> V1419)))
            (IF (NOT (EQ (fail) Parse_shen.<alphanum>))
                (LET ((Parse_shen.<alphanums>
                       (shen.<alphanums> Parse_shen.<alphanum>)))
@@ -680,7 +680,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_<e> (<e> V1439)))
+               (LET ((Parse_<e> (<e> V1419)))
                  (IF (NOT (EQ (fail) Parse_<e>))
                      (shen.pair (CAR Parse_<e>) "")
                      (fail)))))
@@ -689,16 +689,16 @@
               Result))
         Result)))
 
-(DEFUN shen.<alphanum> (V1444)
+(DEFUN shen.<alphanum> (V1424)
   (LET ((Result
-         (LET ((Parse_shen.<alpha> (shen.<alpha> V1444)))
+         (LET ((Parse_shen.<alpha> (shen.<alpha> V1424)))
            (IF (NOT (EQ (fail) Parse_shen.<alpha>))
                (shen.pair (CAR Parse_shen.<alpha>)
                           (shen.hdtl Parse_shen.<alpha>))
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<num> (shen.<num> V1444)))
+               (LET ((Parse_shen.<num> (shen.<num> V1424)))
                  (IF (NOT (EQ (fail) Parse_shen.<num>))
                      (shen.pair (CAR Parse_shen.<num>)
                                 (shen.hdtl Parse_shen.<num>))
@@ -708,13 +708,13 @@
               Result))
         Result)))
 
-(DEFUN shen.<num> (V1449)
+(DEFUN shen.<num> (V1429)
   (LET ((Result
-         (IF (CONSP (CAR V1449))
-             (LET ((Parse_Byte (CAR (CAR V1449))))
+         (IF (CONSP (CAR V1429))
+             (LET ((Parse_Byte (CAR (CAR V1429))))
                (IF (shen.wrapper (shen.numbyte? Parse_Byte))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1449)) (shen.hdtl V1449)))
+                    (CAR (shen.pair (CDR (CAR V1429)) (shen.hdtl V1429)))
                     (n->string Parse_Byte))
                    (fail)))
              (fail))))
@@ -722,21 +722,21 @@
         (fail)
         Result)))
 
-(DEFUN shen.numbyte? (V1454)
-  (COND ((shen.ABSEQUAL 48 V1454) 'true) ((shen.ABSEQUAL 49 V1454) 'true)
-        ((shen.ABSEQUAL 50 V1454) 'true) ((shen.ABSEQUAL 51 V1454) 'true)
-        ((shen.ABSEQUAL 52 V1454) 'true) ((shen.ABSEQUAL 53 V1454) 'true)
-        ((shen.ABSEQUAL 54 V1454) 'true) ((shen.ABSEQUAL 55 V1454) 'true)
-        ((shen.ABSEQUAL 56 V1454) 'true) ((shen.ABSEQUAL 57 V1454) 'true)
+(DEFUN shen.numbyte? (V1434)
+  (COND ((shen.ABSEQUAL 48 V1434) 'true) ((shen.ABSEQUAL 49 V1434) 'true)
+        ((shen.ABSEQUAL 50 V1434) 'true) ((shen.ABSEQUAL 51 V1434) 'true)
+        ((shen.ABSEQUAL 52 V1434) 'true) ((shen.ABSEQUAL 53 V1434) 'true)
+        ((shen.ABSEQUAL 54 V1434) 'true) ((shen.ABSEQUAL 55 V1434) 'true)
+        ((shen.ABSEQUAL 56 V1434) 'true) ((shen.ABSEQUAL 57 V1434) 'true)
         (T 'false)))
 
-(DEFUN shen.<alpha> (V1459)
+(DEFUN shen.<alpha> (V1439)
   (LET ((Result
-         (IF (CONSP (CAR V1459))
-             (LET ((Parse_Byte (CAR (CAR V1459))))
+         (IF (CONSP (CAR V1439))
+             (LET ((Parse_Byte (CAR (CAR V1439))))
                (IF (shen.wrapper (shen.symbol-code? Parse_Byte))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1459)) (shen.hdtl V1459)))
+                    (CAR (shen.pair (CDR (CAR V1439)) (shen.hdtl V1439)))
                     (n->string Parse_Byte))
                    (fail)))
              (fail))))
@@ -744,19 +744,19 @@
         (fail)
         Result)))
 
-(DEFUN shen.symbol-code? (V1460)
-  (or (equal? V1460 126)
-      (or (and (greater? V1460 94) (less? V1460 123))
-          (or (and (greater? V1460 59) (less? V1460 91))
+(DEFUN shen.symbol-code? (V1440)
+  (or (shen.equal? V1440 126)
+      (or (and (shen.greater? V1440 94) (shen.less? V1440 123))
+          (or (and (shen.greater? V1440 59) (shen.less? V1440 91))
               (or
-               (and (greater? V1460 41)
-                    (and (less? V1460 58) (not (equal? V1460 44))))
-               (or (and (greater? V1460 34) (less? V1460 40))
-                   (equal? V1460 33)))))))
+               (and (shen.greater? V1440 41)
+                    (and (shen.less? V1440 58) (not (shen.equal? V1440 44))))
+               (or (and (shen.greater? V1440 34) (shen.less? V1440 40))
+                   (shen.equal? V1440 33)))))))
 
-(DEFUN shen.<str> (V1465)
+(DEFUN shen.<str> (V1445)
   (LET ((Result
-         (LET ((Parse_shen.<dbq> (shen.<dbq> V1465)))
+         (LET ((Parse_shen.<dbq> (shen.<dbq> V1445)))
            (IF (NOT (EQ (fail) Parse_shen.<dbq>))
                (LET ((Parse_shen.<strcontents>
                       (shen.<strcontents> Parse_shen.<dbq>)))
@@ -773,13 +773,13 @@
         (fail)
         Result)))
 
-(DEFUN shen.<dbq> (V1470)
+(DEFUN shen.<dbq> (V1450)
   (LET ((Result
-         (IF (CONSP (CAR V1470))
-             (LET ((Parse_Byte (CAR (CAR V1470))))
+         (IF (CONSP (CAR V1450))
+             (LET ((Parse_Byte (CAR (CAR V1450))))
                (IF (shen.ABSEQUAL Parse_Byte 34)
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1470)) (shen.hdtl V1470)))
+                    (CAR (shen.pair (CDR (CAR V1450)) (shen.hdtl V1450)))
                     Parse_Byte)
                    (fail)))
              (fail))))
@@ -787,9 +787,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<strcontents> (V1475)
+(DEFUN shen.<strcontents> (V1455)
   (LET ((Result
-         (LET ((Parse_shen.<strc> (shen.<strc> V1475)))
+         (LET ((Parse_shen.<strc> (shen.<strc> V1455)))
            (IF (NOT (EQ (fail) Parse_shen.<strc>))
                (LET ((Parse_shen.<strcontents>
                       (shen.<strcontents> Parse_shen.<strc>)))
@@ -801,7 +801,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_<e> (<e> V1475)))
+               (LET ((Parse_<e> (<e> V1455)))
                  (IF (NOT (EQ (fail) Parse_<e>))
                      (shen.pair (CAR Parse_<e>) NIL)
                      (fail)))))
@@ -810,24 +810,24 @@
               Result))
         Result)))
 
-(DEFUN shen.<byte> (V1480)
+(DEFUN shen.<byte> (V1460)
   (LET ((Result
-         (IF (CONSP (CAR V1480))
-             (LET ((Parse_Byte (CAR (CAR V1480))))
-               (shen.pair (CAR (shen.pair (CDR (CAR V1480)) (shen.hdtl V1480)))
+         (IF (CONSP (CAR V1460))
+             (LET ((Parse_Byte (CAR (CAR V1460))))
+               (shen.pair (CAR (shen.pair (CDR (CAR V1460)) (shen.hdtl V1460)))
                           (n->string Parse_Byte)))
              (fail))))
     (IF (EQ Result (fail))
         (fail)
         Result)))
 
-(DEFUN shen.<strc> (V1485)
+(DEFUN shen.<strc> (V1465)
   (LET ((Result
-         (IF (CONSP (CAR V1485))
-             (LET ((Parse_Byte (CAR (CAR V1485))))
+         (IF (CONSP (CAR V1465))
+             (LET ((Parse_Byte (CAR (CAR V1465))))
                (IF (NOT (shen.ABSEQUAL Parse_Byte 34))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1485)) (shen.hdtl V1485)))
+                    (CAR (shen.pair (CDR (CAR V1465)) (shen.hdtl V1465)))
                     (n->string Parse_Byte))
                    (fail)))
              (fail))))
@@ -835,19 +835,21 @@
         (fail)
         Result)))
 
-(DEFUN shen.<number> (V1490)
+(DEFUN shen.<number> (V1470)
   (LET ((Result
-         (LET ((Parse_shen.<minus> (shen.<minus> V1490)))
+         (LET ((Parse_shen.<minus> (shen.<minus> V1470)))
            (IF (NOT (EQ (fail) Parse_shen.<minus>))
                (LET ((Parse_shen.<number> (shen.<number> Parse_shen.<minus>)))
                  (IF (NOT (EQ (fail) Parse_shen.<number>))
                      (shen.pair (CAR Parse_shen.<number>)
-                                (subtract 0 (shen.hdtl Parse_shen.<number>)))
+                                (shen.subtract 0
+                                               (shen.hdtl
+                                                Parse_shen.<number>)))
                      (fail)))
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<plus> (shen.<plus> V1490)))
+               (LET ((Parse_shen.<plus> (shen.<plus> V1470)))
                  (IF (NOT (EQ (fail) Parse_shen.<plus>))
                      (LET ((Parse_shen.<number>
                             (shen.<number> Parse_shen.<plus>)))
@@ -858,7 +860,7 @@
                      (fail)))))
           (IF (EQ Result (fail))
               (LET ((Result
-                     (LET ((Parse_shen.<predigits> (shen.<predigits> V1490)))
+                     (LET ((Parse_shen.<predigits> (shen.<predigits> V1470)))
                        (IF (NOT (EQ (fail) Parse_shen.<predigits>))
                            (LET ((Parse_shen.<stop>
                                   (shen.<stop> Parse_shen.<predigits>)))
@@ -879,11 +881,11 @@
                                                         Parse_shen.<log10>))
                                                    (shen.pair
                                                     (CAR Parse_shen.<log10>)
-                                                    (multiply
+                                                    (shen.multiply
                                                      (shen.expt 10
                                                       (shen.hdtl
                                                        Parse_shen.<log10>))
-                                                     (add
+                                                     (shen.add
                                                       (shen.pre
                                                        (REVERSE
                                                         (shen.hdtl
@@ -900,7 +902,7 @@
                            (fail)))))
                 (IF (EQ Result (fail))
                     (LET ((Result
-                           (LET ((Parse_shen.<digits> (shen.<digits> V1490)))
+                           (LET ((Parse_shen.<digits> (shen.<digits> V1470)))
                              (IF (NOT (EQ (fail) Parse_shen.<digits>))
                                  (LET ((Parse_shen.<E>
                                         (shen.<E> Parse_shen.<digits>)))
@@ -911,7 +913,7 @@
                                               (EQ (fail) Parse_shen.<log10>))
                                              (shen.pair
                                               (CAR Parse_shen.<log10>)
-                                              (multiply
+                                              (shen.multiply
                                                (shen.expt 10
                                                 (shen.hdtl Parse_shen.<log10>))
                                                (shen.pre
@@ -925,7 +927,7 @@
                       (IF (EQ Result (fail))
                           (LET ((Result
                                  (LET ((Parse_shen.<predigits>
-                                        (shen.<predigits> V1490)))
+                                        (shen.<predigits> V1470)))
                                    (IF (NOT (EQ (fail) Parse_shen.<predigits>))
                                        (LET ((Parse_shen.<stop>
                                               (shen.<stop>
@@ -941,7 +943,7 @@
                                                    (shen.pair
                                                     (CAR
                                                      Parse_shen.<postdigits>)
-                                                    (add
+                                                    (shen.add
                                                      (shen.pre
                                                       (REVERSE
                                                        (shen.hdtl
@@ -957,7 +959,7 @@
                             (IF (EQ Result (fail))
                                 (LET ((Result
                                        (LET ((Parse_shen.<digits>
-                                              (shen.<digits> V1490)))
+                                              (shen.<digits> V1470)))
                                          (IF (NOT
                                               (EQ (fail) Parse_shen.<digits>))
                                              (shen.pair
@@ -977,33 +979,34 @@
               Result))
         Result)))
 
-(DEFUN shen.<E> (V1495)
+(DEFUN shen.<E> (V1475)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1495)) (shen.ABSEQUAL 101 (CAR (CAR V1495))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1495)) (shen.hdtl V1495)))
+         (IF (AND (CONSP (CAR V1475)) (shen.ABSEQUAL 101 (CAR (CAR V1475))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1475)) (shen.hdtl V1475)))
                         'shen.skip)
              (fail))))
     (IF (EQ Result (fail))
         (fail)
         Result)))
 
-(DEFUN shen.<log10> (V1500)
+(DEFUN shen.<log10> (V1480)
   (LET ((Result
-         (LET ((Parse_shen.<minus> (shen.<minus> V1500)))
+         (LET ((Parse_shen.<minus> (shen.<minus> V1480)))
            (IF (NOT (EQ (fail) Parse_shen.<minus>))
                (LET ((Parse_shen.<digits> (shen.<digits> Parse_shen.<minus>)))
                  (IF (NOT (EQ (fail) Parse_shen.<digits>))
                      (shen.pair (CAR Parse_shen.<digits>)
-                                (subtract 0
-                                          (shen.pre
-                                           (REVERSE
-                                            (shen.hdtl Parse_shen.<digits>))
-                                           0)))
+                                (shen.subtract 0
+                                               (shen.pre
+                                                (REVERSE
+                                                 (shen.hdtl
+                                                  Parse_shen.<digits>))
+                                                0)))
                      (fail)))
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<digits> (shen.<digits> V1500)))
+               (LET ((Parse_shen.<digits> (shen.<digits> V1480)))
                  (IF (NOT (EQ (fail) Parse_shen.<digits>))
                      (shen.pair (CAR Parse_shen.<digits>)
                                 (shen.pre
@@ -1014,13 +1017,13 @@
               Result))
         Result)))
 
-(DEFUN shen.<plus> (V1505)
+(DEFUN shen.<plus> (V1485)
   (LET ((Result
-         (IF (CONSP (CAR V1505))
-             (LET ((Parse_Byte (CAR (CAR V1505))))
+         (IF (CONSP (CAR V1485))
+             (LET ((Parse_Byte (CAR (CAR V1485))))
                (IF (shen.ABSEQUAL Parse_Byte 43)
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1505)) (shen.hdtl V1505)))
+                    (CAR (shen.pair (CDR (CAR V1485)) (shen.hdtl V1485)))
                     Parse_Byte)
                    (fail)))
              (fail))))
@@ -1028,13 +1031,13 @@
         (fail)
         Result)))
 
-(DEFUN shen.<stop> (V1510)
+(DEFUN shen.<stop> (V1490)
   (LET ((Result
-         (IF (CONSP (CAR V1510))
-             (LET ((Parse_Byte (CAR (CAR V1510))))
+         (IF (CONSP (CAR V1490))
+             (LET ((Parse_Byte (CAR (CAR V1490))))
                (IF (shen.ABSEQUAL Parse_Byte 46)
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1510)) (shen.hdtl V1510)))
+                    (CAR (shen.pair (CDR (CAR V1490)) (shen.hdtl V1490)))
                     Parse_Byte)
                    (fail)))
              (fail))))
@@ -1042,16 +1045,16 @@
         (fail)
         Result)))
 
-(DEFUN shen.<predigits> (V1515)
+(DEFUN shen.<predigits> (V1495)
   (LET ((Result
-         (LET ((Parse_shen.<digits> (shen.<digits> V1515)))
+         (LET ((Parse_shen.<digits> (shen.<digits> V1495)))
            (IF (NOT (EQ (fail) Parse_shen.<digits>))
                (shen.pair (CAR Parse_shen.<digits>)
                           (shen.hdtl Parse_shen.<digits>))
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_<e> (<e> V1515)))
+               (LET ((Parse_<e> (<e> V1495)))
                  (IF (NOT (EQ (fail) Parse_<e>))
                      (shen.pair (CAR Parse_<e>) NIL)
                      (fail)))))
@@ -1060,9 +1063,9 @@
               Result))
         Result)))
 
-(DEFUN shen.<postdigits> (V1520)
+(DEFUN shen.<postdigits> (V1500)
   (LET ((Result
-         (LET ((Parse_shen.<digits> (shen.<digits> V1520)))
+         (LET ((Parse_shen.<digits> (shen.<digits> V1500)))
            (IF (NOT (EQ (fail) Parse_shen.<digits>))
                (shen.pair (CAR Parse_shen.<digits>)
                           (shen.hdtl Parse_shen.<digits>))
@@ -1071,9 +1074,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<digits> (V1525)
+(DEFUN shen.<digits> (V1505)
   (LET ((Result
-         (LET ((Parse_shen.<digit> (shen.<digit> V1525)))
+         (LET ((Parse_shen.<digit> (shen.<digit> V1505)))
            (IF (NOT (EQ (fail) Parse_shen.<digit>))
                (LET ((Parse_shen.<digits> (shen.<digits> Parse_shen.<digit>)))
                  (IF (NOT (EQ (fail) Parse_shen.<digits>))
@@ -1084,7 +1087,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<digit> (shen.<digit> V1525)))
+               (LET ((Parse_shen.<digit> (shen.<digit> V1505)))
                  (IF (NOT (EQ (fail) Parse_shen.<digit>))
                      (shen.pair (CAR Parse_shen.<digit>)
                                 (CONS (shen.hdtl Parse_shen.<digit>) NIL))
@@ -1094,13 +1097,13 @@
               Result))
         Result)))
 
-(DEFUN shen.<digit> (V1530)
+(DEFUN shen.<digit> (V1510)
   (LET ((Result
-         (IF (CONSP (CAR V1530))
-             (LET ((Parse_X (CAR (CAR V1530))))
+         (IF (CONSP (CAR V1510))
+             (LET ((Parse_X (CAR (CAR V1510))))
                (IF (shen.wrapper (shen.numbyte? Parse_X))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1530)) (shen.hdtl V1530)))
+                    (CAR (shen.pair (CDR (CAR V1510)) (shen.hdtl V1510)))
                     (shen.byte->digit Parse_X))
                    (fail)))
              (fail))))
@@ -1108,36 +1111,38 @@
         (fail)
         Result)))
 
-(DEFUN shen.byte->digit (V1531)
-  (COND ((shen.ABSEQUAL 48 V1531) 0) ((shen.ABSEQUAL 49 V1531) 1)
-        ((shen.ABSEQUAL 50 V1531) 2) ((shen.ABSEQUAL 51 V1531) 3)
-        ((shen.ABSEQUAL 52 V1531) 4) ((shen.ABSEQUAL 53 V1531) 5)
-        ((shen.ABSEQUAL 54 V1531) 6) ((shen.ABSEQUAL 55 V1531) 7)
-        ((shen.ABSEQUAL 56 V1531) 8) ((shen.ABSEQUAL 57 V1531) 9)
+(DEFUN shen.byte->digit (V1511)
+  (COND ((shen.ABSEQUAL 48 V1511) 0) ((shen.ABSEQUAL 49 V1511) 1)
+        ((shen.ABSEQUAL 50 V1511) 2) ((shen.ABSEQUAL 51 V1511) 3)
+        ((shen.ABSEQUAL 52 V1511) 4) ((shen.ABSEQUAL 53 V1511) 5)
+        ((shen.ABSEQUAL 54 V1511) 6) ((shen.ABSEQUAL 55 V1511) 7)
+        ((shen.ABSEQUAL 56 V1511) 8) ((shen.ABSEQUAL 57 V1511) 9)
         (T (shen.sys-error 'shen.byte->digit))))
 
-(DEFUN shen.pre (V1534 V1535)
-  (COND ((NULL V1534) 0)
-        ((CONSP V1534)
-         (add (multiply (shen.expt 10 V1535) (CAR V1534))
-              (shen.pre (CDR V1534) (1+ V1535))))
+(DEFUN shen.pre (V1514 V1515)
+  (COND ((NULL V1514) 0)
+        ((CONSP V1514)
+         (shen.add (shen.multiply (shen.expt 10 V1515) (CAR V1514))
+                   (shen.pre (CDR V1514) (1+ V1515))))
         (T (shen.sys-error 'shen.pre))))
 
-(DEFUN shen.post (V1538 V1539)
-  (COND ((NULL V1538) 0)
-        ((CONSP V1538)
-         (add (multiply (shen.expt 10 (subtract 0 V1539)) (CAR V1538))
-              (shen.post (CDR V1538) (1+ V1539))))
+(DEFUN shen.post (V1518 V1519)
+  (COND ((NULL V1518) 0)
+        ((CONSP V1518)
+         (shen.add
+          (shen.multiply (shen.expt 10 (shen.subtract 0 V1519)) (CAR V1518))
+          (shen.post (CDR V1518) (1+ V1519))))
         (T (shen.sys-error 'shen.post))))
 
-(DEFUN shen.expt (V1542 V1543)
-  (COND ((shen.ABSEQUAL 0 V1543) 1)
-        ((> V1543 0) (multiply V1542 (shen.expt V1542 (1- V1543))))
-        (T (multiply 1 (divide (shen.expt V1542 (1+ V1543)) V1542)))))
+(DEFUN shen.expt (V1522 V1523)
+  (COND ((shen.ABSEQUAL 0 V1523) 1)
+        ((shen.wrapper (shen.greater? V1523 0))
+         (shen.multiply V1522 (shen.expt V1522 (1- V1523))))
+        (T (shen.multiply 1 (shen.divide (shen.expt V1522 (1+ V1523)) V1522)))))
 
-(DEFUN shen.<st_input1> (V1548)
+(DEFUN shen.<st_input1> (V1528)
   (LET ((Result
-         (LET ((Parse_shen.<st_input> (shen.<st_input> V1548)))
+         (LET ((Parse_shen.<st_input> (shen.<st_input> V1528)))
            (IF (NOT (EQ (fail) Parse_shen.<st_input>))
                (shen.pair (CAR Parse_shen.<st_input>)
                           (shen.hdtl Parse_shen.<st_input>))
@@ -1146,9 +1151,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<st_input2> (V1553)
+(DEFUN shen.<st_input2> (V1533)
   (LET ((Result
-         (LET ((Parse_shen.<st_input> (shen.<st_input> V1553)))
+         (LET ((Parse_shen.<st_input> (shen.<st_input> V1533)))
            (IF (NOT (EQ (fail) Parse_shen.<st_input>))
                (shen.pair (CAR Parse_shen.<st_input>)
                           (shen.hdtl Parse_shen.<st_input>))
@@ -1157,15 +1162,15 @@
         (fail)
         Result)))
 
-(DEFUN shen.<comment> (V1558)
+(DEFUN shen.<comment> (V1538)
   (LET ((Result
-         (LET ((Parse_shen.<singleline> (shen.<singleline> V1558)))
+         (LET ((Parse_shen.<singleline> (shen.<singleline> V1538)))
            (IF (NOT (EQ (fail) Parse_shen.<singleline>))
                (shen.pair (CAR Parse_shen.<singleline>) 'shen.skip)
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<multiline> (shen.<multiline> V1558)))
+               (LET ((Parse_shen.<multiline> (shen.<multiline> V1538)))
                  (IF (NOT (EQ (fail) Parse_shen.<multiline>))
                      (shen.pair (CAR Parse_shen.<multiline>) 'shen.skip)
                      (fail)))))
@@ -1174,9 +1179,9 @@
               Result))
         Result)))
 
-(DEFUN shen.<singleline> (V1563)
+(DEFUN shen.<singleline> (V1543)
   (LET ((Result
-         (LET ((Parse_shen.<backslash> (shen.<backslash> V1563)))
+         (LET ((Parse_shen.<backslash> (shen.<backslash> V1543)))
            (IF (NOT (EQ (fail) Parse_shen.<backslash>))
                (LET ((Parse_shen.<backslash>
                       (shen.<backslash> Parse_shen.<backslash>)))
@@ -1197,19 +1202,19 @@
         (fail)
         Result)))
 
-(DEFUN shen.<backslash> (V1568)
+(DEFUN shen.<backslash> (V1548)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1568)) (shen.ABSEQUAL 92 (CAR (CAR V1568))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1568)) (shen.hdtl V1568)))
+         (IF (AND (CONSP (CAR V1548)) (shen.ABSEQUAL 92 (CAR (CAR V1548))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1548)) (shen.hdtl V1548)))
                         'shen.skip)
              (fail))))
     (IF (EQ Result (fail))
         (fail)
         Result)))
 
-(DEFUN shen.<anysingle> (V1573)
+(DEFUN shen.<anysingle> (V1553)
   (LET ((Result
-         (LET ((Parse_shen.<non-return> (shen.<non-return> V1573)))
+         (LET ((Parse_shen.<non-return> (shen.<non-return> V1553)))
            (IF (NOT (EQ (fail) Parse_shen.<non-return>))
                (LET ((Parse_shen.<anysingle>
                       (shen.<anysingle> Parse_shen.<non-return>)))
@@ -1219,7 +1224,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_<e> (<e> V1573)))
+               (LET ((Parse_<e> (<e> V1553)))
                  (IF (NOT (EQ (fail) Parse_<e>))
                      (shen.pair (CAR Parse_<e>) 'shen.skip)
                      (fail)))))
@@ -1228,14 +1233,14 @@
               Result))
         Result)))
 
-(DEFUN shen.<non-return> (V1578)
+(DEFUN shen.<non-return> (V1558)
   (LET ((Result
-         (IF (CONSP (CAR V1578))
-             (LET ((Parse_X (CAR (CAR V1578))))
+         (IF (CONSP (CAR V1558))
+             (LET ((Parse_X (CAR (CAR V1558))))
                (IF (NOT
                     (shen.wrapper (element? Parse_X (CONS 10 (CONS 13 NIL)))))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1578)) (shen.hdtl V1578)))
+                    (CAR (shen.pair (CDR (CAR V1558)) (shen.hdtl V1558)))
                     'shen.skip)
                    (fail)))
              (fail))))
@@ -1243,13 +1248,13 @@
         (fail)
         Result)))
 
-(DEFUN shen.<return> (V1583)
+(DEFUN shen.<return> (V1563)
   (LET ((Result
-         (IF (CONSP (CAR V1583))
-             (LET ((Parse_X (CAR (CAR V1583))))
+         (IF (CONSP (CAR V1563))
+             (LET ((Parse_X (CAR (CAR V1563))))
                (IF (shen.wrapper (element? Parse_X (CONS 10 (CONS 13 NIL))))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1583)) (shen.hdtl V1583)))
+                    (CAR (shen.pair (CDR (CAR V1563)) (shen.hdtl V1563)))
                     'shen.skip)
                    (fail)))
              (fail))))
@@ -1257,9 +1262,9 @@
         (fail)
         Result)))
 
-(DEFUN shen.<multiline> (V1588)
+(DEFUN shen.<multiline> (V1568)
   (LET ((Result
-         (LET ((Parse_shen.<backslash> (shen.<backslash> V1588)))
+         (LET ((Parse_shen.<backslash> (shen.<backslash> V1568)))
            (IF (NOT (EQ (fail) Parse_shen.<backslash>))
                (LET ((Parse_shen.<times> (shen.<times> Parse_shen.<backslash>)))
                  (IF (NOT (EQ (fail) Parse_shen.<times>))
@@ -1274,19 +1279,19 @@
         (fail)
         Result)))
 
-(DEFUN shen.<times> (V1593)
+(DEFUN shen.<times> (V1573)
   (LET ((Result
-         (IF (AND (CONSP (CAR V1593)) (shen.ABSEQUAL 42 (CAR (CAR V1593))))
-             (shen.pair (CAR (shen.pair (CDR (CAR V1593)) (shen.hdtl V1593)))
+         (IF (AND (CONSP (CAR V1573)) (shen.ABSEQUAL 42 (CAR (CAR V1573))))
+             (shen.pair (CAR (shen.pair (CDR (CAR V1573)) (shen.hdtl V1573)))
                         'shen.skip)
              (fail))))
     (IF (EQ Result (fail))
         (fail)
         Result)))
 
-(DEFUN shen.<anymulti> (V1598)
+(DEFUN shen.<anymulti> (V1578)
   (LET ((Result
-         (LET ((Parse_shen.<comment> (shen.<comment> V1598)))
+         (LET ((Parse_shen.<comment> (shen.<comment> V1578)))
            (IF (NOT (EQ (fail) Parse_shen.<comment>))
                (LET ((Parse_shen.<anymulti>
                       (shen.<anymulti> Parse_shen.<comment>)))
@@ -1296,7 +1301,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<times> (shen.<times> V1598)))
+               (LET ((Parse_shen.<times> (shen.<times> V1578)))
                  (IF (NOT (EQ (fail) Parse_shen.<times>))
                      (LET ((Parse_shen.<backslash>
                             (shen.<backslash> Parse_shen.<times>)))
@@ -1306,12 +1311,12 @@
                      (fail)))))
           (IF (EQ Result (fail))
               (LET ((Result
-                     (IF (CONSP (CAR V1598))
-                         (LET ((Parse_X (CAR (CAR V1598))))
+                     (IF (CONSP (CAR V1578))
+                         (LET ((Parse_X (CAR (CAR V1578))))
                            (LET ((Parse_shen.<anymulti>
                                   (shen.<anymulti>
-                                   (shen.pair (CDR (CAR V1598))
-                                              (shen.hdtl V1598)))))
+                                   (shen.pair (CDR (CAR V1578))
+                                              (shen.hdtl V1578)))))
                              (IF (NOT (EQ (fail) Parse_shen.<anymulti>))
                                  (shen.pair (CAR Parse_shen.<anymulti>)
                                             'shen.skip)
@@ -1323,9 +1328,9 @@
               Result))
         Result)))
 
-(DEFUN shen.<whitespaces> (V1603)
+(DEFUN shen.<whitespaces> (V1583)
   (LET ((Result
-         (LET ((Parse_shen.<whitespace> (shen.<whitespace> V1603)))
+         (LET ((Parse_shen.<whitespace> (shen.<whitespace> V1583)))
            (IF (NOT (EQ (fail) Parse_shen.<whitespace>))
                (LET ((Parse_shen.<whitespaces>
                       (shen.<whitespaces> Parse_shen.<whitespace>)))
@@ -1335,7 +1340,7 @@
                (fail)))))
     (IF (EQ Result (fail))
         (LET ((Result
-               (LET ((Parse_shen.<whitespace> (shen.<whitespace> V1603)))
+               (LET ((Parse_shen.<whitespace> (shen.<whitespace> V1583)))
                  (IF (NOT (EQ (fail) Parse_shen.<whitespace>))
                      (shen.pair (CAR Parse_shen.<whitespace>) 'shen.skip)
                      (fail)))))
@@ -1344,18 +1349,18 @@
               Result))
         Result)))
 
-(DEFUN shen.<whitespace> (V1608)
+(DEFUN shen.<whitespace> (V1588)
   (LET ((Result
-         (IF (CONSP (CAR V1608))
-             (LET ((Parse_X (CAR (CAR V1608))))
+         (IF (CONSP (CAR V1588))
+             (LET ((Parse_X (CAR (CAR V1588))))
                (IF (shen.wrapper
                     (LET ((Parse_Case Parse_X))
-                      (or (equal? Parse_Case 32)
-                          (or (equal? Parse_Case 13)
-                              (or (equal? Parse_Case 10)
-                                  (equal? Parse_Case 9))))))
+                      (or (shen.equal? Parse_Case 32)
+                          (or (shen.equal? Parse_Case 13)
+                              (or (shen.equal? Parse_Case 10)
+                                  (shen.equal? Parse_Case 9))))))
                    (shen.pair
-                    (CAR (shen.pair (CDR (CAR V1608)) (shen.hdtl V1608)))
+                    (CAR (shen.pair (CDR (CAR V1588)) (shen.hdtl V1588)))
                     'shen.skip)
                    (fail)))
              (fail))))
@@ -1363,72 +1368,72 @@
         (fail)
         Result)))
 
-(DEFUN shen.cons_form (V1609)
-  (COND ((NULL V1609) NIL)
-        ((AND (CONSP V1609)
-              (AND (CONSP (CDR V1609))
-                   (AND (CONSP (CDR (CDR V1609)))
-                        (AND (NULL (CDR (CDR (CDR V1609))))
-                             (EQ (CAR (CDR V1609)) 'bar!)))))
-         (CONS 'cons (CONS (CAR V1609) (CDR (CDR V1609)))))
-        ((CONSP V1609)
+(DEFUN shen.cons_form (V1589)
+  (COND ((NULL V1589) NIL)
+        ((AND (CONSP V1589)
+              (AND (CONSP (CDR V1589))
+                   (AND (CONSP (CDR (CDR V1589)))
+                        (AND (NULL (CDR (CDR (CDR V1589))))
+                             (EQ (CAR (CDR V1589)) 'bar!)))))
+         (CONS 'cons (CONS (CAR V1589) (CDR (CDR V1589)))))
+        ((CONSP V1589)
          (CONS 'cons
-               (CONS (CAR V1609) (CONS (shen.cons_form (CDR V1609)) NIL))))
+               (CONS (CAR V1589) (CONS (shen.cons_form (CDR V1589)) NIL))))
         (T (shen.sys-error 'shen.cons_form))))
 
-(DEFUN shen.package-macro (V1612 V1613)
+(DEFUN shen.package-macro (V1592 V1593)
   (COND
-   ((AND (CONSP V1612)
-         (AND (EQ '$ (CAR V1612))
-              (AND (CONSP (CDR V1612)) (NULL (CDR (CDR V1612))))))
-    (APPEND (explode (CAR (CDR V1612))) V1613))
-   ((AND (CONSP V1612)
-         (AND (EQ 'package (CAR V1612))
-              (AND (CONSP (CDR V1612))
-                   (AND (EQ 'null (CAR (CDR V1612)))
-                        (CONSP (CDR (CDR V1612)))))))
-    (APPEND (CDR (CDR (CDR V1612))) V1613))
-   ((AND (CONSP V1612)
-         (AND (EQ 'package (CAR V1612))
-              (AND (CONSP (CDR V1612)) (CONSP (CDR (CDR V1612))))))
-    (LET ((ListofExceptions (shen.eval-without-macros (CAR (CDR (CDR V1612))))))
+   ((AND (CONSP V1592)
+         (AND (EQ '$ (CAR V1592))
+              (AND (CONSP (CDR V1592)) (NULL (CDR (CDR V1592))))))
+    (APPEND (explode (CAR (CDR V1592))) V1593))
+   ((AND (CONSP V1592)
+         (AND (EQ 'package (CAR V1592))
+              (AND (CONSP (CDR V1592))
+                   (AND (EQ 'null (CAR (CDR V1592)))
+                        (CONSP (CDR (CDR V1592)))))))
+    (APPEND (CDR (CDR (CDR V1592))) V1593))
+   ((AND (CONSP V1592)
+         (AND (EQ 'package (CAR V1592))
+              (AND (CONSP (CDR V1592)) (CONSP (CDR (CDR V1592))))))
+    (LET ((ListofExceptions (shen.eval-without-macros (CAR (CDR (CDR V1592))))))
       (LET ((Record
-             (shen.record-exceptions ListofExceptions (CAR (CDR V1612)))))
-        (LET ((PackageNameDot (intern (cn (str (CAR (CDR V1612))) "."))))
+             (shen.record-exceptions ListofExceptions (CAR (CDR V1592)))))
+        (LET ((PackageNameDot (intern (cn (str (CAR (CDR V1592))) "."))))
           (APPEND
            (shen.packageh PackageNameDot ListofExceptions
-            (CDR (CDR (CDR V1612))))
-           V1613)))))
-   (T (CONS V1612 V1613))))
+            (CDR (CDR (CDR V1592))))
+           V1593)))))
+   (T (CONS V1592 V1593))))
 
-(DEFUN shen.record-exceptions (V1614 V1615)
+(DEFUN shen.record-exceptions (V1594 V1595)
   (LET ((CurrExceptions
-         (trap-error (get V1615 'shen.external-symbols *property-vector*)
+         (trap-error (get V1595 'shen.external-symbols *property-vector*)
                      #'(LAMBDA (E) NIL))))
-    (LET ((AllExceptions (union V1614 CurrExceptions)))
-      (put V1615 'shen.external-symbols AllExceptions *property-vector*))))
+    (LET ((AllExceptions (union V1594 CurrExceptions)))
+      (put V1595 'shen.external-symbols AllExceptions *property-vector*))))
 
-(DEFUN shen.packageh (V1624 V1625 V1626)
+(DEFUN shen.packageh (V1604 V1605 V1606)
   (COND
-   ((CONSP V1626)
-    (CONS (shen.packageh V1624 V1625 (CAR V1626))
-          (shen.packageh V1624 V1625 (CDR V1626))))
-   ((OR (shen.wrapper (shen.sysfunc? V1626))
-        (OR (shen.wrapper (variable? V1626))
-            (OR (shen.wrapper (element? V1626 V1625))
-                (OR (shen.wrapper (shen.doubleunderline? V1626))
-                    (shen.wrapper (shen.singleunderline? V1626))))))
-    V1626)
-   ((AND (shen.wrapper (symbol? V1626))
+   ((CONSP V1606)
+    (CONS (shen.packageh V1604 V1605 (CAR V1606))
+          (shen.packageh V1604 V1605 (CDR V1606))))
+   ((OR (shen.wrapper (shen.sysfunc? V1606))
+        (OR (shen.wrapper (variable? V1606))
+            (OR (shen.wrapper (element? V1606 V1605))
+                (OR (shen.wrapper (shen.doubleunderline? V1606))
+                    (shen.wrapper (shen.singleunderline? V1606))))))
+    V1606)
+   ((AND (shen.wrapper (symbol? V1606))
          (NOT
           (shen.wrapper
            (shen.prefix?
             (CONS "s" (CONS "h" (CONS "e" (CONS "n" (CONS "." NIL)))))
-            (explode V1626)))))
-    (concat V1624 V1626))
-   (T V1626)))
+            (explode V1606)))))
+    (concat V1604 V1606))
+   (T V1606)))
 
-(DEFUN read-from-string (V1627)
-  (LET ((Ns (map #'(LAMBDA (V1327) (string->n V1327)) (explode V1627))))
+(DEFUN read-from-string (V1607)
+  (LET ((Ns (map #'(LAMBDA (V1307) (string->n V1307)) (explode V1607))))
     (compile 'shen.<st_input> Ns 'shen.read-error)))
 

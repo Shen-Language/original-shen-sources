@@ -958,7 +958,8 @@ warning: changing the arity of "
 (DEFUN shen.aah (V752 V753)
   (LET ((Arity (arity V752)))
     (LET ((Len (length V753)))
-      (IF (AND (> Arity -1) (> Len Arity))
+      (IF (AND (shen.wrapper (shen.greater? Arity -1))
+               (shen.wrapper (shen.greater? Len Arity)))
           (shen.prhush
            (cn "warning: "
                (shen.app V752
@@ -966,7 +967,7 @@ warning: changing the arity of "
                     (shen.app Len
                      (cn " argument"
                          (shen.app
-                          (IF (> Len 1)
+                          (IF (shen.wrapper (shen.greater? Len 1))
                               "s"
                               "")
                           ".
@@ -1325,8 +1326,10 @@ warning: changing the arity of "
                    (AND (CONSP (CDR V799))
                         (AND (CONSP (CDR (CDR V799)))
                              (AND (NULL (CDR (CDR (CDR V799))))
-                                  (> (occurrences V798 (CAR (CDR V799)))
-                                     0))))))
+                                  (shen.wrapper
+                                   (shen.greater?
+                                    (occurrences V798 (CAR (CDR V799)))
+                                    0)))))))
          V799)
         ((AND (CONSP V799)
               (AND (EQ 'let (CAR V799))
