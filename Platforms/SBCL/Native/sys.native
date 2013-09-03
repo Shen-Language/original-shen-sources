@@ -1,0 +1,1064 @@
+
+"**********************************************************************************
+*                           The License						                                      *
+* 										                                                                  *
+* The user is free to produce commercial applications with the software, to 	          *
+* distribute these applications in source or binary  form, and to charge monies         *
+* for them as he sees fit and in concordance with the laws of the land subject 	        *
+* to the following license.							                                                *
+*										                                                                    * 
+* 1. The license applies to all the software and all derived software and 	            *
+*    must appear on such.							                                                  *
+*										                                                                    *
+* 2. It is illegal to distribute the software without this license attached	            *
+*    to it and use of the software implies agreement with the license as such.          *
+*    It is illegal for anyone who is not the copyright holder to tamper with 	          *
+*    or change the license.							                                                *
+*										                                                                    *
+* 3. Neither the names of Lambda Associates or the copyright holder may be used         *
+*    to endorse or promote products built using the software without specific 	        *
+*    prior written permission from the copyright holder.		                            *
+*										                                                                    *
+* 4. That possession of this license does not confer on the copyright holder 	          *
+*    any special contractual obligation towards the user. That in no event 	            * 
+*    shall the copyright holder be liable for any direct, indirect, incidental,        *   
+*    special, exemplary or consequential damages (including but not limited             *
+*    to procurement of substitute goods or services, loss of use, data, 	              * 
+*    interruption), however caused and on any theory of liability, whether in	          * 
+*    contract, strict liability or tort (including negligence) arising in any         	*
+*    way out of the use of the software, even if advised of the possibility of         	*
+*    such damage.						                                                        		* 
+*										                                                                    *
+* 5. It is permitted for the user to change the software, for the purpose of 	          *
+*    improving performance, correcting an error, or porting to a new platform, 	        *
+*    and distribute the derived version of Shen provided the resulting program 	        *
+*    conforms in all respects to the Shen standard and is issued under that             * 
+*    title. The user must make it clear with his distribution that he/she is 	          *
+*    the author of the changes and what these changes are and why. 		                  *
+*										                                                                    *
+* 6. Derived versions of this software in whatever form are subject to the same         *
+*    restrictions. In particular it is not permitted to make derived copies of          *
+*    this software which do not conform to the Shen standard or appear under a          *
+*    different title.								                                                    *
+*										                                                                    *
+*    It is permitted to distribute versions of Shen which incorporate libraries,        *
+*    graphics or other facilities which are not part of the Shen standard.	            *
+*										                                                                    *
+* For an explication of this license see www.shenlanguage.org/license.htm which         *
+* explains this license in full.                                                        *
+*				 						                                                                    *
+*****************************************************************************************
+"
+
+(DEFUN thaw (V1802)
+  (let Args (LIST)
+       (let NewF (shen.maplispsym V1802)
+            (trap-error (APPLY NewF Args)
+                        (lambda E
+                                (COND
+                                 ((shen.arity-error? V1802 Args)
+                                  (shen.funcall
+                                   (EVAL (shen.nest-lambda V1802 NewF)) Args))
+                                 ((EQ NewF 'or)
+                                  (shen.funcall
+                                   (lambda X1 (lambda X2 (or X1 X2))) Args))
+                                 ((EQ NewF 'and)
+                                  (shen.funcall
+                                   (lambda X1 (lambda X2 (and X1 X2))) Args))
+                                 ((EQ NewF 'trap-error)
+                                  (shen.funcall
+                                   (lambda X1 (lambda X2 (trap-error X1 X2)))
+                                   Args))
+                                 ((shen.bad-lambda-call? NewF Args)
+                                  (shen.funcall NewF Args))
+                                 (T (shen.relay-error E))))))))
+
+(DEFUN eval (V1803)
+  (LET ((Macroexpand (shen.walk #'(LAMBDA (V1800) (macroexpand V1800)) V1803)))
+    (IF (shen.wrapper (shen.packaged? Macroexpand))
+        (map 'shen.eval-without-macros (shen.package-contents Macroexpand))
+        (shen.eval-without-macros Macroexpand))))
+
+(DEFUN shen.eval-without-macros (V1804)
+  (eval-kl (shen.elim-def (shen.proc-input+ V1804))))
+
+(DEFUN shen.proc-input+ (V1805)
+  (COND
+   ((AND (CONSP V1805)
+         (AND (EQ 'input+ (CAR V1805))
+              (AND (CONSP (CDR V1805))
+                   (AND (CONSP (CDR (CDR V1805)))
+                        (NULL (CDR (CDR (CDR V1805))))))))
+    (CONS 'input+
+          (CONS (shen.rcons_form (CAR (CDR V1805))) (CDR (CDR V1805)))))
+   ((AND (CONSP V1805)
+         (AND (EQ 'read+ (CAR V1805))
+              (AND (CONSP (CDR V1805))
+                   (AND (CONSP (CDR (CDR V1805)))
+                        (NULL (CDR (CDR (CDR V1805))))))))
+    (CONS 'read+ (CONS (shen.rcons_form (CAR (CDR V1805))) (CDR (CDR V1805)))))
+   ((CONSP V1805) (map 'shen.proc-input+ V1805)) (T V1805)))
+
+(DEFUN shen.elim-def (V1806)
+  (COND
+   ((AND (CONSP V1806) (AND (EQ 'define (CAR V1806)) (CONSP (CDR V1806))))
+    (shen.shen->kl (CAR (CDR V1806)) (CDR (CDR V1806))))
+   ((AND (CONSP V1806) (AND (EQ 'defmacro (CAR V1806)) (CONSP (CDR V1806))))
+    (LET ((Default (CONS 'X (CONS '-> (CONS 'X NIL)))))
+      (LET ((Def
+             (shen.elim-def
+              (CONS 'define
+                    (CONS (CAR (CDR V1806))
+                          (APPEND (CDR (CDR V1806)) Default))))))
+        (LET ((MacroAdd (shen.add-macro (CAR (CDR V1806)))))
+          Def))))
+   ((AND (CONSP V1806) (AND (EQ 'defcc (CAR V1806)) (CONSP (CDR V1806))))
+    (shen.elim-def (shen.yacc V1806)))
+   ((CONSP V1806) (map 'shen.elim-def V1806)) (T V1806)))
+
+(DEFUN shen.add-macro (V1807) (set '*macros* (adjoin V1807 *macros*)))
+
+(DEFUN shen.packaged? (V1814)
+  (COND
+   ((AND (CONSP V1814)
+         (AND (EQ 'package (CAR V1814))
+              (AND (CONSP (CDR V1814)) (CONSP (CDR (CDR V1814))))))
+    'true)
+   (T 'false)))
+
+(DEFUN external (V1815)
+  (trap-error (get V1815 'shen.external-symbols *property-vector*)
+              #'(LAMBDA (E)
+                  (simple-error
+                   (cn "package "
+                       (shen.app V1815 " has not been used.
+"
+                        'shen.a))))))
+
+(DEFUN shen.package-contents (V1818)
+  (COND
+   ((AND (CONSP V1818)
+         (AND (EQ 'package (CAR V1818))
+              (AND (CONSP (CDR V1818))
+                   (AND (EQ 'null (CAR (CDR V1818)))
+                        (CONSP (CDR (CDR V1818)))))))
+    (CDR (CDR (CDR V1818))))
+   ((AND (CONSP V1818)
+         (AND (EQ 'package (CAR V1818))
+              (AND (CONSP (CDR V1818)) (CONSP (CDR (CDR V1818))))))
+    (shen.packageh (CAR (CDR V1818)) (CAR (CDR (CDR V1818)))
+     (CDR (CDR (CDR V1818)))))
+   (T (shen.sys-error 'shen.package-contents))))
+
+(DEFUN shen.walk (V1819 V1820)
+  (COND
+   ((CONSP V1820)
+    (let Args (LIST (map #'(LAMBDA (Z) (shen.walk V1819 Z)) V1820))
+         (let NewF (shen.maplispsym V1819)
+              (trap-error (APPLY NewF Args)
+                          (lambda E
+                                  (COND
+                                   ((shen.arity-error? V1819 Args)
+                                    (shen.funcall
+                                     (EVAL (shen.nest-lambda V1819 NewF))
+                                     Args))
+                                   ((EQ NewF 'or)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (or X1 X2))) Args))
+                                   ((EQ NewF 'and)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (and X1 X2))) Args))
+                                   ((EQ NewF 'trap-error)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (trap-error X1 X2)))
+                                     Args))
+                                   ((shen.bad-lambda-call? NewF Args)
+                                    (shen.funcall NewF Args))
+                                   (T (shen.relay-error E))))))))
+   (T
+    (let Args (LIST V1820)
+         (let NewF (shen.maplispsym V1819)
+              (trap-error (APPLY NewF Args)
+                          (lambda E
+                                  (COND
+                                   ((shen.arity-error? V1819 Args)
+                                    (shen.funcall
+                                     (EVAL (shen.nest-lambda V1819 NewF))
+                                     Args))
+                                   ((EQ NewF 'or)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (or X1 X2))) Args))
+                                   ((EQ NewF 'and)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (and X1 X2))) Args))
+                                   ((EQ NewF 'trap-error)
+                                    (shen.funcall
+                                     (lambda X1 (lambda X2 (trap-error X1 X2)))
+                                     Args))
+                                   ((shen.bad-lambda-call? NewF Args)
+                                    (shen.funcall NewF Args))
+                                   (T (shen.relay-error E))))))))))
+
+(DEFUN compile (V1821 V1822 V1823)
+  (LET ((O
+         (let Args (LIST (CONS V1822 (CONS NIL NIL)))
+              (let NewF (shen.maplispsym V1821)
+                   (trap-error (APPLY NewF Args)
+                               (lambda E
+                                       (COND
+                                        ((shen.arity-error? V1821 Args)
+                                         (shen.funcall
+                                          (EVAL (shen.nest-lambda V1821 NewF))
+                                          Args))
+                                        ((EQ NewF 'or)
+                                         (shen.funcall
+                                          (lambda X1 (lambda X2 (or X1 X2)))
+                                          Args))
+                                        ((EQ NewF 'and)
+                                         (shen.funcall
+                                          (lambda X1 (lambda X2 (and X1 X2)))
+                                          Args))
+                                        ((EQ NewF 'trap-error)
+                                         (shen.funcall
+                                          (lambda X1
+                                                  (lambda X2
+                                                          (trap-error X1 X2)))
+                                          Args))
+                                        ((shen.bad-lambda-call? NewF Args)
+                                         (shen.funcall NewF Args))
+                                        (T (shen.relay-error E)))))))))
+    (IF (OR (EQ (fail) O) (NOT (NULL (CAR O))))
+        (let Args (LIST O)
+             (let NewF (shen.maplispsym V1823)
+                  (trap-error (APPLY NewF Args)
+                              (lambda E
+                                      (COND
+                                       ((shen.arity-error? V1823 Args)
+                                        (shen.funcall
+                                         (EVAL (shen.nest-lambda V1823 NewF))
+                                         Args))
+                                       ((EQ NewF 'or)
+                                        (shen.funcall
+                                         (lambda X1 (lambda X2 (or X1 X2)))
+                                         Args))
+                                       ((EQ NewF 'and)
+                                        (shen.funcall
+                                         (lambda X1 (lambda X2 (and X1 X2)))
+                                         Args))
+                                       ((EQ NewF 'trap-error)
+                                        (shen.funcall
+                                         (lambda X1
+                                                 (lambda X2
+                                                         (trap-error X1 X2)))
+                                         Args))
+                                       ((shen.bad-lambda-call? NewF Args)
+                                        (shen.funcall NewF Args))
+                                       (T (shen.relay-error E)))))))
+        (shen.hdtl O))))
+
+(DEFUN fail-if (V1824 V1825)
+  (IF (shen.wrapper
+       (let Args (LIST V1825)
+            (let NewF (shen.maplispsym V1824)
+                 (trap-error (APPLY NewF Args)
+                             (lambda E
+                                     (COND
+                                      ((shen.arity-error? V1824 Args)
+                                       (shen.funcall
+                                        (EVAL (shen.nest-lambda V1824 NewF))
+                                        Args))
+                                      ((EQ NewF 'or)
+                                       (shen.funcall
+                                        (lambda X1 (lambda X2 (or X1 X2)))
+                                        Args))
+                                      ((EQ NewF 'and)
+                                       (shen.funcall
+                                        (lambda X1 (lambda X2 (and X1 X2)))
+                                        Args))
+                                      ((EQ NewF 'trap-error)
+                                       (shen.funcall
+                                        (lambda X1
+                                                (lambda X2 (trap-error X1 X2)))
+                                        Args))
+                                      ((shen.bad-lambda-call? NewF Args)
+                                       (shen.funcall NewF Args))
+                                      (T (shen.relay-error E))))))))
+      (fail)
+      V1825))
+
+(DEFUN @s (V1826 V1827) (cn V1826 V1827))
+
+(DEFUN tc? () shen.*tc*)
+
+(DEFUN ps (V1828)
+  (trap-error (get V1828 'shen.source *property-vector*)
+              #'(LAMBDA (E)
+                  (simple-error
+                   (shen.app V1828 " not found.
+"
+                    'shen.a)))))
+
+(DEFUN stinput () *stinput*)
+
+(DEFUN shen.+vector? (V1829)
+  (and (absvector? V1829) (shen.greater? (<-address V1829 0) 0)))
+
+(DEFUN vector (V1830)
+  (LET ((Vector (absvector (1+ V1830))))
+    (LET ((ZeroStamp (address-> Vector 0 V1830)))
+      (LET ((Standard
+             (IF (shen.ABSEQUAL V1830 0)
+                 ZeroStamp
+                 (shen.fillvector ZeroStamp 1 V1830 (fail)))))
+        Standard))))
+
+(DEFUN shen.fillvector (V1831 V1832 V1833 V1834)
+  (COND ((shen.ABSEQUAL V1833 V1832) (address-> V1831 V1833 V1834))
+        (T
+         (shen.fillvector (address-> V1831 V1832 V1834) (1+ V1832) V1833
+          V1834))))
+
+(DEFUN vector? (V1836)
+  (and (absvector? V1836)
+       (trap-error (shen.greater-than-or-equal-to? (<-address V1836 0) 0)
+                   #'(LAMBDA (E) 'false))))
+
+(DEFUN vector-> (V1837 V1838 V1839)
+  (IF (shen.ABSEQUAL V1838 0)
+      (simple-error "cannot access 0th element of a vector
+")
+      (address-> V1837 V1838 V1839)))
+
+(DEFUN <-vector (V1840 V1841)
+  (IF (shen.ABSEQUAL V1841 0)
+      (simple-error "cannot access 0th element of a vector
+")
+      (LET ((VectorElement (<-address V1840 V1841)))
+        (IF (EQ VectorElement (fail))
+            (simple-error "vector element not found
+")
+            VectorElement))))
+
+(DEFUN shen.posint? (V1842)
+  (and (integer? V1842) (shen.greater-than-or-equal-to? V1842 0)))
+
+(DEFUN limit (V1843) (<-address V1843 0))
+
+(DEFUN symbol? (V1844)
+  (COND
+   ((OR (shen.wrapper (boolean? V1844)) (OR (NUMBERP V1844) (STRINGP V1844)))
+    'false)
+   (T
+    (trap-error
+     (LET ((String (str V1844)))
+       (shen.analyse-symbol? String))
+     #'(LAMBDA (E) 'false)))))
+
+(DEFUN shen.analyse-symbol? (V1845)
+  (COND
+   ((shen.wrapper (shen.+string? V1845))
+    (and (shen.alpha? (pos V1845 0)) (shen.alphanums? (tlstr V1845))))
+   (T (shen.sys-error 'shen.analyse-symbol?))))
+
+(DEFUN shen.alpha? (V1846)
+  (element? V1846
+   (CONS "A"
+         (CONS "B"
+               (CONS "C"
+                     (CONS "D"
+                           (CONS "E"
+                                 (CONS "F"
+                                       (CONS "G"
+                                             (CONS "H"
+                                                   (CONS "I"
+                                                         (CONS "J"
+                                                               (CONS "K"
+                                                                     (CONS "L"
+                                                                           (CONS
+                                                                            "M"
+                                                                            (CONS
+                                                                             "N"
+                                                                             (CONS
+                                                                              "O"
+                                                                              (CONS
+                                                                               "P"
+                                                                               (CONS
+                                                                                "Q"
+                                                                                (CONS
+                                                                                 "R"
+                                                                                 (CONS
+                                                                                  "S"
+                                                                                  (CONS
+                                                                                   "T"
+                                                                                   (CONS
+                                                                                    "U"
+                                                                                    (CONS
+                                                                                     "V"
+                                                                                     (CONS
+                                                                                      "W"
+                                                                                      (CONS
+                                                                                       "X"
+                                                                                       (CONS
+                                                                                        "Y"
+                                                                                        (CONS
+                                                                                         "Z"
+                                                                                         (CONS
+                                                                                          "a"
+                                                                                          (CONS
+                                                                                           "b"
+                                                                                           (CONS
+                                                                                            "c"
+                                                                                            (CONS
+                                                                                             "d"
+                                                                                             (CONS
+                                                                                              "e"
+                                                                                              (CONS
+                                                                                               "f"
+                                                                                               (CONS
+                                                                                                "g"
+                                                                                                (CONS
+                                                                                                 "h"
+                                                                                                 (CONS
+                                                                                                  "i"
+                                                                                                  (CONS
+                                                                                                   "j"
+                                                                                                   (CONS
+                                                                                                    "k"
+                                                                                                    (CONS
+                                                                                                     "l"
+                                                                                                     (CONS
+                                                                                                      "m"
+                                                                                                      (CONS
+                                                                                                       "n"
+                                                                                                       (CONS
+                                                                                                        "o"
+                                                                                                        (CONS
+                                                                                                         "p"
+                                                                                                         (CONS
+                                                                                                          "q"
+                                                                                                          (CONS
+                                                                                                           "r"
+                                                                                                           (CONS
+                                                                                                            "s"
+                                                                                                            (CONS
+                                                                                                             "t"
+                                                                                                             (CONS
+                                                                                                              "u"
+                                                                                                              (CONS
+                                                                                                               "v"
+                                                                                                               (CONS
+                                                                                                                "w"
+                                                                                                                (CONS
+                                                                                                                 "x"
+                                                                                                                 (CONS
+                                                                                                                  "y"
+                                                                                                                  (CONS
+                                                                                                                   "z"
+                                                                                                                   (CONS
+                                                                                                                    "="
+                                                                                                                    (CONS
+                                                                                                                     "*"
+                                                                                                                     (CONS
+                                                                                                                      "/"
+                                                                                                                      (CONS
+                                                                                                                       "+"
+                                                                                                                       (CONS
+                                                                                                                        "-"
+                                                                                                                        (CONS
+                                                                                                                         "_"
+                                                                                                                         (CONS
+                                                                                                                          "?"
+                                                                                                                          (CONS 
+                                                                                                                           "$"
+                                                                                                                           (CONS
+                                                                                                                            "!" 
+                                                                                                                            (CONS
+                                                                                                                             "@"
+                                                                                                                             (CONS
+                                                                                                                              "~"
+                                                                                                                              (CONS
+                                                                                                                               ">"
+                                                                                                                               (CONS
+                                                                                                                                "<"
+                                                                                                                                (CONS
+                                                                                                                                 "&"
+                                                                                                                                 (CONS
+                                                                                                                                  "%"
+                                                                                                                                  (CONS
+                                                                                                                                   "{"
+                                                                                                                                   (CONS
+                                                                                                                                    "}"
+                                                                                                                                    (CONS
+                                                                                                                                     ":"
+                                                                                                                                     (CONS
+                                                                                                                                      ";"
+                                                                                                                                      (CONS
+                                                                                                                                       "`"
+                                                                                                                                       (CONS
+                                                                                                                                        "#"
+                                                                                                                                        (CONS
+                                                                                                                                         "'"
+                                                                                                                                         (CONS
+                                                                                                                                          "."
+                                                                                                                                          NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+(DEFUN shen.alphanums? (V1847)
+  (COND ((EQUAL "" V1847) 'true)
+        ((shen.wrapper (shen.+string? V1847))
+         (and (shen.alphanum? (pos V1847 0)) (shen.alphanums? (tlstr V1847))))
+        (T (shen.sys-error 'shen.alphanums?))))
+
+(DEFUN shen.alphanum? (V1848) (or (shen.alpha? V1848) (shen.digit? V1848)))
+
+(DEFUN shen.digit? (V1849)
+  (element? V1849
+   (CONS "1"
+         (CONS "2"
+               (CONS "3"
+                     (CONS "4"
+                           (CONS "5"
+                                 (CONS "6"
+                                       (CONS "7"
+                                             (CONS "8"
+                                                   (CONS "9"
+                                                         (CONS "0"
+                                                               NIL))))))))))))
+
+(DEFUN variable? (V1850)
+  (COND
+   ((OR (shen.wrapper (boolean? V1850)) (OR (NUMBERP V1850) (STRINGP V1850)))
+    'false)
+   (T
+    (trap-error
+     (LET ((String (str V1850)))
+       (shen.analyse-variable? String))
+     #'(LAMBDA (E) 'false)))))
+
+(DEFUN shen.analyse-variable? (V1851)
+  (COND
+   ((shen.wrapper (shen.+string? V1851))
+    (and (shen.uppercase? (pos V1851 0)) (shen.alphanums? (tlstr V1851))))
+   (T (shen.sys-error 'shen.analyse-variable?))))
+
+(DEFUN shen.uppercase? (V1852)
+  (element? V1852
+   (CONS "A"
+         (CONS "B"
+               (CONS "C"
+                     (CONS "D"
+                           (CONS "E"
+                                 (CONS "F"
+                                       (CONS "G"
+                                             (CONS "H"
+                                                   (CONS "I"
+                                                         (CONS "J"
+                                                               (CONS "K"
+                                                                     (CONS "L"
+                                                                           (CONS
+                                                                            "M"
+                                                                            (CONS
+                                                                             "N"
+                                                                             (CONS
+                                                                              "O"
+                                                                              (CONS
+                                                                               "P"
+                                                                               (CONS
+                                                                                "Q"
+                                                                                (CONS
+                                                                                 "R"
+                                                                                 (CONS
+                                                                                  "S"
+                                                                                  (CONS
+                                                                                   "T"
+                                                                                   (CONS
+                                                                                    "U"
+                                                                                    (CONS
+                                                                                     "V"
+                                                                                     (CONS
+                                                                                      "W"
+                                                                                      (CONS
+                                                                                       "X"
+                                                                                       (CONS
+                                                                                        "Y"
+                                                                                        (CONS
+                                                                                         "Z"
+                                                                                         NIL))))))))))))))))))))))))))))
+
+(DEFUN gensym (V1853) (concat V1853 (INCF shen.*gensym*)))
+
+(DEFUN concat (V1854 V1855) (intern (cn (str V1854) (str V1855))))
+
+(DEFUN @p (V1856 V1857)
+  (LET ((Vector (absvector 3)))
+    (LET ((Tag (address-> Vector 0 'shen.tuple)))
+      (LET ((Fst (address-> Vector 1 V1856)))
+        (LET ((Snd (address-> Vector 2 V1857)))
+          Vector)))))
+
+(DEFUN fst (V1858) (<-address V1858 1))
+
+(DEFUN snd (V1859) (<-address V1859 2))
+
+(DEFUN tuple? (V1860)
+  (trap-error
+   (and (absvector? V1860) (shen.equal? 'shen.tuple (<-address V1860 0)))
+   #'(LAMBDA (E) 'false)))
+
+(DEFUN append (V1861 V1862)
+  (COND ((NULL V1861) V1862)
+        ((CONSP V1861) (CONS (CAR V1861) (APPEND (CDR V1861) V1862)))
+        (T (shen.sys-error 'append))))
+
+(DEFUN @v (V1863 V1864)
+  (LET ((Limit (limit V1864)))
+    (LET ((NewVector (vector (1+ Limit))))
+      (LET ((X+NewVector (vector-> NewVector 1 V1863)))
+        (IF (shen.ABSEQUAL Limit 0)
+            X+NewVector
+            (shen.@v-help V1864 1 Limit X+NewVector))))))
+
+(DEFUN shen.@v-help (V1865 V1866 V1867 V1868)
+  (COND
+   ((shen.ABSEQUAL V1867 V1866)
+    (shen.copyfromvector V1865 V1868 V1867 (1+ V1867)))
+   (T
+    (shen.@v-help V1865 (1+ V1866) V1867
+     (shen.copyfromvector V1865 V1868 V1866 (1+ V1866))))))
+
+(DEFUN shen.copyfromvector (V1870 V1871 V1872 V1873)
+  (trap-error (vector-> V1871 V1873 (<-vector V1870 V1872))
+              #'(LAMBDA (E) V1871)))
+
+(DEFUN hdv (V1874)
+  (trap-error (<-vector V1874 1)
+              #'(LAMBDA (E)
+                  (simple-error
+                   (cn "hdv needs a non-empty vector as an argument; not "
+                       (shen.app V1874 "
+"
+                        'shen.s))))))
+
+(DEFUN tlv (V1875)
+  (LET ((Limit (limit V1875)))
+    (IF (shen.ABSEQUAL Limit 0)
+        (simple-error "cannot take the tail of the empty vector
+")
+        (IF (shen.ABSEQUAL Limit 1)
+            (vector 0)
+            (LET ((NewVector (vector (1- Limit))))
+              (shen.tlv-help V1875 2 Limit (vector (1- Limit))))))))
+
+(DEFUN shen.tlv-help (V1876 V1877 V1878 V1879)
+  (COND
+   ((shen.ABSEQUAL V1878 V1877)
+    (shen.copyfromvector V1876 V1879 V1878 (1- V1878)))
+   (T
+    (shen.tlv-help V1876 (1+ V1877) V1878
+     (shen.copyfromvector V1876 V1879 V1877 (1- V1877))))))
+
+(DEFUN assoc (V1889 V1890)
+  (COND ((NULL V1890) NIL)
+        ((AND (CONSP V1890)
+              (AND (CONSP (CAR V1890))
+                   (shen.ABSEQUAL (CAR (CAR V1890)) V1889)))
+         (CAR V1890))
+        ((CONSP V1890) (assoc V1889 (CDR V1890))) (T (shen.sys-error 'assoc))))
+
+(DEFUN boolean? (V1896)
+  (COND ((EQ 'true V1896) 'true) ((EQ 'false V1896) 'true) (T 'false)))
+
+(DEFUN nl (V1897)
+  (COND ((shen.ABSEQUAL 0 V1897) 0)
+        (T
+         (do
+          (shen.prhush "
+"
+           (stoutput))
+          (nl (1- V1897))))))
+
+(DEFUN difference (V1900 V1901)
+  (COND ((NULL V1900) NIL)
+        ((CONSP V1900)
+         (IF (shen.wrapper (element? (CAR V1900) V1901))
+             (difference (CDR V1900) V1901)
+             (CONS (CAR V1900) (difference (CDR V1900) V1901))))
+        (T (shen.sys-error 'difference))))
+
+(DEFUN do (V1902 V1903) V1903)
+
+(DEFUN element? (V1912 V1913)
+  (COND ((NULL V1913) 'false)
+        ((AND (CONSP V1913) (shen.ABSEQUAL (CAR V1913) V1912)) 'true)
+        ((CONSP V1913) (element? V1912 (CDR V1913)))
+        (T (shen.sys-error 'element?))))
+
+(DEFUN empty? (V1919) (COND ((NULL V1919) 'true) (T 'false)))
+
+(DEFUN fix (V1920 V1921)
+  (shen.fix-help V1920 V1921
+   (let Args (LIST V1921)
+        (let NewF (shen.maplispsym V1920)
+             (trap-error (APPLY NewF Args)
+                         (lambda E
+                                 (COND
+                                  ((shen.arity-error? V1920 Args)
+                                   (shen.funcall
+                                    (EVAL (shen.nest-lambda V1920 NewF)) Args))
+                                  ((EQ NewF 'or)
+                                   (shen.funcall
+                                    (lambda X1 (lambda X2 (or X1 X2))) Args))
+                                  ((EQ NewF 'and)
+                                   (shen.funcall
+                                    (lambda X1 (lambda X2 (and X1 X2))) Args))
+                                  ((EQ NewF 'trap-error)
+                                   (shen.funcall
+                                    (lambda X1 (lambda X2 (trap-error X1 X2)))
+                                    Args))
+                                  ((shen.bad-lambda-call? NewF Args)
+                                   (shen.funcall NewF Args))
+                                  (T (shen.relay-error E)))))))))
+
+(DEFUN shen.fix-help (V1928 V1929 V1930)
+  (COND ((shen.ABSEQUAL V1930 V1929) V1930)
+        (T
+         (shen.fix-help V1928 V1930
+          (let Args (LIST V1930)
+               (let NewF (shen.maplispsym V1928)
+                    (trap-error (APPLY NewF Args)
+                                (lambda E
+                                        (COND
+                                         ((shen.arity-error? V1928 Args)
+                                          (shen.funcall
+                                           (EVAL (shen.nest-lambda V1928 NewF))
+                                           Args))
+                                         ((EQ NewF 'or)
+                                          (shen.funcall
+                                           (lambda X1 (lambda X2 (or X1 X2)))
+                                           Args))
+                                         ((EQ NewF 'and)
+                                          (shen.funcall
+                                           (lambda X1 (lambda X2 (and X1 X2)))
+                                           Args))
+                                         ((EQ NewF 'trap-error)
+                                          (shen.funcall
+                                           (lambda X1
+                                                   (lambda X2
+                                                           (trap-error X1 X2)))
+                                           Args))
+                                         ((shen.bad-lambda-call? NewF Args)
+                                          (shen.funcall NewF Args))
+                                         (T (shen.relay-error E)))))))))))
+
+(DEFUN put (V1932 V1933 V1934 V1935)
+  (LET ((N (hash V1932 (limit V1935))))
+    (LET ((Entry (trap-error (<-vector V1935 N) #'(LAMBDA (E) NIL))))
+      (LET ((Change
+             (vector-> V1935 N
+              (shen.change-pointer-value V1932 V1933 V1934 Entry))))
+        V1934))))
+
+(DEFUN shen.change-pointer-value (V1938 V1939 V1940 V1941)
+  (COND ((NULL V1941) (CONS (CONS (CONS V1938 (CONS V1939 NIL)) V1940) NIL))
+        ((AND (CONSP V1941)
+              (AND (CONSP (CAR V1941))
+                   (AND (CONSP (CAR (CAR V1941)))
+                        (AND (CONSP (CDR (CAR (CAR V1941))))
+                             (AND (NULL (CDR (CDR (CAR (CAR V1941)))))
+                                  (AND
+                                   (shen.ABSEQUAL (CAR (CDR (CAR (CAR V1941))))
+                                                  V1939)
+                                   (shen.ABSEQUAL (CAR (CAR (CAR V1941)))
+                                                  V1938)))))))
+         (CONS (CONS (CAR (CAR V1941)) V1940) (CDR V1941)))
+        ((CONSP V1941)
+         (CONS (CAR V1941)
+               (shen.change-pointer-value V1938 V1939 V1940 (CDR V1941))))
+        (T (shen.sys-error 'shen.change-pointer-value))))
+
+(DEFUN get (V1944 V1945 V1946)
+  (LET ((N (hash V1944 (limit V1946))))
+    (LET ((Entry
+           (trap-error (<-vector V1946 N)
+                       #'(LAMBDA (E)
+                           (simple-error "pointer not found
+")))))
+      (LET ((Result (assoc (CONS V1944 (CONS V1945 NIL)) Entry)))
+        (IF (NULL Result)
+            (simple-error "value not found
+")
+            (CDR Result))))))
+
+(DEFUN hash (V1947 V1948)
+  (LET ((Hash
+         (shen.mod
+          (shen.sum (map #'(LAMBDA (V1801) (string->n V1801)) (explode V1947)))
+          V1948)))
+    (IF (shen.ABSEQUAL 0 Hash)
+        1
+        Hash)))
+
+(DEFUN shen.mod (V1949 V1950)
+  (shen.modh V1949 (shen.multiples V1949 (CONS V1950 NIL))))
+
+(DEFUN shen.multiples (V1951 V1952)
+  (COND
+   ((AND (CONSP V1952) (shen.wrapper (shen.greater? (CAR V1952) V1951)))
+    (CDR V1952))
+   ((CONSP V1952)
+    (shen.multiples V1951 (CONS (shen.multiply 2 (CAR V1952)) V1952)))
+   (T (shen.sys-error 'shen.multiples))))
+
+(DEFUN shen.modh (V1955 V1956)
+  (COND ((shen.ABSEQUAL 0 V1955) 0) ((NULL V1956) V1955)
+        ((AND (CONSP V1956) (shen.wrapper (shen.greater? (CAR V1956) V1955)))
+         (IF (NULL (CDR V1956))
+             V1955
+             (shen.modh V1955 (CDR V1956))))
+        ((CONSP V1956) (shen.modh (shen.subtract V1955 (CAR V1956)) V1956))
+        (T (shen.sys-error 'shen.modh))))
+
+(DEFUN shen.sum (V1957)
+  (COND ((NULL V1957) 0)
+        ((CONSP V1957) (shen.add (CAR V1957) (shen.sum (CDR V1957))))
+        (T (shen.sys-error 'shen.sum))))
+
+(DEFUN head (V1964)
+  (COND ((CONSP V1964) (CAR V1964))
+        (T (simple-error "head expects a non-empty list"))))
+
+(DEFUN tail (V1971)
+  (COND ((CONSP V1971) (CDR V1971))
+        (T (simple-error "tail expects a non-empty list"))))
+
+(DEFUN hdstr (V1972) (pos V1972 0))
+
+(DEFUN intersection (V1975 V1976)
+  (COND ((NULL V1975) NIL)
+        ((CONSP V1975)
+         (IF (shen.wrapper (element? (CAR V1975) V1976))
+             (CONS (CAR V1975) (intersection (CDR V1975) V1976))
+             (intersection (CDR V1975) V1976)))
+        (T (shen.sys-error 'intersection))))
+
+(DEFUN reverse (V1977) (shen.reverse_help V1977 NIL))
+
+(DEFUN shen.reverse_help (V1978 V1979)
+  (COND ((NULL V1978) V1979)
+        ((CONSP V1978)
+         (shen.reverse_help (CDR V1978) (CONS (CAR V1978) V1979)))
+        (T (shen.sys-error 'shen.reverse_help))))
+
+(DEFUN union (V1980 V1981)
+  (COND ((NULL V1980) V1981)
+        ((CONSP V1980)
+         (IF (shen.wrapper (element? (CAR V1980) V1981))
+             (union (CDR V1980) V1981)
+             (CONS (CAR V1980) (union (CDR V1980) V1981))))
+        (T (shen.sys-error 'union))))
+
+(DEFUN y-or-n? (V1982)
+  (LET ((Message (shen.prhush (shen.proc-nl V1982) (stoutput))))
+    (LET ((Y-or-N (shen.prhush " (y/n) " (stoutput))))
+      (LET ((Input (shen.app (read (stinput)) "" 'shen.s)))
+        (IF (EQUAL "y" Input)
+            'true
+            (IF (EQUAL "n" Input)
+                'false
+                (do
+                 (shen.prhush "please answer y or n
+"
+                  (stoutput))
+                 (y-or-n? V1982))))))))
+
+(DEFUN not (V1983)
+  (IF (shen.wrapper V1983)
+      'false
+      'true))
+
+(DEFUN subst (V1992 V1993 V1994)
+  (COND ((shen.ABSEQUAL V1994 V1993) V1992)
+        ((CONSP V1994)
+         (CONS (subst V1992 V1993 (CAR V1994))
+               (subst V1992 V1993 (CDR V1994))))
+        (T V1994)))
+
+(DEFUN explode (V1996) (shen.explode-h (shen.app V1996 "" 'shen.a)))
+
+(DEFUN shen.explode-h (V1997)
+  (COND ((EQUAL "" V1997) NIL)
+        ((shen.wrapper (shen.+string? V1997))
+         (CONS (pos V1997 0) (shen.explode-h (tlstr V1997))))
+        (T (shen.sys-error 'shen.explode-h))))
+
+(DEFUN cd (V1998)
+  (set '*home-directory*
+       (IF (EQUAL V1998 "")
+           ""
+           (shen.app V1998 "/" 'shen.a))))
+
+(DEFUN map (V1999 V2000) (shen.map-h V1999 V2000 NIL))
+
+(DEFUN shen.map-h (V2003 V2004 V2005)
+  (COND ((NULL V2004) (REVERSE V2005))
+        ((CONSP V2004)
+         (shen.map-h V2003 (CDR V2004)
+          (CONS
+           (let Args (LIST (CAR V2004))
+                (let NewF (shen.maplispsym V2003)
+                     (trap-error (APPLY NewF Args)
+                                 (lambda E
+                                         (COND
+                                          ((shen.arity-error? V2003 Args)
+                                           (shen.funcall
+                                            (EVAL
+                                             (shen.nest-lambda V2003 NewF))
+                                            Args))
+                                          ((EQ NewF 'or)
+                                           (shen.funcall
+                                            (lambda X1 (lambda X2 (or X1 X2)))
+                                            Args))
+                                          ((EQ NewF 'and)
+                                           (shen.funcall
+                                            (lambda X1 (lambda X2 (and X1 X2)))
+                                            Args))
+                                          ((EQ NewF 'trap-error)
+                                           (shen.funcall
+                                            (lambda X1
+                                                    (lambda X2
+                                                            (trap-error X1
+                                                                        X2)))
+                                            Args))
+                                          ((shen.bad-lambda-call? NewF Args)
+                                           (shen.funcall NewF Args))
+                                          (T (shen.relay-error E)))))))
+           V2005)))
+        (T (shen.sys-error 'shen.map-h))))
+
+(DEFUN length (V2006) (shen.length-h V2006 0))
+
+(DEFUN shen.length-h (V2007 V2008)
+  (COND ((NULL V2007) V2008) (T (shen.length-h (CDR V2007) (1+ V2008)))))
+
+(DEFUN occurrences (V2017 V2018)
+  (COND ((shen.ABSEQUAL V2018 V2017) 1)
+        ((CONSP V2018)
+         (shen.add (occurrences V2017 (CAR V2018))
+                   (occurrences V2017 (CDR V2018))))
+        (T 0)))
+
+(DEFUN nth (V2026 V2027)
+  (COND ((AND (shen.ABSEQUAL 1 V2026) (CONSP V2027)) (CAR V2027))
+        ((CONSP V2027) (nth (1- V2026) (CDR V2027))) (T (shen.sys-error 'nth))))
+
+(DEFUN integer? (V2028)
+  (and (number? V2028)
+       (LET ((Abs (shen.abs V2028)))
+         (shen.integer-test? Abs (shen.magless Abs 1)))))
+
+(DEFUN shen.abs (V2029)
+  (IF (shen.wrapper (shen.greater? V2029 0))
+      V2029
+      (shen.subtract 0 V2029)))
+
+(DEFUN shen.magless (V2030 V2031)
+  (LET ((Nx2 (shen.multiply V2031 2)))
+    (IF (shen.wrapper (shen.greater? Nx2 V2030))
+        V2031
+        (shen.magless V2030 Nx2))))
+
+(DEFUN shen.integer-test? (V2035 V2036)
+  (COND ((shen.ABSEQUAL 0 V2035) 'true)
+        ((shen.wrapper (shen.greater? 1 V2035)) 'false)
+        (T
+         (LET ((Abs-N (shen.subtract V2035 V2036)))
+           (IF (shen.wrapper (shen.greater? 0 Abs-N))
+               (integer? V2035)
+               (shen.integer-test? Abs-N V2036))))))
+
+(DEFUN mapcan (V2039 V2040)
+  (COND ((NULL V2040) NIL)
+        ((CONSP V2040)
+         (APPEND
+          (let Args (LIST (CAR V2040))
+               (let NewF (shen.maplispsym V2039)
+                    (trap-error (APPLY NewF Args)
+                                (lambda E
+                                        (COND
+                                         ((shen.arity-error? V2039 Args)
+                                          (shen.funcall
+                                           (EVAL (shen.nest-lambda V2039 NewF))
+                                           Args))
+                                         ((EQ NewF 'or)
+                                          (shen.funcall
+                                           (lambda X1 (lambda X2 (or X1 X2)))
+                                           Args))
+                                         ((EQ NewF 'and)
+                                          (shen.funcall
+                                           (lambda X1 (lambda X2 (and X1 X2)))
+                                           Args))
+                                         ((EQ NewF 'trap-error)
+                                          (shen.funcall
+                                           (lambda X1
+                                                   (lambda X2
+                                                           (trap-error X1 X2)))
+                                           Args))
+                                         ((shen.bad-lambda-call? NewF Args)
+                                          (shen.funcall NewF Args))
+                                         (T (shen.relay-error E)))))))
+          (mapcan V2039 (CDR V2040))))
+        (T (shen.sys-error 'mapcan))))
+
+(DEFUN == (V2049 V2050) (COND ((shen.ABSEQUAL V2050 V2049) 'true) (T 'false)))
+
+(DEFUN abort () (simple-error ""))
+
+(DEFUN bound? (V2052)
+  (and (symbol? V2052)
+       (LET ((Val
+              (trap-error (value V2052)
+                          #'(LAMBDA (E) 'shen.this-symbol-is-unbound))))
+         (IF (EQ Val 'shen.this-symbol-is-unbound)
+             'false
+             'true))))
+
+(DEFUN shen.string->bytes (V2053)
+  (COND ((EQUAL "" V2053) NIL)
+        (T
+         (CONS (string->n (pos V2053 0)) (shen.string->bytes (tlstr V2053))))))
+
+(DEFUN maxinferences (V2054) (set 'shen.*maxinferences* V2054))
+
+(DEFUN inferences () shen.*infs*)
+
+(DEFUN protect (V2055) V2055)
+
+(DEFUN stoutput () *stoutput*)
+
+(DEFUN string->symbol (V2056)
+  (LET ((Symbol (intern V2056)))
+    (IF (shen.wrapper (symbol? Symbol))
+        Symbol
+        (simple-error
+         (cn "cannot intern " (shen.app V2056 " to a symbol" 'shen.s))))))
+
+(DEFUN shen.optimise (V2061)
+  (COND ((EQ '+ V2061) (set 'shen.*optimise* 'true))
+        ((EQ '- V2061) (set 'shen.*optimise* 'false))
+        (T
+         (simple-error "optimise expects a + or a -.
+"))))
+
+(DEFUN os () *os*)
+
+(DEFUN language () *language*)
+
+(DEFUN version () *version*)
+
+(DEFUN port () *port*)
+
+(DEFUN porters () *porters*)
+
+(DEFUN implementation () *implementation*)
+
+(DEFUN release () *release*)
+

@@ -1,0 +1,318 @@
+
+"**********************************************************************************
+
+*                           The License						                                      *
+
+* 										                                                                  *
+
+* The user is free to produce commercial applications with the software, to 	          *
+
+* distribute these applications in source or binary  form, and to charge monies         *
+
+* for them as he sees fit and in concordance with the laws of the land subject 	        *
+
+* to the following license.							                                                *
+
+*										                                                                    * 
+
+* 1. The license applies to all the software and all derived software and 	            *
+
+*    must appear on such.							                                                  *
+
+*										                                                                    *
+
+* 2. It is illegal to distribute the software without this license attached	            *
+
+*    to it and use of the software implies agreement with the license as such.          *
+
+*    It is illegal for anyone who is not the copyright holder to tamper with 	          *
+
+*    or change the license.							                                                *
+
+*										                                                                    *
+
+* 3. Neither the names of Lambda Associates or the copyright holder may be used         *
+
+*    to endorse or promote products built using the software without specific 	        *
+
+*    prior written permission from the copyright holder.		                            *
+
+*										                                                                    *
+
+* 4. That possession of this license does not confer on the copyright holder 	          *
+
+*    any special contractual obligation towards the user. That in no event 	            * 
+
+*    shall the copyright holder be liable for any direct, indirect, incidental,        *   
+
+*    special, exemplary or consequential damages (including but not limited             *
+
+*    to procurement of substitute goods or services, loss of use, data, 	              * 
+
+*    interruption), however caused and on any theory of liability, whether in	          * 
+
+*    contract, strict liability or tort (including negligence) arising in any         	*
+
+*    way out of the use of the software, even if advised of the possibility of         	*
+
+*    such damage.						                                                        		* 
+
+*										                                                                    *
+
+* 5. It is permitted for the user to change the software, for the purpose of 	          *
+
+*    improving performance, correcting an error, or porting to a new platform, 	        *
+
+*    and distribute the derived version of Shen provided the resulting program 	        *
+
+*    conforms in all respects to the Shen standard and is issued under that             * 
+
+*    title. The user must make it clear with his distribution that he/she is 	          *
+
+*    the author of the changes and what these changes are and why. 		                  *
+
+*										                                                                    *
+
+* 6. Derived versions of this software in whatever form are subject to the same         *
+
+*    restrictions. In particular it is not permitted to make derived copies of          *
+
+*    this software which do not conform to the Shen standard or appear under a          *
+
+*    different title.								                                                    *
+
+*										                                                                    *
+
+*    It is permitted to distribute versions of Shen which incorporate libraries,        *
+
+*    graphics or other facilities which are not part of the Shen standard.	            *
+
+*										                                                                    *
+
+* For an explication of this license see www.shenlanguage.org/license.htm which         *
+
+* explains this license in full.                                                        *
+
+*				 						                                                                    *
+
+*****************************************************************************************
+
+"
+
+(DEFUN pr (V2210 V2211)
+ (trap-error (shen.prh V2210 V2211 0) #'(LAMBDA (E) V2210)))
+
+(DEFUN shen.prh (V2212 V2213 V2214)
+ (shen.prh V2212 V2213 (shen.write-char-and-inc V2212 V2213 V2214)))
+
+(DEFUN shen.write-char-and-inc (V2215 V2216 V2217)
+ (do (write-byte (string->n (pos V2215 V2217)) V2216) (1+ V2217)))
+
+(DEFUN print (V2218)
+ (LET ((String (shen.insert V2218 "~S")))
+  (LET ((Print (shen.prhush String (stoutput)))) V2218)))
+
+(DEFUN shen.prhush (V2219 V2220)
+ (IF (shen.wrapper *hush*) V2219 (pr V2219 V2220)))
+
+(DEFUN shen.mkstr (V2221 V2222)
+ (COND ((STRINGP V2221) (shen.mkstr-l (shen.proc-nl V2221) V2222))
+  (T (shen.mkstr-r (CONS 'shen.proc-nl (CONS V2221 NIL)) V2222))))
+
+(DEFUN shen.mkstr-l (V2223 V2224)
+ (COND ((NULL V2224) V2223)
+  ((CONSP V2224) (shen.mkstr-l (shen.insert-l (CAR V2224) V2223) (CDR V2224)))
+  (T (shen.sys-error 'shen.mkstr-l))))
+
+(DEFUN shen.insert-l (V2227 V2228)
+ (COND ((EQUAL "" V2228) "")
+  ((AND (shen.wrapper (shen.+string? V2228))
+    (AND (EQUAL "~" (pos V2228 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2228) ""))
+      (EQUAL "A" (pos (tlstr V2228) 0)))))
+   (CONS 'shen.app
+    (CONS V2227 (CONS (tlstr (tlstr V2228)) (CONS 'shen.a NIL)))))
+  ((AND (shen.wrapper (shen.+string? V2228))
+    (AND (EQUAL "~" (pos V2228 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2228) ""))
+      (EQUAL "R" (pos (tlstr V2228) 0)))))
+   (CONS 'shen.app
+    (CONS V2227 (CONS (tlstr (tlstr V2228)) (CONS 'shen.r NIL)))))
+  ((AND (shen.wrapper (shen.+string? V2228))
+    (AND (EQUAL "~" (pos V2228 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2228) ""))
+      (EQUAL "S" (pos (tlstr V2228) 0)))))
+   (CONS 'shen.app
+    (CONS V2227 (CONS (tlstr (tlstr V2228)) (CONS 'shen.s NIL)))))
+  ((shen.wrapper (shen.+string? V2228))
+   (shen.factor-cn
+    (CONS 'cn
+     (CONS (pos V2228 0) (CONS (shen.insert-l V2227 (tlstr V2228)) NIL)))))
+  ((AND (CONSP V2228)
+    (AND (EQ 'cn (CAR V2228))
+     (AND (CONSP (CDR V2228))
+      (AND (CONSP (CDR (CDR V2228))) (NULL (CDR (CDR (CDR V2228))))))))
+   (CONS 'cn
+    (CONS (CAR (CDR V2228))
+     (CONS (shen.insert-l V2227 (CAR (CDR (CDR V2228)))) NIL))))
+  ((AND (CONSP V2228)
+    (AND (EQ 'shen.app (CAR V2228))
+     (AND (CONSP (CDR V2228))
+      (AND (CONSP (CDR (CDR V2228)))
+       (AND (CONSP (CDR (CDR (CDR V2228))))
+        (NULL (CDR (CDR (CDR (CDR V2228))))))))))
+   (CONS 'shen.app
+    (CONS (CAR (CDR V2228))
+     (CONS (shen.insert-l V2227 (CAR (CDR (CDR V2228))))
+      (CDR (CDR (CDR V2228)))))))
+  (T (shen.sys-error 'shen.insert-l))))
+
+(DEFUN shen.factor-cn (V2229)
+ (COND
+  ((AND (CONSP V2229)
+    (AND (EQ 'cn (CAR V2229))
+     (AND (CONSP (CDR V2229))
+      (AND (CONSP (CDR (CDR V2229)))
+       (AND (CONSP (CAR (CDR (CDR V2229))))
+        (AND (EQ 'cn (CAR (CAR (CDR (CDR V2229)))))
+         (AND (CONSP (CDR (CAR (CDR (CDR V2229)))))
+          (AND (CONSP (CDR (CDR (CAR (CDR (CDR V2229))))))
+           (AND (NULL (CDR (CDR (CDR (CAR (CDR (CDR V2229)))))))
+            (AND (NULL (CDR (CDR (CDR V2229))))
+             (AND (STRINGP (CAR (CDR V2229)))
+              (STRINGP (CAR (CDR (CAR (CDR (CDR V2229)))))))))))))))))
+   (CONS 'cn
+    (CONS (cn (CAR (CDR V2229)) (CAR (CDR (CAR (CDR (CDR V2229))))))
+     (CDR (CDR (CAR (CDR (CDR V2229))))))))
+  (T V2229)))
+
+(DEFUN shen.proc-nl (V2230)
+ (COND ((EQUAL "" V2230) "")
+  ((AND (shen.wrapper (shen.+string? V2230))
+    (AND (EQUAL "~" (pos V2230 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2230) ""))
+      (EQUAL "%" (pos (tlstr V2230) 0)))))
+   (cn (n->string 10) (shen.proc-nl (tlstr (tlstr V2230)))))
+  ((shen.wrapper (shen.+string? V2230))
+   (cn (pos V2230 0) (shen.proc-nl (tlstr V2230))))
+  (T (shen.sys-error 'shen.proc-nl))))
+
+(DEFUN shen.mkstr-r (V2231 V2232)
+ (COND ((NULL V2232) V2231)
+  ((CONSP V2232)
+   (shen.mkstr-r (CONS 'shen.insert (CONS (CAR V2232) (CONS V2231 NIL)))
+    (CDR V2232)))
+  (T (shen.sys-error 'shen.mkstr-r))))
+
+(DEFUN shen.insert (V2233 V2234) (shen.insert-h V2233 V2234 ""))
+
+(DEFUN shen.insert-h (V2237 V2238 V2239)
+ (COND ((EQUAL "" V2238) V2239)
+  ((AND (shen.wrapper (shen.+string? V2238))
+    (AND (EQUAL "~" (pos V2238 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2238) ""))
+      (EQUAL "A" (pos (tlstr V2238) 0)))))
+   (cn V2239 (shen.app V2237 (tlstr (tlstr V2238)) 'shen.a)))
+  ((AND (shen.wrapper (shen.+string? V2238))
+    (AND (EQUAL "~" (pos V2238 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2238) ""))
+      (EQUAL "R" (pos (tlstr V2238) 0)))))
+   (cn V2239 (shen.app V2237 (tlstr (tlstr V2238)) 'shen.r)))
+  ((AND (shen.wrapper (shen.+string? V2238))
+    (AND (EQUAL "~" (pos V2238 0))
+     (AND (NOT (STRING-EQUAL (tlstr V2238) ""))
+      (EQUAL "S" (pos (tlstr V2238) 0)))))
+   (cn V2239 (shen.app V2237 (tlstr (tlstr V2238)) 'shen.s)))
+  ((shen.wrapper (shen.+string? V2238))
+   (shen.insert-h V2237 (tlstr V2238) (cn V2239 (pos V2238 0))))
+  (T (shen.sys-error 'shen.insert-h))))
+
+(DEFUN shen.app (V2240 V2241 V2242) (cn (shen.arg->str V2240 V2242) V2241))
+
+(DEFUN shen.arg->str (V2248 V2249)
+ (COND ((EQ V2248 (fail)) "...")
+  ((shen.wrapper (shen.list? V2248)) (shen.list->str V2248 V2249))
+  ((STRINGP V2248) (shen.str->str V2248 V2249))
+  ((shen.wrapper (absvector? V2248)) (shen.vector->str V2248 V2249))
+  (T (shen.atom->str V2248))))
+
+(DEFUN shen.list->str (V2250 V2251)
+ (COND
+  ((EQ 'shen.r V2251)
+   (@s "(" (@s (shen.iter-list V2250 'shen.r (shen.maxseq)) ")")))
+  (T (@s "[" (@s (shen.iter-list V2250 V2251 (shen.maxseq)) "]")))))
+
+(DEFUN shen.maxseq NIL *maximum-print-sequence-size*)
+
+(DEFUN shen.iter-list (V2262 V2263 V2264)
+ (COND ((NULL V2262) "") ((shen.ABSEQUAL 0 V2264) "... etc")
+  ((AND (CONSP V2262) (NULL (CDR V2262))) (shen.arg->str (CAR V2262) V2263))
+  ((CONSP V2262)
+   (@s (shen.arg->str (CAR V2262) V2263)
+    (@s " " (shen.iter-list (CDR V2262) V2263 (1- V2264)))))
+  (T (@s "|" (@s " " (shen.arg->str V2262 V2263))))))
+
+(DEFUN shen.str->str (V2269 V2270)
+ (COND ((EQ 'shen.a V2270) V2269)
+  (T (@s (n->string 34) (@s V2269 (n->string 34))))))
+
+(DEFUN shen.vector->str (V2271 V2272)
+ (IF (shen.wrapper (shen.print-vector? V2271))
+  (let Args (LIST V2271)
+   (let NewF (shen.maplispsym (<-address V2271 0))
+    (trap-error (APPLY NewF Args)
+     (lambda E
+      (COND
+       ((shen.arity-error? (<-address V2271 0) Args)
+        (shen.funcall (EVAL (shen.nest-lambda (<-address V2271 0) NewF)) Args))
+       ((EQ NewF 'or) (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
+       ((EQ NewF 'and) (shen.funcall (lambda X1 (lambda X2 (and X1 X2))) Args))
+       ((EQ NewF 'trap-error)
+        (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
+       ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
+       (T (shen.relay-error E)))))))
+  (IF (shen.wrapper (vector? V2271))
+   (@s "<" (@s (shen.iter-vector V2271 1 V2272 (shen.maxseq)) ">"))
+   (@s "<"
+    (@s "<" (@s (shen.iter-vector V2271 0 V2272 (shen.maxseq)) ">>"))))))
+
+(DEFUN shen.print-vector? (V2273)
+ (LET ((Zero (<-address V2273 0)))
+  (IF (shen.ABSEQUAL Zero 'shen.tuple) 'true
+   (IF (shen.ABSEQUAL Zero 'shen.pvar) 'true
+    (IF (NOT (NUMBERP Zero)) (shen.fbound? Zero) 'false)))))
+
+(DEFUN shen.fbound? (V2274)
+ (trap-error (do (ps V2274) 'true) #'(LAMBDA (E) 'false)))
+
+(DEFUN shen.tuple (V2275)
+ (cn "(@p "
+  (shen.app (<-address V2275 1)
+   (cn " " (shen.app (<-address V2275 2) ")" 'shen.s)) 'shen.s)))
+
+(DEFUN shen.iter-vector (V2282 V2283 V2284 V2285)
+ (COND ((shen.ABSEQUAL 0 V2285) "... etc")
+  (T
+   (LET
+    ((Item
+      (trap-error (<-address V2282 V2283) #'(LAMBDA (E) 'shen.out-of-bounds))))
+    (LET
+     ((Next
+       (trap-error (<-address V2282 (1+ V2283))
+        #'(LAMBDA (E) 'shen.out-of-bounds))))
+     (IF (shen.ABSEQUAL Item 'shen.out-of-bounds) ""
+      (IF (shen.ABSEQUAL Next 'shen.out-of-bounds) (shen.arg->str Item V2284)
+       (@s (shen.arg->str Item V2284)
+        (@s " " (shen.iter-vector V2282 (1+ V2283) V2284 (1- V2285)))))))))))
+
+(DEFUN shen.atom->str (V2286)
+ (trap-error (str V2286) #'(LAMBDA (E) (shen.funexstring))))
+
+(DEFUN shen.funexstring NIL
+ (@s ""
+  (@s "f"
+   (@s "u"
+    (@s "n" (@s "e" (@s (shen.arg->str (gensym (intern "x")) 'shen.a) "")))))))
+
+(DEFUN shen.list? (V2287) (or (empty? V2287) (cons? V2287)))
+

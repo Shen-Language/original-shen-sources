@@ -1,0 +1,342 @@
+
+"**********************************************************************************
+
+*                           The License						                                      *
+
+* 										                                                                  *
+
+* The user is free to produce commercial applications with the software, to 	          *
+
+* distribute these applications in source or binary  form, and to charge monies         *
+
+* for them as he sees fit and in concordance with the laws of the land subject 	        *
+
+* to the following license.							                                                *
+
+*										                                                                    * 
+
+* 1. The license applies to all the software and all derived software and 	            *
+
+*    must appear on such.							                                                  *
+
+*										                                                                    *
+
+* 2. It is illegal to distribute the software without this license attached	            *
+
+*    to it and use of the software implies agreement with the license as such.          *
+
+*    It is illegal for anyone who is not the copyright holder to tamper with 	          *
+
+*    or change the license.							                                                *
+
+*										                                                                    *
+
+* 3. Neither the names of Lambda Associates or the copyright holder may be used         *
+
+*    to endorse or promote products built using the software without specific 	        *
+
+*    prior written permission from the copyright holder.		                            *
+
+*										                                                                    *
+
+* 4. That possession of this license does not confer on the copyright holder 	          *
+
+*    any special contractual obligation towards the user. That in no event 	            * 
+
+*    shall the copyright holder be liable for any direct, indirect, incidental,        *   
+
+*    special, exemplary or consequential damages (including but not limited             *
+
+*    to procurement of substitute goods or services, loss of use, data, 	              * 
+
+*    interruption), however caused and on any theory of liability, whether in	          * 
+
+*    contract, strict liability or tort (including negligence) arising in any         	*
+
+*    way out of the use of the software, even if advised of the possibility of         	*
+
+*    such damage.						                                                        		* 
+
+*										                                                                    *
+
+* 5. It is permitted for the user to change the software, for the purpose of 	          *
+
+*    improving performance, correcting an error, or porting to a new platform, 	        *
+
+*    and distribute the derived version of Shen provided the resulting program 	        *
+
+*    conforms in all respects to the Shen standard and is issued under that             * 
+
+*    title. The user must make it clear with his distribution that he/she is 	          *
+
+*    the author of the changes and what these changes are and why. 		                  *
+
+*										                                                                    *
+
+* 6. Derived versions of this software in whatever form are subject to the same         *
+
+*    restrictions. In particular it is not permitted to make derived copies of          *
+
+*    this software which do not conform to the Shen standard or appear under a          *
+
+*    different title.								                                                    *
+
+*										                                                                    *
+
+*    It is permitted to distribute versions of Shen which incorporate libraries,        *
+
+*    graphics or other facilities which are not part of the Shen standard.	            *
+
+*										                                                                    *
+
+* For an explication of this license see www.shenlanguage.org/license.htm which         *
+
+* explains this license in full.                                                        *
+
+*				 						                                                                    *
+
+*****************************************************************************************
+
+"
+
+(DEFUN shen.f_error (V2062)
+ (do
+  (shen.prhush
+   (cn "partial function "
+    (shen.app V2062
+     ";
+"
+     'shen.a))
+   (stoutput))
+  (do
+   (IF
+    (AND (NOT (shen.wrapper (shen.tracked? V2062)))
+     (shen.wrapper (y-or-n? (cn "track " (shen.app V2062 "? " 'shen.a)))))
+    (shen.track-function (ps V2062)) 'shen.ok)
+   (simple-error "aborted"))))
+
+(DEFUN shen.tracked? (V2063) (element? V2063 shen.*tracking*))
+
+(DEFUN track (V2064) (LET ((Source (ps V2064))) (shen.track-function Source)))
+
+(DEFUN shen.track-function (V2065)
+ (COND
+  ((AND (CONSP V2065)
+    (AND (EQ 'defun (CAR V2065))
+     (AND (CONSP (CDR V2065))
+      (AND (CONSP (CDR (CDR V2065)))
+       (AND (CONSP (CDR (CDR (CDR V2065))))
+        (NULL (CDR (CDR (CDR (CDR V2065))))))))))
+   (LET
+    ((KL
+      (CONS 'defun
+       (CONS (CAR (CDR V2065))
+        (CONS (CAR (CDR (CDR V2065)))
+         (CONS
+          (shen.insert-tracking-code (CAR (CDR V2065)) (CAR (CDR (CDR V2065)))
+           (CAR (CDR (CDR (CDR V2065)))))
+          NIL))))))
+    (LET ((Ob (eval KL)))
+     (LET ((Tr (set 'shen.*tracking* (CONS Ob shen.*tracking*)))) Ob))))
+  (T (shen.sys-error 'shen.track-function))))
+
+(DEFUN shen.insert-tracking-code (V2066 V2067 V2068)
+ (CONS 'do
+  (CONS
+   (CONS 'set
+    (CONS 'shen.*call*
+     (CONS (CONS '+ (CONS (CONS 'value (CONS 'shen.*call* NIL)) (CONS 1 NIL)))
+      NIL)))
+   (CONS
+    (CONS 'do
+     (CONS
+      (CONS 'shen.input-track
+       (CONS (CONS 'value (CONS 'shen.*call* NIL))
+        (CONS V2066 (CONS (shen.cons_form V2067) NIL))))
+      (CONS
+       (CONS 'do
+        (CONS (CONS 'shen.terpri-or-read-char NIL)
+         (CONS
+          (CONS 'let
+           (CONS 'Result
+            (CONS V2068
+             (CONS
+              (CONS 'do
+               (CONS
+                (CONS 'shen.output-track
+                 (CONS (CONS 'value (CONS 'shen.*call* NIL))
+                  (CONS V2066 (CONS 'Result NIL))))
+                (CONS
+                 (CONS 'do
+                  (CONS
+                   (CONS 'set
+                    (CONS 'shen.*call*
+                     (CONS
+                      (CONS '-
+                       (CONS (CONS 'value (CONS 'shen.*call* NIL))
+                        (CONS 1 NIL)))
+                      NIL)))
+                   (CONS
+                    (CONS 'do
+                     (CONS (CONS 'shen.terpri-or-read-char NIL)
+                      (CONS 'Result NIL)))
+                    NIL)))
+                 NIL)))
+              NIL))))
+          NIL)))
+       NIL)))
+    NIL))))
+
+(set 'shen.*step* 'false)
+
+(DEFUN step (V2073)
+ (COND ((EQ '+ V2073) (set 'shen.*step* 'true))
+  ((EQ '- V2073) (set 'shen.*step* 'false))
+  (T
+   (simple-error
+    "step expects a + or a -.
+"))))
+
+(DEFUN spy (V2078)
+ (COND ((EQ '+ V2078) (set 'shen.*spy* 'true))
+  ((EQ '- V2078) (set 'shen.*spy* 'false))
+  (T
+   (simple-error
+    "spy expects a + or a -.
+"))))
+
+(DEFUN shen.terpri-or-read-char NIL
+ (IF (shen.wrapper shen.*step*) (shen.check-byte (read-byte *stinput*))
+  (nl 1)))
+
+(DEFUN shen.check-byte (V2083)
+ (COND ((shen.ABSEQUAL V2083 (shen.hat)) (simple-error "aborted")) (T 'true)))
+
+(DEFUN shen.input-track (V2084 V2085 V2086)
+ (do
+  (shen.prhush
+   (cn
+    "
+"
+    (shen.app (shen.spaces V2084)
+     (cn "<"
+      (shen.app V2084
+       (cn "> Inputs to "
+        (shen.app V2085
+         (cn
+          " 
+"
+          (shen.app (shen.spaces V2084) "" 'shen.a))
+         'shen.a))
+       'shen.a))
+     'shen.a))
+   (stoutput))
+  (shen.recursively-print V2086)))
+
+(DEFUN shen.recursively-print (V2087)
+ (COND ((NULL V2087) (shen.prhush " ==>" (stoutput)))
+  ((CONSP V2087)
+   (do (print (CAR V2087))
+    (do (shen.prhush ", " (stoutput)) (shen.recursively-print (CDR V2087)))))
+  (T (shen.sys-error 'shen.recursively-print))))
+
+(DEFUN shen.spaces (V2088)
+ (COND ((shen.ABSEQUAL 0 V2088) "") (T (cn " " (shen.spaces (1- V2088))))))
+
+(DEFUN shen.output-track (V2089 V2090 V2091)
+ (shen.prhush
+  (cn
+   "
+"
+   (shen.app (shen.spaces V2089)
+    (cn "<"
+     (shen.app V2089
+      (cn "> Output from "
+       (shen.app V2090
+        (cn
+         " 
+"
+         (shen.app (shen.spaces V2089) (cn "==> " (shen.app V2091 "" 'shen.s))
+          'shen.a))
+        'shen.a))
+      'shen.a))
+    'shen.a))
+  (stoutput)))
+
+(DEFUN untrack (V2092) (eval (ps V2092)))
+
+(DEFUN profile (V2093) (shen.profile-help (ps V2093)))
+
+(DEFUN shen.profile-help (V2098)
+ (COND
+  ((AND (CONSP V2098)
+    (AND (EQ 'defun (CAR V2098))
+     (AND (CONSP (CDR V2098))
+      (AND (CONSP (CDR (CDR V2098)))
+       (AND (CONSP (CDR (CDR (CDR V2098))))
+        (NULL (CDR (CDR (CDR (CDR V2098))))))))))
+   (LET ((G (gensym 'shen.f)))
+    (LET
+     ((Profile
+       (CONS 'defun
+        (CONS (CAR (CDR V2098))
+         (CONS (CAR (CDR (CDR V2098)))
+          (CONS
+           (shen.profile-func (CAR (CDR V2098)) (CAR (CDR (CDR V2098)))
+            (CONS G (CAR (CDR (CDR V2098)))))
+           NIL))))))
+     (LET
+      ((Def
+        (CONS 'defun
+         (CONS G
+          (CONS (CAR (CDR (CDR V2098)))
+           (CONS (subst G (CAR (CDR V2098)) (CAR (CDR (CDR (CDR V2098)))))
+            NIL))))))
+      (LET ((CompileProfile (shen.eval-without-macros Profile)))
+       (LET ((CompileG (shen.eval-without-macros Def))) (CAR (CDR V2098))))))))
+  (T
+   (simple-error
+    "Cannot profile.
+"))))
+
+(DEFUN unprofile (V2099) (untrack V2099))
+
+(DEFUN shen.profile-func (V2100 V2101 V2102)
+ (CONS 'let
+  (CONS 'Start
+   (CONS (CONS 'get-time (CONS 'run NIL))
+    (CONS
+     (CONS 'let
+      (CONS 'Result
+       (CONS V2102
+        (CONS
+         (CONS 'let
+          (CONS 'Finish
+           (CONS
+            (CONS '- (CONS (CONS 'get-time (CONS 'run NIL)) (CONS 'Start NIL)))
+            (CONS
+             (CONS 'let
+              (CONS 'Record
+               (CONS
+                (CONS 'shen.put-profile
+                 (CONS V2100
+                  (CONS
+                   (CONS '+
+                    (CONS (CONS 'shen.get-profile (CONS V2100 NIL))
+                     (CONS 'Finish NIL)))
+                   NIL)))
+                (CONS 'Result NIL))))
+             NIL))))
+         NIL))))
+     NIL)))))
+
+(DEFUN profile-results (V2103)
+ (LET ((Results (shen.get-profile V2103)))
+  (LET ((Initialise (shen.put-profile V2103 0))) (@p V2103 Results))))
+
+(DEFUN shen.get-profile (V2104)
+ (trap-error (get V2104 'profile *property-vector*) #'(LAMBDA (E) 0)))
+
+(DEFUN shen.put-profile (V2105 V2106)
+ (put V2105 'profile V2106 *property-vector*))
+
