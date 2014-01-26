@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 13<br>
+                doc 14<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -1407,7 +1407,23 @@ content="text/html; charset=iso-8859-1">
                 <td align="center"><font size="2" face="Verdana">0</font></td>
                 <td><font size="2" face="Verdana">Prolog cut</font></td>
             </tr>
+            <tr>
+                <td align="center"><font size="2" face="Verdana">receive</font></td>
+                <td align="center"><font size="2" face="Verdana">1</font></td>
+                <td><font size="2" face="Verdana">Bind a variable
+                to a value outside of Prolog</font></td>
+            </tr>
         </table>
+        <p align="left">&nbsp;</p>
+        <p align="left"><font size="2" face="Verdana">retrieve
+        was introduced in version 14 to allow Prolog to be called
+        with a variable whose binding is made outside Prolog.
+        Thus <strong>(foo a) </strong>in</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(define
+        foo<br>
+        X -&gt; (prolog? (receive X) (bar X X)))</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">will call <strong>(bar
+        a a)</strong> inside Prolog.</font></p>
         <p align="left"><a name="Shen-YACC II"></a><font size="3"
         face="Verdana"><strong>Shen-YACC II</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
@@ -1431,6 +1447,20 @@ content="text/html; charset=iso-8859-1">
         X &lt;binary?&gt; := true where (element? X [0 1]);<br>
         X := true where (element? X [0 1]);<br>
         &lt;e&gt; := false;)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>&lt;!&gt;
+        consumes the remaining input.</strong></font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(defcc
+        &lt;tl&gt;<br>
+        _ &lt;!&gt; := &lt;!&gt;;)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">returns the
+        tail of a list. Shen-YACC II recognises lists in the
+        input.</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>(defcc
+        &lt;asbs&gt;<br>
+        [a b] &lt;asbs&gt;;<br>
+        [a b];)</strong></font></p>
+        <p align="left"><font size="2" face="Verdana">recognises
+        lists of the form <strong>[[a b]], [[a b] [a b]], ....</strong></font></p>
         <p align="left"><a name="Strings"></a><font size="3"
         face="Verdana"><strong>Strings, Bytes and Unicode</strong></font></p>
         <p align="left"><font size="2" face="Verdana">A string in

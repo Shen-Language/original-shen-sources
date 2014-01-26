@@ -1,6 +1,0 @@
-(declare thread [[lazy A] --> thread])
-(systemf thread)
-(put thread arity 1)
-(declare terminate [thread --> [list A]])
-(put terminate arity 1)
-(systemf terminate)

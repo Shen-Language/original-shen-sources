@@ -85,25 +85,7 @@
 (LOAD "overwrite.fasl")
 (DELETE-FILE "overwrite.fasl")
 
-(COMPILE-FILE "exec.lsp")
-(LOAD "exec.fasl")
-(DELETE-FILE "exec.fasl")
-
-(load "exec.shen")
-
-(COMPILE-FILE "threads.lsp")
-(LOAD "threads.fasl")
-(DELETE-FILE "threads.fasl")
-
-(load "threads.shen")
-(load "process.shen")
-
-(tc '+)
-(load "system.shen")
-(tc '-)
-
 (MAPC 'FMAKUNBOUND '(boot writefile openfile))
 
 (SAVE-LISP-AND-DIE "Shen.exe" :EXECUTABLE T :TOPLEVEL 'shen.shen)
 
-(shen.shen)

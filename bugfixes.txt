@@ -107,3 +107,19 @@ Shen 13.2
 'type' fixed
 os, port, porters, implementation, version, language introduced as 0-place
 exec in SBCL
+
+Shen 14
+
+prolog? fixed
+YACC handles lists
+kill removed
+
+Shen 14.1
+
+read-byte becomes optional 0-place (bugfix)
+read+ removed
+profiler debugged
+
+Shen 14.2
+
+arity error in YACC fixed
