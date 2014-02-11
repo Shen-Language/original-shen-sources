@@ -99,15 +99,15 @@
 
 "
 
-(DEFUN declare (V2114 V2115)
+(DEFUN declare (V2161 V2162)
  (LET
   ((Record
-    (set 'shen.*signedfuncs* (CONS (CONS V2114 V2115) shen.*signedfuncs*))))
+    (set 'shen.*signedfuncs* (CONS (CONS V2161 V2162) shen.*signedfuncs*))))
   (LET
    ((Variancy
-     (trap-error (shen.variancy-test V2114 V2115) #'(LAMBDA (E) 'shen.skip))))
-   (LET ((Type (shen.rcons_form (shen.demodulate V2115))))
-    (LET ((F* (concat 'shen.type-signature-of- V2114)))
+     (trap-error (shen.variancy-test V2161 V2162) #'(LAMBDA (E) 'shen.skip))))
+   (LET ((Type (shen.rcons_form (shen.demodulate V2162))))
+    (LET ((F* (concat 'shen.type-signature-of- V2161)))
      (LET ((Parameters (shen.parameters 1)))
       (LET
        ((Clause
@@ -123,48 +123,46 @@
               (APPEND Parameters
                (APPEND (CONS 'ProcessN (CONS 'Continuation NIL))
                 (CONS '-> (CONS Code NIL))))))))
-          (LET ((Eval (shen.eval-without-macros ShenDef))) V2114)))))))))))
+          (LET ((Eval (shen.eval-without-macros ShenDef))) V2161)))))))))))
 
-(DEFUN shen.demodulate (V2116) (fix 'shen.demodh V2116))
+(DEFUN shen.demodulate (V2163)
+ (trap-error
+  (LET ((Demod (shen.walk #'(LAMBDA (X2160) (shen.demod X2160)) V2163)))
+   (IF (shen.ABSEQUAL Demod V2163) V2163 (shen.demodulate Demod)))
+  #'(LAMBDA (E) V2163)))
 
-(DEFUN shen.demodh (V2117)
- (COND ((CONSP V2117) (map 'shen.demodh V2117)) (T (shen.demod-atom V2117))))
-
-(DEFUN shen.demod-atom (V2118)
- (LET ((Val (assoc V2118 shen.*synonyms*))) (IF (NULL Val) V2118 (CDR Val))))
-
-(DEFUN shen.variancy-test (V2119 V2120)
- (LET ((TypeF (shen.typecheck V2119 'B)))
+(DEFUN shen.variancy-test (V2164 V2165)
+ (LET ((TypeF (shen.typecheck V2164 'B)))
   (LET
    ((Check
      (IF (EQ 'symbol TypeF) 'shen.skip
-      (IF (shen.wrapper (shen.variant? TypeF V2120)) 'shen.skip
+      (IF (shen.wrapper (shen.variant? TypeF V2165)) 'shen.skip
        (shen.prhush
         (cn "warning: changing the type of "
-         (shen.app V2119
+         (shen.app V2164
           " may create errors
 "
           'shen.a))
         (stoutput))))))
    'shen.skip)))
 
-(DEFUN shen.variant? (V2129 V2130)
- (COND ((shen.ABSEQUAL V2130 V2129) 'true)
-  ((AND (CONSP V2129)
-    (AND (CONSP V2130) (shen.ABSEQUAL (CAR V2130) (CAR V2129))))
-   (shen.variant? (CDR V2129) (CDR V2130)))
-  ((AND (CONSP V2129)
-    (AND (CONSP V2130)
+(DEFUN shen.variant? (V2174 V2175)
+ (COND ((shen.ABSEQUAL V2175 V2174) 'true)
+  ((AND (CONSP V2174)
+    (AND (CONSP V2175) (shen.ABSEQUAL (CAR V2175) (CAR V2174))))
+   (shen.variant? (CDR V2174) (CDR V2175)))
+  ((AND (CONSP V2174)
+    (AND (CONSP V2175)
      (AND
-      (AND (ARRAYP (CAR V2129)) (NOT (STRINGP (CAR V2129)))
-       (EQ (AREF (CAR V2129) 0) 'shen.pvar))
-      (shen.wrapper (variable? (CAR V2130))))))
-   (shen.variant? (subst 'shen.a (CAR V2129) (CDR V2129))
-    (subst 'shen.a (CAR V2130) (CDR V2130))))
-  ((AND (CONSP V2129)
-    (AND (CONSP (CAR V2129)) (AND (CONSP V2130) (CONSP (CAR V2130)))))
-   (shen.variant? (APPEND (CAR V2129) (CDR V2129))
-    (APPEND (CAR V2130) (CDR V2130))))
+      (AND (ARRAYP (CAR V2174)) (NOT (STRINGP (CAR V2174)))
+       (EQ (AREF (CAR V2174) 0) 'shen.pvar))
+      (shen.wrapper (variable? (CAR V2175))))))
+   (shen.variant? (subst 'shen.a (CAR V2174) (CDR V2174))
+    (subst 'shen.a (CAR V2175) (CDR V2175))))
+  ((AND (CONSP V2174)
+    (AND (CONSP (CAR V2174)) (AND (CONSP V2175) (CONSP (CAR V2175)))))
+   (shen.variant? (APPEND (CAR V2174) (CDR V2174))
+    (APPEND (CAR V2175) (CDR V2175))))
   (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
