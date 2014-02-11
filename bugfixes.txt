@@ -123,3 +123,8 @@ profiler debugged
 Shen 14.2
 
 arity error in YACC fixed
+
+Shen 15
+
+kill reinstituted
+synonyms becomes a complete demod
