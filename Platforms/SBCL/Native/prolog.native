@@ -96,7 +96,7 @@
   (COND ((NULL V951) "") ((shen.ABSEQUAL 0 V950) "")
         ((CONSP V951)
          (cn (shen.decons-string (CAR V951))
-             (shen.next-50 (1- V950) (CDR V951))))
+             (shen.next-50 (shen.subtract V950 1) (CDR V951))))
         (T (shen.sys-error 'shen.next-50))))
 
 (DEFUN shen.decons-string (V952)
@@ -366,9 +366,8 @@
               (AND (EQ '|:-| (CAR (CDR V1008)))
                    (AND (CONSP (CDR (CDR V1008)))
                         (AND (NULL (CDR (CDR (CDR V1008))))
-                             (shen.wrapper
-                              (shen.less? (shen.complexity_head (CAR V1008))
-                                          shen.*maxcomplexity*)))))))
+                             (< (shen.complexity_head (CAR V1008))
+                                shen.*maxcomplexity*))))))
     (CONS V1008 NIL))
    ((AND (CONSP V1008)
          (AND (CONSP (CAR V1008))
@@ -530,37 +529,7 @@
 (DEFUN shen.collect (V1030 V1031)
   (COND ((NULL V1031) NIL)
         ((CONSP V1031)
-         (IF (shen.wrapper
-              (let Args (LIST (CAR V1031))
-                   (let NewF (shen.maplispsym V1030)
-                        (trap-error (APPLY NewF Args)
-                                    (lambda E
-                                            (COND
-                                             ((shen.arity-error? V1030 Args)
-                                              (shen.funcall
-                                               (EVAL
-                                                (shen.nest-lambda V1030 NewF))
-                                               Args))
-                                             ((EQ NewF 'or)
-                                              (shen.funcall
-                                               (lambda X1
-                                                       (lambda X2 (or X1 X2)))
-                                               Args))
-                                             ((EQ NewF 'and)
-                                              (shen.funcall
-                                               (lambda X1
-                                                       (lambda X2 (and X1 X2)))
-                                               Args))
-                                             ((EQ NewF 'trap-error)
-                                              (shen.funcall
-                                               (lambda X1
-                                                       (lambda X2
-                                                               (trap-error X1
-                                                                           X2)))
-                                               Args))
-                                             ((shen.bad-lambda-call? NewF Args)
-                                              (shen.funcall NewF Args))
-                                             (T (shen.relay-error E))))))))
+         (IF (shen.wrapper (shen.apply V1030 (LIST (CAR V1031))))
              (CONS (CAR V1031) (shen.collect V1030 (CDR V1031)))
              (shen.collect V1030 (CDR V1031))))
         (T (shen.sys-error 'shen.collect))))
@@ -617,7 +586,7 @@
                                   (CONS 'Throwcontrol (CONS V1066 NIL)))
                             NIL)))))))
 
-(DEFUN shen.catchpoint () (INCF shen.*catch*))
+(DEFUN shen.catchpoint () (set 'shen.*catch* (shen.add 1 shen.*catch*)))
 
 (DEFUN shen.cutpoint (V1071 V1072)
   (COND ((shen.ABSEQUAL V1072 V1071) 'false) (T V1072)))
@@ -639,16 +608,18 @@
                      NIL)))))
 
 (DEFUN shen.prolog-aritycheck (V1079 V1080)
-  (COND ((AND (CONSP V1080) (NULL (CDR V1080))) (1- (length (CAR V1080))))
-        ((AND (CONSP V1080) (CONSP (CDR V1080)))
-         (IF (shen.ABSEQUAL (length (CAR V1080)) (length (CAR (CDR V1080))))
-             (shen.prolog-aritycheck V1079 (CDR V1080))
-             (simple-error
-              (cn "arity error in prolog procedure "
-                  (shen.app (CONS V1079 NIL) "
+  (COND
+   ((AND (CONSP V1080) (NULL (CDR V1080)))
+    (shen.subtract (length (CAR V1080)) 1))
+   ((AND (CONSP V1080) (CONSP (CDR V1080)))
+    (IF (shen.ABSEQUAL (length (CAR V1080)) (length (CAR (CDR V1080))))
+        (shen.prolog-aritycheck V1079 (CDR V1080))
+        (simple-error
+         (cn "arity error in prolog procedure "
+             (shen.app (CONS V1079 NIL) "
 "
-                   'shen.a)))))
-        (T (shen.sys-error 'shen.prolog-aritycheck))))
+              'shen.a)))))
+   (T (shen.sys-error 'shen.prolog-aritycheck))))
 
 (DEFUN shen.linearise-clause (V1081)
   (COND
@@ -1610,7 +1581,7 @@
         (T V1129)))
 
 (DEFUN shen.newpv (V1130)
-  (LET ((Count+1 (1+ (<-address shen.*varcounter* V1130))))
+  (LET ((Count+1 (shen.add (<-address shen.*varcounter* V1130) 1)))
     (LET ((IncVar (address-> shen.*varcounter* V1130 Count+1)))
       (LET ((Vector (<-address shen.*prologvectors* V1130)))
         (LET ((ResizeVectorIfNeeded
@@ -1626,30 +1597,32 @@
       (address-> shen.*prologvectors* V1131 BigVector))))
 
 (DEFUN shen.resize-vector (V1133 V1134 V1135)
-  (LET ((BigVector (address-> (absvector (1+ V1134)) 0 V1134)))
+  (LET ((BigVector (address-> (absvector (shen.add 1 V1134)) 0 V1134)))
     (shen.copy-vector V1133 BigVector (limit V1133) V1134 V1135)))
 
 (DEFUN shen.copy-vector (V1136 V1137 V1138 V1139 V1140)
-  (shen.copy-vector-stage-2 (1+ V1138) (1+ V1139) V1140
-   (shen.copy-vector-stage-1 1 V1136 V1137 (1+ V1138))))
+  (shen.copy-vector-stage-2 (shen.add 1 V1138) (shen.add V1139 1) V1140
+   (shen.copy-vector-stage-1 1 V1136 V1137 (shen.add 1 V1138))))
 
 (DEFUN shen.copy-vector-stage-1 (V1143 V1144 V1145 V1146)
   (COND ((shen.ABSEQUAL V1146 V1143) V1145)
         (T
-         (shen.copy-vector-stage-1 (1+ V1143) V1144
+         (shen.copy-vector-stage-1 (shen.add 1 V1143) V1144
           (address-> V1145 V1143 (<-address V1144 V1143)) V1146))))
 
 (DEFUN shen.copy-vector-stage-2 (V1150 V1151 V1152 V1153)
   (COND ((shen.ABSEQUAL V1151 V1150) V1153)
         (T
-         (shen.copy-vector-stage-2 (1+ V1150) V1151 V1152
+         (shen.copy-vector-stage-2 (shen.add V1150 1) V1151 V1152
           (address-> V1153 V1150 V1152)))))
 
 (DEFUN shen.mk-pvar (V1155)
   (address-> (address-> (absvector 2) 0 'shen.pvar) 1 V1155))
 
 (DEFUN shen.pvar? (V1156)
-  (and (absvector? V1156) (shen.equal? (<-address V1156 0) 'shen.pvar)))
+  (trap-error
+   (and (absvector? V1156) (shen.equal? (<-address V1156 0) 'shen.pvar))
+   #'(LAMBDA (E) 'false)))
 
 (DEFUN shen.bindv (V1157 V1158 V1159)
   (LET ((Vector (<-address shen.*prologvectors* V1159)))
@@ -1659,7 +1632,7 @@
   (LET ((Vector (<-address shen.*prologvectors* V1161)))
     (address-> Vector (<-address V1160 1) 'shen.-null-)))
 
-(DEFUN shen.incinfs () (INCF shen.*infs*))
+(DEFUN shen.incinfs () (set 'shen.*infs* (shen.add 1 shen.*infs*)))
 
 (DEFUN shen.call_the_continuation (V1162 V1163 V1164)
   (COND
@@ -1705,12 +1678,8 @@
 
 (DEFUN shen.lzy= (V1202 V1203 V1204 V1205)
   (COND ((shen.ABSEQUAL V1203 V1202) (thaw V1205))
-        ((AND (ARRAYP V1202) (NOT (STRINGP V1202))
-              (EQ (AREF V1202 0) 'shen.pvar))
-         (bind V1202 V1203 V1204 V1205))
-        ((AND (ARRAYP V1203) (NOT (STRINGP V1203))
-              (EQ (AREF V1203 0) 'shen.pvar))
-         (bind V1203 V1202 V1204 V1205))
+        ((shen.wrapper (shen.pvar? V1202)) (bind V1202 V1203 V1204 V1205))
+        ((shen.wrapper (shen.pvar? V1203)) (bind V1203 V1202 V1204 V1205))
         ((AND (CONSP V1202) (CONSP V1203))
          (shen.lzy= (shen.lazyderef (CAR V1202) V1204)
           (shen.lazyderef (CAR V1203) V1204) V1204
@@ -1724,8 +1693,7 @@
    ((CONSP V1207)
     (CONS (shen.deref (CAR V1207) V1208) (shen.deref (CDR V1207) V1208)))
    (T
-    (IF (AND (ARRAYP V1207) (NOT (STRINGP V1207))
-             (EQ (AREF V1207 0) 'shen.pvar))
+    (IF (shen.wrapper (shen.pvar? V1207))
         (LET ((Value (shen.valvector V1207 V1208)))
           (IF (EQ Value 'shen.-null-)
               V1207
@@ -1733,7 +1701,7 @@
         V1207))))
 
 (DEFUN shen.lazyderef (V1209 V1210)
-  (IF (AND (ARRAYP V1209) (NOT (STRINGP V1209)) (EQ (AREF V1209 0) 'shen.pvar))
+  (IF (shen.wrapper (shen.pvar? V1209))
       (LET ((Value (shen.valvector V1209 V1210)))
         (IF (EQ Value 'shen.-null-)
             V1209
@@ -1749,15 +1717,13 @@
 
 (DEFUN shen.lzy=! (V1233 V1234 V1235 V1236)
   (COND ((shen.ABSEQUAL V1234 V1233) (thaw V1236))
-        ((AND
-          (AND (ARRAYP V1233) (NOT (STRINGP V1233))
-               (EQ (AREF V1233 0) 'shen.pvar))
-          (NOT (shen.wrapper (shen.occurs? V1233 (shen.deref V1234 V1235)))))
+        ((AND (shen.wrapper (shen.pvar? V1233))
+              (NOT
+               (shen.wrapper (shen.occurs? V1233 (shen.deref V1234 V1235)))))
          (bind V1233 V1234 V1235 V1236))
-        ((AND
-          (AND (ARRAYP V1234) (NOT (STRINGP V1234))
-               (EQ (AREF V1234 0) 'shen.pvar))
-          (NOT (shen.wrapper (shen.occurs? V1234 (shen.deref V1233 V1235)))))
+        ((AND (shen.wrapper (shen.pvar? V1234))
+              (NOT
+               (shen.wrapper (shen.occurs? V1234 (shen.deref V1233 V1235)))))
          (bind V1234 V1233 V1235 V1236))
         ((AND (CONSP V1233) (CONSP V1234))
          (shen.lzy=! (shen.lazyderef (CAR V1233) V1235)
@@ -1808,58 +1774,11 @@
    (T 'false)))
 
 (DEFUN shen.call-help (V1311 V1312 V1313 V1314)
-  (COND
-   ((NULL V1312)
-    (let Args (LIST V1313 V1314)
-         (let NewF (shen.maplispsym V1311)
-              (trap-error (APPLY NewF Args)
-                          (lambda E
-                                  (COND
-                                   ((shen.arity-error? V1311 Args)
-                                    (shen.funcall
-                                     (EVAL (shen.nest-lambda V1311 NewF))
-                                     Args))
-                                   ((EQ NewF 'or)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (or X1 X2))) Args))
-                                   ((EQ NewF 'and)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (and X1 X2))) Args))
-                                   ((EQ NewF 'trap-error)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (trap-error X1 X2)))
-                                     Args))
-                                   ((shen.bad-lambda-call? NewF Args)
-                                    (shen.funcall NewF Args))
-                                   (T (shen.relay-error E))))))))
-   ((CONSP V1312)
-    (shen.call-help
-     (let Args (LIST (CAR V1312))
-          (let NewF (shen.maplispsym V1311)
-               (trap-error (APPLY NewF Args)
-                           (lambda E
-                                   (COND
-                                    ((shen.arity-error? V1311 Args)
-                                     (shen.funcall
-                                      (EVAL (shen.nest-lambda V1311 NewF))
-                                      Args))
-                                    ((EQ NewF 'or)
-                                     (shen.funcall
-                                      (lambda X1 (lambda X2 (or X1 X2))) Args))
-                                    ((EQ NewF 'and)
-                                     (shen.funcall
-                                      (lambda X1 (lambda X2 (and X1 X2)))
-                                      Args))
-                                    ((EQ NewF 'trap-error)
-                                     (shen.funcall
-                                      (lambda X1
-                                              (lambda X2 (trap-error X1 X2)))
-                                      Args))
-                                    ((shen.bad-lambda-call? NewF Args)
-                                     (shen.funcall NewF Args))
-                                    (T (shen.relay-error E)))))))
-     (CDR V1312) V1313 V1314))
-   (T (shen.sys-error 'shen.call-help))))
+  (COND ((NULL V1312) (shen.apply V1311 (LIST V1313 V1314)))
+        ((CONSP V1312)
+         (shen.call-help (shen.apply V1311 (LIST (CAR V1312))) (CDR V1312)
+          V1313 V1314))
+        (T (shen.sys-error 'shen.call-help))))
 
 (DEFUN shen.intprolog (V1315)
   (COND
@@ -1880,55 +1799,10 @@
 (DEFUN shen.intprolog-help-help (V1319 V1320 V1321 V1322)
   (COND
    ((NULL V1320)
-    (let Args (LIST V1322 (freeze (shen.call-rest V1321 V1322)))
-         (let NewF (shen.maplispsym V1319)
-              (trap-error (APPLY NewF Args)
-                          (lambda E
-                                  (COND
-                                   ((shen.arity-error? V1319 Args)
-                                    (shen.funcall
-                                     (EVAL (shen.nest-lambda V1319 NewF))
-                                     Args))
-                                   ((EQ NewF 'or)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (or X1 X2))) Args))
-                                   ((EQ NewF 'and)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (and X1 X2))) Args))
-                                   ((EQ NewF 'trap-error)
-                                    (shen.funcall
-                                     (lambda X1 (lambda X2 (trap-error X1 X2)))
-                                     Args))
-                                   ((shen.bad-lambda-call? NewF Args)
-                                    (shen.funcall NewF Args))
-                                   (T (shen.relay-error E))))))))
+    (shen.apply V1319 (LIST V1322 (freeze (shen.call-rest V1321 V1322)))))
    ((CONSP V1320)
-    (shen.intprolog-help-help
-     (let Args (LIST (CAR V1320))
-          (let NewF (shen.maplispsym V1319)
-               (trap-error (APPLY NewF Args)
-                           (lambda E
-                                   (COND
-                                    ((shen.arity-error? V1319 Args)
-                                     (shen.funcall
-                                      (EVAL (shen.nest-lambda V1319 NewF))
-                                      Args))
-                                    ((EQ NewF 'or)
-                                     (shen.funcall
-                                      (lambda X1 (lambda X2 (or X1 X2))) Args))
-                                    ((EQ NewF 'and)
-                                     (shen.funcall
-                                      (lambda X1 (lambda X2 (and X1 X2)))
-                                      Args))
-                                    ((EQ NewF 'trap-error)
-                                     (shen.funcall
-                                      (lambda X1
-                                              (lambda X2 (trap-error X1 X2)))
-                                      Args))
-                                    ((shen.bad-lambda-call? NewF Args)
-                                     (shen.funcall NewF Args))
-                                    (T (shen.relay-error E)))))))
-     (CDR V1320) V1321 V1322))
+    (shen.intprolog-help-help (shen.apply V1319 (LIST (CAR V1320))) (CDR V1320)
+     V1321 V1322))
    (T (shen.sys-error 'shen.intprolog-help-help))))
 
 (DEFUN shen.call-rest (V1325 V1326)
@@ -1937,75 +1811,18 @@
               (AND (CONSP (CAR V1325)) (CONSP (CDR (CAR V1325)))))
          (shen.call-rest
           (CONS
-           (CONS
-            (let Args (LIST (CAR (CDR (CAR V1325))))
-                 (let NewF (shen.maplispsym (CAR (CAR V1325)))
-                      (trap-error (APPLY NewF Args)
-                                  (lambda E
-                                          (COND
-                                           ((shen.arity-error?
-                                             (CAR (CAR V1325)) Args)
-                                            (shen.funcall
-                                             (EVAL
-                                              (shen.nest-lambda
-                                               (CAR (CAR V1325)) NewF))
-                                             Args))
-                                           ((EQ NewF 'or)
-                                            (shen.funcall
-                                             (lambda X1 (lambda X2 (or X1 X2)))
-                                             Args))
-                                           ((EQ NewF 'and)
-                                            (shen.funcall
-                                             (lambda X1
-                                                     (lambda X2 (and X1 X2)))
-                                             Args))
-                                           ((EQ NewF 'trap-error)
-                                            (shen.funcall
-                                             (lambda X1
-                                                     (lambda X2
-                                                             (trap-error X1
-                                                                         X2)))
-                                             Args))
-                                           ((shen.bad-lambda-call? NewF Args)
-                                            (shen.funcall NewF Args))
-                                           (T (shen.relay-error E)))))))
-            (CDR (CDR (CAR V1325))))
+           (CONS (shen.apply (CAR (CAR V1325)) (LIST (CAR (CDR (CAR V1325)))))
+                 (CDR (CDR (CAR V1325))))
            (CDR V1325))
           V1326))
         ((AND (CONSP V1325) (AND (CONSP (CAR V1325)) (NULL (CDR (CAR V1325)))))
-         (let Args (LIST V1326 (freeze (shen.call-rest (CDR V1325) V1326)))
-              (let NewF (shen.maplispsym (CAR (CAR V1325)))
-                   (trap-error (APPLY NewF Args)
-                               (lambda E
-                                       (COND
-                                        ((shen.arity-error? (CAR (CAR V1325))
-                                                            Args)
-                                         (shen.funcall
-                                          (EVAL
-                                           (shen.nest-lambda (CAR (CAR V1325))
-                                                             NewF))
-                                          Args))
-                                        ((EQ NewF 'or)
-                                         (shen.funcall
-                                          (lambda X1 (lambda X2 (or X1 X2)))
-                                          Args))
-                                        ((EQ NewF 'and)
-                                         (shen.funcall
-                                          (lambda X1 (lambda X2 (and X1 X2)))
-                                          Args))
-                                        ((EQ NewF 'trap-error)
-                                         (shen.funcall
-                                          (lambda X1
-                                                  (lambda X2
-                                                          (trap-error X1 X2)))
-                                          Args))
-                                        ((shen.bad-lambda-call? NewF Args)
-                                         (shen.funcall NewF Args))
-                                        (T (shen.relay-error E))))))))
+         (shen.apply (CAR (CAR V1325))
+                     (LIST V1326 (freeze (shen.call-rest (CDR V1325) V1326)))))
         (T (shen.sys-error 'shen.call-rest))))
 
 (DEFUN shen.start-new-prolog-process ()
-  (LET ((IncrementProcessCounter (INCF shen.*process-counter*)))
+  (LET ((IncrementProcessCounter
+         (set 'shen.*process-counter* (shen.add 1 shen.*process-counter*))))
     (shen.initialise-prolog IncrementProcessCounter)))
 
 (DEFUN shen.insert-prolog-variables (V1327 V1328)

@@ -194,7 +194,7 @@
 
 (set 'shen.*optimise* 'false)
 
-(set '*version* "version 15")
+(set '*version* "version 15.1")
 
 (DEFUN shen.initialise_arity_table (V827)
  (COND ((NULL V827) NIL)
@@ -629,7 +629,7 @@
                                                                                                                                                                                                                                                      (CONS
                                                                                                                                                                                                                                                       'type
                                                                                                                                                                                                                                                       (CONS
-                                                                                                                                                                                                                                                       1
+                                                                                                                                                                                                                                                       2
                                                                                                                                                                                                                                                        (CONS
                                                                                                                                                                                                                                                         'return
                                                                                                                                                                                                                                                         (CONS
@@ -973,216 +973,218 @@
                                                                                                                                      (CONS
                                                                                                                                       'or
                                                                                                                                       (CONS
-                                                                                                                                       'open
+                                                                                                                                       'optimise
                                                                                                                                        (CONS
-                                                                                                                                        'occurrences
+                                                                                                                                        'open
                                                                                                                                         (CONS
-                                                                                                                                         'occurs-check
+                                                                                                                                         'occurrences
                                                                                                                                          (CONS
-                                                                                                                                          'n->string
+                                                                                                                                          'occurs-check
                                                                                                                                           (CONS
-                                                                                                                                           'number?
+                                                                                                                                           'n->string
                                                                                                                                            (CONS
-                                                                                                                                            'number
+                                                                                                                                            'number?
                                                                                                                                             (CONS
-                                                                                                                                             'null
+                                                                                                                                             'number
                                                                                                                                              (CONS
-                                                                                                                                              'nth
+                                                                                                                                              'null
                                                                                                                                               (CONS
-                                                                                                                                               'not
+                                                                                                                                               'nth
                                                                                                                                                (CONS
-                                                                                                                                                'nl
+                                                                                                                                                'not
                                                                                                                                                 (CONS
-                                                                                                                                                 'mode
+                                                                                                                                                 'nl
                                                                                                                                                  (CONS
-                                                                                                                                                  'macro
+                                                                                                                                                  'mode
                                                                                                                                                   (CONS
-                                                                                                                                                   'macroexpand
+                                                                                                                                                   'macro
                                                                                                                                                    (CONS
-                                                                                                                                                    'maxinferences
+                                                                                                                                                    'macroexpand
                                                                                                                                                     (CONS
-                                                                                                                                                     'mapcan
+                                                                                                                                                     'maxinferences
                                                                                                                                                      (CONS
-                                                                                                                                                      'map
+                                                                                                                                                      'mapcan
                                                                                                                                                       (CONS
-                                                                                                                                                       'make-string
+                                                                                                                                                       'map
                                                                                                                                                        (CONS
-                                                                                                                                                        'load
+                                                                                                                                                        'make-string
                                                                                                                                                         (CONS
-                                                                                                                                                         'loaded
+                                                                                                                                                         'load
                                                                                                                                                          (CONS
-                                                                                                                                                          'list
+                                                                                                                                                          'loaded
                                                                                                                                                           (CONS
-                                                                                                                                                           'lineread
+                                                                                                                                                           'list
                                                                                                                                                            (CONS
-                                                                                                                                                            'limit
+                                                                                                                                                            'lineread
                                                                                                                                                             (CONS
-                                                                                                                                                             'length
+                                                                                                                                                             'limit
                                                                                                                                                              (CONS
-                                                                                                                                                              'let
+                                                                                                                                                              'length
                                                                                                                                                               (CONS
-                                                                                                                                                               'lazy
+                                                                                                                                                               'let
                                                                                                                                                                (CONS
-                                                                                                                                                                'lambda
+                                                                                                                                                                'lazy
                                                                                                                                                                 (CONS
-                                                                                                                                                                 'language
+                                                                                                                                                                 'lambda
                                                                                                                                                                  (CONS
-                                                                                                                                                                  'kill
+                                                                                                                                                                  'language
                                                                                                                                                                   (CONS
-                                                                                                                                                                   'is
+                                                                                                                                                                   'kill
                                                                                                                                                                    (CONS
-                                                                                                                                                                    'intersection
+                                                                                                                                                                    'is
                                                                                                                                                                     (CONS
-                                                                                                                                                                     'inferences
+                                                                                                                                                                     'intersection
                                                                                                                                                                      (CONS
-                                                                                                                                                                      'intern
+                                                                                                                                                                      'inferences
                                                                                                                                                                       (CONS
-                                                                                                                                                                       'integer?
+                                                                                                                                                                       'intern
                                                                                                                                                                        (CONS
-                                                                                                                                                                        'input
+                                                                                                                                                                        'integer?
                                                                                                                                                                         (CONS
-                                                                                                                                                                         'input+
+                                                                                                                                                                         'input
                                                                                                                                                                          (CONS
-                                                                                                                                                                          'include
+                                                                                                                                                                          'input+
                                                                                                                                                                           (CONS
-                                                                                                                                                                           'include-all-but
+                                                                                                                                                                           'include
                                                                                                                                                                            (CONS
-                                                                                                                                                                            'in
+                                                                                                                                                                            'include-all-but
                                                                                                                                                                             (CONS
-                                                                                                                                                                             'implementation
+                                                                                                                                                                             'in
                                                                                                                                                                              (CONS
-                                                                                                                                                                              'if
+                                                                                                                                                                              'implementation
                                                                                                                                                                               (CONS
-                                                                                                                                                                               'identical
+                                                                                                                                                                               'if
                                                                                                                                                                                (CONS
-                                                                                                                                                                                'head
+                                                                                                                                                                                'identical
                                                                                                                                                                                 (CONS
-                                                                                                                                                                                 'hd
+                                                                                                                                                                                 'head
                                                                                                                                                                                  (CONS
-                                                                                                                                                                                  'hdv
+                                                                                                                                                                                  'hd
                                                                                                                                                                                   (CONS
-                                                                                                                                                                                   'hdstr
+                                                                                                                                                                                   'hdv
                                                                                                                                                                                    (CONS
-                                                                                                                                                                                    'hash
+                                                                                                                                                                                    'hdstr
                                                                                                                                                                                     (CONS
-                                                                                                                                                                                     'get
+                                                                                                                                                                                     'hash
                                                                                                                                                                                      (CONS
-                                                                                                                                                                                      'get-time
+                                                                                                                                                                                      'get
                                                                                                                                                                                       (CONS
-                                                                                                                                                                                       'gensym
+                                                                                                                                                                                       'get-time
                                                                                                                                                                                        (CONS
-                                                                                                                                                                                        'function
+                                                                                                                                                                                        'gensym
                                                                                                                                                                                         (CONS
-                                                                                                                                                                                         'fst
+                                                                                                                                                                                         'function
                                                                                                                                                                                          (CONS
-                                                                                                                                                                                          'freeze
+                                                                                                                                                                                          'fst
                                                                                                                                                                                           (CONS
-                                                                                                                                                                                           'fix
+                                                                                                                                                                                           'freeze
                                                                                                                                                                                            (CONS
-                                                                                                                                                                                            'file
+                                                                                                                                                                                            'fix
                                                                                                                                                                                             (CONS
-                                                                                                                                                                                             'fail
+                                                                                                                                                                                             'file
                                                                                                                                                                                              (CONS
-                                                                                                                                                                                              'fail-if
+                                                                                                                                                                                              'fail
                                                                                                                                                                                               (CONS
-                                                                                                                                                                                               'fwhen
+                                                                                                                                                                                               'fail-if
                                                                                                                                                                                                (CONS
-                                                                                                                                                                                                'findall
+                                                                                                                                                                                                'fwhen
                                                                                                                                                                                                 (CONS
-                                                                                                                                                                                                 'false
+                                                                                                                                                                                                 'findall
                                                                                                                                                                                                  (CONS
-                                                                                                                                                                                                  'enable-type-theory
+                                                                                                                                                                                                  'false
                                                                                                                                                                                                   (CONS
-                                                                                                                                                                                                   'explode
+                                                                                                                                                                                                   'enable-type-theory
                                                                                                                                                                                                    (CONS
-                                                                                                                                                                                                    'external
+                                                                                                                                                                                                    'explode
                                                                                                                                                                                                     (CONS
-                                                                                                                                                                                                     'exception
+                                                                                                                                                                                                     'external
                                                                                                                                                                                                      (CONS
-                                                                                                                                                                                                      'eval-kl
+                                                                                                                                                                                                      'exception
                                                                                                                                                                                                       (CONS
-                                                                                                                                                                                                       'eval
+                                                                                                                                                                                                       'eval-kl
                                                                                                                                                                                                        (CONS
-                                                                                                                                                                                                        'error-to-string
+                                                                                                                                                                                                        'eval
                                                                                                                                                                                                         (CONS
-                                                                                                                                                                                                         'error
+                                                                                                                                                                                                         'error-to-string
                                                                                                                                                                                                          (CONS
-                                                                                                                                                                                                          'empty?
+                                                                                                                                                                                                          'error
                                                                                                                                                                                                           (CONS
-                                                                                                                                                                                                           'element?
+                                                                                                                                                                                                           'empty?
                                                                                                                                                                                                            (CONS
-                                                                                                                                                                                                            'do
+                                                                                                                                                                                                            'element?
                                                                                                                                                                                                             (CONS
-                                                                                                                                                                                                             'difference
+                                                                                                                                                                                                             'do
                                                                                                                                                                                                              (CONS
-                                                                                                                                                                                                              'destroy
+                                                                                                                                                                                                              'difference
                                                                                                                                                                                                               (CONS
-                                                                                                                                                                                                               'defun
+                                                                                                                                                                                                               'destroy
                                                                                                                                                                                                                (CONS
-                                                                                                                                                                                                                'define
+                                                                                                                                                                                                                'defun
                                                                                                                                                                                                                 (CONS
-                                                                                                                                                                                                                 'defmacro
+                                                                                                                                                                                                                 'define
                                                                                                                                                                                                                  (CONS
-                                                                                                                                                                                                                  'defcc
+                                                                                                                                                                                                                  'defmacro
                                                                                                                                                                                                                   (CONS
-                                                                                                                                                                                                                   'defprolog
+                                                                                                                                                                                                                   'defcc
                                                                                                                                                                                                                    (CONS
-                                                                                                                                                                                                                    'declare
+                                                                                                                                                                                                                    'defprolog
                                                                                                                                                                                                                     (CONS
-                                                                                                                                                                                                                     'datatype
+                                                                                                                                                                                                                     'declare
                                                                                                                                                                                                                      (CONS
-                                                                                                                                                                                                                      'cut
+                                                                                                                                                                                                                      'datatype
                                                                                                                                                                                                                       (CONS
-                                                                                                                                                                                                                       'cn
+                                                                                                                                                                                                                       'cut
                                                                                                                                                                                                                        (CONS
-                                                                                                                                                                                                                        'cons?
+                                                                                                                                                                                                                        'cn
                                                                                                                                                                                                                         (CONS
-                                                                                                                                                                                                                         'cons
+                                                                                                                                                                                                                         'cons?
                                                                                                                                                                                                                          (CONS
-                                                                                                                                                                                                                          'cond
+                                                                                                                                                                                                                          'cons
                                                                                                                                                                                                                           (CONS
-                                                                                                                                                                                                                           'concat
+                                                                                                                                                                                                                           'cond
                                                                                                                                                                                                                            (CONS
-                                                                                                                                                                                                                            'compile
+                                                                                                                                                                                                                            'concat
                                                                                                                                                                                                                             (CONS
-                                                                                                                                                                                                                             'cd
+                                                                                                                                                                                                                             'compile
                                                                                                                                                                                                                              (CONS
-                                                                                                                                                                                                                              'cases
+                                                                                                                                                                                                                              'cd
                                                                                                                                                                                                                               (CONS
-                                                                                                                                                                                                                               'call
+                                                                                                                                                                                                                               'cases
                                                                                                                                                                                                                                (CONS
-                                                                                                                                                                                                                                'close
+                                                                                                                                                                                                                                'call
                                                                                                                                                                                                                                 (CONS
-                                                                                                                                                                                                                                 'bind
+                                                                                                                                                                                                                                 'close
                                                                                                                                                                                                                                  (CONS
-                                                                                                                                                                                                                                  'bound?
+                                                                                                                                                                                                                                  'bind
                                                                                                                                                                                                                                   (CONS
-                                                                                                                                                                                                                                   'boolean?
+                                                                                                                                                                                                                                   'bound?
                                                                                                                                                                                                                                    (CONS
-                                                                                                                                                                                                                                    'boolean
+                                                                                                                                                                                                                                    'boolean?
                                                                                                                                                                                                                                     (CONS
-                                                                                                                                                                                                                                     'bar!
+                                                                                                                                                                                                                                     'boolean
                                                                                                                                                                                                                                      (CONS
-                                                                                                                                                                                                                                      'assoc
+                                                                                                                                                                                                                                      'bar!
                                                                                                                                                                                                                                       (CONS
-                                                                                                                                                                                                                                       'arity
+                                                                                                                                                                                                                                       'assoc
                                                                                                                                                                                                                                        (CONS
-                                                                                                                                                                                                                                        'append
+                                                                                                                                                                                                                                        'arity
                                                                                                                                                                                                                                         (CONS
-                                                                                                                                                                                                                                         'and
+                                                                                                                                                                                                                                         'append
                                                                                                                                                                                                                                          (CONS
-                                                                                                                                                                                                                                          'adjoin
+                                                                                                                                                                                                                                          'and
                                                                                                                                                                                                                                           (CONS
-                                                                                                                                                                                                                                           '<-address
+                                                                                                                                                                                                                                           'adjoin
                                                                                                                                                                                                                                            (CONS
-                                                                                                                                                                                                                                            'address->
+                                                                                                                                                                                                                                            '<-address
                                                                                                                                                                                                                                             (CONS
-                                                                                                                                                                                                                                             'absvector?
+                                                                                                                                                                                                                                             'address->
                                                                                                                                                                                                                                              (CONS
-                                                                                                                                                                                                                                              'absvector
+                                                                                                                                                                                                                                              'absvector?
                                                                                                                                                                                                                                               (CONS
-                                                                                                                                                                                                                                               'abort
-                                                                                                                                                                                                                                               NIL))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                                                                                                                                                                                                                                               'absvector
+                                                                                                                                                                                                                                               (CONS
+                                                                                                                                                                                                                                                'abort
+                                                                                                                                                                                                                                                NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
  *property-vector*)
 
 (DEFUN specialise (V832)

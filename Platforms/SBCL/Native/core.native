@@ -355,32 +355,7 @@
         Result)))
 
 (DEFUN shen.fail_if (V650 V651)
-  (IF (shen.wrapper
-       (let Args (LIST V651)
-            (let NewF (shen.maplispsym V650)
-                 (trap-error (APPLY NewF Args)
-                             (lambda E
-                                     (COND
-                                      ((shen.arity-error? V650 Args)
-                                       (shen.funcall
-                                        (EVAL (shen.nest-lambda V650 NewF))
-                                        Args))
-                                      ((EQ NewF 'or)
-                                       (shen.funcall
-                                        (lambda X1 (lambda X2 (or X1 X2)))
-                                        Args))
-                                      ((EQ NewF 'and)
-                                       (shen.funcall
-                                        (lambda X1 (lambda X2 (and X1 X2)))
-                                        Args))
-                                      ((EQ NewF 'trap-error)
-                                       (shen.funcall
-                                        (lambda X1
-                                                (lambda X2 (trap-error X1 X2)))
-                                        Args))
-                                      ((shen.bad-lambda-call? NewF Args)
-                                       (shen.funcall NewF Args))
-                                      (T (shen.relay-error E))))))))
+  (IF (shen.wrapper (shen.apply V650 (LIST V651)))
       (fail)
       V651))
 
@@ -954,8 +929,7 @@ warning: changing the arity of "
 (DEFUN shen.aah (V757 V758)
   (LET ((Arity (arity V757)))
     (LET ((Len (length V758)))
-      (IF (AND (shen.wrapper (shen.greater? Arity -1))
-               (shen.wrapper (shen.greater? Len Arity)))
+      (IF (AND (> Arity -1) (> Len Arity))
           (shen.prhush
            (cn "warning: "
                (shen.app V757
@@ -963,7 +937,7 @@ warning: changing the arity of "
                     (shen.app Len
                      (cn " argument"
                          (shen.app
-                          (IF (shen.wrapper (shen.greater? Len 1))
+                          (IF (> Len 1)
                               "s"
                               "")
                           ".
@@ -990,7 +964,7 @@ warning: changing the arity of "
 
 (DEFUN shen.parameters (V762)
   (COND ((shen.ABSEQUAL 0 V762) NIL)
-        (T (CONS (gensym 'V) (shen.parameters (1- V762))))))
+        (T (CONS (gensym 'V) (shen.parameters (shen.subtract V762 1))))))
 
 (DEFUN shen.application_build (V763 V764)
   (COND ((NULL V763) V764)
@@ -1323,10 +1297,8 @@ warning: changing the arity of "
                    (AND (CONSP (CDR V804))
                         (AND (CONSP (CDR (CDR V804)))
                              (AND (NULL (CDR (CDR (CDR V804))))
-                                  (shen.wrapper
-                                   (shen.greater?
-                                    (occurrences V803 (CAR (CDR V804)))
-                                    0)))))))
+                                  (> (occurrences V803 (CAR (CDR V804)))
+                                     0))))))
          V804)
         ((AND (CONSP V804)
               (AND (EQ 'let (CAR V804))

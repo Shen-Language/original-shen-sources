@@ -1324,7 +1324,9 @@
  (address-> (address-> (absvector 2) 0 'shen.pvar) 1 V1155))
 
 (DEFUN shen.pvar? (V1156)
- (and (absvector? V1156) (shen.equal? (<-address V1156 0) 'shen.pvar)))
+ (trap-error
+  (and (absvector? V1156) (shen.equal? (<-address V1156 0) 'shen.pvar))
+  #'(LAMBDA (E) 'false)))
 
 (DEFUN shen.bindv (V1157 V1158 V1159)
  (LET ((Vector (<-address shen.*prologvectors* V1159)))

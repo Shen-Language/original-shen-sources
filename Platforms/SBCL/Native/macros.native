@@ -130,34 +130,7 @@
 (DEFUN shen.compose (V887 V888)
   (COND ((NULL V887) V888)
         ((CONSP V887)
-         (shen.compose (CDR V887)
-          (let Args (LIST V888)
-               (let NewF (shen.maplispsym (CAR V887))
-                    (trap-error (APPLY NewF Args)
-                                (lambda E
-                                        (COND
-                                         ((shen.arity-error? (CAR V887) Args)
-                                          (shen.funcall
-                                           (EVAL
-                                            (shen.nest-lambda (CAR V887) NewF))
-                                           Args))
-                                         ((EQ NewF 'or)
-                                          (shen.funcall
-                                           (lambda X1 (lambda X2 (or X1 X2)))
-                                           Args))
-                                         ((EQ NewF 'and)
-                                          (shen.funcall
-                                           (lambda X1 (lambda X2 (and X1 X2)))
-                                           Args))
-                                         ((EQ NewF 'trap-error)
-                                          (shen.funcall
-                                           (lambda X1
-                                                   (lambda X2
-                                                           (trap-error X1 X2)))
-                                           Args))
-                                         ((shen.bad-lambda-call? NewF Args)
-                                          (shen.funcall NewF Args))
-                                         (T (shen.relay-error E)))))))))
+         (shen.compose (CDR V887) (shen.apply (CAR V887) (LIST V888))))
         (T (shen.sys-error 'shen.compose))))
 
 (DEFUN shen.compile-macro (V889)
@@ -258,22 +231,6 @@
 
 (DEFUN shen.intern-type (V901) (intern (cn "type#" (str V901))))
 
-"(defcc <defmacro>
- <name> <macrorules> := [define <name> | <macrorules>];)
-
-(defcc <macrorules>
-  <macrorule> <macrorules>;
-  <macrorule> := (append <macrorule> [(protect X) -> (protect X)]);)
-
-(defcc <macrorule>
-  <patterns> -> <macroaction> where <guard>;
-  <patterns> -> <macroaction>;
-  <patterns> <- <macroaction> where <guard>;
-  <patterns> <- <macroaction>;)
-
-(defcc <macroaction>
-  <action> := [[walk [function macroexpand] <action>]];)"
-
 (DEFUN shen.@s-macro (V902)
   (COND
    ((AND (CONSP V902)
@@ -291,7 +248,7 @@
                         (AND (NULL (CDR (CDR (CDR V902))))
                              (STRINGP (CAR (CDR V902))))))))
     (LET ((E (explode (CAR (CDR V902)))))
-      (IF (shen.wrapper (shen.greater? (length E) 1))
+      (IF (> (length E) 1)
           (shen.@s-macro (CONS '@s (APPEND E (CDR (CDR V902)))))
           V902)))
    (T V902)))
@@ -506,8 +463,8 @@ run time: "
            (CONS '/.
                  (CONS X
                        (CONS
-                        (shen.function-abstraction-help V918 (1- V919)
-                         (APPEND V920 (CONS X NIL)))
+                        (shen.function-abstraction-help V918
+                         (shen.subtract V919 1) (APPEND V920 (CONS X NIL)))
                         NIL)))))))
 
 (DEFUN undefmacro (V921) (do (set '*macros* (remove V921 *macros*)) V921))
