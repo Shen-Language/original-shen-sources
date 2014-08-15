@@ -4,10 +4,10 @@
 <meta http-equiv="Content-Type"
 content="text/html; charset=iso-8859-1">
 <meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
-<title>Shen Doc</title>
+<title>Shen doc 15 The Official Shen Standard</title>
 </head>
 
-<body bgcolor="#8C9CB5" text="#000000" vlink="#0000FF">
+<body bgcolor="#C0C0C0">
 
 <p>&nbsp;</p>
 <div align="center"><center>
@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 14<br>
+                doc 15<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -249,7 +249,7 @@ content="text/html; charset=iso-8859-1">
         size="2" face="Verdana"> is very portable over different
         platforms. In place of Common Lisp's 1150 pages of
         specification, K</font><font size="2" face="Symbol">l</font><font
-        size="2" face="Verdana"> requires only 48 system
+        size="2" face="Verdana"> requires only 46 system
         functions. It is much easier to develop a stand-alone
         implementation of K</font><font size="2" face="Symbol">l</font><font
         size="2" face="Verdana"> than to build a complete version
@@ -419,7 +419,7 @@ content="text/html; charset=iso-8859-1">
         size="3" face="Verdana"><strong>The Primitive Functions
         of K</strong></font><font size="3" face="Symbol"><strong>l</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The
-        following set represents the set of 48 primitive
+        following set represents the set of 46 primitive
         functions which Shen requires and which are used in K</font><font
         size="2" face="Symbol">l</font><font size="2"
         face="Verdana">. All other functions are included in the
@@ -757,20 +757,6 @@ content="text/html; charset=iso-8859-1">
                 A) --&gt; (list B)</font></td>
             </tr>
             <tr>
-                <td><font size="2" face="Verdana">stinput</font></td>
-                <td align="center"><font size="2" face="Verdana">standard
-                input</font></td>
-                <td width="30%"><font size="2" face="Verdana">--&gt;
-                (stream in)</font></td>
-            </tr>
-            <tr>
-                <td><font size="2" face="Verdana">stoutput</font></td>
-                <td align="center"><font size="2" face="Verdana">standard
-                output</font></td>
-                <td width="30%"><font size="2" face="Verdana">--&gt;
-                (stream out)</font></td>
-            </tr>
-            <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font size="2"
                 face="Verdana"><strong>Time (1)</strong></font></td>
             </tr>
@@ -850,7 +836,7 @@ content="text/html; charset=iso-8859-1">
             </tr>
             <tr>
                 <td colspan="3" bgcolor="#C0C0C0"><font
-                face="Verdana"><strong>Total 48</strong></font><font
+                face="Verdana"><strong>Total 46</strong></font><font
                 color="#FF0000" face="Verdana"><strong> </strong></font><font
                 face="Verdana"><strong>functions</strong></font></td>
             </tr>
@@ -1414,7 +1400,6 @@ content="text/html; charset=iso-8859-1">
                 to a value outside of Prolog</font></td>
             </tr>
         </table>
-        <p align="left">&nbsp;</p>
         <p align="left"><font size="2" face="Verdana">retrieve
         was introduced in version 14 to allow Prolog to be called
         with a variable whose binding is made outside Prolog.
@@ -2027,11 +2012,13 @@ content="text/html; charset=iso-8859-1">
         <p align="left"><a name="Priniting"></a><font size="3"
         face="Verdana"><strong>I/O</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Used to
-        define all printing in Shen, is <strong>pr</strong> which
-        takes a string and a stream and prints the string to the
-        stream and returns the string.<strong> </strong>If the
-        stream argument is omitted then the stream defaults to
-        standard output. </font></p>
+        define all printing in Shen, is <strong>write-byte</strong>
+        which takes a byte and a sink S and writes the byte to S.<strong>
+        </strong>Higher level is<strong> pr</strong> which takes
+        a string and a stream and prints the string to the stream
+        and returns the string.<strong> </strong>If the stream
+        argument in either case is omitted then the stream
+        defaults to standard output. </font></p>
         <p align="left"><font size="2" face="Verdana">As with Qi,
         Shen includes the <strong>print</strong>, <strong>error</strong>
         and <strong>output</strong> statements in much the same
@@ -2163,7 +2150,7 @@ content="text/html; charset=iso-8859-1">
         receives a type T and a stream S and reads the first
         token off S, evaluates it and returns the normal form if
         that token is of type T. If the token is not of type T
-        then an error is returned. Note that in Shen 13 <strong>(input+
+        then an error is returned. Note that after Shen 13, <strong>(input+
         : number) </strong>is just written as <strong>(input+
         number)</strong>.</font></p>
         <p align="left"><font size="2" face="Verdana">All these

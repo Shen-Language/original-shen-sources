@@ -73,6 +73,8 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFMACRO let (X Y Z) `(LET ((,X ,Y)) ,Z))
 
+(DEFUN write-byte (Byte S) (WRITE-BYTE Byte S))
+
 (DEFUN shen.equal? (X Y) 
    (IF (shen.ABSEQUAL X Y) 'true 'false))
 
@@ -116,6 +118,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                         :ELEMENT-TYPE 'UNSIGNED-BYTE)) 
             ((EQ Direction 'out) 
              (OPEN Path :DIRECTION :OUTPUT 
+                        :ELEMENT-TYPE 'UNSIGNED-BYTE 
                         :IF-EXISTS :SUPERSEDE)) 
             (T (ERROR "invalid direction"))))
 

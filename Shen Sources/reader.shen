@@ -79,7 +79,7 @@
 (define input+ 
   Type Stream -> (let Mono? (monotype Type)
                       Input (read Stream)                      
-                      (if (= false (typecheck Input Type))
+                      (if (= false (typecheck Input (demodulate Type)))
                           (error "type error: ~R is not of type ~R~%" Input Type)
                           (eval-kl Input))))
 
@@ -91,6 +91,7 @@
   Stream -> (hd (read-loop Stream (read-byte Stream) [])))
 
 (define read-loop
+  _ 94 Bytes -> (error "read aborted")
   _ -1 Bytes -> (if (empty? Bytes)
                     (simple-error "error: empty stream")
                     (compile (function <st_input>) Bytes (/. E E)))

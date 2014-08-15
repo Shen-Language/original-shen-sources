@@ -125,12 +125,6 @@
   (mode [type X A] -) B Hyp <-- ! (unify A B) (th* X A Hyp);
   (mode [input+ A Stream] -) B Hyp <-- (bind C (demodulate A)) (unify B C) (th* Stream [stream in] Hyp);
   (mode [set Var Val] -) A Hyp <-- ! (th* Var symbol Hyp) ! (th* [value Var] A Hyp) (th* Val A Hyp);
-  (mode [<-sem F] -) C Hyp <-- ! 
-                               (th* F [A ==> B] Hyp)
-                               !
-                               (bind F&& (concat && F))
-                               !
-                               (th* F&& C [[F&& : B] | Hyp]);
   (mode [fail] -) symbol _ <--;
    X A Hyp <-- (t*-hyps Hyp NewHyp) (th* X A NewHyp);
   (mode [define F | X] -) A Hyp <-- ! (t*-def [define F | X] A Hyp);
@@ -172,7 +166,7 @@
 (define show-p 
   [X : A] -> (output "~R : ~R" X A)
   P -> (output "~R" P))
- 
+
 \* Enumerate assumptions. *\
 (define show-assumptions
   [] _ -> skip
@@ -294,8 +288,8 @@
   A Pattern <-- (is B (set A [Pattern | (value A)]));)   
 
 (defprolog t*-defcc
- (mode [defcc F { [list A] ==> B } | Rest] -) C Hyp 
-    <-- (t*-defcc-h [defcc F (ue (demodulate [[list A] ==> B])) 
+ (mode [defcc F { A ==> B } | Rest] -) C Hyp 
+    <-- (t*-defcc-h [defcc F (ue (demodulate [A ==> B])) 
                     | (ue (split_cc_rules false (plug-wildcards Rest) []))] 
                     C 
                     Hyp);)
@@ -306,74 +300,44 @@
   X -> X)
           
 (defprolog t*-defcc-h 
-   (mode [defcc F [[list A] ==> B] | Rules] -) C Hyp        
+   (mode [defcc F [A ==> B] | Rules] -) C Hyp        
     <-- !
-        (tc-rules F Rules [list A] B [[F : [[list A] ==> B]] | Hyp] 1)
-        (unify C [[list A] ==> B])
-        (bind Declare (declare F [[list A] ==> B]));)
+        (tc-rules F Rules A B 1)
+        (unify C [A ==> B])
+        (bind Declare (declare F [A ==> B]));)
                                  
 (defprolog tc-rules
-  _ (mode [] -) _ _ _ _ <--;
-  F (mode [Rule | Rules] -) (mode [list A] -) B Hyps N
-  <-- (tc-rule F Rule A B Hyps N)
+  _ (mode [] -) _ _ _ <--;
+  F (mode [Rule | Rules] -) A B N
+  <-- (tc-rule F A B (ue Rule) N)
       (is M (+ N 1))
       !
-      (tc-rules F Rules [list A] B Hyps M);)
+      (tc-rules F Rules A B M);)
 
 (defprolog tc-rule
-  _ Rule A B Hyps _ <-- (check-defcc-rule Rule A B Hyps);
-  F _ _ _ _ N <-- (bind Err (error "type error in rule ~A of ~A" N F));)
+  F A B Rule _ <-- (check-defcc-rule F A B Rule);
+  F _ _ _ N <-- (bind Err (error "type error in rule ~A of ~A" N F));)
 
 (defprolog check-defcc-rule 
-  (mode [Syntax Semantics] -) A B Hyps <-- (syntax-hyps Syntax Hyps SynHyps A) 
-                                           !
-                                           (syntax-check Syntax A SynHyps)
-                                           !
-                                           (semantics-check Semantics B SynHyps);)
-      
-(defprolog syntax-hyps
-  (mode [] -) SynHyps SynHyps A <--;
-  (mode [X | Y] -) Hyps [[X : A] | SynHyps] A <-- (when (ue? X))
-                                                  !
-                                                  (syntax-hyps Y Hyps SynHyps A);
-  (mode [_ | Y] -) Hyps SynHyps A <-- (syntax-hyps Y Hyps SynHyps A);)  
-                                     
+  F A B (mode [Syntax Semantics] -) <-- (bind SC (syntactic-conclusion Syntax)) 
+                                        (t*-syntax F A B SC Hyps)
+                                         !
+                                         (t* [(curry (semantic-conclusion Semantics)) : B] 
+                                                  [[F : [A ==> B]] | Hyps]);)
+                                           
+(defprolog t*-syntax
+  F A B SC Hyps <-- (tms->hyp (ues SC) Hyps) 
+                    ! 
+                    (t* [SC : A] [[F : [A ==> B]] | Hyps]);)
                                   
-(defprolog syntax-check
-  (mode [] -) _ _ <--;
-  (mode [X | Syntax] -) A Hyps <-- (fwhen (grammar_symbol? X))
-                                   !
-                                   (t* [X : [[list A] ==> C]] Hyps)
-                                   !
-                                   (syntax-check Syntax A Hyps);
-  (mode [X | Syntax] -) A Hyps <-- (t* [X : A] Hyps)
-                                   !
-                                   (syntax-check Syntax A Hyps);)
+(define semantic-conclusion 
+  X -> [<-out X]  where (grammar_symbol? X)
+  [X | Y] -> (map (function semantic-conclusion) [X | Y])
+  X -> X) 
   
-(defprolog semantics-check
-  (mode [where P Q] -) B Hyps <-- ! 
-                                  (t* [(curry P) : boolean] Hyps)
-                                  (t* [(curry Q) : B] Hyps);
-  Semantics B Hyps <-- (is Semantics* (curry (rename-semantics Semantics)))
-                       (t* [Semantics* : B] Hyps);)
-                       
-(define rename-semantics
-  [X | Y] -> [(rename-semantics X) | (rename-semantics Y)]
-  X -> [<-sem X]  where (grammar_symbol? X)
-  X -> X)   
-  )  
-
-"(defprolog syntax-check
-  (mode [] -) _ _ <--;
-  (mode [X | Syntax] -) A Hyps <-- (fwhen (grammar_symbol? X))
-                                   !
-                                   (t* [X : [[list B] ==> C]] Hyps)
-                                   !
-                                   (bind X&& (concat && X))
-                                   !
-                                   (t* [X&& : [list A]] [[X&& : [list B]] | Hyps]) 
-                                   !
-                                   (syntax-check Syntax A Hyps);
-  (mode [X | Syntax] -) A Hyps <-- (t* [X : A] Hyps)
-                                   !
-                                   (syntax-check Syntax A Hyps);)"
+(define syntactic-conclusion 
+  [X | Y] -> [[append [in-> X]] (syntactic-conclusion Y)]  where (grammar_symbol? X)
+  [X | Y] -> [cons (syntactic-conclusion X) (syntactic-conclusion Y)]
+  X -> X)   )
+  
+  

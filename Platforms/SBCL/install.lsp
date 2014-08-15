@@ -14,6 +14,30 @@
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
 
+(DEFUN boot (File)
+  (LET* ((SourceCode (openfile File))
+         (ObjectCode (MAPCAR 
+                       (FUNCTION (LAMBDA (X) (shen.kl-to-lisp NIL X))) SourceCode)))
+        (HANDLER-CASE (DELETE-FILE (FORMAT NIL "~A.lsp" File))
+          (ERROR (E) NIL))
+        (writefile (FORMAT NIL "~A.lsp" File) ObjectCode)))
+
+(DEFUN writefile (File Out)
+    (WITH-OPEN-FILE (OUTSTREAM File
+                               :DIRECTION :OUTPUT 
+                               :IF-EXISTS :OVERWRITE
+                               :IF-DOES-NOT-EXIST :CREATE)
+    (FORMAT OUTSTREAM "~%")
+    (MAPC (FUNCTION (LAMBDA (X) (FORMAT OUTSTREAM "~S~%~%" X))) Out)
+  File))
+
+(DEFUN openfile (File)
+ (WITH-OPEN-FILE (In File :DIRECTION :INPUT)
+   (DO ((R T) (Rs NIL)) 
+      ((NULL R) (NREVERSE (CDR Rs)))
+       (SETQ R (READ In NIL NIL)) 
+       (PUSH R Rs))))
+
 (DEFUN sbcl-install (File)
   (LET* ((Read (read-in-kl File))
          (Intermediate (FORMAT NIL "~A.intermed" File))

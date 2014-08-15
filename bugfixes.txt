@@ -128,3 +128,12 @@ Shen 15
 
 kill reinstituted
 synonyms becomes a complete demod
+
+Shen 15.1
+
+subst debugged
+read accepts ^ gracefully
+type given correct arity
+expt'l code removed from type checker
+optimise.lsp restored - shen. not shen-
+new CL backend
