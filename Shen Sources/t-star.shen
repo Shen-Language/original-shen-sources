@@ -128,7 +128,6 @@
   (mode [fail] -) symbol _ <--;
    X A Hyp <-- (t*-hyps Hyp NewHyp) (th* X A NewHyp);
   (mode [define F | X] -) A Hyp <-- ! (t*-def [define F | X] A Hyp);
-  (mode [defcc F | X] -) A Hyp <-- ! (t*-defcc [defcc F | X] A Hyp);
   (mode [defmacro | _] -) unit Hyp <-- !;
   (mode [process-datatype | _] -) symbol _ <--;
   (mode [synonyms-help | _] -) symbol _ <--;
@@ -285,59 +284,6 @@
   _ _ X A <-- (bind X (value A));)
 
 (defprolog remember
-  A Pattern <-- (is B (set A [Pattern | (value A)]));)   
-
-(defprolog t*-defcc
- (mode [defcc F { A ==> B } | Rest] -) C Hyp 
-    <-- (t*-defcc-h [defcc F (ue (demodulate [A ==> B])) 
-                    | (ue (split_cc_rules false (plug-wildcards Rest) []))] 
-                    C 
-                    Hyp);)
-
-(define plug-wildcards
-  [X | Y] -> (map (function plug-wildcards) [X | Y])
-  X -> (gensym (intern "X"))   where (= X _)
-  X -> X)
-          
-(defprolog t*-defcc-h 
-   (mode [defcc F [A ==> B] | Rules] -) C Hyp        
-    <-- !
-        (tc-rules F Rules A B 1)
-        (unify C [A ==> B])
-        (bind Declare (declare F [A ==> B]));)
-                                 
-(defprolog tc-rules
-  _ (mode [] -) _ _ _ <--;
-  F (mode [Rule | Rules] -) A B N
-  <-- (tc-rule F A B (ue Rule) N)
-      (is M (+ N 1))
-      !
-      (tc-rules F Rules A B M);)
-
-(defprolog tc-rule
-  F A B Rule _ <-- (check-defcc-rule F A B Rule);
-  F _ _ _ N <-- (bind Err (error "type error in rule ~A of ~A" N F));)
-
-(defprolog check-defcc-rule 
-  F A B (mode [Syntax Semantics] -) <-- (bind SC (syntactic-conclusion Syntax)) 
-                                        (t*-syntax F A B SC Hyps)
-                                         !
-                                         (t* [(curry (semantic-conclusion Semantics)) : B] 
-                                                  [[F : [A ==> B]] | Hyps]);)
-                                           
-(defprolog t*-syntax
-  F A B SC Hyps <-- (tms->hyp (ues SC) Hyps) 
-                    ! 
-                    (t* [SC : A] [[F : [A ==> B]] | Hyps]);)
-                                  
-(define semantic-conclusion 
-  X -> [<-out X]  where (grammar_symbol? X)
-  [X | Y] -> (map (function semantic-conclusion) [X | Y])
-  X -> X) 
-  
-(define syntactic-conclusion 
-  [X | Y] -> [[append [in-> X]] (syntactic-conclusion Y)]  where (grammar_symbol? X)
-  [X | Y] -> [cons (syntactic-conclusion X) (syntactic-conclusion Y)]
-  X -> X)   )
+  A Pattern <-- (is B (set A [Pattern | (value A)]));)  )
   
   

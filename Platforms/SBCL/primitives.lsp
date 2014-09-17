@@ -118,7 +118,7 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                         :ELEMENT-TYPE 'UNSIGNED-BYTE)) 
             ((EQ Direction 'out) 
              (OPEN Path :DIRECTION :OUTPUT 
-                        :ELEMENT-TYPE 'UNSIGNED-BYTE 
+                        ;:ELEMENT-TYPE 'UNSIGNED-BYTE 
                         :IF-EXISTS :SUPERSEDE)) 
             (T (ERROR "invalid direction"))))
 

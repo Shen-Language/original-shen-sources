@@ -89,6 +89,9 @@
 
 (define read
   Stream -> (hd (read-loop Stream (read-byte Stream) [])))
+  
+(define it 
+  -> (value *it*))  
 
 (define read-loop
   _ 94 Bytes -> (error "read aborted")
@@ -96,7 +99,7 @@
                     (simple-error "error: empty stream")
                     (compile (function <st_input>) Bytes (/. E E)))
   Stream Byte Bytes -> (let AllBytes (append Bytes [Byte])
-                            Read (compile (function <st_input>) AllBytes (/. E nextbyte))
+                            Read (compile (function <st_input>) (record-it AllBytes) (/. E nextbyte))
                             (if (or (= Read nextbyte) (empty? Read))
                                 (read-loop Stream (read-byte Stream) AllBytes)
                                 Read))    where (terminator? Byte) 
@@ -113,11 +116,18 @@
                          (simple-error "empty stream")
                          (compile (function <st_input>) Bytes (/. E E)))
   Byte _ Stream -> (error "line read aborted")  where (= Byte (hat))
-  Byte Bytes Stream -> (let Line (compile (function <st_input>) Bytes (/. E nextline))
+  Byte Bytes Stream -> (let Line (compile (function <st_input>) (record-it Bytes) (/. E nextline))
                            (if (or (= Line nextline) (empty? Line))
                                (lineread-loop (read-byte Stream) (append Bytes [Byte]) Stream)
                                Line))	where (element? Byte [(newline) (carriage-return)])
   Byte Bytes Stream -> (lineread-loop (read-byte Stream) (append Bytes [Byte]) Stream))
+
+(define record-it
+  Bytes -> (do (set *it* (cn-all (map (function n->string) Bytes))) Bytes))
+
+(define cn-all
+  [] -> ""
+  [S | Ss] -> (cn S (cn-all Ss)))
 
 (define read-file
   File -> (let Bytelist (read-file-as-bytelist File)

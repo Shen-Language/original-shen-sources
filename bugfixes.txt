@@ -137,3 +137,7 @@ type given correct arity
 expt'l code removed from type checker
 optimise.lsp restored - shen. not shen-
 new CL backend
+
+Shen 16
+
+(it) introduced

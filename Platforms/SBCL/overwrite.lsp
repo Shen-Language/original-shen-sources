@@ -66,10 +66,10 @@
 
 (DEFUN thaw (F) (FUNCALL F))
 
-"(DEFUN pr (X S) 
+(DEFUN pr (X S) 
       (WRITE-STRING X S) 
       (WHEN (OR (EQ S *stoutput*) (EQ S *stinput*)) 
         (FORCE-OUTPUT S)) 
-      X) "
+      X) 
 
 

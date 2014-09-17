@@ -4,10 +4,10 @@
 <meta http-equiv="Content-Type"
 content="text/html; charset=iso-8859-1">
 <meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
-<title>Shen doc 15 The Official Shen Standard</title>
+<title>Shen doc 16The Official Shen Standard</title>
 </head>
 
-<body bgcolor="#C0C0C0">
+<body>
 
 <p>&nbsp;</p>
 <div align="center"><center>
@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 15<br>
+                doc 16<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -1741,6 +1741,12 @@ content="text/html; charset=iso-8859-1">
         Direction);</strong></font></p>
         <p align="left"><font size="2" face="Verdana">where the
         values of <strong>Direction</strong> are 'in' and 'out'.</font></p>
+        <p align="left"><font size="2" face="Verdana">In Shen 16
+        the zero-place function <strong>it</strong> was
+        introduced; <strong>(it)</strong> returns the last
+        (unevaluated) expression entered to the standard input as
+        a string. The type of <strong>it</strong> is <strong>(--&gt;
+        string)</strong>.</font></p>
         <p align="left"><a name="Reader Macros"></a><font
         size="3" face="Verdana"><strong> Reader Macros</strong></font></p>
         <p align="left"><font size="2" face="Verdana">The Shen
@@ -2040,7 +2046,7 @@ content="text/html; charset=iso-8859-1">
         returns a string as a value which is the same string that
         it prints. </font></p>
         <p align="left"><font size="2" face="Verdana">Shen
-        provides an extra formating command ~R, which prints the
+        provides an extra formatting command ~R, which prints the
         argument using ()s rather than []s, which is useful for
         printing logical and mathematical formulae.</font></p>
         <p align="left"><font size="2" face="Verdana">All three
@@ -2410,7 +2416,8 @@ content="text/html; charset=iso-8859-1">
         &lt;float&gt; := &lt;integer&gt; . &lt;integer&gt; | .
         &lt;integer&gt;<br>
         &lt;e-number&gt; := &lt;integer&gt; e &lt;integer&gt; |
-        &lt;float&gt; e &lt;integer&gt;<br>
+        &lt;float&gt; e &lt;integer&gt; | &lt;integer&gt; e
+        -&lt;integer&gt; | &lt;float&gt; e -&lt;integer&gt; <br>
         &lt;sign&gt; := </font><font size="2" face="Symbol">+ </font><font
         size="2" face="Verdana">| - | + &lt;sign&gt; | -
         &lt;sign&gt; </font></p>

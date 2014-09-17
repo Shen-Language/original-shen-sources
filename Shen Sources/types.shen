@@ -128,6 +128,7 @@
 (declare hdv [[vector A] --> A])
 (declare hdstr [string --> string])
 (declare if [boolean --> [A --> [A --> A]]]) 
+(declare it [--> string])
 (declare implementation [--> string])
 (declare include [[list symbol] --> [list symbol]])
 (declare include-all-but [[list symbol] --> [list symbol]]) 
