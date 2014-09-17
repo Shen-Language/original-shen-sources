@@ -47,210 +47,210 @@
 * explains this license in full.                                                        *
 *				 						                                                                    *
 *****************************************************************************************
-"(defun thaw (V1857) (V1857))
+"(defun thaw (V1860) (V1860))
 
-(defun eval (V1858) (let Macroexpand (shen.walk (lambda X1852 (macroexpand X1852)) V1858) (if (shen.packaged? Macroexpand) (map (lambda X1853 (shen.eval-without-macros X1853)) (shen.package-contents Macroexpand)) (shen.eval-without-macros Macroexpand))))
+(defun eval (V1861) (let Macroexpand (shen.walk (lambda X1855 (macroexpand X1855)) V1861) (if (shen.packaged? Macroexpand) (map (lambda X1856 (shen.eval-without-macros X1856)) (shen.package-contents Macroexpand)) (shen.eval-without-macros Macroexpand))))
 
-(defun shen.eval-without-macros (V1859) (eval-kl (shen.elim-def (shen.proc-input+ V1859))))
+(defun shen.eval-without-macros (V1862) (eval-kl (shen.elim-def (shen.proc-input+ V1862))))
 
-(defun shen.proc-input+ (V1860) (cond ((and (cons? V1860) (and (= input+ (hd V1860)) (and (cons? (tl V1860)) (and (cons? (tl (tl V1860))) (= () (tl (tl (tl V1860)))))))) (cons input+ (cons (shen.rcons_form (hd (tl V1860))) (tl (tl V1860))))) ((and (cons? V1860) (and (= read+ (hd V1860)) (and (cons? (tl V1860)) (and (cons? (tl (tl V1860))) (= () (tl (tl (tl V1860)))))))) (cons read+ (cons (shen.rcons_form (hd (tl V1860))) (tl (tl V1860))))) ((cons? V1860) (map (lambda X1854 (shen.proc-input+ X1854)) V1860)) (true V1860)))
+(defun shen.proc-input+ (V1863) (cond ((and (cons? V1863) (and (= input+ (hd V1863)) (and (cons? (tl V1863)) (and (cons? (tl (tl V1863))) (= () (tl (tl (tl V1863)))))))) (cons input+ (cons (shen.rcons_form (hd (tl V1863))) (tl (tl V1863))))) ((and (cons? V1863) (and (= read+ (hd V1863)) (and (cons? (tl V1863)) (and (cons? (tl (tl V1863))) (= () (tl (tl (tl V1863)))))))) (cons read+ (cons (shen.rcons_form (hd (tl V1863))) (tl (tl V1863))))) ((cons? V1863) (map (lambda X1857 (shen.proc-input+ X1857)) V1863)) (true V1863)))
 
-(defun shen.elim-def (V1861) (cond ((and (cons? V1861) (and (= define (hd V1861)) (cons? (tl V1861)))) (shen.shen->kl (hd (tl V1861)) (tl (tl V1861)))) ((and (cons? V1861) (and (= defmacro (hd V1861)) (cons? (tl V1861)))) (let Default (cons X (cons -> (cons X ()))) (let Def (shen.elim-def (cons define (cons (hd (tl V1861)) (append (tl (tl V1861)) Default)))) (let MacroAdd (shen.add-macro (hd (tl V1861))) Def)))) ((and (cons? V1861) (and (= defcc (hd V1861)) (cons? (tl V1861)))) (shen.elim-def (shen.yacc V1861))) ((cons? V1861) (map (lambda X1855 (shen.elim-def X1855)) V1861)) (true V1861)))
+(defun shen.elim-def (V1864) (cond ((and (cons? V1864) (and (= define (hd V1864)) (cons? (tl V1864)))) (shen.shen->kl (hd (tl V1864)) (tl (tl V1864)))) ((and (cons? V1864) (and (= defmacro (hd V1864)) (cons? (tl V1864)))) (let Default (cons X (cons -> (cons X ()))) (let Def (shen.elim-def (cons define (cons (hd (tl V1864)) (append (tl (tl V1864)) Default)))) (let MacroAdd (shen.add-macro (hd (tl V1864))) Def)))) ((and (cons? V1864) (and (= defcc (hd V1864)) (cons? (tl V1864)))) (shen.elim-def (shen.yacc V1864))) ((cons? V1864) (map (lambda X1858 (shen.elim-def X1858)) V1864)) (true V1864)))
 
-(defun shen.add-macro (V1862) (set *macros* (adjoin V1862 (value *macros*))))
+(defun shen.add-macro (V1865) (set *macros* (adjoin V1865 (value *macros*))))
 
-(defun shen.packaged? (V1869) (cond ((and (cons? V1869) (and (= package (hd V1869)) (and (cons? (tl V1869)) (cons? (tl (tl V1869)))))) true) (true false)))
+(defun shen.packaged? (V1872) (cond ((and (cons? V1872) (and (= package (hd V1872)) (and (cons? (tl V1872)) (cons? (tl (tl V1872)))))) true) (true false)))
 
-(defun external (V1870) (trap-error (get V1870 shen.external-symbols (value *property-vector*)) (lambda E (simple-error (cn "package " (shen.app V1870 " has not been used.
+(defun external (V1873) (trap-error (get V1873 shen.external-symbols (value *property-vector*)) (lambda E (simple-error (cn "package " (shen.app V1873 " has not been used.
 " shen.a))))))
 
-(defun shen.package-contents (V1873) (cond ((and (cons? V1873) (and (= package (hd V1873)) (and (cons? (tl V1873)) (and (= null (hd (tl V1873))) (cons? (tl (tl V1873))))))) (tl (tl (tl V1873)))) ((and (cons? V1873) (and (= package (hd V1873)) (and (cons? (tl V1873)) (cons? (tl (tl V1873)))))) (shen.packageh (hd (tl V1873)) (hd (tl (tl V1873))) (tl (tl (tl V1873))))) (true (shen.sys-error shen.package-contents))))
+(defun shen.package-contents (V1876) (cond ((and (cons? V1876) (and (= package (hd V1876)) (and (cons? (tl V1876)) (and (= null (hd (tl V1876))) (cons? (tl (tl V1876))))))) (tl (tl (tl V1876)))) ((and (cons? V1876) (and (= package (hd V1876)) (and (cons? (tl V1876)) (cons? (tl (tl V1876)))))) (shen.packageh (hd (tl V1876)) (hd (tl (tl V1876))) (tl (tl (tl V1876))))) (true (shen.sys-error shen.package-contents))))
 
-(defun shen.walk (V1874 V1875) (cond ((cons? V1875) (V1874 (map (lambda Z (shen.walk V1874 Z)) V1875))) (true (V1874 V1875))))
+(defun shen.walk (V1877 V1878) (cond ((cons? V1878) (V1877 (map (lambda Z (shen.walk V1877 Z)) V1878))) (true (V1877 V1878))))
 
-(defun compile (V1876 V1877 V1878) (let O (V1876 (cons V1877 (cons () ()))) (if (or (= (fail) O) (not (empty? (hd O)))) (V1878 O) (shen.hdtl O))))
+(defun compile (V1879 V1880 V1881) (let O (V1879 (cons V1880 (cons () ()))) (if (or (= (fail) O) (not (empty? (hd O)))) (V1881 O) (shen.hdtl O))))
 
-(defun fail-if (V1879 V1880) (if (V1879 V1880) (fail) V1880))
+(defun fail-if (V1882 V1883) (if (V1882 V1883) (fail) V1883))
 
-(defun @s (V1881 V1882) (cn V1881 V1882))
+(defun @s (V1884 V1885) (cn V1884 V1885))
 
 (defun tc? () (value shen.*tc*))
 
-(defun ps (V1883) (trap-error (get V1883 shen.source (value *property-vector*)) (lambda E (simple-error (shen.app V1883 " not found.
+(defun ps (V1886) (trap-error (get V1886 shen.source (value *property-vector*)) (lambda E (simple-error (shen.app V1886 " not found.
 " shen.a)))))
 
 (defun stinput () (value *stinput*))
 
-(defun shen.+vector? (V1884) (and (absvector? V1884) (> (<-address V1884 0) 0)))
+(defun shen.+vector? (V1887) (and (absvector? V1887) (> (<-address V1887 0) 0)))
 
-(defun vector (V1885) (let Vector (absvector (+ V1885 1)) (let ZeroStamp (address-> Vector 0 V1885) (let Standard (if (= V1885 0) ZeroStamp (shen.fillvector ZeroStamp 1 V1885 (fail))) Standard))))
+(defun vector (V1888) (let Vector (absvector (+ V1888 1)) (let ZeroStamp (address-> Vector 0 V1888) (let Standard (if (= V1888 0) ZeroStamp (shen.fillvector ZeroStamp 1 V1888 (fail))) Standard))))
 
-(defun shen.fillvector (V1886 V1887 V1888 V1889) (cond ((= V1888 V1887) (address-> V1886 V1888 V1889)) (true (shen.fillvector (address-> V1886 V1887 V1889) (+ 1 V1887) V1888 V1889))))
+(defun shen.fillvector (V1889 V1890 V1891 V1892) (cond ((= V1891 V1890) (address-> V1889 V1891 V1892)) (true (shen.fillvector (address-> V1889 V1890 V1892) (+ 1 V1890) V1891 V1892))))
 
-(defun vector? (V1891) (and (absvector? V1891) (trap-error (>= (<-address V1891 0) 0) (lambda E false))))
+(defun vector? (V1894) (and (absvector? V1894) (trap-error (>= (<-address V1894 0) 0) (lambda E false))))
 
-(defun vector-> (V1892 V1893 V1894) (if (= V1893 0) (simple-error "cannot access 0th element of a vector
-") (address-> V1892 V1893 V1894)))
+(defun vector-> (V1895 V1896 V1897) (if (= V1896 0) (simple-error "cannot access 0th element of a vector
+") (address-> V1895 V1896 V1897)))
 
-(defun <-vector (V1895 V1896) (if (= V1896 0) (simple-error "cannot access 0th element of a vector
-") (let VectorElement (<-address V1895 V1896) (if (= VectorElement (fail)) (simple-error "vector element not found
+(defun <-vector (V1898 V1899) (if (= V1899 0) (simple-error "cannot access 0th element of a vector
+") (let VectorElement (<-address V1898 V1899) (if (= VectorElement (fail)) (simple-error "vector element not found
 ") VectorElement))))
 
-(defun shen.posint? (V1897) (and (integer? V1897) (>= V1897 0)))
+(defun shen.posint? (V1900) (and (integer? V1900) (>= V1900 0)))
 
-(defun limit (V1898) (<-address V1898 0))
+(defun limit (V1901) (<-address V1901 0))
 
-(defun symbol? (V1899) (cond ((or (boolean? V1899) (or (number? V1899) (string? V1899))) false) (true (trap-error (let String (str V1899) (shen.analyse-symbol? String)) (lambda E false)))))
+(defun symbol? (V1902) (cond ((or (boolean? V1902) (or (number? V1902) (string? V1902))) false) (true (trap-error (let String (str V1902) (shen.analyse-symbol? String)) (lambda E false)))))
 
-(defun shen.analyse-symbol? (V1900) (cond ((shen.+string? V1900) (and (shen.alpha? (pos V1900 0)) (shen.alphanums? (tlstr V1900)))) (true (shen.sys-error shen.analyse-symbol?))))
+(defun shen.analyse-symbol? (V1903) (cond ((shen.+string? V1903) (and (shen.alpha? (pos V1903 0)) (shen.alphanums? (tlstr V1903)))) (true (shen.sys-error shen.analyse-symbol?))))
 
-(defun shen.alpha? (V1901) (element? V1901 (cons "A" (cons "B" (cons "C" (cons "D" (cons "E" (cons "F" (cons "G" (cons "H" (cons "I" (cons "J" (cons "K" (cons "L" (cons "M" (cons "N" (cons "O" (cons "P" (cons "Q" (cons "R" (cons "S" (cons "T" (cons "U" (cons "V" (cons "W" (cons "X" (cons "Y" (cons "Z" (cons "a" (cons "b" (cons "c" (cons "d" (cons "e" (cons "f" (cons "g" (cons "h" (cons "i" (cons "j" (cons "k" (cons "l" (cons "m" (cons "n" (cons "o" (cons "p" (cons "q" (cons "r" (cons "s" (cons "t" (cons "u" (cons "v" (cons "w" (cons "x" (cons "y" (cons "z" (cons "=" (cons "*" (cons "/" (cons "+" (cons "-" (cons "_" (cons "?" (cons "$" (cons "!" (cons "@" (cons "~" (cons ">" (cons "<" (cons "&" (cons "%" (cons "{" (cons "}" (cons ":" (cons ";" (cons "`" (cons "#" (cons "'" (cons "." ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+(defun shen.alpha? (V1904) (element? V1904 (cons "A" (cons "B" (cons "C" (cons "D" (cons "E" (cons "F" (cons "G" (cons "H" (cons "I" (cons "J" (cons "K" (cons "L" (cons "M" (cons "N" (cons "O" (cons "P" (cons "Q" (cons "R" (cons "S" (cons "T" (cons "U" (cons "V" (cons "W" (cons "X" (cons "Y" (cons "Z" (cons "a" (cons "b" (cons "c" (cons "d" (cons "e" (cons "f" (cons "g" (cons "h" (cons "i" (cons "j" (cons "k" (cons "l" (cons "m" (cons "n" (cons "o" (cons "p" (cons "q" (cons "r" (cons "s" (cons "t" (cons "u" (cons "v" (cons "w" (cons "x" (cons "y" (cons "z" (cons "=" (cons "*" (cons "/" (cons "+" (cons "-" (cons "_" (cons "?" (cons "$" (cons "!" (cons "@" (cons "~" (cons ">" (cons "<" (cons "&" (cons "%" (cons "{" (cons "}" (cons ":" (cons ";" (cons "`" (cons "#" (cons "'" (cons "." ())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(defun shen.alphanums? (V1902) (cond ((= "" V1902) true) ((shen.+string? V1902) (and (shen.alphanum? (pos V1902 0)) (shen.alphanums? (tlstr V1902)))) (true (shen.sys-error shen.alphanums?))))
+(defun shen.alphanums? (V1905) (cond ((= "" V1905) true) ((shen.+string? V1905) (and (shen.alphanum? (pos V1905 0)) (shen.alphanums? (tlstr V1905)))) (true (shen.sys-error shen.alphanums?))))
 
-(defun shen.alphanum? (V1903) (or (shen.alpha? V1903) (shen.digit? V1903)))
+(defun shen.alphanum? (V1906) (or (shen.alpha? V1906) (shen.digit? V1906)))
 
-(defun shen.digit? (V1904) (element? V1904 (cons "1" (cons "2" (cons "3" (cons "4" (cons "5" (cons "6" (cons "7" (cons "8" (cons "9" (cons "0" ()))))))))))))
+(defun shen.digit? (V1907) (element? V1907 (cons "1" (cons "2" (cons "3" (cons "4" (cons "5" (cons "6" (cons "7" (cons "8" (cons "9" (cons "0" ()))))))))))))
 
-(defun variable? (V1905) (cond ((or (boolean? V1905) (or (number? V1905) (string? V1905))) false) (true (trap-error (let String (str V1905) (shen.analyse-variable? String)) (lambda E false)))))
+(defun variable? (V1908) (cond ((or (boolean? V1908) (or (number? V1908) (string? V1908))) false) (true (trap-error (let String (str V1908) (shen.analyse-variable? String)) (lambda E false)))))
 
-(defun shen.analyse-variable? (V1906) (cond ((shen.+string? V1906) (and (shen.uppercase? (pos V1906 0)) (shen.alphanums? (tlstr V1906)))) (true (shen.sys-error shen.analyse-variable?))))
+(defun shen.analyse-variable? (V1909) (cond ((shen.+string? V1909) (and (shen.uppercase? (pos V1909 0)) (shen.alphanums? (tlstr V1909)))) (true (shen.sys-error shen.analyse-variable?))))
 
-(defun shen.uppercase? (V1907) (element? V1907 (cons "A" (cons "B" (cons "C" (cons "D" (cons "E" (cons "F" (cons "G" (cons "H" (cons "I" (cons "J" (cons "K" (cons "L" (cons "M" (cons "N" (cons "O" (cons "P" (cons "Q" (cons "R" (cons "S" (cons "T" (cons "U" (cons "V" (cons "W" (cons "X" (cons "Y" (cons "Z" ()))))))))))))))))))))))))))))
+(defun shen.uppercase? (V1910) (element? V1910 (cons "A" (cons "B" (cons "C" (cons "D" (cons "E" (cons "F" (cons "G" (cons "H" (cons "I" (cons "J" (cons "K" (cons "L" (cons "M" (cons "N" (cons "O" (cons "P" (cons "Q" (cons "R" (cons "S" (cons "T" (cons "U" (cons "V" (cons "W" (cons "X" (cons "Y" (cons "Z" ()))))))))))))))))))))))))))))
 
-(defun gensym (V1908) (concat V1908 (set shen.*gensym* (+ 1 (value shen.*gensym*)))))
+(defun gensym (V1911) (concat V1911 (set shen.*gensym* (+ 1 (value shen.*gensym*)))))
 
-(defun concat (V1909 V1910) (intern (cn (str V1909) (str V1910))))
+(defun concat (V1912 V1913) (intern (cn (str V1912) (str V1913))))
 
-(defun @p (V1911 V1912) (let Vector (absvector 3) (let Tag (address-> Vector 0 shen.tuple) (let Fst (address-> Vector 1 V1911) (let Snd (address-> Vector 2 V1912) Vector)))))
+(defun @p (V1914 V1915) (let Vector (absvector 3) (let Tag (address-> Vector 0 shen.tuple) (let Fst (address-> Vector 1 V1914) (let Snd (address-> Vector 2 V1915) Vector)))))
 
-(defun fst (V1913) (<-address V1913 1))
+(defun fst (V1916) (<-address V1916 1))
 
-(defun snd (V1914) (<-address V1914 2))
+(defun snd (V1917) (<-address V1917 2))
 
-(defun tuple? (V1915) (trap-error (and (absvector? V1915) (= shen.tuple (<-address V1915 0))) (lambda E false)))
+(defun tuple? (V1918) (trap-error (and (absvector? V1918) (= shen.tuple (<-address V1918 0))) (lambda E false)))
 
-(defun append (V1916 V1917) (cond ((= () V1916) V1917) ((cons? V1916) (cons (hd V1916) (append (tl V1916) V1917))) (true (shen.sys-error append))))
+(defun append (V1919 V1920) (cond ((= () V1919) V1920) ((cons? V1919) (cons (hd V1919) (append (tl V1919) V1920))) (true (shen.sys-error append))))
 
-(defun @v (V1918 V1919) (let Limit (limit V1919) (let NewVector (vector (+ Limit 1)) (let X+NewVector (vector-> NewVector 1 V1918) (if (= Limit 0) X+NewVector (shen.@v-help V1919 1 Limit X+NewVector))))))
+(defun @v (V1921 V1922) (let Limit (limit V1922) (let NewVector (vector (+ Limit 1)) (let X+NewVector (vector-> NewVector 1 V1921) (if (= Limit 0) X+NewVector (shen.@v-help V1922 1 Limit X+NewVector))))))
 
-(defun shen.@v-help (V1920 V1921 V1922 V1923) (cond ((= V1922 V1921) (shen.copyfromvector V1920 V1923 V1922 (+ V1922 1))) (true (shen.@v-help V1920 (+ V1921 1) V1922 (shen.copyfromvector V1920 V1923 V1921 (+ V1921 1))))))
+(defun shen.@v-help (V1923 V1924 V1925 V1926) (cond ((= V1925 V1924) (shen.copyfromvector V1923 V1926 V1925 (+ V1925 1))) (true (shen.@v-help V1923 (+ V1924 1) V1925 (shen.copyfromvector V1923 V1926 V1924 (+ V1924 1))))))
 
-(defun shen.copyfromvector (V1925 V1926 V1927 V1928) (trap-error (vector-> V1926 V1928 (<-vector V1925 V1927)) (lambda E V1926)))
+(defun shen.copyfromvector (V1928 V1929 V1930 V1931) (trap-error (vector-> V1929 V1931 (<-vector V1928 V1930)) (lambda E V1929)))
 
-(defun hdv (V1929) (trap-error (<-vector V1929 1) (lambda E (simple-error (cn "hdv needs a non-empty vector as an argument; not " (shen.app V1929 "
+(defun hdv (V1932) (trap-error (<-vector V1932 1) (lambda E (simple-error (cn "hdv needs a non-empty vector as an argument; not " (shen.app V1932 "
 " shen.s))))))
 
-(defun tlv (V1930) (let Limit (limit V1930) (if (= Limit 0) (simple-error "cannot take the tail of the empty vector
-") (if (= Limit 1) (vector 0) (let NewVector (vector (- Limit 1)) (shen.tlv-help V1930 2 Limit (vector (- Limit 1))))))))
+(defun tlv (V1933) (let Limit (limit V1933) (if (= Limit 0) (simple-error "cannot take the tail of the empty vector
+") (if (= Limit 1) (vector 0) (let NewVector (vector (- Limit 1)) (shen.tlv-help V1933 2 Limit (vector (- Limit 1))))))))
 
-(defun shen.tlv-help (V1931 V1932 V1933 V1934) (cond ((= V1933 V1932) (shen.copyfromvector V1931 V1934 V1933 (- V1933 1))) (true (shen.tlv-help V1931 (+ V1932 1) V1933 (shen.copyfromvector V1931 V1934 V1932 (- V1932 1))))))
+(defun shen.tlv-help (V1934 V1935 V1936 V1937) (cond ((= V1936 V1935) (shen.copyfromvector V1934 V1937 V1936 (- V1936 1))) (true (shen.tlv-help V1934 (+ V1935 1) V1936 (shen.copyfromvector V1934 V1937 V1935 (- V1935 1))))))
 
-(defun assoc (V1944 V1945) (cond ((= () V1945) ()) ((and (cons? V1945) (and (cons? (hd V1945)) (= (hd (hd V1945)) V1944))) (hd V1945)) ((cons? V1945) (assoc V1944 (tl V1945))) (true (shen.sys-error assoc))))
+(defun assoc (V1947 V1948) (cond ((= () V1948) ()) ((and (cons? V1948) (and (cons? (hd V1948)) (= (hd (hd V1948)) V1947))) (hd V1948)) ((cons? V1948) (assoc V1947 (tl V1948))) (true (shen.sys-error assoc))))
 
-(defun boolean? (V1951) (cond ((= true V1951) true) ((= false V1951) true) (true false)))
+(defun boolean? (V1954) (cond ((= true V1954) true) ((= false V1954) true) (true false)))
 
-(defun nl (V1952) (cond ((= 0 V1952) 0) (true (do (shen.prhush "
-" (stoutput)) (nl (- V1952 1))))))
+(defun nl (V1955) (cond ((= 0 V1955) 0) (true (do (shen.prhush "
+" (stoutput)) (nl (- V1955 1))))))
 
-(defun difference (V1955 V1956) (cond ((= () V1955) ()) ((cons? V1955) (if (element? (hd V1955) V1956) (difference (tl V1955) V1956) (cons (hd V1955) (difference (tl V1955) V1956)))) (true (shen.sys-error difference))))
+(defun difference (V1958 V1959) (cond ((= () V1958) ()) ((cons? V1958) (if (element? (hd V1958) V1959) (difference (tl V1958) V1959) (cons (hd V1958) (difference (tl V1958) V1959)))) (true (shen.sys-error difference))))
 
-(defun do (V1957 V1958) V1958)
+(defun do (V1960 V1961) V1961)
 
-(defun element? (V1967 V1968) (cond ((= () V1968) false) ((and (cons? V1968) (= (hd V1968) V1967)) true) ((cons? V1968) (element? V1967 (tl V1968))) (true (shen.sys-error element?))))
+(defun element? (V1970 V1971) (cond ((= () V1971) false) ((and (cons? V1971) (= (hd V1971) V1970)) true) ((cons? V1971) (element? V1970 (tl V1971))) (true (shen.sys-error element?))))
 
-(defun empty? (V1974) (cond ((= () V1974) true) (true false)))
+(defun empty? (V1977) (cond ((= () V1977) true) (true false)))
 
-(defun fix (V1975 V1976) (shen.fix-help V1975 V1976 (V1975 V1976)))
+(defun fix (V1978 V1979) (shen.fix-help V1978 V1979 (V1978 V1979)))
 
-(defun shen.fix-help (V1983 V1984 V1985) (cond ((= V1985 V1984) V1985) (true (shen.fix-help V1983 V1985 (V1983 V1985)))))
+(defun shen.fix-help (V1986 V1987 V1988) (cond ((= V1988 V1987) V1988) (true (shen.fix-help V1986 V1988 (V1986 V1988)))))
 
-(defun put (V1987 V1988 V1989 V1990) (let N (hash V1987 (limit V1990)) (let Entry (trap-error (<-vector V1990 N) (lambda E ())) (let Change (vector-> V1990 N (shen.change-pointer-value V1987 V1988 V1989 Entry)) V1989))))
+(defun put (V1990 V1991 V1992 V1993) (let N (hash V1990 (limit V1993)) (let Entry (trap-error (<-vector V1993 N) (lambda E ())) (let Change (vector-> V1993 N (shen.change-pointer-value V1990 V1991 V1992 Entry)) V1992))))
 
-(defun shen.change-pointer-value (V1993 V1994 V1995 V1996) (cond ((= () V1996) (cons (cons (cons V1993 (cons V1994 ())) V1995) ())) ((and (cons? V1996) (and (cons? (hd V1996)) (and (cons? (hd (hd V1996))) (and (cons? (tl (hd (hd V1996)))) (and (= () (tl (tl (hd (hd V1996))))) (and (= (hd (tl (hd (hd V1996)))) V1994) (= (hd (hd (hd V1996))) V1993))))))) (cons (cons (hd (hd V1996)) V1995) (tl V1996))) ((cons? V1996) (cons (hd V1996) (shen.change-pointer-value V1993 V1994 V1995 (tl V1996)))) (true (shen.sys-error shen.change-pointer-value))))
+(defun shen.change-pointer-value (V1996 V1997 V1998 V1999) (cond ((= () V1999) (cons (cons (cons V1996 (cons V1997 ())) V1998) ())) ((and (cons? V1999) (and (cons? (hd V1999)) (and (cons? (hd (hd V1999))) (and (cons? (tl (hd (hd V1999)))) (and (= () (tl (tl (hd (hd V1999))))) (and (= (hd (tl (hd (hd V1999)))) V1997) (= (hd (hd (hd V1999))) V1996))))))) (cons (cons (hd (hd V1999)) V1998) (tl V1999))) ((cons? V1999) (cons (hd V1999) (shen.change-pointer-value V1996 V1997 V1998 (tl V1999)))) (true (shen.sys-error shen.change-pointer-value))))
 
-(defun get (V1999 V2000 V2001) (let N (hash V1999 (limit V2001)) (let Entry (trap-error (<-vector V2001 N) (lambda E (simple-error "pointer not found
-"))) (let Result (assoc (cons V1999 (cons V2000 ())) Entry) (if (empty? Result) (simple-error "value not found
+(defun get (V2002 V2003 V2004) (let N (hash V2002 (limit V2004)) (let Entry (trap-error (<-vector V2004 N) (lambda E (simple-error "pointer not found
+"))) (let Result (assoc (cons V2002 (cons V2003 ())) Entry) (if (empty? Result) (simple-error "value not found
 ") (tl Result))))))
 
-(defun hash (V2002 V2003) (let Hash (shen.mod (sum (map (lambda X1856 (string->n X1856)) (explode V2002))) V2003) (if (= 0 Hash) 1 Hash)))
+(defun hash (V2005 V2006) (let Hash (shen.mod (sum (map (lambda X1859 (string->n X1859)) (explode V2005))) V2006) (if (= 0 Hash) 1 Hash)))
 
-(defun shen.mod (V2004 V2005) (shen.modh V2004 (shen.multiples V2004 (cons V2005 ()))))
+(defun shen.mod (V2007 V2008) (shen.modh V2007 (shen.multiples V2007 (cons V2008 ()))))
 
-(defun shen.multiples (V2006 V2007) (cond ((and (cons? V2007) (> (hd V2007) V2006)) (tl V2007)) ((cons? V2007) (shen.multiples V2006 (cons (* 2 (hd V2007)) V2007))) (true (shen.sys-error shen.multiples))))
+(defun shen.multiples (V2009 V2010) (cond ((and (cons? V2010) (> (hd V2010) V2009)) (tl V2010)) ((cons? V2010) (shen.multiples V2009 (cons (* 2 (hd V2010)) V2010))) (true (shen.sys-error shen.multiples))))
 
-(defun shen.modh (V2010 V2011) (cond ((= 0 V2010) 0) ((= () V2011) V2010) ((and (cons? V2011) (> (hd V2011) V2010)) (if (empty? (tl V2011)) V2010 (shen.modh V2010 (tl V2011)))) ((cons? V2011) (shen.modh (- V2010 (hd V2011)) V2011)) (true (shen.sys-error shen.modh))))
+(defun shen.modh (V2013 V2014) (cond ((= 0 V2013) 0) ((= () V2014) V2013) ((and (cons? V2014) (> (hd V2014) V2013)) (if (empty? (tl V2014)) V2013 (shen.modh V2013 (tl V2014)))) ((cons? V2014) (shen.modh (- V2013 (hd V2014)) V2014)) (true (shen.sys-error shen.modh))))
 
-(defun sum (V2012) (cond ((= () V2012) 0) ((cons? V2012) (+ (hd V2012) (sum (tl V2012)))) (true (shen.sys-error sum))))
+(defun sum (V2015) (cond ((= () V2015) 0) ((cons? V2015) (+ (hd V2015) (sum (tl V2015)))) (true (shen.sys-error sum))))
 
-(defun head (V2019) (cond ((cons? V2019) (hd V2019)) (true (simple-error "head expects a non-empty list"))))
+(defun head (V2022) (cond ((cons? V2022) (hd V2022)) (true (simple-error "head expects a non-empty list"))))
 
-(defun tail (V2026) (cond ((cons? V2026) (tl V2026)) (true (simple-error "tail expects a non-empty list"))))
+(defun tail (V2029) (cond ((cons? V2029) (tl V2029)) (true (simple-error "tail expects a non-empty list"))))
 
-(defun hdstr (V2027) (pos V2027 0))
+(defun hdstr (V2030) (pos V2030 0))
 
-(defun intersection (V2030 V2031) (cond ((= () V2030) ()) ((cons? V2030) (if (element? (hd V2030) V2031) (cons (hd V2030) (intersection (tl V2030) V2031)) (intersection (tl V2030) V2031))) (true (shen.sys-error intersection))))
+(defun intersection (V2033 V2034) (cond ((= () V2033) ()) ((cons? V2033) (if (element? (hd V2033) V2034) (cons (hd V2033) (intersection (tl V2033) V2034)) (intersection (tl V2033) V2034))) (true (shen.sys-error intersection))))
 
-(defun reverse (V2032) (shen.reverse_help V2032 ()))
+(defun reverse (V2035) (shen.reverse_help V2035 ()))
 
-(defun shen.reverse_help (V2033 V2034) (cond ((= () V2033) V2034) ((cons? V2033) (shen.reverse_help (tl V2033) (cons (hd V2033) V2034))) (true (shen.sys-error shen.reverse_help))))
+(defun shen.reverse_help (V2036 V2037) (cond ((= () V2036) V2037) ((cons? V2036) (shen.reverse_help (tl V2036) (cons (hd V2036) V2037))) (true (shen.sys-error shen.reverse_help))))
 
-(defun union (V2035 V2036) (cond ((= () V2035) V2036) ((cons? V2035) (if (element? (hd V2035) V2036) (union (tl V2035) V2036) (cons (hd V2035) (union (tl V2035) V2036)))) (true (shen.sys-error union))))
+(defun union (V2038 V2039) (cond ((= () V2038) V2039) ((cons? V2038) (if (element? (hd V2038) V2039) (union (tl V2038) V2039) (cons (hd V2038) (union (tl V2038) V2039)))) (true (shen.sys-error union))))
 
-(defun y-or-n? (V2037) (let Message (shen.prhush (shen.proc-nl V2037) (stoutput)) (let Y-or-N (shen.prhush " (y/n) " (stoutput)) (let Input (shen.app (read (stinput)) "" shen.s) (if (= "y" Input) true (if (= "n" Input) false (do (shen.prhush "please answer y or n
-" (stoutput)) (y-or-n? V2037))))))))
+(defun y-or-n? (V2040) (let Message (shen.prhush (shen.proc-nl V2040) (stoutput)) (let Y-or-N (shen.prhush " (y/n) " (stoutput)) (let Input (shen.app (read (stinput)) "" shen.s) (if (= "y" Input) true (if (= "n" Input) false (do (shen.prhush "please answer y or n
+" (stoutput)) (y-or-n? V2040))))))))
 
-(defun not (V2038) (if V2038 false true))
+(defun not (V2041) (if V2041 false true))
 
-(defun subst (V2047 V2048 V2049) (cond ((= V2049 V2048) V2047) ((cons? V2049) (map (lambda W (subst V2047 V2048 W)) V2049)) (true V2049)))
+(defun subst (V2050 V2051 V2052) (cond ((= V2052 V2051) V2050) ((cons? V2052) (map (lambda W (subst V2050 V2051 W)) V2052)) (true V2052)))
 
-(defun explode (V2051) (shen.explode-h (shen.app V2051 "" shen.a)))
+(defun explode (V2054) (shen.explode-h (shen.app V2054 "" shen.a)))
 
-(defun shen.explode-h (V2052) (cond ((= "" V2052) ()) ((shen.+string? V2052) (cons (pos V2052 0) (shen.explode-h (tlstr V2052)))) (true (shen.sys-error shen.explode-h))))
+(defun shen.explode-h (V2055) (cond ((= "" V2055) ()) ((shen.+string? V2055) (cons (pos V2055 0) (shen.explode-h (tlstr V2055)))) (true (shen.sys-error shen.explode-h))))
 
-(defun cd (V2053) (set *home-directory* (if (= V2053 "") "" (shen.app V2053 "/" shen.a))))
+(defun cd (V2056) (set *home-directory* (if (= V2056 "") "" (shen.app V2056 "/" shen.a))))
 
-(defun map (V2054 V2055) (shen.map-h V2054 V2055 ()))
+(defun map (V2057 V2058) (shen.map-h V2057 V2058 ()))
 
-(defun shen.map-h (V2058 V2059 V2060) (cond ((= () V2059) (reverse V2060)) ((cons? V2059) (shen.map-h V2058 (tl V2059) (cons (V2058 (hd V2059)) V2060))) (true (shen.sys-error shen.map-h))))
+(defun shen.map-h (V2061 V2062 V2063) (cond ((= () V2062) (reverse V2063)) ((cons? V2062) (shen.map-h V2061 (tl V2062) (cons (V2061 (hd V2062)) V2063))) (true (shen.sys-error shen.map-h))))
 
-(defun length (V2061) (shen.length-h V2061 0))
+(defun length (V2064) (shen.length-h V2064 0))
 
-(defun shen.length-h (V2062 V2063) (cond ((= () V2062) V2063) (true (shen.length-h (tl V2062) (+ V2063 1)))))
+(defun shen.length-h (V2065 V2066) (cond ((= () V2065) V2066) (true (shen.length-h (tl V2065) (+ V2066 1)))))
 
-(defun occurrences (V2072 V2073) (cond ((= V2073 V2072) 1) ((cons? V2073) (+ (occurrences V2072 (hd V2073)) (occurrences V2072 (tl V2073)))) (true 0)))
+(defun occurrences (V2075 V2076) (cond ((= V2076 V2075) 1) ((cons? V2076) (+ (occurrences V2075 (hd V2076)) (occurrences V2075 (tl V2076)))) (true 0)))
 
-(defun nth (V2081 V2082) (cond ((and (= 1 V2081) (cons? V2082)) (hd V2082)) ((cons? V2082) (nth (- V2081 1) (tl V2082))) (true (shen.sys-error nth))))
+(defun nth (V2084 V2085) (cond ((and (= 1 V2084) (cons? V2085)) (hd V2085)) ((cons? V2085) (nth (- V2084 1) (tl V2085))) (true (shen.sys-error nth))))
 
-(defun integer? (V2083) (and (number? V2083) (let Abs (shen.abs V2083) (shen.integer-test? Abs (shen.magless Abs 1)))))
+(defun integer? (V2086) (and (number? V2086) (let Abs (shen.abs V2086) (shen.integer-test? Abs (shen.magless Abs 1)))))
 
-(defun shen.abs (V2084) (if (> V2084 0) V2084 (- 0 V2084)))
+(defun shen.abs (V2087) (if (> V2087 0) V2087 (- 0 V2087)))
 
-(defun shen.magless (V2085 V2086) (let Nx2 (* V2086 2) (if (> Nx2 V2085) V2086 (shen.magless V2085 Nx2))))
+(defun shen.magless (V2088 V2089) (let Nx2 (* V2089 2) (if (> Nx2 V2088) V2089 (shen.magless V2088 Nx2))))
 
-(defun shen.integer-test? (V2090 V2091) (cond ((= 0 V2090) true) ((> 1 V2090) false) (true (let Abs-N (- V2090 V2091) (if (> 0 Abs-N) (integer? V2090) (shen.integer-test? Abs-N V2091))))))
+(defun shen.integer-test? (V2093 V2094) (cond ((= 0 V2093) true) ((> 1 V2093) false) (true (let Abs-N (- V2093 V2094) (if (> 0 Abs-N) (integer? V2093) (shen.integer-test? Abs-N V2094))))))
 
-(defun mapcan (V2094 V2095) (cond ((= () V2095) ()) ((cons? V2095) (append (V2094 (hd V2095)) (mapcan V2094 (tl V2095)))) (true (shen.sys-error mapcan))))
+(defun mapcan (V2097 V2098) (cond ((= () V2098) ()) ((cons? V2098) (append (V2097 (hd V2098)) (mapcan V2097 (tl V2098)))) (true (shen.sys-error mapcan))))
 
-(defun == (V2104 V2105) (cond ((= V2105 V2104) true) (true false)))
+(defun == (V2107 V2108) (cond ((= V2108 V2107) true) (true false)))
 
 (defun abort () (simple-error ""))
 
-(defun bound? (V2107) (and (symbol? V2107) (let Val (trap-error (value V2107) (lambda E shen.this-symbol-is-unbound)) (if (= Val shen.this-symbol-is-unbound) false true))))
+(defun bound? (V2110) (and (symbol? V2110) (let Val (trap-error (value V2110) (lambda E shen.this-symbol-is-unbound)) (if (= Val shen.this-symbol-is-unbound) false true))))
 
-(defun shen.string->bytes (V2108) (cond ((= "" V2108) ()) (true (cons (string->n (pos V2108 0)) (shen.string->bytes (tlstr V2108))))))
+(defun shen.string->bytes (V2111) (cond ((= "" V2111) ()) (true (cons (string->n (pos V2111 0)) (shen.string->bytes (tlstr V2111))))))
 
-(defun maxinferences (V2109) (set shen.*maxinferences* V2109))
+(defun maxinferences (V2112) (set shen.*maxinferences* V2112))
 
 (defun inferences () (value shen.*infs*))
 
-(defun protect (V2110) V2110)
+(defun protect (V2113) V2113)
 
 (defun stoutput () (value *stoutput*))
 
-(defun string->symbol (V2111) (let Symbol (intern V2111) (if (symbol? Symbol) Symbol (simple-error (cn "cannot intern " (shen.app V2111 " to a symbol" shen.s))))))
+(defun string->symbol (V2114) (let Symbol (intern V2114) (if (symbol? Symbol) Symbol (simple-error (cn "cannot intern " (shen.app V2114 " to a symbol" shen.s))))))
 
-(defun shen.optimise (V2116) (cond ((= + V2116) (set shen.*optimise* true)) ((= - V2116) (set shen.*optimise* false)) (true (simple-error "optimise expects a + or a -.
+(defun shen.optimise (V2119) (cond ((= + V2119) (set shen.*optimise* true)) ((= - V2119) (set shen.*optimise* false)) (true (simple-error "optimise expects a + or a -.
 "))))
 
 (defun os () (value *os*))

@@ -50,15 +50,15 @@
 *****************************************************************************************
 "
 
-(DEFUN declare (V2163 V2164)
+(DEFUN declare (V2166 V2167)
   (LET ((Record
          (set 'shen.*signedfuncs*
-              (CONS (CONS V2163 V2164) shen.*signedfuncs*))))
+              (CONS (CONS V2166 V2167) shen.*signedfuncs*))))
     (LET ((Variancy
-           (trap-error (shen.variancy-test V2163 V2164)
+           (trap-error (shen.variancy-test V2166 V2167)
                        #'(LAMBDA (E) 'shen.skip))))
-      (LET ((Type (shen.rcons_form (shen.demodulate V2164))))
-        (LET ((F* (concat 'shen.type-signature-of- V2163)))
+      (LET ((Type (shen.rcons_form (shen.demodulate V2167))))
+        (LET ((F* (concat 'shen.type-signature-of- V2166)))
           (LET ((Parameters (shen.parameters 1)))
             (LET ((Clause
                    (CONS (CONS F* (CONS 'X NIL))
@@ -78,47 +78,47 @@
                                                     (CONS 'Continuation NIL))
                                               (CONS '-> (CONS Code NIL))))))))
                     (LET ((Eval (shen.eval-without-macros ShenDef)))
-                      V2163)))))))))))
+                      V2166)))))))))))
 
-(DEFUN shen.demodulate (V2165)
+(DEFUN shen.demodulate (V2168)
   (trap-error
-   (LET ((Demod (shen.walk #'(LAMBDA (X2162) (shen.demod X2162)) V2165)))
-     (IF (shen.ABSEQUAL Demod V2165)
-         V2165
+   (LET ((Demod (shen.walk #'(LAMBDA (X2165) (shen.demod X2165)) V2168)))
+     (IF (shen.ABSEQUAL Demod V2168)
+         V2168
          (shen.demodulate Demod)))
-   #'(LAMBDA (E) V2165)))
+   #'(LAMBDA (E) V2168)))
 
-(DEFUN shen.variancy-test (V2166 V2167)
-  (LET ((TypeF (shen.typecheck V2166 'B)))
+(DEFUN shen.variancy-test (V2169 V2170)
+  (LET ((TypeF (shen.typecheck V2169 'B)))
     (LET ((Check
            (IF (EQ 'symbol TypeF)
                'shen.skip
-               (IF (shen.wrapper (shen.variant? TypeF V2167))
+               (IF (shen.wrapper (shen.variant? TypeF V2170))
                    'shen.skip
                    (shen.prhush
                     (cn "warning: changing the type of "
-                        (shen.app V2166 " may create errors
+                        (shen.app V2169 " may create errors
 "
                                   'shen.a))
                     (stoutput))))))
       'shen.skip)))
 
-(DEFUN shen.variant? (V2176 V2177)
-  (COND ((shen.ABSEQUAL V2177 V2176) 'true)
-        ((AND (CONSP V2176)
-              (AND (CONSP V2177) (shen.ABSEQUAL (CAR V2177) (CAR V2176))))
-         (shen.variant? (CDR V2176) (CDR V2177)))
-        ((AND (CONSP V2176)
-              (AND (CONSP V2177)
-                   (AND (shen.wrapper (shen.pvar? (CAR V2176)))
-                        (shen.wrapper (variable? (CAR V2177))))))
-         (shen.variant? (subst 'shen.a (CAR V2176) (CDR V2176))
-          (subst 'shen.a (CAR V2177) (CDR V2177))))
-        ((AND (CONSP V2176)
-              (AND (CONSP (CAR V2176))
-                   (AND (CONSP V2177) (CONSP (CAR V2177)))))
-         (shen.variant? (APPEND (CAR V2176) (CDR V2176))
-          (APPEND (CAR V2177) (CDR V2177))))
+(DEFUN shen.variant? (V2179 V2180)
+  (COND ((shen.ABSEQUAL V2180 V2179) 'true)
+        ((AND (CONSP V2179)
+              (AND (CONSP V2180) (shen.ABSEQUAL (CAR V2180) (CAR V2179))))
+         (shen.variant? (CDR V2179) (CDR V2180)))
+        ((AND (CONSP V2179)
+              (AND (CONSP V2180)
+                   (AND (shen.wrapper (shen.pvar? (CAR V2179)))
+                        (shen.wrapper (variable? (CAR V2180))))))
+         (shen.variant? (subst 'shen.a (CAR V2179) (CDR V2179))
+          (subst 'shen.a (CAR V2180) (CDR V2180))))
+        ((AND (CONSP V2179)
+              (AND (CONSP (CAR V2179))
+                   (AND (CONSP V2180) (CONSP (CAR V2180)))))
+         (shen.variant? (APPEND (CAR V2179) (CDR V2179))
+          (APPEND (CAR V2180) (CDR V2180))))
         (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
@@ -286,6 +286,8 @@
               (CONS 'A
                     (CONS '--> (CONS (CONS 'A (CONS '--> (CONS 'A NIL))) NIL)))
               NIL))))
+
+(declare 'it (CONS '--> (CONS 'string NIL)))
 
 (declare 'implementation (CONS '--> (CONS 'string NIL)))
 

@@ -47,67 +47,67 @@
 * explains this license in full.                                                        *
 *				 						                                                                    *
 *****************************************************************************************
-"(defun shen.yacc (V2182) (cond ((and (cons? V2182) (and (= defcc (hd V2182)) (and (cons? (tl V2182)) (and (cons? (tl (tl V2182))) (and (= { (hd (tl (tl V2182)))) (and (cons? (tl (tl (tl V2182)))) (and (cons? (tl (tl (tl (tl V2182))))) (and (= ==> (hd (tl (tl (tl (tl V2182)))))) (and (cons? (tl (tl (tl (tl (tl V2182)))))) (and (cons? (tl (tl (tl (tl (tl (tl V2182))))))) (= } (hd (tl (tl (tl (tl (tl (tl V2182)))))))))))))))))) (shen.yacc (cons defcc (cons (hd (tl V2182)) (tl (tl (tl (tl (tl (tl (tl V2182))))))))))) ((and (cons? V2182) (and (= defcc (hd V2182)) (cons? (tl V2182)))) (shen.yacc->shen (hd (tl V2182)) (tl (tl V2182)))) (true (shen.sys-error shen.yacc))))
+"(defun shen.yacc (V2185) (cond ((and (cons? V2185) (and (= defcc (hd V2185)) (and (cons? (tl V2185)) (and (cons? (tl (tl V2185))) (and (= { (hd (tl (tl V2185)))) (and (cons? (tl (tl (tl V2185)))) (and (cons? (tl (tl (tl (tl V2185))))) (and (= ==> (hd (tl (tl (tl (tl V2185)))))) (and (cons? (tl (tl (tl (tl (tl V2185)))))) (and (cons? (tl (tl (tl (tl (tl (tl V2185))))))) (= } (hd (tl (tl (tl (tl (tl (tl V2185)))))))))))))))))) (shen.yacc (cons defcc (cons (hd (tl V2185)) (tl (tl (tl (tl (tl (tl (tl V2185))))))))))) ((and (cons? V2185) (and (= defcc (hd V2185)) (cons? (tl V2185)))) (shen.yacc->shen (hd (tl V2185)) (tl (tl V2185)))) (true (shen.sys-error shen.yacc))))
 
-(defun shen.yacc->shen (V2183 V2184) (let CCRules (shen.split_cc_rules true V2184 ()) (let CCBody (map (lambda X2180 (shen.cc_body X2180)) CCRules) (let YaccCases (shen.yacc_cases CCBody) (cons define (cons V2183 (cons Stream (cons -> (cons (shen.kill-code YaccCases) ())))))))))
+(defun shen.yacc->shen (V2186 V2187) (let CCRules (shen.split_cc_rules true V2187 ()) (let CCBody (map (lambda X2183 (shen.cc_body X2183)) CCRules) (let YaccCases (shen.yacc_cases CCBody) (cons define (cons V2186 (cons Stream (cons -> (cons (shen.kill-code YaccCases) ())))))))))
 
-(defun shen.kill-code (V2185) (cond ((> (occurrences kill V2185) 0) (cons trap-error (cons V2185 (cons (cons lambda (cons E (cons (cons shen.analyse-kill (cons E ())) ()))) ())))) (true V2185)))
+(defun shen.kill-code (V2188) (cond ((> (occurrences kill V2188) 0) (cons trap-error (cons V2188 (cons (cons lambda (cons E (cons (cons shen.analyse-kill (cons E ())) ()))) ())))) (true V2188)))
 
 (defun kill () (simple-error "yacc kill"))
 
-(defun shen.analyse-kill (V2186) (let String (error-to-string V2186) (if (= String "yacc kill") (fail) V2186)))
+(defun shen.analyse-kill (V2189) (let String (error-to-string V2189) (if (= String "yacc kill") (fail) V2189)))
 
-(defun shen.split_cc_rules (V2189 V2190 V2191) (cond ((and (= () V2190) (= () V2191)) ()) ((= () V2190) (cons (shen.split_cc_rule V2189 (reverse V2191) ()) ())) ((and (cons? V2190) (= ; (hd V2190))) (cons (shen.split_cc_rule V2189 (reverse V2191) ()) (shen.split_cc_rules V2189 (tl V2190) ()))) ((cons? V2190) (shen.split_cc_rules V2189 (tl V2190) (cons (hd V2190) V2191))) (true (shen.sys-error shen.split_cc_rules))))
+(defun shen.split_cc_rules (V2192 V2193 V2194) (cond ((and (= () V2193) (= () V2194)) ()) ((= () V2193) (cons (shen.split_cc_rule V2192 (reverse V2194) ()) ())) ((and (cons? V2193) (= ; (hd V2193))) (cons (shen.split_cc_rule V2192 (reverse V2194) ()) (shen.split_cc_rules V2192 (tl V2193) ()))) ((cons? V2193) (shen.split_cc_rules V2192 (tl V2193) (cons (hd V2193) V2194))) (true (shen.sys-error shen.split_cc_rules))))
 
-(defun shen.split_cc_rule (V2196 V2197 V2198) (cond ((and (cons? V2197) (and (= := (hd V2197)) (and (cons? (tl V2197)) (= () (tl (tl V2197)))))) (cons (reverse V2198) (tl V2197))) ((and (cons? V2197) (and (= := (hd V2197)) (and (cons? (tl V2197)) (and (cons? (tl (tl V2197))) (and (= where (hd (tl (tl V2197)))) (and (cons? (tl (tl (tl V2197)))) (= () (tl (tl (tl (tl V2197))))))))))) (cons (reverse V2198) (cons (cons where (cons (hd (tl (tl (tl V2197)))) (cons (hd (tl V2197)) ()))) ()))) ((= () V2197) (do (shen.semantic-completion-warning V2196 V2198) (shen.split_cc_rule V2196 (cons := (cons (shen.default_semantics (reverse V2198)) ())) V2198))) ((cons? V2197) (shen.split_cc_rule V2196 (tl V2197) (cons (hd V2197) V2198))) (true (shen.sys-error shen.split_cc_rule))))
+(defun shen.split_cc_rule (V2199 V2200 V2201) (cond ((and (cons? V2200) (and (= := (hd V2200)) (and (cons? (tl V2200)) (= () (tl (tl V2200)))))) (cons (reverse V2201) (tl V2200))) ((and (cons? V2200) (and (= := (hd V2200)) (and (cons? (tl V2200)) (and (cons? (tl (tl V2200))) (and (= where (hd (tl (tl V2200)))) (and (cons? (tl (tl (tl V2200)))) (= () (tl (tl (tl (tl V2200))))))))))) (cons (reverse V2201) (cons (cons where (cons (hd (tl (tl (tl V2200)))) (cons (hd (tl V2200)) ()))) ()))) ((= () V2200) (do (shen.semantic-completion-warning V2199 V2201) (shen.split_cc_rule V2199 (cons := (cons (shen.default_semantics (reverse V2201)) ())) V2201))) ((cons? V2200) (shen.split_cc_rule V2199 (tl V2200) (cons (hd V2200) V2201))) (true (shen.sys-error shen.split_cc_rule))))
 
-(defun shen.semantic-completion-warning (V2207 V2208) (cond ((= true V2207) (do (shen.prhush "warning: " (stoutput)) (do (map (lambda X (shen.prhush (shen.app X " " shen.a) (stoutput))) (reverse V2208)) (shen.prhush "has no semantics.
+(defun shen.semantic-completion-warning (V2210 V2211) (cond ((= true V2210) (do (shen.prhush "warning: " (stoutput)) (do (map (lambda X (shen.prhush (shen.app X " " shen.a) (stoutput))) (reverse V2211)) (shen.prhush "has no semantics.
 " (stoutput))))) (true shen.skip)))
 
-(defun shen.default_semantics (V2209) (cond ((= () V2209) ()) ((and (cons? V2209) (and (= () (tl V2209)) (shen.grammar_symbol? (hd V2209)))) (hd V2209)) ((and (cons? V2209) (shen.grammar_symbol? (hd V2209))) (cons append (cons (hd V2209) (cons (shen.default_semantics (tl V2209)) ())))) ((cons? V2209) (cons cons (cons (hd V2209) (cons (shen.default_semantics (tl V2209)) ())))) (true (shen.sys-error shen.default_semantics))))
+(defun shen.default_semantics (V2212) (cond ((= () V2212) ()) ((and (cons? V2212) (and (= () (tl V2212)) (shen.grammar_symbol? (hd V2212)))) (hd V2212)) ((and (cons? V2212) (shen.grammar_symbol? (hd V2212))) (cons append (cons (hd V2212) (cons (shen.default_semantics (tl V2212)) ())))) ((cons? V2212) (cons cons (cons (hd V2212) (cons (shen.default_semantics (tl V2212)) ())))) (true (shen.sys-error shen.default_semantics))))
 
-(defun shen.grammar_symbol? (V2210) (and (symbol? V2210) (let Cs (shen.strip-pathname (explode V2210)) (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))
+(defun shen.grammar_symbol? (V2213) (and (symbol? V2213) (let Cs (shen.strip-pathname (explode V2213)) (and (= (hd Cs) "<") (= (hd (reverse Cs)) ">")))))
 
-(defun shen.yacc_cases (V2211) (cond ((and (cons? V2211) (= () (tl V2211))) (hd V2211)) ((cons? V2211) (let P YaccParse (cons let (cons P (cons (hd V2211) (cons (cons if (cons (cons = (cons P (cons (cons fail ()) ()))) (cons (shen.yacc_cases (tl V2211)) (cons P ())))) ())))))) (true (shen.sys-error shen.yacc_cases))))
+(defun shen.yacc_cases (V2214) (cond ((and (cons? V2214) (= () (tl V2214))) (hd V2214)) ((cons? V2214) (let P YaccParse (cons let (cons P (cons (hd V2214) (cons (cons if (cons (cons = (cons P (cons (cons fail ()) ()))) (cons (shen.yacc_cases (tl V2214)) (cons P ())))) ())))))) (true (shen.sys-error shen.yacc_cases))))
 
-(defun shen.cc_body (V2212) (cond ((and (cons? V2212) (and (cons? (tl V2212)) (= () (tl (tl V2212))))) (shen.syntax (hd V2212) Stream (hd (tl V2212)))) (true (shen.sys-error shen.cc_body))))
+(defun shen.cc_body (V2215) (cond ((and (cons? V2215) (and (cons? (tl V2215)) (= () (tl (tl V2215))))) (shen.syntax (hd V2215) Stream (hd (tl V2215)))) (true (shen.sys-error shen.cc_body))))
 
-(defun shen.syntax (V2213 V2214 V2215) (cond ((and (= () V2213) (and (cons? V2215) (and (= where (hd V2215)) (and (cons? (tl V2215)) (and (cons? (tl (tl V2215))) (= () (tl (tl (tl V2215))))))))) (cons if (cons (shen.semantics (hd (tl V2215))) (cons (cons shen.pair (cons (cons hd (cons V2214 ())) (cons (shen.semantics (hd (tl (tl V2215)))) ()))) (cons (cons fail ()) ()))))) ((= () V2213) (cons shen.pair (cons (cons hd (cons V2214 ())) (cons (shen.semantics V2215) ())))) ((cons? V2213) (if (shen.grammar_symbol? (hd V2213)) (shen.recursive_descent V2213 V2214 V2215) (if (variable? (hd V2213)) (shen.variable-match V2213 V2214 V2215) (if (shen.jump_stream? (hd V2213)) (shen.jump_stream V2213 V2214 V2215) (if (shen.terminal? (hd V2213)) (shen.check_stream V2213 V2214 V2215) (if (cons? (hd V2213)) (shen.list-stream (shen.decons (hd V2213)) (tl V2213) V2214 V2215) (simple-error (shen.app (hd V2213) " is not legal syntax
+(defun shen.syntax (V2216 V2217 V2218) (cond ((and (= () V2216) (and (cons? V2218) (and (= where (hd V2218)) (and (cons? (tl V2218)) (and (cons? (tl (tl V2218))) (= () (tl (tl (tl V2218))))))))) (cons if (cons (shen.semantics (hd (tl V2218))) (cons (cons shen.pair (cons (cons hd (cons V2217 ())) (cons (shen.semantics (hd (tl (tl V2218)))) ()))) (cons (cons fail ()) ()))))) ((= () V2216) (cons shen.pair (cons (cons hd (cons V2217 ())) (cons (shen.semantics V2218) ())))) ((cons? V2216) (if (shen.grammar_symbol? (hd V2216)) (shen.recursive_descent V2216 V2217 V2218) (if (variable? (hd V2216)) (shen.variable-match V2216 V2217 V2218) (if (shen.jump_stream? (hd V2216)) (shen.jump_stream V2216 V2217 V2218) (if (shen.terminal? (hd V2216)) (shen.check_stream V2216 V2217 V2218) (if (cons? (hd V2216)) (shen.list-stream (shen.decons (hd V2216)) (tl V2216) V2217 V2218) (simple-error (shen.app (hd V2216) " is not legal syntax
 " shen.a)))))))) (true (shen.sys-error shen.syntax))))
 
-(defun shen.list-stream (V2216 V2217 V2218 V2219) (let Test (cons and (cons (cons cons? (cons (cons hd (cons V2218 ())) ())) (cons (cons cons? (cons (cons hd (cons (cons hd (cons V2218 ())) ())) ())) ()))) (let Placeholder (gensym shen.place) (let RunOn (shen.syntax V2217 (cons shen.pair (cons (cons tl (cons (cons hd (cons V2218 ())) ())) (cons (cons hd (cons (cons tl (cons V2218 ())) ())) ()))) V2219) (let Action (shen.insert-runon RunOn Placeholder (shen.syntax V2216 (cons shen.pair (cons (cons hd (cons (cons hd (cons V2218 ())) ())) (cons (cons hd (cons (cons tl (cons V2218 ())) ())) ()))) Placeholder)) (cons if (cons Test (cons Action (cons (cons fail ()) ())))))))))
+(defun shen.list-stream (V2219 V2220 V2221 V2222) (let Test (cons and (cons (cons cons? (cons (cons hd (cons V2221 ())) ())) (cons (cons cons? (cons (cons hd (cons (cons hd (cons V2221 ())) ())) ())) ()))) (let Placeholder (gensym shen.place) (let RunOn (shen.syntax V2220 (cons shen.pair (cons (cons tl (cons (cons hd (cons V2221 ())) ())) (cons (cons hd (cons (cons tl (cons V2221 ())) ())) ()))) V2222) (let Action (shen.insert-runon RunOn Placeholder (shen.syntax V2219 (cons shen.pair (cons (cons hd (cons (cons hd (cons V2221 ())) ())) (cons (cons hd (cons (cons tl (cons V2221 ())) ())) ()))) Placeholder)) (cons if (cons Test (cons Action (cons (cons fail ()) ())))))))))
 
-(defun shen.decons (V2220) (cond ((and (cons? V2220) (and (= cons (hd V2220)) (and (cons? (tl V2220)) (and (cons? (tl (tl V2220))) (and (= () (hd (tl (tl V2220)))) (= () (tl (tl (tl V2220))))))))) (cons (hd (tl V2220)) ())) ((and (cons? V2220) (and (= cons (hd V2220)) (and (cons? (tl V2220)) (and (cons? (tl (tl V2220))) (= () (tl (tl (tl V2220)))))))) (cons (hd (tl V2220)) (shen.decons (hd (tl (tl V2220)))))) (true V2220)))
+(defun shen.decons (V2223) (cond ((and (cons? V2223) (and (= cons (hd V2223)) (and (cons? (tl V2223)) (and (cons? (tl (tl V2223))) (and (= () (hd (tl (tl V2223)))) (= () (tl (tl (tl V2223))))))))) (cons (hd (tl V2223)) ())) ((and (cons? V2223) (and (= cons (hd V2223)) (and (cons? (tl V2223)) (and (cons? (tl (tl V2223))) (= () (tl (tl (tl V2223)))))))) (cons (hd (tl V2223)) (shen.decons (hd (tl (tl V2223)))))) (true V2223)))
 
-(defun shen.insert-runon (V2231 V2232 V2233) (cond ((and (cons? V2233) (and (= shen.pair (hd V2233)) (and (cons? (tl V2233)) (and (cons? (tl (tl V2233))) (and (= () (tl (tl (tl V2233)))) (= (hd (tl (tl V2233))) V2232)))))) V2231) ((cons? V2233) (map (lambda Z (shen.insert-runon V2231 V2232 Z)) V2233)) (true V2233)))
+(defun shen.insert-runon (V2234 V2235 V2236) (cond ((and (cons? V2236) (and (= shen.pair (hd V2236)) (and (cons? (tl V2236)) (and (cons? (tl (tl V2236))) (and (= () (tl (tl (tl V2236)))) (= (hd (tl (tl V2236))) V2235)))))) V2234) ((cons? V2236) (map (lambda Z (shen.insert-runon V2234 V2235 Z)) V2236)) (true V2236)))
 
-(defun shen.strip-pathname (V2239) (cond ((not (element? "." V2239)) V2239) ((cons? V2239) (shen.strip-pathname (tl V2239))) (true (shen.sys-error shen.strip-pathname))))
+(defun shen.strip-pathname (V2242) (cond ((not (element? "." V2242)) V2242) ((cons? V2242) (shen.strip-pathname (tl V2242))) (true (shen.sys-error shen.strip-pathname))))
 
-(defun shen.recursive_descent (V2240 V2241 V2242) (cond ((cons? V2240) (let Test (cons (hd V2240) (cons V2241 ())) (let Action (shen.syntax (tl V2240) (concat Parse_ (hd V2240)) V2242) (let Else (cons fail ()) (cons let (cons (concat Parse_ (hd V2240)) (cons Test (cons (cons if (cons (cons not (cons (cons = (cons (cons fail ()) (cons (concat Parse_ (hd V2240)) ()))) ())) (cons Action (cons Else ())))) ())))))))) (true (shen.sys-error shen.recursive_descent))))
+(defun shen.recursive_descent (V2243 V2244 V2245) (cond ((cons? V2243) (let Test (cons (hd V2243) (cons V2244 ())) (let Action (shen.syntax (tl V2243) (concat Parse_ (hd V2243)) V2245) (let Else (cons fail ()) (cons let (cons (concat Parse_ (hd V2243)) (cons Test (cons (cons if (cons (cons not (cons (cons = (cons (cons fail ()) (cons (concat Parse_ (hd V2243)) ()))) ())) (cons Action (cons Else ())))) ())))))))) (true (shen.sys-error shen.recursive_descent))))
 
-(defun shen.variable-match (V2243 V2244 V2245) (cond ((cons? V2243) (let Test (cons cons? (cons (cons hd (cons V2244 ())) ())) (let Action (cons let (cons (concat Parse_ (hd V2243)) (cons (cons hd (cons (cons hd (cons V2244 ())) ())) (cons (shen.syntax (tl V2243) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2244 ())) ())) (cons (cons shen.hdtl (cons V2244 ())) ()))) V2245) ())))) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.variable-match))))
+(defun shen.variable-match (V2246 V2247 V2248) (cond ((cons? V2246) (let Test (cons cons? (cons (cons hd (cons V2247 ())) ())) (let Action (cons let (cons (concat Parse_ (hd V2246)) (cons (cons hd (cons (cons hd (cons V2247 ())) ())) (cons (shen.syntax (tl V2246) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2247 ())) ())) (cons (cons shen.hdtl (cons V2247 ())) ()))) V2248) ())))) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.variable-match))))
 
-(defun shen.terminal? (V2254) (cond ((cons? V2254) false) ((variable? V2254) false) (true true)))
+(defun shen.terminal? (V2257) (cond ((cons? V2257) false) ((variable? V2257) false) (true true)))
 
-(defun shen.jump_stream? (V2259) (cond ((= V2259 _) true) (true false)))
+(defun shen.jump_stream? (V2262) (cond ((= V2262 _) true) (true false)))
 
-(defun shen.check_stream (V2260 V2261 V2262) (cond ((cons? V2260) (let Test (cons and (cons (cons cons? (cons (cons hd (cons V2261 ())) ())) (cons (cons = (cons (hd V2260) (cons (cons hd (cons (cons hd (cons V2261 ())) ())) ()))) ()))) (let Action (shen.syntax (tl V2260) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2261 ())) ())) (cons (cons shen.hdtl (cons V2261 ())) ()))) V2262) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.check_stream))))
+(defun shen.check_stream (V2263 V2264 V2265) (cond ((cons? V2263) (let Test (cons and (cons (cons cons? (cons (cons hd (cons V2264 ())) ())) (cons (cons = (cons (hd V2263) (cons (cons hd (cons (cons hd (cons V2264 ())) ())) ()))) ()))) (let Action (shen.syntax (tl V2263) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2264 ())) ())) (cons (cons shen.hdtl (cons V2264 ())) ()))) V2265) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.check_stream))))
 
-(defun shen.jump_stream (V2263 V2264 V2265) (cond ((cons? V2263) (let Test (cons cons? (cons (cons hd (cons V2264 ())) ())) (let Action (shen.syntax (tl V2263) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2264 ())) ())) (cons (cons shen.hdtl (cons V2264 ())) ()))) V2265) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.jump_stream))))
+(defun shen.jump_stream (V2266 V2267 V2268) (cond ((cons? V2266) (let Test (cons cons? (cons (cons hd (cons V2267 ())) ())) (let Action (shen.syntax (tl V2266) (cons shen.pair (cons (cons tl (cons (cons hd (cons V2267 ())) ())) (cons (cons shen.hdtl (cons V2267 ())) ()))) V2268) (let Else (cons fail ()) (cons if (cons Test (cons Action (cons Else ())))))))) (true (shen.sys-error shen.jump_stream))))
 
-(defun shen.semantics (V2266) (cond ((= () V2266) ()) ((shen.grammar_symbol? V2266) (cons shen.hdtl (cons (concat Parse_ V2266) ()))) ((variable? V2266) (concat Parse_ V2266)) ((cons? V2266) (map (lambda X2181 (shen.semantics X2181)) V2266)) (true V2266)))
+(defun shen.semantics (V2269) (cond ((= () V2269) ()) ((shen.grammar_symbol? V2269) (cons shen.hdtl (cons (concat Parse_ V2269) ()))) ((variable? V2269) (concat Parse_ V2269)) ((cons? V2269) (map (lambda X2184 (shen.semantics X2184)) V2269)) (true V2269)))
 
-(defun shen.snd-or-fail (V2273) (cond ((and (cons? V2273) (and (cons? (tl V2273)) (= () (tl (tl V2273))))) (hd (tl V2273))) (true (fail))))
+(defun shen.snd-or-fail (V2276) (cond ((and (cons? V2276) (and (cons? (tl V2276)) (= () (tl (tl V2276))))) (hd (tl V2276))) (true (fail))))
 
 (defun fail () shen.fail!)
 
-(defun shen.pair (V2274 V2275) (cons V2274 (cons V2275 ())))
+(defun shen.pair (V2277 V2278) (cons V2277 (cons V2278 ())))
 
-(defun shen.hdtl (V2276) (hd (tl V2276)))
+(defun shen.hdtl (V2279) (hd (tl V2279)))
 
-(defun <!> (V2283) (cond ((and (cons? V2283) (and (cons? (tl V2283)) (= () (tl (tl V2283))))) (cons () (cons (hd V2283) ()))) (true (fail))))
+(defun <!> (V2286) (cond ((and (cons? V2286) (and (cons? (tl V2286)) (= () (tl (tl V2286))))) (cons () (cons (hd V2286) ()))) (true (fail))))
 
-(defun <e> (V2288) (cond ((and (cons? V2288) (and (cons? (tl V2288)) (= () (tl (tl V2288))))) (cons (hd V2288) (cons () ()))) (true (shen.sys-error <e>))))
+(defun <e> (V2291) (cond ((and (cons? V2291) (and (cons? (tl V2291)) (= () (tl (tl V2291))))) (cons (hd V2291) (cons () ()))) (true (shen.sys-error <e>))))
 
 
 

@@ -158,14 +158,14 @@ port "
       (CONS 'shen.*process-counter*
        (CONS 0 (CONS 'shen.*catch* (CONS 0 NIL))))))))))
 
-(DEFUN shen.multiple-set (V2369)
- (COND ((NULL V2369) NIL)
-  ((AND (CONSP V2369) (CONSP (CDR V2369)))
-   (do (set (CAR V2369) (CAR (CDR V2369)))
-    (shen.multiple-set (CDR (CDR V2369)))))
+(DEFUN shen.multiple-set (V2372)
+ (COND ((NULL V2372) NIL)
+  ((AND (CONSP V2372) (CONSP (CDR V2372)))
+   (do (set (CAR V2372) (CAR (CDR V2372)))
+    (shen.multiple-set (CDR (CDR V2372)))))
   (T (shen.sys-error 'shen.multiple-set))))
 
-(DEFUN destroy (V2370) (declare V2370 'symbol))
+(DEFUN destroy (V2373) (declare V2373 'symbol))
 
 (set 'shen.*history* NIL)
 
@@ -176,74 +176,74 @@ port "
     (LET ((NewHistory (shen.update_history NewLineread History)))
      (LET ((Parsed (fst NewLineread))) (shen.toplevel Parsed)))))))
 
-(DEFUN shen.retrieve-from-history-if-needed (V2380 V2381)
+(DEFUN shen.retrieve-from-history-if-needed (V2383 V2384)
  (COND
   ((AND
-    (AND (ARRAYP V2380) (NOT (STRINGP V2380)) (EQ (AREF V2380 0) 'shen.tuple))
-    (AND (CONSP (snd V2380))
+    (AND (ARRAYP V2383) (NOT (STRINGP V2383)) (EQ (AREF V2383 0) 'shen.tuple))
+    (AND (CONSP (snd V2383))
      (shen.wrapper
-      (element? (CAR (snd V2380))
+      (element? (CAR (snd V2383))
        (CONS (shen.space) (CONS (shen.newline) NIL))))))
-   (shen.retrieve-from-history-if-needed (@p (fst V2380) (CDR (snd V2380)))
-    V2381))
+   (shen.retrieve-from-history-if-needed (@p (fst V2383) (CDR (snd V2383)))
+    V2384))
   ((AND
-    (AND (ARRAYP V2380) (NOT (STRINGP V2380)) (EQ (AREF V2380 0) 'shen.tuple))
-    (AND (CONSP (snd V2380))
-     (AND (CONSP (CDR (snd V2380)))
-      (AND (NULL (CDR (CDR (snd V2380))))
-       (AND (CONSP V2381)
-        (AND (shen.ABSEQUAL (CAR (snd V2380)) (shen.exclamation))
-         (shen.ABSEQUAL (CAR (CDR (snd V2380))) (shen.exclamation))))))))
-   (LET ((PastPrint (shen.prbytes (snd (CAR V2381))))) (CAR V2381)))
+    (AND (ARRAYP V2383) (NOT (STRINGP V2383)) (EQ (AREF V2383 0) 'shen.tuple))
+    (AND (CONSP (snd V2383))
+     (AND (CONSP (CDR (snd V2383)))
+      (AND (NULL (CDR (CDR (snd V2383))))
+       (AND (CONSP V2384)
+        (AND (shen.ABSEQUAL (CAR (snd V2383)) (shen.exclamation))
+         (shen.ABSEQUAL (CAR (CDR (snd V2383))) (shen.exclamation))))))))
+   (LET ((PastPrint (shen.prbytes (snd (CAR V2384))))) (CAR V2384)))
   ((AND
-    (AND (ARRAYP V2380) (NOT (STRINGP V2380)) (EQ (AREF V2380 0) 'shen.tuple))
-    (AND (CONSP (snd V2380))
-     (shen.ABSEQUAL (CAR (snd V2380)) (shen.exclamation))))
-   (LET ((Key? (shen.make-key (CDR (snd V2380)) V2381)))
-    (LET ((Find (head (shen.find-past-inputs Key? V2381))))
+    (AND (ARRAYP V2383) (NOT (STRINGP V2383)) (EQ (AREF V2383 0) 'shen.tuple))
+    (AND (CONSP (snd V2383))
+     (shen.ABSEQUAL (CAR (snd V2383)) (shen.exclamation))))
+   (LET ((Key? (shen.make-key (CDR (snd V2383)) V2384)))
+    (LET ((Find (head (shen.find-past-inputs Key? V2384))))
      (LET ((PastPrint (shen.prbytes (snd Find)))) Find))))
   ((AND
-    (AND (ARRAYP V2380) (NOT (STRINGP V2380)) (EQ (AREF V2380 0) 'shen.tuple))
-    (AND (CONSP (snd V2380))
-     (AND (NULL (CDR (snd V2380)))
-      (shen.ABSEQUAL (CAR (snd V2380)) (shen.percent)))))
-   (do (shen.print-past-inputs #'(LAMBDA (X) 'true) (REVERSE V2381) 0)
+    (AND (ARRAYP V2383) (NOT (STRINGP V2383)) (EQ (AREF V2383 0) 'shen.tuple))
+    (AND (CONSP (snd V2383))
+     (AND (NULL (CDR (snd V2383)))
+      (shen.ABSEQUAL (CAR (snd V2383)) (shen.percent)))))
+   (do (shen.print-past-inputs #'(LAMBDA (X) 'true) (REVERSE V2384) 0)
     (abort)))
   ((AND
-    (AND (ARRAYP V2380) (NOT (STRINGP V2380)) (EQ (AREF V2380 0) 'shen.tuple))
-    (AND (CONSP (snd V2380)) (shen.ABSEQUAL (CAR (snd V2380)) (shen.percent))))
-   (LET ((Key? (shen.make-key (CDR (snd V2380)) V2381)))
-    (LET ((Pastprint (shen.print-past-inputs Key? (REVERSE V2381) 0)))
+    (AND (ARRAYP V2383) (NOT (STRINGP V2383)) (EQ (AREF V2383 0) 'shen.tuple))
+    (AND (CONSP (snd V2383)) (shen.ABSEQUAL (CAR (snd V2383)) (shen.percent))))
+   (LET ((Key? (shen.make-key (CDR (snd V2383)) V2384)))
+    (LET ((Pastprint (shen.print-past-inputs Key? (REVERSE V2384) 0)))
      (abort))))
-  (T V2380)))
+  (T V2383)))
 
 (DEFUN shen.percent NIL 37)
 
 (DEFUN shen.exclamation NIL 33)
 
-(DEFUN shen.prbytes (V2382)
- (do (map #'(LAMBDA (Byte) (pr (n->string Byte) (stoutput))) V2382) (nl 1)))
+(DEFUN shen.prbytes (V2385)
+ (do (map #'(LAMBDA (Byte) (pr (n->string Byte) (stoutput))) V2385) (nl 1)))
 
-(DEFUN shen.update_history (V2383 V2384)
- (set 'shen.*history* (CONS V2383 V2384)))
+(DEFUN shen.update_history (V2386 V2387)
+ (set 'shen.*history* (CONS V2386 V2387)))
 
 (DEFUN shen.toplineread NIL (shen.toplineread_loop (read-byte (stinput)) NIL))
 
-(DEFUN shen.toplineread_loop (V2386 V2387)
- (COND ((shen.ABSEQUAL V2386 (shen.hat)) (simple-error "line read aborted"))
+(DEFUN shen.toplineread_loop (V2389 V2390)
+ (COND ((shen.ABSEQUAL V2389 (shen.hat)) (simple-error "line read aborted"))
   ((shen.wrapper
-    (element? V2386 (CONS (shen.newline) (CONS (shen.carriage-return) NIL))))
+    (element? V2389 (CONS (shen.newline) (CONS (shen.carriage-return) NIL))))
    (LET
     ((Line
-      (compile #'(LAMBDA (X2367) (shen.<st_input> X2367)) V2387
-       #'(LAMBDA (E) 'shen.nextline))))
+      (compile #'(LAMBDA (X2370) (shen.<st_input> X2370))
+       (shen.record-it V2390) #'(LAMBDA (E) 'shen.nextline))))
     (IF (OR (shen.ABSEQUAL Line 'shen.nextline) (NULL Line))
      (shen.toplineread_loop (read-byte (stinput))
-      (APPEND V2387 (CONS V2386 NIL)))
-     (@p Line V2387))))
+      (APPEND V2390 (CONS V2389 NIL)))
+     (@p Line V2390))))
   (T
    (shen.toplineread_loop (read-byte (stinput))
-    (APPEND V2387 (CONS V2386 NIL))))))
+    (APPEND V2390 (CONS V2389 NIL))))))
 
 (DEFUN shen.hat NIL 94)
 
@@ -251,9 +251,9 @@ port "
 
 (DEFUN shen.carriage-return NIL 13)
 
-(DEFUN tc (V2392)
- (COND ((EQ '+ V2392) (set 'shen.*tc* 'true))
-  ((EQ '- V2392) (set 'shen.*tc* 'false))
+(DEFUN tc (V2395)
+ (COND ((EQ '+ V2395) (set 'shen.*tc* 'true))
+  ((EQ '- V2395) (set 'shen.*tc* 'false))
   (T (simple-error "tc expects a + or -"))))
 
 (DEFUN shen.prompt NIL
@@ -273,21 +273,21 @@ port "
     (shen.app (length shen.*history*) "-) " 'shen.a))
    (stoutput))))
 
-(DEFUN shen.toplevel (V2393) (shen.toplevel_evaluate V2393 shen.*tc*))
+(DEFUN shen.toplevel (V2396) (shen.toplevel_evaluate V2396 shen.*tc*))
 
-(DEFUN shen.find-past-inputs (V2394 V2395)
- (LET ((F (shen.find V2394 V2395)))
+(DEFUN shen.find-past-inputs (V2397 V2398)
+ (LET ((F (shen.find V2397 V2398)))
   (IF (NULL F)
    (simple-error
     "input not found
 ")
    F)))
 
-(DEFUN shen.make-key (V2396 V2397)
+(DEFUN shen.make-key (V2399 V2400)
  (LET
   ((Atom
     (CAR
-     (compile #'(LAMBDA (X2368) (shen.<st_input> X2368)) V2396
+     (compile #'(LAMBDA (X2371) (shen.<st_input> X2371)) V2399
       #'(LAMBDA (E)
          (IF (CONSP E)
           (simple-error
@@ -300,22 +300,22 @@ port "
            "parse error
 ")))))))
   (IF (shen.wrapper (integer? Atom))
-   #'(LAMBDA (X) (shen.equal? X (nth (1+ Atom) (REVERSE V2397))))
-   #'(LAMBDA (X) (shen.prefix? V2396 (shen.trim-gubbins (snd X)))))))
+   #'(LAMBDA (X) (shen.equal? X (nth (1+ Atom) (REVERSE V2400))))
+   #'(LAMBDA (X) (shen.prefix? V2399 (shen.trim-gubbins (snd X)))))))
 
-(DEFUN shen.trim-gubbins (V2398)
+(DEFUN shen.trim-gubbins (V2401)
  (COND
-  ((AND (CONSP V2398) (shen.ABSEQUAL (CAR V2398) (shen.space)))
-   (shen.trim-gubbins (CDR V2398)))
-  ((AND (CONSP V2398) (shen.ABSEQUAL (CAR V2398) (shen.newline)))
-   (shen.trim-gubbins (CDR V2398)))
-  ((AND (CONSP V2398) (shen.ABSEQUAL (CAR V2398) (shen.carriage-return)))
-   (shen.trim-gubbins (CDR V2398)))
-  ((AND (CONSP V2398) (shen.ABSEQUAL (CAR V2398) (shen.tab)))
-   (shen.trim-gubbins (CDR V2398)))
-  ((AND (CONSP V2398) (shen.ABSEQUAL (CAR V2398) (shen.left-round)))
-   (shen.trim-gubbins (CDR V2398)))
-  (T V2398)))
+  ((AND (CONSP V2401) (shen.ABSEQUAL (CAR V2401) (shen.space)))
+   (shen.trim-gubbins (CDR V2401)))
+  ((AND (CONSP V2401) (shen.ABSEQUAL (CAR V2401) (shen.newline)))
+   (shen.trim-gubbins (CDR V2401)))
+  ((AND (CONSP V2401) (shen.ABSEQUAL (CAR V2401) (shen.carriage-return)))
+   (shen.trim-gubbins (CDR V2401)))
+  ((AND (CONSP V2401) (shen.ABSEQUAL (CAR V2401) (shen.tab)))
+   (shen.trim-gubbins (CDR V2401)))
+  ((AND (CONSP V2401) (shen.ABSEQUAL (CAR V2401) (shen.left-round)))
+   (shen.trim-gubbins (CDR V2401)))
+  (T V2401)))
 
 (DEFUN shen.space NIL 32)
 
@@ -323,17 +323,17 @@ port "
 
 (DEFUN shen.left-round NIL 40)
 
-(DEFUN shen.find (V2405 V2406)
- (COND ((NULL V2406) NIL)
-  ((AND (CONSP V2406)
+(DEFUN shen.find (V2408 V2409)
+ (COND ((NULL V2409) NIL)
+  ((AND (CONSP V2409)
     (shen.wrapper
-     (let Args (LIST (CAR V2406))
-      (let NewF (shen.maplispsym V2405)
+     (let Args (LIST (CAR V2409))
+      (let NewF (shen.maplispsym V2408)
        (trap-error (APPLY NewF Args)
         (lambda E
          (COND
-          ((shen.arity-error? V2405 Args)
-           (shen.funcall (EVAL (shen.nest-lambda V2405 NewF)) Args))
+          ((shen.arity-error? V2408 Args)
+           (shen.funcall (EVAL (shen.nest-lambda V2408 NewF)) Args))
           ((EQ NewF 'or)
            (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
           ((EQ NewF 'and)
@@ -342,29 +342,29 @@ port "
            (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
           ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
           (T (shen.relay-error E)))))))))
-   (CONS (CAR V2406) (shen.find V2405 (CDR V2406))))
-  ((CONSP V2406) (shen.find V2405 (CDR V2406)))
+   (CONS (CAR V2409) (shen.find V2408 (CDR V2409))))
+  ((CONSP V2409) (shen.find V2408 (CDR V2409)))
   (T (shen.sys-error 'shen.find))))
 
-(DEFUN shen.prefix? (V2417 V2418)
- (COND ((NULL V2417) 'true)
-  ((AND (CONSP V2417)
-    (AND (CONSP V2418) (shen.ABSEQUAL (CAR V2418) (CAR V2417))))
-   (shen.prefix? (CDR V2417) (CDR V2418)))
+(DEFUN shen.prefix? (V2420 V2421)
+ (COND ((NULL V2420) 'true)
+  ((AND (CONSP V2420)
+    (AND (CONSP V2421) (shen.ABSEQUAL (CAR V2421) (CAR V2420))))
+   (shen.prefix? (CDR V2420) (CDR V2421)))
   (T 'false)))
 
-(DEFUN shen.print-past-inputs (V2428 V2429 V2430)
- (COND ((NULL V2429) '_)
-  ((AND (CONSP V2429)
+(DEFUN shen.print-past-inputs (V2431 V2432 V2433)
+ (COND ((NULL V2432) '_)
+  ((AND (CONSP V2432)
     (NOT
      (shen.wrapper
-      (let Args (LIST (CAR V2429))
-       (let NewF (shen.maplispsym V2428)
+      (let Args (LIST (CAR V2432))
+       (let NewF (shen.maplispsym V2431)
         (trap-error (APPLY NewF Args)
          (lambda E
           (COND
-           ((shen.arity-error? V2428 Args)
-            (shen.funcall (EVAL (shen.nest-lambda V2428 NewF)) Args))
+           ((shen.arity-error? V2431 Args)
+            (shen.funcall (EVAL (shen.nest-lambda V2431 NewF)) Args))
            ((EQ NewF 'or)
             (shen.funcall (lambda X1 (lambda X2 (or X1 X2))) Args))
            ((EQ NewF 'and)
@@ -373,58 +373,58 @@ port "
             (shen.funcall (lambda X1 (lambda X2 (trap-error X1 X2))) Args))
            ((shen.bad-lambda-call? NewF Args) (shen.funcall NewF Args))
            (T (shen.relay-error E))))))))))
-   (shen.print-past-inputs V2428 (CDR V2429) (1+ V2430)))
-  ((AND (CONSP V2429)
-    (AND (ARRAYP (CAR V2429)) (NOT (STRINGP (CAR V2429)))
-     (EQ (AREF (CAR V2429) 0) 'shen.tuple)))
-   (do (shen.prhush (shen.app V2430 ". " 'shen.a) (stoutput))
-    (do (shen.prbytes (snd (CAR V2429)))
-     (shen.print-past-inputs V2428 (CDR V2429) (1+ V2430)))))
+   (shen.print-past-inputs V2431 (CDR V2432) (1+ V2433)))
+  ((AND (CONSP V2432)
+    (AND (ARRAYP (CAR V2432)) (NOT (STRINGP (CAR V2432)))
+     (EQ (AREF (CAR V2432) 0) 'shen.tuple)))
+   (do (shen.prhush (shen.app V2433 ". " 'shen.a) (stoutput))
+    (do (shen.prbytes (snd (CAR V2432)))
+     (shen.print-past-inputs V2431 (CDR V2432) (1+ V2433)))))
   (T (shen.sys-error 'shen.print-past-inputs))))
 
-(DEFUN shen.toplevel_evaluate (V2431 V2432)
+(DEFUN shen.toplevel_evaluate (V2434 V2435)
  (COND
-  ((AND (CONSP V2431)
-    (AND (CONSP (CDR V2431))
-     (AND (EQ '|:| (CAR (CDR V2431)))
-      (AND (CONSP (CDR (CDR V2431)))
-       (AND (NULL (CDR (CDR (CDR V2431)))) (EQ 'true V2432))))))
-   (shen.typecheck-and-evaluate (CAR V2431) (CAR (CDR (CDR V2431)))))
-  ((AND (CONSP V2431) (CONSP (CDR V2431)))
-   (do (shen.toplevel_evaluate (CONS (CAR V2431) NIL) V2432)
-    (do (nl 1) (shen.toplevel_evaluate (CDR V2431) V2432))))
-  ((AND (CONSP V2431) (AND (NULL (CDR V2431)) (EQ 'true V2432)))
-   (shen.typecheck-and-evaluate (CAR V2431) (gensym 'A)))
-  ((AND (CONSP V2431) (AND (NULL (CDR V2431)) (EQ 'false V2432)))
-   (LET ((Eval (shen.eval-without-macros (CAR V2431)))) (print Eval)))
+  ((AND (CONSP V2434)
+    (AND (CONSP (CDR V2434))
+     (AND (EQ '|:| (CAR (CDR V2434)))
+      (AND (CONSP (CDR (CDR V2434)))
+       (AND (NULL (CDR (CDR (CDR V2434)))) (EQ 'true V2435))))))
+   (shen.typecheck-and-evaluate (CAR V2434) (CAR (CDR (CDR V2434)))))
+  ((AND (CONSP V2434) (CONSP (CDR V2434)))
+   (do (shen.toplevel_evaluate (CONS (CAR V2434) NIL) V2435)
+    (do (nl 1) (shen.toplevel_evaluate (CDR V2434) V2435))))
+  ((AND (CONSP V2434) (AND (NULL (CDR V2434)) (EQ 'true V2435)))
+   (shen.typecheck-and-evaluate (CAR V2434) (gensym 'A)))
+  ((AND (CONSP V2434) (AND (NULL (CDR V2434)) (EQ 'false V2435)))
+   (LET ((Eval (shen.eval-without-macros (CAR V2434)))) (print Eval)))
   (T (shen.sys-error 'shen.toplevel_evaluate))))
 
-(DEFUN shen.typecheck-and-evaluate (V2433 V2434)
- (LET ((Typecheck (shen.typecheck V2433 V2434)))
+(DEFUN shen.typecheck-and-evaluate (V2436 V2437)
+ (LET ((Typecheck (shen.typecheck V2436 V2437)))
   (IF (shen.ABSEQUAL Typecheck 'false)
    (simple-error
     "type error
 ")
-   (LET ((Eval (shen.eval-without-macros V2433)))
+   (LET ((Eval (shen.eval-without-macros V2436)))
     (LET ((Type (shen.pretty-type Typecheck)))
      (shen.prhush (shen.app Eval (cn " : " (shen.app Type "" 'shen.r)) 'shen.s)
       (stoutput)))))))
 
-(DEFUN shen.pretty-type (V2435)
- (shen.mult_subst shen.*alphabet* (shen.extract-pvars V2435) V2435))
+(DEFUN shen.pretty-type (V2438)
+ (shen.mult_subst shen.*alphabet* (shen.extract-pvars V2438) V2438))
 
-(DEFUN shen.extract-pvars (V2440)
+(DEFUN shen.extract-pvars (V2443)
  (COND
-  ((AND (ARRAYP V2440) (NOT (STRINGP V2440)) (EQ (AREF V2440 0) 'shen.pvar))
-   (CONS V2440 NIL))
-  ((CONSP V2440)
-   (union (shen.extract-pvars (CAR V2440)) (shen.extract-pvars (CDR V2440))))
+  ((AND (ARRAYP V2443) (NOT (STRINGP V2443)) (EQ (AREF V2443 0) 'shen.pvar))
+   (CONS V2443 NIL))
+  ((CONSP V2443)
+   (union (shen.extract-pvars (CAR V2443)) (shen.extract-pvars (CDR V2443))))
   (T NIL)))
 
-(DEFUN shen.mult_subst (V2445 V2446 V2447)
- (COND ((NULL V2445) V2447) ((NULL V2446) V2447)
-  ((AND (CONSP V2445) (CONSP V2446))
-   (shen.mult_subst (CDR V2445) (CDR V2446)
-    (subst (CAR V2445) (CAR V2446) V2447)))
+(DEFUN shen.mult_subst (V2448 V2449 V2450)
+ (COND ((NULL V2448) V2450) ((NULL V2449) V2450)
+  ((AND (CONSP V2448) (CONSP V2449))
+   (shen.mult_subst (CDR V2448) (CDR V2449)
+    (subst (CAR V2448) (CAR V2449) V2450)))
   (T (shen.sys-error 'shen.mult_subst))))
 

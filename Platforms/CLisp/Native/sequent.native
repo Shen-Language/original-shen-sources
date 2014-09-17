@@ -99,24 +99,24 @@
 
 "
 
-(DEFUN shen.datatype-error (V1681)
+(DEFUN shen.datatype-error (V1684)
  (COND
-  ((AND (CONSP V1681) (AND (CONSP (CDR V1681)) (NULL (CDR (CDR V1681)))))
+  ((AND (CONSP V1684) (AND (CONSP (CDR V1684)) (NULL (CDR (CDR V1684)))))
    (simple-error
     (cn
      "datatype syntax error here:
 
  "
-     (shen.app (shen.next-50 50 (CAR V1681))
+     (shen.app (shen.next-50 50 (CAR V1684))
       "
 "
       'shen.a))))
   (T (shen.sys-error 'shen.datatype-error))))
 
-(DEFUN shen.<datatype-rules> (V1686)
+(DEFUN shen.<datatype-rules> (V1689)
  (LET
   ((Result
-    (LET ((Parse_shen.<datatype-rule> (shen.<datatype-rule> V1686)))
+    (LET ((Parse_shen.<datatype-rule> (shen.<datatype-rule> V1689)))
      (IF (NOT (EQ (fail) Parse_shen.<datatype-rule>))
       (LET
        ((Parse_shen.<datatype-rules>
@@ -130,16 +130,16 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_<e> (<e> V1686)))
+      (LET ((Parse_<e> (<e> V1689)))
        (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL)
         (fail)))))
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<datatype-rule> (V1691)
+(DEFUN shen.<datatype-rule> (V1694)
  (LET
   ((Result
-    (LET ((Parse_shen.<side-conditions> (shen.<side-conditions> V1691)))
+    (LET ((Parse_shen.<side-conditions> (shen.<side-conditions> V1694)))
      (IF (NOT (EQ (fail) Parse_shen.<side-conditions>))
       (LET
        ((Parse_shen.<premises> (shen.<premises> Parse_shen.<side-conditions>)))
@@ -164,7 +164,7 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_shen.<side-conditions> (shen.<side-conditions> V1691)))
+      (LET ((Parse_shen.<side-conditions> (shen.<side-conditions> V1694)))
        (IF (NOT (EQ (fail) Parse_shen.<side-conditions>))
         (LET
          ((Parse_shen.<premises>
@@ -190,10 +190,10 @@
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<side-conditions> (V1696)
+(DEFUN shen.<side-conditions> (V1699)
  (LET
   ((Result
-    (LET ((Parse_shen.<side-condition> (shen.<side-condition> V1696)))
+    (LET ((Parse_shen.<side-condition> (shen.<side-condition> V1699)))
      (IF (NOT (EQ (fail) Parse_shen.<side-condition>))
       (LET
        ((Parse_shen.<side-conditions>
@@ -207,19 +207,19 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_<e> (<e> V1696)))
+      (LET ((Parse_<e> (<e> V1699)))
        (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL)
         (fail)))))
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<side-condition> (V1701)
+(DEFUN shen.<side-condition> (V1704)
  (LET
   ((Result
-    (IF (AND (CONSP (CAR V1701)) (EQ 'if (CAR (CAR V1701))))
+    (IF (AND (CONSP (CAR V1704)) (EQ 'if (CAR (CAR V1704))))
      (LET
       ((Parse_shen.<expr>
-        (shen.<expr> (shen.pair (CDR (CAR V1701)) (shen.hdtl V1701)))))
+        (shen.<expr> (shen.pair (CDR (CAR V1704)) (shen.hdtl V1704)))))
       (IF (NOT (EQ (fail) Parse_shen.<expr>))
        (shen.pair (CAR Parse_shen.<expr>)
         (CONS 'if (CONS (shen.hdtl Parse_shen.<expr>) NIL)))
@@ -228,10 +228,10 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (IF (AND (CONSP (CAR V1701)) (EQ 'let (CAR (CAR V1701))))
+      (IF (AND (CONSP (CAR V1704)) (EQ 'let (CAR (CAR V1704))))
        (LET
         ((Parse_shen.<variable?>
-          (shen.<variable?> (shen.pair (CDR (CAR V1701)) (shen.hdtl V1701)))))
+          (shen.<variable?> (shen.pair (CDR (CAR V1704)) (shen.hdtl V1704)))))
         (IF (NOT (EQ (fail) Parse_shen.<variable?>))
          (LET ((Parse_shen.<expr> (shen.<expr> Parse_shen.<variable?>)))
           (IF (NOT (EQ (fail) Parse_shen.<expr>))
@@ -245,50 +245,50 @@
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<variable?> (V1706)
+(DEFUN shen.<variable?> (V1709)
  (LET
   ((Result
-    (IF (CONSP (CAR V1706))
-     (LET ((Parse_X (CAR (CAR V1706))))
+    (IF (CONSP (CAR V1709))
+     (LET ((Parse_X (CAR (CAR V1709))))
       (IF (shen.wrapper (variable? Parse_X))
-       (shen.pair (CAR (shen.pair (CDR (CAR V1706)) (shen.hdtl V1706)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1709)) (shen.hdtl V1709)))
         Parse_X)
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.<expr> (V1711)
+(DEFUN shen.<expr> (V1714)
  (LET
   ((Result
-    (IF (CONSP (CAR V1711))
-     (LET ((Parse_X (CAR (CAR V1711))))
+    (IF (CONSP (CAR V1714))
+     (LET ((Parse_X (CAR (CAR V1714))))
       (IF
        (NOT
         (OR (shen.wrapper (element? Parse_X (CONS '>> (CONS '|;| NIL))))
          (OR (shen.wrapper (shen.singleunderline? Parse_X))
           (shen.wrapper (shen.doubleunderline? Parse_X)))))
-       (shen.pair (CAR (shen.pair (CDR (CAR V1711)) (shen.hdtl V1711)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1714)) (shen.hdtl V1714)))
         (shen.remove-bar Parse_X))
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.remove-bar (V1712)
+(DEFUN shen.remove-bar (V1715)
  (COND
-  ((AND (CONSP V1712)
-    (AND (CONSP (CDR V1712))
-     (AND (CONSP (CDR (CDR V1712)))
-      (AND (NULL (CDR (CDR (CDR V1712))))
-       (shen.ABSEQUAL (CAR (CDR V1712)) 'bar!)))))
-   (CONS (CAR V1712) (CAR (CDR (CDR V1712)))))
-  ((CONSP V1712)
-   (CONS (shen.remove-bar (CAR V1712)) (shen.remove-bar (CDR V1712))))
-  (T V1712)))
+  ((AND (CONSP V1715)
+    (AND (CONSP (CDR V1715))
+     (AND (CONSP (CDR (CDR V1715)))
+      (AND (NULL (CDR (CDR (CDR V1715))))
+       (shen.ABSEQUAL (CAR (CDR V1715)) 'bar!)))))
+   (CONS (CAR V1715) (CAR (CDR (CDR V1715)))))
+  ((CONSP V1715)
+   (CONS (shen.remove-bar (CAR V1715)) (shen.remove-bar (CDR V1715))))
+  (T V1715)))
 
-(DEFUN shen.<premises> (V1717)
+(DEFUN shen.<premises> (V1720)
  (LET
   ((Result
-    (LET ((Parse_shen.<premise> (shen.<premise> V1717)))
+    (LET ((Parse_shen.<premise> (shen.<premise> V1720)))
      (IF (NOT (EQ (fail) Parse_shen.<premise>))
       (LET
        ((Parse_shen.<semicolon-symbol>
@@ -307,34 +307,34 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_<e> (<e> V1717)))
+      (LET ((Parse_<e> (<e> V1720)))
        (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL)
         (fail)))))
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<semicolon-symbol> (V1722)
+(DEFUN shen.<semicolon-symbol> (V1725)
  (LET
   ((Result
-    (IF (CONSP (CAR V1722))
-     (LET ((Parse_X (CAR (CAR V1722))))
+    (IF (CONSP (CAR V1725))
+     (LET ((Parse_X (CAR (CAR V1725))))
       (IF (shen.ABSEQUAL Parse_X '|;|)
-       (shen.pair (CAR (shen.pair (CDR (CAR V1722)) (shen.hdtl V1722)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1725)) (shen.hdtl V1725)))
         'shen.skip)
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.<premise> (V1727)
+(DEFUN shen.<premise> (V1730)
  (LET
   ((Result
-    (IF (AND (CONSP (CAR V1727)) (EQ '! (CAR (CAR V1727))))
-     (shen.pair (CAR (shen.pair (CDR (CAR V1727)) (shen.hdtl V1727))) '!)
+    (IF (AND (CONSP (CAR V1730)) (EQ '! (CAR (CAR V1730))))
+     (shen.pair (CAR (shen.pair (CDR (CAR V1730)) (shen.hdtl V1730))) '!)
      (fail))))
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_shen.<formulae> (shen.<formulae> V1727)))
+      (LET ((Parse_shen.<formulae> (shen.<formulae> V1730)))
        (IF (NOT (EQ (fail) Parse_shen.<formulae>))
         (IF
          (AND (CONSP (CAR Parse_shen.<formulae>))
@@ -354,7 +354,7 @@
     (IF (EQ Result (fail))
      (LET
       ((Result
-        (LET ((Parse_shen.<formula> (shen.<formula> V1727)))
+        (LET ((Parse_shen.<formula> (shen.<formula> V1730)))
          (IF (NOT (EQ (fail) Parse_shen.<formula>))
           (shen.pair (CAR Parse_shen.<formula>)
            (shen.sequent NIL (shen.hdtl Parse_shen.<formula>)))
@@ -363,10 +363,10 @@
      Result))
    Result)))
 
-(DEFUN shen.<conclusion> (V1732)
+(DEFUN shen.<conclusion> (V1735)
  (LET
   ((Result
-    (LET ((Parse_shen.<formulae> (shen.<formulae> V1732)))
+    (LET ((Parse_shen.<formulae> (shen.<formulae> V1735)))
      (IF (NOT (EQ (fail) Parse_shen.<formulae>))
       (IF
        (AND (CONSP (CAR Parse_shen.<formulae>))
@@ -391,7 +391,7 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_shen.<formula> (shen.<formula> V1732)))
+      (LET ((Parse_shen.<formula> (shen.<formula> V1735)))
        (IF (NOT (EQ (fail) Parse_shen.<formula>))
         (LET
          ((Parse_shen.<semicolon-symbol>
@@ -404,12 +404,12 @@
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.sequent (V1733 V1734) (@p V1733 V1734))
+(DEFUN shen.sequent (V1736 V1737) (@p V1736 V1737))
 
-(DEFUN shen.<formulae> (V1739)
+(DEFUN shen.<formulae> (V1742)
  (LET
   ((Result
-    (LET ((Parse_shen.<formula> (shen.<formula> V1739)))
+    (LET ((Parse_shen.<formula> (shen.<formula> V1742)))
      (IF (NOT (EQ (fail) Parse_shen.<formula>))
       (LET
        ((Parse_shen.<comma-symbol> (shen.<comma-symbol> Parse_shen.<formula>)))
@@ -426,7 +426,7 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_shen.<formula> (shen.<formula> V1739)))
+      (LET ((Parse_shen.<formula> (shen.<formula> V1742)))
        (IF (NOT (EQ (fail) Parse_shen.<formula>))
         (shen.pair (CAR Parse_shen.<formula>)
          (CONS (shen.hdtl Parse_shen.<formula>) NIL))
@@ -434,29 +434,29 @@
     (IF (EQ Result (fail))
      (LET
       ((Result
-        (LET ((Parse_<e> (<e> V1739)))
+        (LET ((Parse_<e> (<e> V1742)))
          (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL)
           (fail)))))
       (IF (EQ Result (fail)) (fail) Result))
      Result))
    Result)))
 
-(DEFUN shen.<comma-symbol> (V1744)
+(DEFUN shen.<comma-symbol> (V1747)
  (LET
   ((Result
-    (IF (CONSP (CAR V1744))
-     (LET ((Parse_X (CAR (CAR V1744))))
+    (IF (CONSP (CAR V1747))
+     (LET ((Parse_X (CAR (CAR V1747))))
       (IF (shen.ABSEQUAL Parse_X (intern ","))
-       (shen.pair (CAR (shen.pair (CDR (CAR V1744)) (shen.hdtl V1744)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1747)) (shen.hdtl V1747)))
         'shen.skip)
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.<formula> (V1749)
+(DEFUN shen.<formula> (V1752)
  (LET
   ((Result
-    (LET ((Parse_shen.<expr> (shen.<expr> V1749)))
+    (LET ((Parse_shen.<expr> (shen.<expr> V1752)))
      (IF (NOT (EQ (fail) Parse_shen.<expr>))
       (IF
        (AND (CONSP (CAR Parse_shen.<expr>))
@@ -477,334 +477,334 @@
   (IF (EQ Result (fail))
    (LET
     ((Result
-      (LET ((Parse_shen.<expr> (shen.<expr> V1749)))
+      (LET ((Parse_shen.<expr> (shen.<expr> V1752)))
        (IF (NOT (EQ (fail) Parse_shen.<expr>))
         (shen.pair (CAR Parse_shen.<expr>) (shen.hdtl Parse_shen.<expr>))
         (fail)))))
     (IF (EQ Result (fail)) (fail) Result))
    Result)))
 
-(DEFUN shen.<type> (V1754)
+(DEFUN shen.<type> (V1757)
  (LET
   ((Result
-    (LET ((Parse_shen.<expr> (shen.<expr> V1754)))
+    (LET ((Parse_shen.<expr> (shen.<expr> V1757)))
      (IF (NOT (EQ (fail) Parse_shen.<expr>))
       (shen.pair (CAR Parse_shen.<expr>)
        (shen.curry-type (shen.hdtl Parse_shen.<expr>)))
       (fail)))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.<doubleunderline> (V1759)
+(DEFUN shen.<doubleunderline> (V1762)
  (LET
   ((Result
-    (IF (CONSP (CAR V1759))
-     (LET ((Parse_X (CAR (CAR V1759))))
+    (IF (CONSP (CAR V1762))
+     (LET ((Parse_X (CAR (CAR V1762))))
       (IF (shen.wrapper (shen.doubleunderline? Parse_X))
-       (shen.pair (CAR (shen.pair (CDR (CAR V1759)) (shen.hdtl V1759)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1762)) (shen.hdtl V1762)))
         Parse_X)
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.<singleunderline> (V1764)
+(DEFUN shen.<singleunderline> (V1767)
  (LET
   ((Result
-    (IF (CONSP (CAR V1764))
-     (LET ((Parse_X (CAR (CAR V1764))))
+    (IF (CONSP (CAR V1767))
+     (LET ((Parse_X (CAR (CAR V1767))))
       (IF (shen.wrapper (shen.singleunderline? Parse_X))
-       (shen.pair (CAR (shen.pair (CDR (CAR V1764)) (shen.hdtl V1764)))
+       (shen.pair (CAR (shen.pair (CDR (CAR V1767)) (shen.hdtl V1767)))
         Parse_X)
        (fail)))
      (fail))))
   (IF (EQ Result (fail)) (fail) Result)))
 
-(DEFUN shen.singleunderline? (V1765)
- (and (symbol? V1765) (shen.sh? (str V1765))))
+(DEFUN shen.singleunderline? (V1768)
+ (and (symbol? V1768) (shen.sh? (str V1768))))
 
-(DEFUN shen.sh? (V1766)
- (COND ((EQUAL "_" V1766) 'true)
-  (T (and (shen.equal? (pos V1766 0) "_") (shen.sh? (tlstr V1766))))))
+(DEFUN shen.sh? (V1769)
+ (COND ((EQUAL "_" V1769) 'true)
+  (T (and (shen.equal? (pos V1769 0) "_") (shen.sh? (tlstr V1769))))))
 
-(DEFUN shen.doubleunderline? (V1767)
- (and (symbol? V1767) (shen.dh? (str V1767))))
+(DEFUN shen.doubleunderline? (V1770)
+ (and (symbol? V1770) (shen.dh? (str V1770))))
 
-(DEFUN shen.dh? (V1768)
- (COND ((EQUAL "=" V1768) 'true)
-  (T (and (shen.equal? (pos V1768 0) "=") (shen.dh? (tlstr V1768))))))
+(DEFUN shen.dh? (V1771)
+ (COND ((EQUAL "=" V1771) 'true)
+  (T (and (shen.equal? (pos V1771 0) "=") (shen.dh? (tlstr V1771))))))
 
-(DEFUN shen.process-datatype (V1769 V1770)
+(DEFUN shen.process-datatype (V1772 V1773)
  (shen.remember-datatype
-  (shen.s-prolog (shen.rules->horn-clauses V1769 V1770))))
+  (shen.s-prolog (shen.rules->horn-clauses V1772 V1773))))
 
-(DEFUN shen.remember-datatype (V1775)
+(DEFUN shen.remember-datatype (V1778)
  (COND
-  ((CONSP V1775)
-   (do (set 'shen.*datatypes* (adjoin (CAR V1775) shen.*datatypes*))
-    (do (set 'shen.*alldatatypes* (adjoin (CAR V1775) shen.*alldatatypes*))
-     (CAR V1775))))
+  ((CONSP V1778)
+   (do (set 'shen.*datatypes* (adjoin (CAR V1778) shen.*datatypes*))
+    (do (set 'shen.*alldatatypes* (adjoin (CAR V1778) shen.*alldatatypes*))
+     (CAR V1778))))
   (T (shen.sys-error 'shen.remember-datatype))))
 
-(DEFUN shen.rules->horn-clauses (V1778 V1779)
- (COND ((NULL V1779) NIL)
-  ((AND (CONSP V1779)
+(DEFUN shen.rules->horn-clauses (V1781 V1782)
+ (COND ((NULL V1782) NIL)
+  ((AND (CONSP V1782)
     (AND
-     (AND (ARRAYP (CAR V1779)) (NOT (STRINGP (CAR V1779)))
-      (EQ (AREF (CAR V1779) 0) 'shen.tuple))
-     (EQ 'shen.single (fst (CAR V1779)))))
-   (CONS (shen.rule->horn-clause V1778 (snd (CAR V1779)))
-    (shen.rules->horn-clauses V1778 (CDR V1779))))
-  ((AND (CONSP V1779)
+     (AND (ARRAYP (CAR V1782)) (NOT (STRINGP (CAR V1782)))
+      (EQ (AREF (CAR V1782) 0) 'shen.tuple))
+     (EQ 'shen.single (fst (CAR V1782)))))
+   (CONS (shen.rule->horn-clause V1781 (snd (CAR V1782)))
+    (shen.rules->horn-clauses V1781 (CDR V1782))))
+  ((AND (CONSP V1782)
     (AND
-     (AND (ARRAYP (CAR V1779)) (NOT (STRINGP (CAR V1779)))
-      (EQ (AREF (CAR V1779) 0) 'shen.tuple))
-     (EQ 'shen.double (fst (CAR V1779)))))
-   (shen.rules->horn-clauses V1778
-    (APPEND (shen.double->singles (snd (CAR V1779))) (CDR V1779))))
+     (AND (ARRAYP (CAR V1782)) (NOT (STRINGP (CAR V1782)))
+      (EQ (AREF (CAR V1782) 0) 'shen.tuple))
+     (EQ 'shen.double (fst (CAR V1782)))))
+   (shen.rules->horn-clauses V1781
+    (APPEND (shen.double->singles (snd (CAR V1782))) (CDR V1782))))
   (T (shen.sys-error 'shen.rules->horn-clauses))))
 
-(DEFUN shen.double->singles (V1780)
- (CONS (shen.right-rule V1780) (CONS (shen.left-rule V1780) NIL)))
+(DEFUN shen.double->singles (V1783)
+ (CONS (shen.right-rule V1783) (CONS (shen.left-rule V1783) NIL)))
 
-(DEFUN shen.right-rule (V1781) (@p 'shen.single V1781))
+(DEFUN shen.right-rule (V1784) (@p 'shen.single V1784))
 
-(DEFUN shen.left-rule (V1782)
+(DEFUN shen.left-rule (V1785)
  (COND
-  ((AND (CONSP V1782)
-    (AND (CONSP (CDR V1782))
-     (AND (CONSP (CDR (CDR V1782)))
+  ((AND (CONSP V1785)
+    (AND (CONSP (CDR V1785))
+     (AND (CONSP (CDR (CDR V1785)))
       (AND
-       (AND (ARRAYP (CAR (CDR (CDR V1782))))
-        (NOT (STRINGP (CAR (CDR (CDR V1782)))))
-        (EQ (AREF (CAR (CDR (CDR V1782))) 0) 'shen.tuple))
-       (AND (NULL (fst (CAR (CDR (CDR V1782)))))
-        (NULL (CDR (CDR (CDR V1782)))))))))
+       (AND (ARRAYP (CAR (CDR (CDR V1785))))
+        (NOT (STRINGP (CAR (CDR (CDR V1785)))))
+        (EQ (AREF (CAR (CDR (CDR V1785))) 0) 'shen.tuple))
+       (AND (NULL (fst (CAR (CDR (CDR V1785)))))
+        (NULL (CDR (CDR (CDR V1785)))))))))
    (LET ((Q (gensym 'Qv)))
-    (LET ((NewConclusion (@p (CONS (snd (CAR (CDR (CDR V1782)))) NIL) Q)))
+    (LET ((NewConclusion (@p (CONS (snd (CAR (CDR (CDR V1785)))) NIL) Q)))
      (LET
       ((NewPremises
         (CONS
          (@p
-          (map #'(LAMBDA (X1670) (shen.right->left X1670)) (CAR (CDR V1782)))
+          (map #'(LAMBDA (X1673) (shen.right->left X1673)) (CAR (CDR V1785)))
           Q)
          NIL)))
       (@p 'shen.single
-       (CONS (CAR V1782) (CONS NewPremises (CONS NewConclusion NIL))))))))
+       (CONS (CAR V1785) (CONS NewPremises (CONS NewConclusion NIL))))))))
   (T (shen.sys-error 'shen.left-rule))))
 
-(DEFUN shen.right->left (V1787)
+(DEFUN shen.right->left (V1790)
  (COND
   ((AND
-    (AND (ARRAYP V1787) (NOT (STRINGP V1787)) (EQ (AREF V1787 0) 'shen.tuple))
-    (NULL (fst V1787)))
-   (snd V1787))
+    (AND (ARRAYP V1790) (NOT (STRINGP V1790)) (EQ (AREF V1790 0) 'shen.tuple))
+    (NULL (fst V1790)))
+   (snd V1790))
   (T
    (simple-error
     "syntax error with ==========
 "))))
 
-(DEFUN shen.rule->horn-clause (V1788 V1789)
- (COND
-  ((AND (CONSP V1789)
-    (AND (CONSP (CDR V1789))
-     (AND (CONSP (CDR (CDR V1789)))
-      (AND
-       (AND (ARRAYP (CAR (CDR (CDR V1789))))
-        (NOT (STRINGP (CAR (CDR (CDR V1789)))))
-        (EQ (AREF (CAR (CDR (CDR V1789))) 0) 'shen.tuple))
-       (NULL (CDR (CDR (CDR V1789))))))))
-   (CONS (shen.rule->horn-clause-head V1788 (snd (CAR (CDR (CDR V1789)))))
-    (CONS '|:-|
-     (CONS
-      (shen.rule->horn-clause-body (CAR V1789) (CAR (CDR V1789))
-       (fst (CAR (CDR (CDR V1789)))))
-      NIL))))
-  (T (shen.sys-error 'shen.rule->horn-clause))))
-
-(DEFUN shen.rule->horn-clause-head (V1790 V1791)
- (CONS V1790 (CONS (shen.mode-ify V1791) (CONS 'Context_1957 NIL))))
-
-(DEFUN shen.mode-ify (V1792)
+(DEFUN shen.rule->horn-clause (V1791 V1792)
  (COND
   ((AND (CONSP V1792)
     (AND (CONSP (CDR V1792))
-     (AND (EQ '|:| (CAR (CDR V1792)))
-      (AND (CONSP (CDR (CDR V1792))) (NULL (CDR (CDR (CDR V1792))))))))
+     (AND (CONSP (CDR (CDR V1792)))
+      (AND
+       (AND (ARRAYP (CAR (CDR (CDR V1792))))
+        (NOT (STRINGP (CAR (CDR (CDR V1792)))))
+        (EQ (AREF (CAR (CDR (CDR V1792))) 0) 'shen.tuple))
+       (NULL (CDR (CDR (CDR V1792))))))))
+   (CONS (shen.rule->horn-clause-head V1791 (snd (CAR (CDR (CDR V1792)))))
+    (CONS '|:-|
+     (CONS
+      (shen.rule->horn-clause-body (CAR V1792) (CAR (CDR V1792))
+       (fst (CAR (CDR (CDR V1792)))))
+      NIL))))
+  (T (shen.sys-error 'shen.rule->horn-clause))))
+
+(DEFUN shen.rule->horn-clause-head (V1793 V1794)
+ (CONS V1793 (CONS (shen.mode-ify V1794) (CONS 'Context_1957 NIL))))
+
+(DEFUN shen.mode-ify (V1795)
+ (COND
+  ((AND (CONSP V1795)
+    (AND (CONSP (CDR V1795))
+     (AND (EQ '|:| (CAR (CDR V1795)))
+      (AND (CONSP (CDR (CDR V1795))) (NULL (CDR (CDR (CDR V1795))))))))
    (CONS 'mode
     (CONS
-     (CONS (CAR V1792)
+     (CONS (CAR V1795)
       (CONS '|:|
-       (CONS (CONS 'mode (CONS (CAR (CDR (CDR V1792))) (CONS '+ NIL))) NIL)))
+       (CONS (CONS 'mode (CONS (CAR (CDR (CDR V1795))) (CONS '+ NIL))) NIL)))
      (CONS '- NIL))))
-  (T V1792)))
+  (T V1795)))
 
-(DEFUN shen.rule->horn-clause-body (V1793 V1794 V1795)
- (LET ((Variables (map #'(LAMBDA (X1671) (shen.extract_vars X1671)) V1795)))
-  (LET ((Predicates (map #'(LAMBDA (X) (gensym 'shen.cl)) V1795)))
+(DEFUN shen.rule->horn-clause-body (V1796 V1797 V1798)
+ (LET ((Variables (map #'(LAMBDA (X1674) (shen.extract_vars X1674)) V1798)))
+  (LET ((Predicates (map #'(LAMBDA (X) (gensym 'shen.cl)) V1798)))
    (LET
     ((SearchLiterals
       (shen.construct-search-literals Predicates Variables 'Context_1957
        'Context1_1957)))
     (LET
      ((SearchClauses
-       (shen.construct-search-clauses Predicates V1795 Variables)))
-     (LET ((SideLiterals (shen.construct-side-literals V1793)))
+       (shen.construct-search-clauses Predicates V1798 Variables)))
+     (LET ((SideLiterals (shen.construct-side-literals V1796)))
       (LET
        ((PremissLiterals
-         (map #'(LAMBDA (X) (shen.construct-premiss-literal X (empty? V1795)))
-          V1794)))
+         (map #'(LAMBDA (X) (shen.construct-premiss-literal X (empty? V1798)))
+          V1797)))
        (APPEND SearchLiterals (APPEND SideLiterals PremissLiterals)))))))))
 
-(DEFUN shen.construct-search-literals (V1800 V1801 V1802 V1803)
- (COND ((AND (NULL V1800) (NULL V1801)) NIL)
-  (T (shen.csl-help V1800 V1801 V1802 V1803))))
+(DEFUN shen.construct-search-literals (V1803 V1804 V1805 V1806)
+ (COND ((AND (NULL V1803) (NULL V1804)) NIL)
+  (T (shen.csl-help V1803 V1804 V1805 V1806))))
 
-(DEFUN shen.csl-help (V1806 V1807 V1808 V1809)
+(DEFUN shen.csl-help (V1809 V1810 V1811 V1812)
  (COND
-  ((AND (NULL V1806) (NULL V1807))
-   (CONS (CONS 'bind (CONS 'ContextOut_1957 (CONS V1808 NIL))) NIL))
-  ((AND (CONSP V1806) (CONSP V1807))
-   (CONS (CONS (CAR V1806) (CONS V1808 (CONS V1809 (CAR V1807))))
-    (shen.csl-help (CDR V1806) (CDR V1807) V1809 (gensym 'Context))))
+  ((AND (NULL V1809) (NULL V1810))
+   (CONS (CONS 'bind (CONS 'ContextOut_1957 (CONS V1811 NIL))) NIL))
+  ((AND (CONSP V1809) (CONSP V1810))
+   (CONS (CONS (CAR V1809) (CONS V1811 (CONS V1812 (CAR V1810))))
+    (shen.csl-help (CDR V1809) (CDR V1810) V1812 (gensym 'Context))))
   (T (shen.sys-error 'shen.csl-help))))
 
-(DEFUN shen.construct-search-clauses (V1810 V1811 V1812)
- (COND ((AND (NULL V1810) (AND (NULL V1811) (NULL V1812))) 'shen.skip)
-  ((AND (CONSP V1810) (AND (CONSP V1811) (CONSP V1812)))
-   (do (shen.construct-search-clause (CAR V1810) (CAR V1811) (CAR V1812))
-    (shen.construct-search-clauses (CDR V1810) (CDR V1811) (CDR V1812))))
+(DEFUN shen.construct-search-clauses (V1813 V1814 V1815)
+ (COND ((AND (NULL V1813) (AND (NULL V1814) (NULL V1815))) 'shen.skip)
+  ((AND (CONSP V1813) (AND (CONSP V1814) (CONSP V1815)))
+   (do (shen.construct-search-clause (CAR V1813) (CAR V1814) (CAR V1815))
+    (shen.construct-search-clauses (CDR V1813) (CDR V1814) (CDR V1815))))
   (T (shen.sys-error 'shen.construct-search-clauses))))
 
-(DEFUN shen.construct-search-clause (V1813 V1814 V1815)
+(DEFUN shen.construct-search-clause (V1816 V1817 V1818)
  (shen.s-prolog
-  (CONS (shen.construct-base-search-clause V1813 V1814 V1815)
-   (CONS (shen.construct-recursive-search-clause V1813 V1814 V1815) NIL))))
+  (CONS (shen.construct-base-search-clause V1816 V1817 V1818)
+   (CONS (shen.construct-recursive-search-clause V1816 V1817 V1818) NIL))))
 
-(DEFUN shen.construct-base-search-clause (V1816 V1817 V1818)
- (CONS
-  (CONS V1816
-   (CONS (CONS (shen.mode-ify V1817) 'In_1957) (CONS 'In_1957 V1818)))
-  (CONS '|:-| (CONS NIL NIL))))
-
-(DEFUN shen.construct-recursive-search-clause (V1819 V1820 V1821)
+(DEFUN shen.construct-base-search-clause (V1819 V1820 V1821)
  (CONS
   (CONS V1819
+   (CONS (CONS (shen.mode-ify V1820) 'In_1957) (CONS 'In_1957 V1821)))
+  (CONS '|:-| (CONS NIL NIL))))
+
+(DEFUN shen.construct-recursive-search-clause (V1822 V1823 V1824)
+ (CONS
+  (CONS V1822
    (CONS (CONS 'Assumption_1957 'Assumptions_1957)
-    (CONS (CONS 'Assumption_1957 'Out_1957) V1821)))
+    (CONS (CONS 'Assumption_1957 'Out_1957) V1824)))
   (CONS '|:-|
    (CONS
-    (CONS (CONS V1819 (CONS 'Assumptions_1957 (CONS 'Out_1957 V1821))) NIL)
+    (CONS (CONS V1822 (CONS 'Assumptions_1957 (CONS 'Out_1957 V1824))) NIL)
     NIL))))
 
-(DEFUN shen.construct-side-literals (V1826)
- (COND ((NULL V1826) NIL)
-  ((AND (CONSP V1826)
-    (AND (CONSP (CAR V1826))
-     (AND (EQ 'if (CAR (CAR V1826)))
-      (AND (CONSP (CDR (CAR V1826))) (NULL (CDR (CDR (CAR V1826))))))))
-   (CONS (CONS 'when (CDR (CAR V1826)))
-    (shen.construct-side-literals (CDR V1826))))
-  ((AND (CONSP V1826)
-    (AND (CONSP (CAR V1826))
-     (AND (EQ 'let (CAR (CAR V1826)))
-      (AND (CONSP (CDR (CAR V1826)))
-       (AND (CONSP (CDR (CDR (CAR V1826))))
-        (NULL (CDR (CDR (CDR (CAR V1826))))))))))
-   (CONS (CONS 'is (CDR (CAR V1826)))
-    (shen.construct-side-literals (CDR V1826))))
-  ((CONSP V1826) (shen.construct-side-literals (CDR V1826)))
+(DEFUN shen.construct-side-literals (V1829)
+ (COND ((NULL V1829) NIL)
+  ((AND (CONSP V1829)
+    (AND (CONSP (CAR V1829))
+     (AND (EQ 'if (CAR (CAR V1829)))
+      (AND (CONSP (CDR (CAR V1829))) (NULL (CDR (CDR (CAR V1829))))))))
+   (CONS (CONS 'when (CDR (CAR V1829)))
+    (shen.construct-side-literals (CDR V1829))))
+  ((AND (CONSP V1829)
+    (AND (CONSP (CAR V1829))
+     (AND (EQ 'let (CAR (CAR V1829)))
+      (AND (CONSP (CDR (CAR V1829)))
+       (AND (CONSP (CDR (CDR (CAR V1829))))
+        (NULL (CDR (CDR (CDR (CAR V1829))))))))))
+   (CONS (CONS 'is (CDR (CAR V1829)))
+    (shen.construct-side-literals (CDR V1829))))
+  ((CONSP V1829) (shen.construct-side-literals (CDR V1829)))
   (T (shen.sys-error 'shen.construct-side-literals))))
 
-(DEFUN shen.construct-premiss-literal (V1831 V1832)
+(DEFUN shen.construct-premiss-literal (V1834 V1835)
  (COND
-  ((AND (ARRAYP V1831) (NOT (STRINGP V1831)) (EQ (AREF V1831 0) 'shen.tuple))
+  ((AND (ARRAYP V1834) (NOT (STRINGP V1834)) (EQ (AREF V1834 0) 'shen.tuple))
    (CONS 'shen.t*
-    (CONS (shen.recursive_cons_form (snd V1831))
-     (CONS (shen.construct-context V1832 (fst V1831)) NIL))))
-  ((EQ '! V1831) (CONS 'cut (CONS 'Throwcontrol NIL)))
+    (CONS (shen.recursive_cons_form (snd V1834))
+     (CONS (shen.construct-context V1835 (fst V1834)) NIL))))
+  ((EQ '! V1834) (CONS 'cut (CONS 'Throwcontrol NIL)))
   (T (shen.sys-error 'shen.construct-premiss-literal))))
 
-(DEFUN shen.construct-context (V1833 V1834)
- (COND ((AND (EQ 'true V1833) (NULL V1834)) 'Context_1957)
-  ((AND (EQ 'false V1833) (NULL V1834)) 'ContextOut_1957)
-  ((CONSP V1834)
+(DEFUN shen.construct-context (V1836 V1837)
+ (COND ((AND (EQ 'true V1836) (NULL V1837)) 'Context_1957)
+  ((AND (EQ 'false V1836) (NULL V1837)) 'ContextOut_1957)
+  ((CONSP V1837)
    (CONS 'cons
-    (CONS (shen.recursive_cons_form (CAR V1834))
-     (CONS (shen.construct-context V1833 (CDR V1834)) NIL))))
+    (CONS (shen.recursive_cons_form (CAR V1837))
+     (CONS (shen.construct-context V1836 (CDR V1837)) NIL))))
   (T (shen.sys-error 'shen.construct-context))))
 
-(DEFUN shen.recursive_cons_form (V1835)
+(DEFUN shen.recursive_cons_form (V1838)
  (COND
-  ((CONSP V1835)
+  ((CONSP V1838)
    (CONS 'cons
-    (CONS (shen.recursive_cons_form (CAR V1835))
-     (CONS (shen.recursive_cons_form (CDR V1835)) NIL))))
-  (T V1835)))
+    (CONS (shen.recursive_cons_form (CAR V1838))
+     (CONS (shen.recursive_cons_form (CDR V1838)) NIL))))
+  (T V1838)))
 
-(DEFUN preclude (V1836)
- (shen.preclude-h (map #'(LAMBDA (X1672) (shen.intern-type X1672)) V1836)))
+(DEFUN preclude (V1839)
+ (shen.preclude-h (map #'(LAMBDA (X1675) (shen.intern-type X1675)) V1839)))
 
-(DEFUN shen.preclude-h (V1837)
+(DEFUN shen.preclude-h (V1840)
  (LET
   ((FilterDatatypes
-    (set 'shen.*datatypes* (difference shen.*datatypes* V1837))))
+    (set 'shen.*datatypes* (difference shen.*datatypes* V1840))))
   shen.*datatypes*))
 
-(DEFUN include (V1838)
- (shen.include-h (map #'(LAMBDA (X1673) (shen.intern-type X1673)) V1838)))
+(DEFUN include (V1841)
+ (shen.include-h (map #'(LAMBDA (X1676) (shen.intern-type X1676)) V1841)))
 
-(DEFUN shen.include-h (V1839)
- (LET ((ValidTypes (intersection V1839 shen.*alldatatypes*)))
+(DEFUN shen.include-h (V1842)
+ (LET ((ValidTypes (intersection V1842 shen.*alldatatypes*)))
   (LET
    ((NewDatatypes (set 'shen.*datatypes* (union ValidTypes shen.*datatypes*))))
    shen.*datatypes*)))
 
-(DEFUN preclude-all-but (V1840)
+(DEFUN preclude-all-but (V1843)
  (shen.preclude-h
   (difference shen.*alldatatypes*
-   (map #'(LAMBDA (X1674) (shen.intern-type X1674)) V1840))))
+   (map #'(LAMBDA (X1677) (shen.intern-type X1677)) V1843))))
 
-(DEFUN include-all-but (V1841)
+(DEFUN include-all-but (V1844)
  (shen.include-h
   (difference shen.*alldatatypes*
-   (map #'(LAMBDA (X1675) (shen.intern-type X1675)) V1841))))
+   (map #'(LAMBDA (X1678) (shen.intern-type X1678)) V1844))))
 
-(DEFUN shen.synonyms-help (V1846)
+(DEFUN shen.synonyms-help (V1849)
  (COND
-  ((NULL V1846)
+  ((NULL V1849)
    (shen.demodulation-function shen.*tc*
-    (mapcan #'(LAMBDA (X1676) (shen.demod-rule X1676)) shen.*synonyms*)))
-  ((AND (CONSP V1846) (CONSP (CDR V1846)))
+    (mapcan #'(LAMBDA (X1679) (shen.demod-rule X1679)) shen.*synonyms*)))
+  ((AND (CONSP V1849) (CONSP (CDR V1849)))
    (LET
     ((Vs
-      (difference (shen.extract_vars (CAR (CDR V1846)))
-       (shen.extract_vars (CAR V1846)))))
+      (difference (shen.extract_vars (CAR (CDR V1849)))
+       (shen.extract_vars (CAR V1849)))))
     (IF (NULL Vs)
      (do
-      (shen.pushnew (CONS (CAR V1846) (CONS (CAR (CDR V1846)) NIL))
+      (shen.pushnew (CONS (CAR V1849) (CONS (CAR (CDR V1849)) NIL))
        'shen.*synonyms*)
-      (shen.synonyms-help (CDR (CDR V1846))))
-     (shen.free_variable_warnings (CAR (CDR V1846)) Vs))))
+      (shen.synonyms-help (CDR (CDR V1849))))
+     (shen.free_variable_warnings (CAR (CDR V1849)) Vs))))
   (T
    (simple-error
     "odd number of synonyms
 "))))
 
-(DEFUN shen.pushnew (V1847 V1848)
- (IF (shen.wrapper (element? V1847 (value V1848))) (value V1848)
-  (set V1848 (CONS V1847 (value V1848)))))
+(DEFUN shen.pushnew (V1850 V1851)
+ (IF (shen.wrapper (element? V1850 (value V1851))) (value V1851)
+  (set V1851 (CONS V1850 (value V1851)))))
 
-(DEFUN shen.demod-rule (V1849)
+(DEFUN shen.demod-rule (V1852)
  (COND
-  ((AND (CONSP V1849) (AND (CONSP (CDR V1849)) (NULL (CDR (CDR V1849)))))
-   (CONS (shen.rcons_form (CAR V1849))
-    (CONS '-> (CONS (shen.rcons_form (CAR (CDR V1849))) NIL))))
+  ((AND (CONSP V1852) (AND (CONSP (CDR V1852)) (NULL (CDR (CDR V1852)))))
+   (CONS (shen.rcons_form (CAR V1852))
+    (CONS '-> (CONS (shen.rcons_form (CAR (CDR V1852))) NIL))))
   (T (shen.sys-error 'shen.demod-rule))))
 
-(DEFUN shen.demodulation-function (V1850 V1851)
+(DEFUN shen.demodulation-function (V1853 V1854)
  (do (tc '-)
   (do
-   (eval (CONS 'define (CONS 'shen.demod (APPEND V1851 (shen.default-rule)))))
-   (do (IF (shen.wrapper V1850) (tc '+) 'shen.skip) 'synonyms))))
+   (eval (CONS 'define (CONS 'shen.demod (APPEND V1854 (shen.default-rule)))))
+   (do (IF (shen.wrapper V1853) (tc '+) 'shen.skip) 'synonyms))))
 
 (DEFUN shen.default-rule NIL (CONS 'X (CONS '-> (CONS 'X NIL))))
 

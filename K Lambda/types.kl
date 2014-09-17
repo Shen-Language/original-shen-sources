@@ -47,14 +47,14 @@
 * explains this license in full.                                                        *
 *				 						                                                                    *
 *****************************************************************************************
-"(defun declare (V2163 V2164) (let Record (set shen.*signedfuncs* (cons (cons V2163 V2164) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2163 V2164) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2164)) (let F* (concat shen.type-signature-of- V2163) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2163)))))))))))
+"(defun declare (V2166 V2167) (let Record (set shen.*signedfuncs* (cons (cons V2166 V2167) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2166 V2167) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2167)) (let F* (concat shen.type-signature-of- V2166) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2166)))))))))))
 
-(defun shen.demodulate (V2165) (trap-error (let Demod (shen.walk (lambda X2162 (shen.demod X2162)) V2165) (if (= Demod V2165) V2165 (shen.demodulate Demod))) (lambda E V2165)))
+(defun shen.demodulate (V2168) (trap-error (let Demod (shen.walk (lambda X2165 (shen.demod X2165)) V2168) (if (= Demod V2168) V2168 (shen.demodulate Demod))) (lambda E V2168)))
 
-(defun shen.variancy-test (V2166 V2167) (let TypeF (shen.typecheck V2166 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2167) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2166 " may create errors
+(defun shen.variancy-test (V2169 V2170) (let TypeF (shen.typecheck V2169 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2170) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2169 " may create errors
 " shen.a)) (stoutput)))) shen.skip)))
 
-(defun shen.variant? (V2176 V2177) (cond ((= V2177 V2176) true) ((and (cons? V2176) (and (cons? V2177) (= (hd V2177) (hd V2176)))) (shen.variant? (tl V2176) (tl V2177))) ((and (cons? V2176) (and (cons? V2177) (and (shen.pvar? (hd V2176)) (variable? (hd V2177))))) (shen.variant? (subst shen.a (hd V2176) (tl V2176)) (subst shen.a (hd V2177) (tl V2177)))) ((and (cons? V2176) (and (cons? (hd V2176)) (and (cons? V2177) (cons? (hd V2177))))) (shen.variant? (append (hd V2176) (tl V2176)) (append (hd V2177) (tl V2177)))) (true false)))
+(defun shen.variant? (V2179 V2180) (cond ((= V2180 V2179) true) ((and (cons? V2179) (and (cons? V2180) (= (hd V2180) (hd V2179)))) (shen.variant? (tl V2179) (tl V2180))) ((and (cons? V2179) (and (cons? V2180) (and (shen.pvar? (hd V2179)) (variable? (hd V2180))))) (shen.variant? (subst shen.a (hd V2179) (tl V2179)) (subst shen.a (hd V2180) (tl V2180)))) ((and (cons? V2179) (and (cons? (hd V2179)) (and (cons? V2180) (cons? (hd V2180))))) (shen.variant? (append (hd V2179) (tl V2179)) (append (hd V2180) (tl V2180)))) (true false)))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
 
@@ -133,6 +133,8 @@
 (declare hdstr (cons string (cons --> (cons string ()))))
 
 (declare if (cons boolean (cons --> (cons (cons A (cons --> (cons (cons A (cons --> (cons A ()))) ()))) ()))))
+
+(declare it (cons --> (cons string ())))
 
 (declare implementation (cons --> (cons string ())))
 
