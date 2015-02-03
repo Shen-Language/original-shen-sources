@@ -141,3 +141,25 @@ new CL backend
 Shen 16
 
 (it) introduced
+
+Shen 17
+
+BSD licensed
+easy source install
+bugfix in YACC
+CLisp overwrite.lsp file was not working (wrong prefixes) - fixed
+((* 7 8)) = 56 in Lisp backend fixed
+quit warn macro *macros* strong-warning ==> removed as systemf
+unput, package? added to system functions
+systemf returns its argument
+sum made systemf (totals a list)
+intprolog and dependent code removed
+non-left linear type checker
+SVREF fast vector access introduced for CL
+speed 3 compiler setting for CL
+macro list no longer requires symbol disambiguation
+protect not stripped properly - fixed
+Shen standard dot notation native Lisp interface code introduced
+
+
+

@@ -1,3 +1,28 @@
+"Copyright (c) 2010-2015, Mark Tarver
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of Mark Tarver may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+
 (DEFUN shen.mk-kl (V646) (LET ((Shen (read-file V646))) (LET ((KL (MAPCAR (QUOTE shen.produce-kl) Shen))) (LET ((KLString (shen.code-string KL))) (LET ((WriteKL (write-to-file (cn V646 ".kl") KLString))) (LET ((CL (MAPCAR (FUNCTION (LAMBDA (X) (shen.kl-to-lisp () X))) KL))) (LET ((CLString (shen.code-string CL))) (LET ((WriteCL (write-to-file (cn V646 ".lsp") CLString))) (QUOTE shen.ok))))))))) 
 
 (DEFUN shen.produce-kl (V647) (COND ((AND (CONSP V647) (AND (EQ (QUOTE define) (CAR V647)) (CONSP (CDR V647)))) (shen.shen->kl (CAR (CDR V647)) (CDR (CDR V647)))) (T V647))) 
@@ -27,8 +52,15 @@
         ((EQ F 'or) 'false)
         (T 'false))) 
 
-(DEFUN shen.curried-apply (V667 V668) (COND ((NULL V668) V667) ((CONSP V668) (shen.curried-apply (FUNCALL V667 (CAR V668)) (CDR V668))) (T (shen.f_error (QUOTE shen.curried-apply))))) 
-
+(DEFUN shen.curried-apply (V529 V530)
+ (COND ((AND (CONSP V530) (NULL (CDR V530))) (FUNCALL V529 (CAR V530)))
+  ((CONSP V530) (shen.curried-apply (FUNCALL V529 (CAR V530)) (CDR V530)))
+  (T  (simple-error
+  (cn "cannot apply "
+      (shen.app V529 "
+"
+                'shen.a))))))
+  
 (DEFUN shen.partial-application? (V669 V670) (LET ((Arity (trap-error (arity V669) (FUNCTION (LAMBDA (E) -1))))) (IF (shen.ABSEQUAL Arity -1) (QUOTE false) (IF (shen.ABSEQUAL Arity (length V670)) (QUOTE false) (IF (shen.wrapper (shen.greater? (length V670) Arity)) (QUOTE false) (QUOTE true)))))) 
 
 (DEFUN shen.partially-apply (V671 V672) (LET ((Arity (arity V671))) (LET ((Lambda (shen.mk-lambda (CONS (shen.maplispsym V671) ()) Arity))) (shen.build-partial-application Lambda V672)))) 

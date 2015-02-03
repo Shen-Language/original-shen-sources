@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type"
 content="text/html; charset=iso-8859-1">
 <meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
-<title>Shen doc 16The Official Shen Standard</title>
+<title>Shen doc 17The Official Shen Standard</title>
 </head>
 
 <body>
@@ -17,7 +17,7 @@ content="text/html; charset=iso-8859-1">
         <td><div align="right"><table border="0" width="100%">
             <tr>
                 <td valign="top"><font size="7" face="Impact">Shen
-                doc 16<br>
+                doc 17<br>
                 </font><font size="6" face="Impact">The Official
                 Shen Standard</font><table border="0"
                 cellspacing="0">
@@ -50,9 +50,6 @@ content="text/html; charset=iso-8859-1">
                     </font><a href="#Future Development of Shen"><font
                     size="2" face="Verdana">Future Development of
                     Shen</font></a><font size="2" face="Verdana"><br>
-                    </font><a href="#The Shen License"><font
-                    size="2" face="Verdana">The Shen License</font></a><font
-                    size="2" face="Verdana"><br>
                     </font><a href="#The Basic Types in Shen"><font
                     size="2" face="Verdana">Basic Types in Shen
                     and K</font><font size="2" face="Symbol">l</font></a><font
@@ -359,27 +356,6 @@ content="text/html; charset=iso-8859-1">
         follows this convention: all spec changes increment the
         leading digit; all patches increment the number following
         the point. </font></p>
-        <p><a name="The Shen License"></a><font size="3"
-        face="Verdana"><strong>The Shen License</strong></font></p>
-        <p><font size="2" face="Verdana">The Shen license is a
-        freeware license that enables you to freely use Shen for
-        commercial purposes. You are free to write application
-        programs for Shen and do what you want with them. <u>However
-        you are not free to modify Shen or produce a derivative
-        versions of this work and distribute it unless what you
-        produce conforms to the language standard</u>. </font></p>
-        <p><font size="2" face="Verdana">This standard is fixed
-        by Dr Mark Tarver and is described in the latest <strong>Shen
-        doc</strong> document. The standard in detail is largely
-        explained in <em>The Book of Shen</em>.</font></p>
-        <p><font size="2" face="Verdana">The motivation for these
-        restrictions is simple. We want to build a community
-        around a reliable standard platform that people can
-        depend on. Unlicensed, non-conformant and buggy hacks do
-        not help us in this mission. The detailed license and
-        it's explanation can be read </font><a href="license.htm"><font
-        size="2" face="Verdana">here</font></a><font size="2"
-        face="Verdana">.</font></p>
         <p align="left"><a name="The Basic Types in Shen"></a><font
         size="3" face="Verdana"><strong>The Basic Types in Shen
         and K</strong></font><font size="3" face="Symbol"><strong>l</strong></font></p>
@@ -1239,25 +1215,30 @@ content="text/html; charset=iso-8859-1">
         function <strong>external</strong> takes a package name
         and returns the list of all those symbols which have been
         declared external to that package at the point the
-        function is called. Thus if the package P has been
-        invoked twice with external symbol lists L<sub>1</sub>
-        and L<sub>2</sub>, then (external P) will return the
-        union of L<sub>1</sub> and L<sub>2</sub>.</font></p>
+        function is called. If the package does not exist, an
+        error is raised.</font></p>
         <p align="left"><font size="2" face="Verdana">Note that
         Shen will allow you to reference symbols that are
         internal to a package by citing the package name (e.g. <strong>mypackage.foo</strong>).
         However the package must have been created by the package
-        command and if mypackage has not been loaded then <strong>package
-        mypackage has not been used </strong>will appear as an
-        error message.</font></p>
+        command and if <strong>mypackage</strong> has not been
+        loaded then <strong>package mypackage has not been used </strong>will
+        appear as an error message.</font></p>
         <p align="left"><font size="2" face="Verdana">Symbols
         which are external to the Shen package may not be
         redefined; the user cannot redefine <strong>append</strong>
-        for instance. The function <strong>systemf </strong>applied
-        to any symbol gives that symbol the authority of an
-        external symbol of the Shen package and the functional
-        definition attached to that symbol cannot thereafter be
-        overwritten.</font></p>
+        for instance. The function <strong>systemf </strong>of
+        type <strong>symbol --&gt; symbol</strong> applied to any
+        symbol gives that symbol the authority of an external
+        symbol of the Shen package and the functional definition
+        attached to that symbol cannot thereafter be overwritten.
+        From version 17, <strong>systemf </strong>returns its
+        argument.</font></p>
+        <p align="left"><font size="2" face="Verdana">Version 17
+        introduced <strong>package?</strong> of type <strong>symbol
+        --&gt; boolean</strong> which returns <strong>true</strong>
+        when the package exists and <strong>false</strong>
+        otherwise. </font></p>
         <p align="left"><a name="Prolog"></a><font size="3"
         face="Verdana"><strong>Prolog</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
@@ -1400,10 +1381,10 @@ content="text/html; charset=iso-8859-1">
                 to a value outside of Prolog</font></td>
             </tr>
         </table>
-        <p align="left"><font size="2" face="Verdana">retrieve
-        was introduced in version 14 to allow Prolog to be called
-        with a variable whose binding is made outside Prolog.
-        Thus <strong>(foo a) </strong>in</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>receive
+        </strong>was introduced in version 14 to allow Prolog to
+        be called with a variable whose binding is made outside
+        Prolog. Thus <strong>(foo a) </strong>in</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>(define
         foo<br>
         X -&gt; (prolog? (receive X) (bar X X)))</strong></font></p>
@@ -1413,11 +1394,8 @@ content="text/html; charset=iso-8859-1">
         face="Verdana"><strong>Shen-YACC II</strong></font></p>
         <p align="left"><font size="2" face="Verdana">Shen
         contains a YACC, just as Qi II, but the syntax was
-        modified in 9.0 to bring it closer to Shen. In addition
-        Shen-YACC II was provided a type theory which meant that
-        Shen-YACC programs could themselves be typechecked, a
-        feature that was lacking in Qi-YACC and Shen-YACC I. This
-        section briefly describes the differences.</font></p>
+        modified in 9.0 to bring it closer to Shen. This section
+        briefly describes the differences.</font></p>
         <p align="left"><font size="2" face="Verdana">The <strong>-*-</strong>
         (ditto <strong>-s-</strong> and <strong>-o-</strong>)
         indicating the head of the input stream is gone from YACC
@@ -1433,7 +1411,7 @@ content="text/html; charset=iso-8859-1">
         X := true where (element? X [0 1]);<br>
         &lt;e&gt; := false;)</strong></font></p>
         <p align="left"><font size="2" face="Verdana"><strong>&lt;!&gt;
-        consumes the remaining input.</strong></font></p>
+        </strong>consumes the remaining input.</font></p>
         <p align="left"><font size="2" face="Verdana"><strong>(defcc
         &lt;tl&gt;<br>
         _ &lt;!&gt; := &lt;!&gt;;)</strong></font></p>
@@ -1775,8 +1753,7 @@ content="text/html; charset=iso-8859-1">
         default <strong>X -&gt; X</strong> at the bottom of a
         macro (as is needed in Qi II) - this is inserted
         automatically. Shen macros are tied into the Shen <strong>eval</strong>
-        function (see eval below). <strong>*macros* </strong>contains
-        the list of current macros. The function <strong>macroexpand</strong>
+        function (see eval below). The function <strong>macroexpand</strong>
         applies the list of current macros to the top level of an
         expression.</font></p>
         <p align="left"><font size="2" face="Verdana">The mode of
@@ -2289,12 +2266,10 @@ content="text/html; charset=iso-8859-1">
         which all files are read or written. <strong>*version*</strong>
         is bound to a string detailing the release of Shen.<strong>
         *maximum-print-sequence-size* </strong>determines the
-        maximum size to which a sequence is fully printed. <strong>*printer*
-        </strong>is bound to the list of functions used to print
-        off any output. <strong>*macros* </strong>contains the
-        list of current macros. <strong>*hush*</strong> is bound
-        to a boolean, by default <strong>false</strong>, and
-        regulates printing.</font></p>
+        maximum size to which a sequence is fully printed. <strong>*macros*
+        </strong>contains the list of current macros. <strong>*hush*</strong>
+        is bound to a boolean, by default <strong>false</strong>,
+        and regulates printing.</font></p>
         <p align="left"><a name="Property Lists and Hashing"></a><font
         size="3" face="Verdana"><strong>Property Vectors and
         Hashing</strong></font></p>
@@ -2306,9 +2281,10 @@ content="text/html; charset=iso-8859-1">
         to hold 20,000 elements. </font></p>
         <p align="left"><font size="2" face="Verdana">The
         expression <strong>(put Mark sex male)</strong> creates a
-        pointer sex from <strong>Mark</strong> to the object <strong>male</strong>.
-        The expression <strong>(get Mark sex)</strong> retrieves <strong>male</strong>.
-        If no pointer exists from the object then <strong>get</strong>
+        pointer <strong>sex</strong> from <strong>Mark</strong>
+        to the object <strong>male</strong>. The expression <strong>(get
+        Mark sex)</strong> retrieves <strong>male</strong>. If no
+        pointer exists from the object then <strong>get</strong>
         returns an error.</font></p>
         <p align="left"><font size="2" face="Verdana">The
         functions <strong>put</strong> and <strong>get</strong>
@@ -2355,6 +2331,13 @@ content="text/html; charset=iso-8859-1">
         *myvector*))</strong> will use the vector <strong>*myvector*</strong>
         as the hashing table. If the optional argument is missing
         then <strong>*property-vector* </strong>is used.</font></p>
+        <p align="left"><font size="2" face="Verdana">In version
+        17 <strong>unput</strong> was introduced which cancels
+        the effect of <strong>put</strong>. <strong>(unput Mark
+        sex) </strong>will remove the pointer. Again this
+        function allows for an optional vector argument which
+        defaults unless specified otherwise to the property
+        vector.</font></p>
         <p align="left"><font size="2" face="Verdana">The hash
         function <strong>hash </strong>takes as arguments a Shen
         object X and a positive number N (which need not be
@@ -2575,9 +2558,9 @@ content="text/html; charset=iso-8859-1">
         size="2" face="Verdana"> in Shen and have their own
         hard-coded type rules; they are not type checked in
         curried form and do not sustain type secure currying.</font></p>
-        <p align="left"><font size="2" face="Verdana">@p @s @v
-        cons lambda let type where input+ define defmacro
-        datatype /. synonyms open</font></p>
+        <p align="left"><font size="2" face="Verdana"><strong>@p
+        @s @v cons lambda let type where input+ define defmacro
+        datatype /. synonyms open</strong></font></p>
         </td>
     </tr>
 </table>

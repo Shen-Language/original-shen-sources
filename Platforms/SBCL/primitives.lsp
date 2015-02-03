@@ -1,19 +1,27 @@
+"Copyright (c) 2010-2015, Mark Tarver
 
-"                                                   The License
- 
- The user is free to produce commercial applications with the software, to distribute these applications in source or binary  form, and to charge monies for them as he sees fit and in concordance with the laws of the land subject to the following  license.
- 
- 1. The license applies to all the software and all derived software and must appear on such.
- 2. It is illegal to distribute the software without this license attached to it and use of the software implies agreement 
-    with the license as such. It is illegal for anyone who is not the copyright holder to tamper with or change the license.
- 3. Neither the names of Lambda Associates or the copyright holder may be used to endorse or promote products built using
-     the software without specific prior written permission from the copyright holder.
- 4. That possession of this license does not confer on the copyright holder any special contractual obligation towards the    user. That in no event shall the copyright holder be liable for any direct, indirect, incidental, special, exemplary or   consequential damages (including but not limited to procurement of substitute goods or services, loss of use, data, or    profits; or business interruption), however caused and on any theory of liability, whether in contract, strict liability   or tort (including negligence) arising in any way out of the use of the software, even if advised of the possibility of   such damage. 
-5. It is permitted for the user to change the software, for the purpose of improving performance, correcting an error, or    porting to a new platform, and distribute the modified version of Shen (hereafter the modified version) provided the     resulting program conforms in all respects to the Shen standard and is issued under that title. The user must it clear   with his distribution that he/she is the author of the changes and what these changes are and why. 
-6. Derived versions of this software in whatever form are subject to the same restrictions. In particular it is not          permitted to make derived copies of this software which do not conform to the Shen standard or appear under a different title.
-7. It is permitted to distribute versions of Shen which incorporate libraries, graphics or other facilities which are not    part of the Shen standard.
+All rights reserved.
 
-For an explication of this license see http://www.lambdassociates.org/News/june11/license.htm which explains this license in full."
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of Mark Tarver may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (SETQ *user-syntax-in* NIL)
 
@@ -101,9 +109,9 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
 
 (DEFUN absvector? (X) (IF (ARRAYP X) 'true 'false))
 
-(DEFUN address-> (Vector N Value) (SETF (AREF Vector N) Value) Vector)
+(DEFUN address-> (Vector N Value) (SETF (SVREF Vector N) Value) Vector)
 
-(DEFUN <-address (Vector N) (AREF Vector N))
+(DEFUN <-address (Vector N) (SVREF Vector N))
         
 (DEFUN read-byte (S) 
   (READ-BYTE S NIL -1))
@@ -112,13 +120,23 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
    (LET ((Path (FORMAT NIL "~A~A" *home-directory* String)))
         (shen.openh Path Direction)))              
 
+;(DEFUN shen.openh (Path Direction) 
+   ;   (COND ((EQ Direction 'in) 
+          ;   (OPEN Path :DIRECTION :INPUT 
+           ;             :ELEMENT-TYPE 'UNSIGNED-BYTE)) 
+          ;  ((EQ Direction 'out) 
+           ;  (OPEN Path :DIRECTION :OUTPUT 
+            ;            :ELEMENT-TYPE 'UNSIGNED-BYTE 
+              ;          :IF-EXISTS :SUPERSEDE)) 
+           ; (T (ERROR "invalid direction"))))
+
 (DEFUN shen.openh (Path Direction) 
       (COND ((EQ Direction 'in) 
              (OPEN Path :DIRECTION :INPUT 
-                        :ELEMENT-TYPE 'UNSIGNED-BYTE)) 
+                        :ELEMENT-TYPE :DEFAULT)) 
             ((EQ Direction 'out) 
              (OPEN Path :DIRECTION :OUTPUT 
-                        ;:ELEMENT-TYPE 'UNSIGNED-BYTE 
+                        :ELEMENT-TYPE :DEFAULT
                         :IF-EXISTS :SUPERSEDE)) 
             (T (ERROR "invalid direction"))))
 
@@ -173,8 +191,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
           (cn "|" (shen.process-string (SUBSEQ X 8))))
          (T (cn (pos X 0) (shen.process-string (tlstr X)))))) 
 
-;(DEFUN function (X) (SYMBOL-FUNCTION (shen.maplispsym X)))
-   
 (DEFUN get-time (Time) 
   (COND ((EQ Time 'run)
          (* 1.0 (/ (GET-INTERNAL-RUN-TIME) 
@@ -182,6 +198,11 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
         ((EQ Time 'unix)
                      (- (GET-UNIVERSAL-TIME) 2208988800))
         (T (ERROR "get-time does not understand the parameter ~A~%" Time))))
+
+(DEFUN shen.double-precision (X)
+  (IF (INTEGERP X) X (COERCE X 'DOUBLE-FLOAT)))
+
+(DECLAIM (INLINE shen.double-precision))
 
 (DEFUN shen.multiply (X Y) 
   (* (shen.double-precision X)(shen.double-precision Y)))
@@ -198,9 +219,6 @@ For an explication of this license see http://www.lambdassociates.org/News/june1
                       (IF (INTEGERP Div)
                            Div
                           (* (COERCE 1.0 'DOUBLE-FLOAT) Div))))
-
-(DEFUN shen.double-precision (X)
-  (IF (INTEGERP X) X (COERCE X 'DOUBLE-FLOAT)))
 
 (DEFUN shen.greater? (X Y) (IF (> X Y) 'true 'false))
 
