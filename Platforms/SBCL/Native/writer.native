@@ -1,0 +1,263 @@
+
+"Copyright (c) 2015, Mark Tarver
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of Mark Tarver may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+
+(DEFUN pr (V2338 V2339)
+  (trap-error (shen.prh V2338 V2339 0) #'(LAMBDA (E) V2338)))
+
+(DEFUN shen.prh (V2340 V2341 V2342)
+  (shen.prh V2340 V2341 (shen.write-char-and-inc V2340 V2341 V2342)))
+
+(DEFUN shen.write-char-and-inc (V2343 V2344 V2345)
+  (do (write-byte (string->n (pos V2343 V2345)) V2344) (shen.add V2345 1)))
+
+(DEFUN print (V2346)
+  (LET ((String (shen.insert V2346 "~S")))
+    (LET ((Print (shen.prhush String (stoutput))))
+      V2346)))
+
+(DEFUN shen.prhush (V2347 V2348)
+  (IF (shen.wrapper *hush*)
+      V2347
+      (pr V2347 V2348)))
+
+(DEFUN shen.mkstr (V2349 V2350)
+  (COND ((STRINGP V2349) (shen.mkstr-l (shen.proc-nl V2349) V2350))
+        (T (shen.mkstr-r (CONS 'shen.proc-nl (CONS V2349 NIL)) V2350))))
+
+(DEFUN shen.mkstr-l (V2351 V2352)
+  (COND ((NULL V2352) V2351)
+        ((CONSP V2352)
+         (shen.mkstr-l (shen.insert-l (CAR V2352) V2351) (CDR V2352)))
+        (T (shen.f_error 'shen.mkstr-l))))
+
+(DEFUN shen.insert-l (V2355 V2356)
+  (COND ((EQUAL "" V2356) "")
+        ((AND (shen.wrapper (shen.+string? V2356))
+              (AND (EQUAL "~" (pos V2356 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2356)))
+                        (EQUAL "A" (pos (tlstr V2356) 0)))))
+         (CONS 'shen.app
+               (CONS V2355 (CONS (tlstr (tlstr V2356)) (CONS 'shen.a NIL)))))
+        ((AND (shen.wrapper (shen.+string? V2356))
+              (AND (EQUAL "~" (pos V2356 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2356)))
+                        (EQUAL "R" (pos (tlstr V2356) 0)))))
+         (CONS 'shen.app
+               (CONS V2355 (CONS (tlstr (tlstr V2356)) (CONS 'shen.r NIL)))))
+        ((AND (shen.wrapper (shen.+string? V2356))
+              (AND (EQUAL "~" (pos V2356 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2356)))
+                        (EQUAL "S" (pos (tlstr V2356) 0)))))
+         (CONS 'shen.app
+               (CONS V2355 (CONS (tlstr (tlstr V2356)) (CONS 'shen.s NIL)))))
+        ((shen.wrapper (shen.+string? V2356))
+         (shen.factor-cn
+          (CONS 'cn
+                (CONS (pos V2356 0)
+                      (CONS (shen.insert-l V2355 (tlstr V2356)) NIL)))))
+        ((AND (CONSP V2356)
+              (AND (EQ 'cn (CAR V2356))
+                   (AND (CONSP (CDR V2356))
+                        (AND (CONSP (CDR (CDR V2356)))
+                             (NULL (CDR (CDR (CDR V2356))))))))
+         (CONS 'cn
+               (CONS (CAR (CDR V2356))
+                     (CONS (shen.insert-l V2355 (CAR (CDR (CDR V2356))))
+                           NIL))))
+        ((AND (CONSP V2356)
+              (AND (EQ 'shen.app (CAR V2356))
+                   (AND (CONSP (CDR V2356))
+                        (AND (CONSP (CDR (CDR V2356)))
+                             (AND (CONSP (CDR (CDR (CDR V2356))))
+                                  (NULL (CDR (CDR (CDR (CDR V2356))))))))))
+         (CONS 'shen.app
+               (CONS (CAR (CDR V2356))
+                     (CONS (shen.insert-l V2355 (CAR (CDR (CDR V2356))))
+                           (CDR (CDR (CDR V2356)))))))
+        (T (shen.f_error 'shen.insert-l))))
+
+(DEFUN shen.factor-cn (V2357)
+  (COND
+   ((AND (CONSP V2357)
+         (AND (EQ 'cn (CAR V2357))
+              (AND (CONSP (CDR V2357))
+                   (AND (CONSP (CDR (CDR V2357)))
+                        (AND (CONSP (CAR (CDR (CDR V2357))))
+                             (AND (EQ 'cn (CAR (CAR (CDR (CDR V2357)))))
+                                  (AND (CONSP (CDR (CAR (CDR (CDR V2357)))))
+                                       (AND
+                                        (CONSP
+                                         (CDR (CDR (CAR (CDR (CDR V2357))))))
+                                        (AND
+                                         (NULL
+                                          (CDR
+                                           (CDR
+                                            (CDR (CAR (CDR (CDR V2357)))))))
+                                         (AND (NULL (CDR (CDR (CDR V2357))))
+                                              (AND (STRINGP (CAR (CDR V2357)))
+                                                   (STRINGP
+                                                    (CAR
+                                                     (CDR
+                                                      (CAR
+                                                       (CDR
+                                                        (CDR
+                                                         V2357)))))))))))))))))
+    (CONS 'cn
+          (CONS (cn (CAR (CDR V2357)) (CAR (CDR (CAR (CDR (CDR V2357))))))
+                (CDR (CDR (CAR (CDR (CDR V2357))))))))
+   (T V2357)))
+
+(DEFUN shen.proc-nl (V2358)
+  (COND ((EQUAL "" V2358) "")
+        ((AND (shen.wrapper (shen.+string? V2358))
+              (AND (EQUAL "~" (pos V2358 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2358)))
+                        (EQUAL "%" (pos (tlstr V2358) 0)))))
+         (cn (n->string 10) (shen.proc-nl (tlstr (tlstr V2358)))))
+        ((shen.wrapper (shen.+string? V2358))
+         (cn (pos V2358 0) (shen.proc-nl (tlstr V2358))))
+        (T (shen.f_error 'shen.proc-nl))))
+
+(DEFUN shen.mkstr-r (V2359 V2360)
+  (COND ((NULL V2360) V2359)
+        ((CONSP V2360)
+         (shen.mkstr-r (CONS 'shen.insert (CONS (CAR V2360) (CONS V2359 NIL)))
+          (CDR V2360)))
+        (T (shen.f_error 'shen.mkstr-r))))
+
+(DEFUN shen.insert (V2361 V2362) (shen.insert-h V2361 V2362 ""))
+
+(DEFUN shen.insert-h (V2365 V2366 V2367)
+  (COND ((EQUAL "" V2366) V2367)
+        ((AND (shen.wrapper (shen.+string? V2366))
+              (AND (EQUAL "~" (pos V2366 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2366)))
+                        (EQUAL "A" (pos (tlstr V2366) 0)))))
+         (cn V2367 (shen.app V2365 (tlstr (tlstr V2366)) 'shen.a)))
+        ((AND (shen.wrapper (shen.+string? V2366))
+              (AND (EQUAL "~" (pos V2366 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2366)))
+                        (EQUAL "R" (pos (tlstr V2366) 0)))))
+         (cn V2367 (shen.app V2365 (tlstr (tlstr V2366)) 'shen.r)))
+        ((AND (shen.wrapper (shen.+string? V2366))
+              (AND (EQUAL "~" (pos V2366 0))
+                   (AND (shen.wrapper (shen.+string? (tlstr V2366)))
+                        (EQUAL "S" (pos (tlstr V2366) 0)))))
+         (cn V2367 (shen.app V2365 (tlstr (tlstr V2366)) 'shen.s)))
+        ((shen.wrapper (shen.+string? V2366))
+         (shen.insert-h V2365 (tlstr V2366) (cn V2367 (pos V2366 0))))
+        (T (shen.f_error 'shen.insert-h))))
+
+(DEFUN shen.app (V2368 V2369 V2370) (cn (shen.arg->str V2368 V2370) V2369))
+
+(DEFUN shen.arg->str (V2376 V2377)
+  (COND ((EQ V2376 (fail)) "...")
+        ((shen.wrapper (shen.list? V2376)) (shen.list->str V2376 V2377))
+        ((STRINGP V2376) (shen.str->str V2376 V2377))
+        ((shen.wrapper (absvector? V2376)) (shen.vector->str V2376 V2377))
+        (T (shen.atom->str V2376))))
+
+(DEFUN shen.list->str (V2378 V2379)
+  (COND
+   ((EQ 'shen.r V2379)
+    (@s "(" (@s (shen.iter-list V2378 'shen.r (shen.maxseq)) ")")))
+   (T (@s "[" (@s (shen.iter-list V2378 V2379 (shen.maxseq)) "]")))))
+
+(DEFUN shen.maxseq () *maximum-print-sequence-size*)
+
+(DEFUN shen.iter-list (V2390 V2391 V2392)
+  (COND ((NULL V2390) "") ((shen.ABSEQUAL 0 V2392) "... etc")
+        ((AND (CONSP V2390) (NULL (CDR V2390)))
+         (shen.arg->str (CAR V2390) V2391))
+        ((CONSP V2390)
+         (@s (shen.arg->str (CAR V2390) V2391)
+             (@s " "
+                 (shen.iter-list (CDR V2390) V2391 (shen.subtract V2392 1)))))
+        (T (@s "|" (@s " " (shen.arg->str V2390 V2391))))))
+
+(DEFUN shen.str->str (V2397 V2398)
+  (COND ((EQ 'shen.a V2398) V2397)
+        (T (@s (n->string 34) (@s V2397 (n->string 34))))))
+
+(DEFUN shen.vector->str (V2399 V2400)
+  (IF (shen.wrapper (shen.print-vector? V2399))
+      (shen.apply (<-address V2399 0) (LIST V2399))
+      (IF (shen.wrapper (vector? V2399))
+          (@s "<" (@s (shen.iter-vector V2399 1 V2400 (shen.maxseq)) ">"))
+          (@s "<"
+              (@s "<"
+                  (@s (shen.iter-vector V2399 0 V2400 (shen.maxseq)) ">>"))))))
+
+(DEFUN shen.print-vector? (V2401)
+  (LET ((Zero (<-address V2401 0)))
+    (IF (EQ Zero 'shen.tuple)
+        'true
+        (IF (EQ Zero 'shen.pvar)
+            'true
+            (IF (NOT (NUMBERP Zero))
+                (shen.fbound? Zero)
+                'false)))))
+
+(DEFUN shen.fbound? (V2402)
+  (trap-error (do (ps V2402) 'true) #'(LAMBDA (E) 'false)))
+
+(DEFUN shen.tuple (V2403)
+  (cn "(@p "
+      (shen.app (<-address V2403 1)
+       (cn " " (shen.app (<-address V2403 2) ")" 'shen.s)) 'shen.s)))
+
+(DEFUN shen.iter-vector (V2410 V2411 V2412 V2413)
+  (COND ((shen.ABSEQUAL 0 V2413) "... etc")
+        (T
+         (LET ((Item
+                (trap-error (<-address V2410 V2411)
+                            #'(LAMBDA (E) 'shen.out-of-bounds))))
+           (LET ((Next
+                  (trap-error (<-address V2410 (shen.add V2411 1))
+                              #'(LAMBDA (E) 'shen.out-of-bounds))))
+             (IF (EQ Item 'shen.out-of-bounds)
+                 ""
+                 (IF (EQ Next 'shen.out-of-bounds)
+                     (shen.arg->str Item V2412)
+                     (@s (shen.arg->str Item V2412)
+                         (@s " "
+                             (shen.iter-vector V2410 (shen.add V2411 1) V2412
+                              (shen.subtract V2413 1)))))))))))
+
+(DEFUN shen.atom->str (V2414)
+  (trap-error (str V2414) #'(LAMBDA (E) (shen.funexstring))))
+
+(DEFUN shen.funexstring ()
+  (@s ""
+      (@s "f"
+          (@s "u"
+              (@s "n"
+                  (@s "e"
+                      (@s (shen.arg->str (gensym (intern "x")) 'shen.a)
+                          "")))))))
+
+(DEFUN shen.list? (V2415) (or (empty? V2415) (cons? V2415)))
+

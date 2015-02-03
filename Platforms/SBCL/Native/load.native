@@ -1,0 +1,140 @@
+
+"Copyright (c) 2015, Mark Tarver
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of Mark Tarver may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+
+(DEFUN load (V724)
+  (LET ((Load
+         (LET ((Start (get-time 'run)))
+           (LET ((Result (shen.load-help shen.*tc* (read-file V724))))
+             (LET ((Finish (get-time 'run)))
+               (LET ((Time (shen.subtract Finish Start)))
+                 (LET ((Message
+                        (shen.prhush
+                         (cn "
+run time: "
+                             (cn (str Time) " secs
+"))
+                         (stoutput))))
+                   Result)))))))
+    (LET ((Infs
+           (IF (shen.wrapper shen.*tc*)
+               (shen.prhush
+                (cn "
+typechecked in "
+                    (shen.app (inferences) " inferences
+"
+                     'shen.a))
+                (stoutput))
+               'shen.skip)))
+      'loaded)))
+
+(DEFUN shen.load-help (V729 V730)
+  (COND
+   ((EQ 'false V729)
+    (map
+     #'(LAMBDA (X)
+         (shen.prhush
+          (shen.app (shen.eval-without-macros X) "
+"
+           'shen.s)
+          (stoutput)))
+     V730))
+   (T
+    (LET ((RemoveSynonyms (mapcan 'shen.remove-synonyms V730)))
+      (LET ((Table (mapcan 'shen.typetable RemoveSynonyms)))
+        (LET ((Assume (map 'shen.assumetype Table)))
+          (trap-error (map 'shen.typecheck-and-load RemoveSynonyms)
+                      #'(LAMBDA (E) (shen.unwind-types E Table)))))))))
+
+(DEFUN shen.remove-synonyms (V731)
+  (COND
+   ((AND (CONSP V731) (EQ 'shen.synonyms-help (CAR V731)))
+    (do (eval V731) NIL))
+   (T (CONS V731 NIL))))
+
+(DEFUN shen.typecheck-and-load (V732)
+  (do (nl 1) (shen.typecheck-and-evaluate V732 (gensym 'A))))
+
+(DEFUN shen.typetable (V737)
+  (COND
+   ((AND (CONSP V737) (AND (EQ 'define (CAR V737)) (CONSP (CDR V737))))
+    (LET ((Sig
+           (compile 'shen.<sig+rest> (CDR (CDR V737))
+                    #'(LAMBDA (E)
+                        (simple-error
+                         (shen.app (CAR (CDR V737)) " lacks a proper signature.
+"
+                          'shen.a))))))
+      (CONS (CONS (CAR (CDR V737)) Sig) NIL)))
+   (T NIL)))
+
+(DEFUN shen.assumetype (V738)
+  (COND ((CONSP V738) (declare (CAR V738) (CDR V738)))
+        (T (shen.f_error 'shen.assumetype))))
+
+(DEFUN shen.unwind-types (V743 V744)
+  (COND ((NULL V744) (simple-error (error-to-string V743)))
+        ((AND (CONSP V744) (CONSP (CAR V744)))
+         (do (shen.remtype (CAR (CAR V744)))
+             (shen.unwind-types V743 (CDR V744))))
+        (T (shen.f_error 'shen.unwind-types))))
+
+(DEFUN shen.remtype (V745)
+  (set 'shen.*signedfuncs* (shen.removetype V745 shen.*signedfuncs*)))
+
+(DEFUN shen.removetype (V751 V752)
+  (COND ((NULL V752) NIL)
+        ((AND (CONSP V752)
+              (AND (CONSP (CAR V752)) (shen.ABSEQUAL (CAR (CAR V752)) V751)))
+         (shen.removetype (CAR (CAR V752)) (CDR V752)))
+        ((CONSP V752) (CONS (CAR V752) (shen.removetype V751 (CDR V752))))
+        (T (shen.f_error 'shen.removetype))))
+
+(DEFUN shen.<sig+rest> (V753)
+  (LET ((Parse_shen.<signature> (shen.<signature> V753)))
+    (IF (NOT (EQ (fail) Parse_shen.<signature>))
+        (LET ((Parse_shen.<!> (shen.<!> Parse_shen.<signature>)))
+          (IF (NOT (EQ (fail) Parse_shen.<!>))
+              (shen.pair (CAR Parse_shen.<!>)
+                         (shen.hdtl Parse_shen.<signature>))
+              (fail)))
+        (fail))))
+
+(DEFUN write-to-file (V754 V755)
+  (LET ((Stream (open V754 'out)))
+    (LET ((String
+           (IF (STRINGP V755)
+               (shen.app V755 "
+
+"
+                'shen.a)
+               (shen.app V755 "
+
+"
+                'shen.s))))
+      (LET ((Write (pr String Stream)))
+        (LET ((Close (close Stream)))
+          V755)))))
+
