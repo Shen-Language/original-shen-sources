@@ -1,64 +1,38 @@
 
-"**********************************************************************************
-*                           The License						                                      *
-* 										                                                                  *
-* The user is free to produce commercial applications with the software, to 	          *
-* distribute these applications in source or binary  form, and to charge monies         *
-* for them as he sees fit and in concordance with the laws of the land subject 	        *
-* to the following license.							                                                *
-*										                                                                    * 
-* 1. The license applies to all the software and all derived software and 	            *
-*    must appear on such.							                                                  *
-*										                                                                    *
-* 2. It is illegal to distribute the software without this license attached	            *
-*    to it and use of the software implies agreement with the license as such.          *
-*    It is illegal for anyone who is not the copyright holder to tamper with 	          *
-*    or change the license.							                                                *
-*										                                                                    *
-* 3. Neither the names of Lambda Associates or the copyright holder may be used         *
-*    to endorse or promote products built using the software without specific 	        *
-*    prior written permission from the copyright holder.		                            *
-*										                                                                    *
-* 4. That possession of this license does not confer on the copyright holder 	          *
-*    any special contractual obligation towards the user. That in no event 	            * 
-*    shall the copyright holder be liable for any direct, indirect, incidental,        *   
-*    special, exemplary or consequential damages (including but not limited             *
-*    to procurement of substitute goods or services, loss of use, data, 	              * 
-*    interruption), however caused and on any theory of liability, whether in	          * 
-*    contract, strict liability or tort (including negligence) arising in any         	*
-*    way out of the use of the software, even if advised of the possibility of         	*
-*    such damage.						                                                        		* 
-*										                                                                    *
-* 5. It is permitted for the user to change the software, for the purpose of 	          *
-*    improving performance, correcting an error, or porting to a new platform, 	        *
-*    and distribute the derived version of Shen provided the resulting program 	        *
-*    conforms in all respects to the Shen standard and is issued under that             * 
-*    title. The user must make it clear with his distribution that he/she is 	          *
-*    the author of the changes and what these changes are and why. 		                  *
-*										                                                                    *
-* 6. Derived versions of this software in whatever form are subject to the same         *
-*    restrictions. In particular it is not permitted to make derived copies of          *
-*    this software which do not conform to the Shen standard or appear under a          *
-*    different title.								                                                    *
-*										                                                                    *
-*    It is permitted to distribute versions of Shen which incorporate libraries,        *
-*    graphics or other facilities which are not part of the Shen standard.	            *
-*										                                                                    *
-* For an explication of this license see www.shenlanguage.org/license.htm which         *
-* explains this license in full.                                                        *
-*				 						                                                                    *
-*****************************************************************************************
-"
+"Copyright (c) 2015, Mark Tarver
 
-(DEFUN declare (V2166 V2167)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of Mark Tarver may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+
+(DEFUN declare (V2321 V2322)
   (LET ((Record
          (set 'shen.*signedfuncs*
-              (CONS (CONS V2166 V2167) shen.*signedfuncs*))))
+              (CONS (CONS V2321 V2322) shen.*signedfuncs*))))
     (LET ((Variancy
-           (trap-error (shen.variancy-test V2166 V2167)
+           (trap-error (shen.variancy-test V2321 V2322)
                        #'(LAMBDA (E) 'shen.skip))))
-      (LET ((Type (shen.rcons_form (shen.demodulate V2167))))
-        (LET ((F* (concat 'shen.type-signature-of- V2166)))
+      (LET ((Type (shen.rcons_form (shen.demodulate V2322))))
+        (LET ((F* (concat 'shen.type-signature-of- V2321)))
           (LET ((Parameters (shen.parameters 1)))
             (LET ((Clause
                    (CONS (CONS F* (CONS 'X NIL))
@@ -78,47 +52,47 @@
                                                     (CONS 'Continuation NIL))
                                               (CONS '-> (CONS Code NIL))))))))
                     (LET ((Eval (shen.eval-without-macros ShenDef)))
-                      V2166)))))))))))
+                      V2321)))))))))))
 
-(DEFUN shen.demodulate (V2168)
+(DEFUN shen.demodulate (V2323)
   (trap-error
-   (LET ((Demod (shen.walk #'(LAMBDA (X2165) (shen.demod X2165)) V2168)))
-     (IF (shen.ABSEQUAL Demod V2168)
-         V2168
+   (LET ((Demod (shen.walk 'shen.demod V2323)))
+     (IF (shen.ABSEQUAL Demod V2323)
+         V2323
          (shen.demodulate Demod)))
-   #'(LAMBDA (E) V2168)))
+   #'(LAMBDA (E) V2323)))
 
-(DEFUN shen.variancy-test (V2169 V2170)
-  (LET ((TypeF (shen.typecheck V2169 'B)))
+(DEFUN shen.variancy-test (V2324 V2325)
+  (LET ((TypeF (shen.typecheck V2324 'B)))
     (LET ((Check
            (IF (EQ 'symbol TypeF)
                'shen.skip
-               (IF (shen.wrapper (shen.variant? TypeF V2170))
+               (IF (shen.wrapper (shen.variant? TypeF V2325))
                    'shen.skip
                    (shen.prhush
                     (cn "warning: changing the type of "
-                        (shen.app V2169 " may create errors
+                        (shen.app V2324 " may create errors
 "
                                   'shen.a))
                     (stoutput))))))
       'shen.skip)))
 
-(DEFUN shen.variant? (V2179 V2180)
-  (COND ((shen.ABSEQUAL V2180 V2179) 'true)
-        ((AND (CONSP V2179)
-              (AND (CONSP V2180) (shen.ABSEQUAL (CAR V2180) (CAR V2179))))
-         (shen.variant? (CDR V2179) (CDR V2180)))
-        ((AND (CONSP V2179)
-              (AND (CONSP V2180)
-                   (AND (shen.wrapper (shen.pvar? (CAR V2179)))
-                        (shen.wrapper (variable? (CAR V2180))))))
-         (shen.variant? (subst 'shen.a (CAR V2179) (CDR V2179))
-          (subst 'shen.a (CAR V2180) (CDR V2180))))
-        ((AND (CONSP V2179)
-              (AND (CONSP (CAR V2179))
-                   (AND (CONSP V2180) (CONSP (CAR V2180)))))
-         (shen.variant? (APPEND (CAR V2179) (CDR V2179))
-          (APPEND (CAR V2180) (CDR V2180))))
+(DEFUN shen.variant? (V2336 V2337)
+  (COND ((shen.ABSEQUAL V2337 V2336) 'true)
+        ((AND (CONSP V2336)
+              (AND (CONSP V2337) (shen.ABSEQUAL (CAR V2337) (CAR V2336))))
+         (shen.variant? (CDR V2336) (CDR V2337)))
+        ((AND (CONSP V2336)
+              (AND (CONSP V2337)
+                   (AND (shen.wrapper (shen.pvar? (CAR V2336)))
+                        (shen.wrapper (variable? (CAR V2337))))))
+         (shen.variant? (subst 'shen.a (CAR V2336) (CDR V2336))
+          (subst 'shen.a (CAR V2337) (CDR V2337))))
+        ((AND (CONSP V2336)
+              (AND (CONSP (CAR V2336))
+                   (AND (CONSP V2337) (CONSP (CAR V2337)))))
+         (shen.variant? (APPEND (CAR V2336) (CDR V2336))
+          (APPEND (CAR V2337) (CDR V2337))))
         (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
@@ -178,7 +152,7 @@
        (CONS '--> (CONS (CONS 'string (CONS '--> (CONS 'string NIL))) NIL))))
 
 (declare 'compile
- (CONS (CONS 'A (CONS '==> (CONS 'B NIL)))
+ (CONS (CONS 'A (CONS 'shen.==> (CONS 'B NIL)))
        (CONS '-->
              (CONS
               (CONS 'A
@@ -207,11 +181,11 @@
 
 (declare '<e>
  (CONS (CONS 'list (CONS 'A NIL))
-       (CONS '==> (CONS (CONS 'list (CONS 'B NIL)) NIL))))
+       (CONS 'shen.==> (CONS (CONS 'list (CONS 'B NIL)) NIL))))
 
-(declare '<!>
+(declare 'shen.<!>
  (CONS (CONS 'list (CONS 'A NIL))
-       (CONS '==> (CONS (CONS 'list (CONS 'A NIL)) NIL))))
+       (CONS 'shen.==> (CONS (CONS 'list (CONS 'A NIL)) NIL))))
 
 (declare 'element?
  (CONS 'A
@@ -231,6 +205,8 @@
 
 (declare 'explode
  (CONS 'A (CONS '--> (CONS (CONS 'list (CONS 'string NIL)) NIL))))
+
+(declare 'fail (CONS '--> (CONS 'symbol NIL)))
 
 (declare 'fail-if
  (CONS (CONS 'symbol (CONS '--> (CONS 'boolean NIL)))
@@ -371,6 +347,8 @@
 
 (declare 'os (CONS '--> (CONS 'string NIL)))
 
+(declare 'package? (CONS 'symbol (CONS '--> (CONS 'boolean NIL))))
+
 (declare 'port (CONS '--> (CONS 'string NIL)))
 
 (declare 'porters (CONS '--> (CONS 'string NIL)))
@@ -423,6 +401,9 @@
 
 (declare 'ps
  (CONS 'symbol (CONS '--> (CONS (CONS 'list (CONS 'unit NIL)) NIL))))
+
+(declare 'read
+ (CONS (CONS 'stream (CONS 'in NIL)) (CONS '--> (CONS 'unit NIL))))
 
 (declare 'read-byte
  (CONS (CONS 'stream (CONS 'in NIL)) (CONS '--> (CONS 'number NIL))))
@@ -480,8 +461,7 @@
 
 (declare 'symbol? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
 
-(declare 'systemf
- (CONS 'symbol (CONS '--> (CONS (CONS 'list (CONS 'symbol NIL)) NIL))))
+(declare 'systemf (CONS 'symbol (CONS '--> (CONS 'symbol NIL))))
 
 (declare 'tail
  (CONS (CONS 'list (CONS 'A NIL))
@@ -585,10 +565,4 @@
 
 (declare '==
  (CONS 'A (CONS '--> (CONS (CONS 'B (CONS '--> (CONS 'boolean NIL))) NIL))))
-
-(declare 'shen.in->
- (CONS (CONS 'A (CONS '==> (CONS 'B NIL))) (CONS '--> (CONS 'A NIL))))
-
-(declare 'shen.<-out
- (CONS (CONS 'A (CONS '==> (CONS 'B NIL))) (CONS '--> (CONS 'B NIL))))
 
