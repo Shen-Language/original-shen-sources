@@ -46,8 +46,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   (define call-lisp 
     (@s ($ lisp.) S) -> (uppercase S))
 
-  (define uppercase
+ (define uppercase
     "" -> ""
+    (@s "." Ss) -> (@s ":" (uppercase Ss))
     (@s S Ss) -> (@s (uppercase-letter S) (uppercase Ss)))
 
   (define uppercase-letter
