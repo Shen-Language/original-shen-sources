@@ -48,6 +48,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
   (define uppercase
     "" -> ""
+    (@s "." Ss) -> (@s ":" (uppercase Ss))
     (@s S Ss) -> (@s (uppercase-letter S) (uppercase Ss)))
 
   (define uppercase-letter
