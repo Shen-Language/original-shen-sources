@@ -158,17 +158,17 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (set 'shen.*optimise* 'false)
 
-(set '*version* "Shen 17")
+(set '*version* "Shen 17.2")
 
-(DEFUN shen.initialise_arity_table (V717)
- (COND ((NULL V717) NIL)
-  ((AND (CONSP V717) (CONSP (CDR V717)))
-   (LET ((DecArity (put (CAR V717) 'arity (CAR (CDR V717)) *property-vector*)))
-    (shen.initialise_arity_table (CDR (CDR V717)))))
+(DEFUN shen.initialise_arity_table (V726)
+ (COND ((NULL V726) NIL)
+  ((AND (CONSP V726) (CONSP (CDR V726)))
+   (LET ((DecArity (put (CAR V726) 'arity (CAR (CDR V726)) *property-vector*)))
+    (shen.initialise_arity_table (CDR (CDR V726)))))
   (T (shen.f_error 'shen.initialise_arity_table))))
 
-(DEFUN arity (V718)
- (trap-error (get V718 'arity *property-vector*) #'(LAMBDA (E) -1)))
+(DEFUN arity (V727)
+ (trap-error (get V727 'arity *property-vector*) #'(LAMBDA (E) -1)))
 
 (shen.initialise_arity_table
  (CONS 'absvector
@@ -732,17 +732,17 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                                                                                                                                                                                                                                                                            2
                                                                                                                                                                                                                                                                                                                            NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(DEFUN systemf (V719)
+(DEFUN systemf (V728)
  (LET ((Shen (intern "shen")))
   (LET ((External (get Shen 'shen.external-symbols *property-vector*)))
    (LET
     ((Place
-      (put Shen 'shen.external-symbols (adjoin V719 External)
+      (put Shen 'shen.external-symbols (adjoin V728 External)
        *property-vector*)))
-    V719))))
+    V728))))
 
-(DEFUN adjoin (V720 V721)
- (IF (shen.wrapper (element? V720 V721)) V721 (CONS V720 V721)))
+(DEFUN adjoin (V729 V730)
+ (IF (shen.wrapper (element? V729 V730)) V730 (CONS V729 V730)))
 
 (put (intern "shen") 'shen.external-symbols
  (CONS '!
@@ -1166,9 +1166,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                                                                                                                                                                                                   NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
  *property-vector*)
 
-(DEFUN specialise (V722)
- (do (set 'shen.*special* (CONS V722 shen.*special*)) V722))
+(DEFUN specialise (V731)
+ (do (set 'shen.*special* (CONS V731 shen.*special*)) V731))
 
-(DEFUN unspecialise (V723)
- (do (set 'shen.*special* (remove V723 shen.*special*)) V723))
+(DEFUN unspecialise (V732)
+ (do (set 'shen.*special* (remove V732 shen.*special*)) V732))
 

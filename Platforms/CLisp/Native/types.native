@@ -24,15 +24,15 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN declare (V2321 V2322)
+(DEFUN declare (V2373 V2374)
  (LET
   ((Record
-    (set 'shen.*signedfuncs* (CONS (CONS V2321 V2322) shen.*signedfuncs*))))
+    (set 'shen.*signedfuncs* (CONS (CONS V2373 V2374) shen.*signedfuncs*))))
   (LET
    ((Variancy
-     (trap-error (shen.variancy-test V2321 V2322) #'(LAMBDA (E) 'shen.skip))))
-   (LET ((Type (shen.rcons_form (shen.demodulate V2322))))
-    (LET ((F* (concat 'shen.type-signature-of- V2321)))
+     (trap-error (shen.variancy-test V2373 V2374) #'(LAMBDA (E) 'shen.skip))))
+   (LET ((Type (shen.rcons_form (shen.demodulate V2374))))
+    (LET ((F* (concat 'shen.type-signature-of- V2373)))
      (LET ((Parameters (shen.parameters 1)))
       (LET
        ((Clause
@@ -48,44 +48,44 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
               (APPEND Parameters
                (APPEND (CONS 'ProcessN (CONS 'Continuation NIL))
                 (CONS '-> (CONS Code NIL))))))))
-          (LET ((Eval (shen.eval-without-macros ShenDef))) V2321)))))))))))
+          (LET ((Eval (shen.eval-without-macros ShenDef))) V2373)))))))))))
 
-(DEFUN shen.demodulate (V2323)
+(DEFUN shen.demodulate (V2375)
  (trap-error
-  (LET ((Demod (shen.walk 'shen.demod V2323)))
-   (IF (shen.ABSEQUAL Demod V2323) V2323 (shen.demodulate Demod)))
-  #'(LAMBDA (E) V2323)))
+  (LET ((Demod (shen.walk #'(LAMBDA (V2372) (shen.demod V2372)) V2375)))
+   (IF (shen.ABSEQUAL Demod V2375) V2375 (shen.demodulate Demod)))
+  #'(LAMBDA (E) V2375)))
 
-(DEFUN shen.variancy-test (V2324 V2325)
- (LET ((TypeF (shen.typecheck V2324 'B)))
+(DEFUN shen.variancy-test (V2376 V2377)
+ (LET ((TypeF (shen.typecheck V2376 'B)))
   (LET
    ((Check
      (IF (EQ 'symbol TypeF) 'shen.skip
-      (IF (shen.wrapper (shen.variant? TypeF V2325)) 'shen.skip
+      (IF (shen.wrapper (shen.variant? TypeF V2377)) 'shen.skip
        (shen.prhush
         (cn "warning: changing the type of "
-         (shen.app V2324
+         (shen.app V2376
           " may create errors
 "
           'shen.a))
         (stoutput))))))
    'shen.skip)))
 
-(DEFUN shen.variant? (V2336 V2337)
- (COND ((shen.ABSEQUAL V2337 V2336) 'true)
-  ((AND (CONSP V2336)
-    (AND (CONSP V2337) (shen.ABSEQUAL (CAR V2337) (CAR V2336))))
-   (shen.variant? (CDR V2336) (CDR V2337)))
-  ((AND (CONSP V2336)
-    (AND (CONSP V2337)
-     (AND (shen.wrapper (shen.pvar? (CAR V2336)))
-      (shen.wrapper (variable? (CAR V2337))))))
-   (shen.variant? (subst 'shen.a (CAR V2336) (CDR V2336))
-    (subst 'shen.a (CAR V2337) (CDR V2337))))
-  ((AND (CONSP V2336)
-    (AND (CONSP (CAR V2336)) (AND (CONSP V2337) (CONSP (CAR V2337)))))
-   (shen.variant? (APPEND (CAR V2336) (CDR V2336))
-    (APPEND (CAR V2337) (CDR V2337))))
+(DEFUN shen.variant? (V2388 V2389)
+ (COND ((shen.ABSEQUAL V2389 V2388) 'true)
+  ((AND (CONSP V2388)
+    (AND (CONSP V2389) (shen.ABSEQUAL (CAR V2389) (CAR V2388))))
+   (shen.variant? (CDR V2388) (CDR V2389)))
+  ((AND (CONSP V2388)
+    (AND (CONSP V2389)
+     (AND (shen.wrapper (shen.pvar? (CAR V2388)))
+      (shen.wrapper (variable? (CAR V2389))))))
+   (shen.variant? (subst 'shen.a (CAR V2388) (CDR V2388))
+    (subst 'shen.a (CAR V2389) (CDR V2389))))
+  ((AND (CONSP V2388)
+    (AND (CONSP (CAR V2388)) (AND (CONSP V2389) (CONSP (CAR V2389)))))
+   (shen.variant? (APPEND (CAR V2388) (CDR V2388))
+    (APPEND (CAR V2389) (CDR V2389))))
   (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
