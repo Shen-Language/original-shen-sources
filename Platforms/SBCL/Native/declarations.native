@@ -213,7 +213,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (set 'shen.*optimise* 'false)
 
-(set '*version* "Shen 17.1")
+(set '*version* "Shen 17.2")
 
 (DEFUN shen.initialise_arity_table (V726)
   (COND ((NULL V726) NIL)
