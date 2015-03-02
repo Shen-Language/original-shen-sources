@@ -207,6 +207,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare 'freeze (CONS 'A (CONS '--> (CONS (CONS 'lazy (CONS 'A NIL)) NIL))))
 
+(declare 'shen.freezit
+ (CONS (CONS '--> (CONS 'A NIL))
+  (CONS '--> (CONS (CONS '--> (CONS 'A NIL)) NIL))))
+
 (declare 'fst
  (CONS (CONS 'A (CONS '* (CONS 'B NIL))) (CONS '--> (CONS 'A NIL))))
 
