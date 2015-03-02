@@ -351,7 +351,7 @@ run time: "
   (T V806)))
 
 (DEFUN shen.function-abstraction (V807 V808)
- (COND ((shen.ABSEQUAL 0 V808) (CONS 'freeze (CONS V807 NIL)))
+ (COND ((shen.ABSEQUAL 0 V808) V807)
   ((shen.ABSEQUAL -1 V808) (shen.function-abstraction-help V807 1 NIL))
   (T (shen.function-abstraction-help V807 V808 NIL))))
 

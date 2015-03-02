@@ -90,6 +90,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare freeze (cons A (cons --> (cons (cons lazy (cons A ())) ()))))
 
+(declare shen.freezit (cons (cons --> (cons A ())) (cons --> (cons (cons --> (cons A ())) ()))))
+
 (declare fst (cons (cons A (cons * (cons B ()))) (cons --> (cons A ()))))
 
 (declare gensym (cons symbol (cons --> (cons symbol ()))))
