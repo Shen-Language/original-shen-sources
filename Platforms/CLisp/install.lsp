@@ -10,7 +10,7 @@
 (SETQ *language* "Common Lisp")
 (SETQ *implementation* "CLisp")
 (SETQ *release* "2.49")
-(SETQ *port* 1.6)
+(SETQ *port* 1.8)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* "Windows 7")
 

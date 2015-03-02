@@ -40,7 +40,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (DEFUN value (X) (SYMBOL-VALUE X))
 
-(DEFUN simple-error (String) (ERROR String))
+(DEFUN simple-error (String) (ERROR "~A" String))
 
 (DEFMACRO trap-error (X F) 
 `(HANDLER-CASE ,X (ERROR (Condition) (FUNCALL ,F Condition))))

@@ -35,17 +35,37 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (DEFUN shen.ch-T (V662) (COND ((EQ T V662) (QUOTE T1957)) (T V662))) 
 
-(DEFUN shen.apply (V663 V664) (LET ((FSym (shen.maplispsym V663))) (trap-error (APPLY FSym V664) (FUNCTION (LAMBDA (E) (shen.analyse-application V663 V664)))))) 
+(DEFUN shen.apply (V175303 V175304)
+  (LET ((FSym (shen.maplispsym V175303)))
+    (trap-error (shen.apply-help FSym V175304)
+                #'(LAMBDA (E)
+                    (shen.analyse-application V175303 
+                                FSym V175304
+                               (error-to-string E))))))
 
-(DEFUN shen.analyse-application (V517 V518)
- (LET ((Lambda
-      (IF (OR (shen.wrapper 
-			(shen.partial-application? V517 V518))        
-              (shen.wrapper (shen.lazyboolop? V517)))
-          (EVAL (shen.mk-lambda (shen.maplispsym V517)
-                				 (arity V517))) 
-          (shen.maplispsym V517))))
-      (shen.curried-apply Lambda V518)))
+(DEFUN shen.apply-help (V175305 V175306)
+  (COND ((NULL V175306) (FUNCALL V175305))
+        ((AND (CONSP V175306) (NULL (CDR V175306)))
+         (FUNCALL V175305 (CAR V175306)))
+        ((CONSP V175306)
+         (shen.apply-help (FUNCALL V175305 (CAR V175306)) 
+                          (CDR V175306)))
+        (T (shen.f_error 'shen.apply-help))))
+
+(DEFUN shen.analyse-application 
+     (V175307 V175308 V175309 V175310)
+  (LET ((Lambda
+         (IF (shen.wrapper 
+               (shen.partial-application? V175307 V175309))
+             (shen.build-up-lambda-expression V175308 V175307)
+             (IF (shen.wrapper (shen.lazyboolop? V175307))
+                 (shen.build-up-lambda-expression 
+                                         V175308 V175307)
+                 (simple-error V175310)))))
+    (shen.curried-apply Lambda V175309)))
+
+(DEFUN shen.build-up-lambda-expression (V175311 V175312)
+  (EVAL (shen.mk-lambda V175311 (arity V175312))))
 
 (DEFUN shen.lazyboolop? (F)
   (COND ((EQ F 'and) 'true)
