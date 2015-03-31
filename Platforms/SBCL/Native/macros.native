@@ -24,69 +24,70 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN macroexpand (V788)
-  (LET ((Y (shen.compose *macros* V788)))
-    (IF (shen.ABSEQUAL V788 Y)
-        V788
-        (shen.walk #'(LAMBDA (V785) (macroexpand V785)) Y))))
+(DEFUN macroexpand (V16294)
+  (LET ((Y (shen.compose *macros* V16294)))
+    (IF (shen.ABSEQUAL V16294 Y)
+        V16294
+        (shen.walk #'(LAMBDA (Z) (macroexpand Z)) Y))))
 
-(DEFUN shen.error-macro (V789)
+(DEFUN shen.error-macro (V16296)
   (COND
-   ((AND (CONSP V789) (AND (EQ 'error (CAR V789)) (CONSP (CDR V789))))
+   ((AND (CONSP V16296) (AND (EQ 'error (CAR V16296)) (CONSP (CDR V16296))))
     (CONS 'simple-error
-          (CONS (shen.mkstr (CAR (CDR V789)) (CDR (CDR V789))) NIL)))
-   (T V789)))
+          (CONS (shen.mkstr (CAR (CDR V16296)) (CDR (CDR V16296))) NIL)))
+   (T V16296)))
 
-(DEFUN shen.output-macro (V790)
+(DEFUN shen.output-macro (V16298)
   (COND
-   ((AND (CONSP V790) (AND (EQ 'output (CAR V790)) (CONSP (CDR V790))))
+   ((AND (CONSP V16298) (AND (EQ 'output (CAR V16298)) (CONSP (CDR V16298))))
     (CONS 'shen.prhush
-          (CONS (shen.mkstr (CAR (CDR V790)) (CDR (CDR V790)))
+          (CONS (shen.mkstr (CAR (CDR V16298)) (CDR (CDR V16298)))
                 (CONS (CONS 'stoutput NIL) NIL))))
-   ((AND (CONSP V790)
-         (AND (EQ 'pr (CAR V790))
-              (AND (CONSP (CDR V790)) (NULL (CDR (CDR V790))))))
-    (CONS 'pr (CONS (CAR (CDR V790)) (CONS (CONS 'stoutput NIL) NIL))))
-   (T V790)))
+   ((AND (CONSP V16298)
+         (AND (EQ 'pr (CAR V16298))
+              (AND (CONSP (CDR V16298)) (NULL (CDR (CDR V16298))))))
+    (CONS 'pr (CONS (CAR (CDR V16298)) (CONS (CONS 'stoutput NIL) NIL))))
+   (T V16298)))
 
-(DEFUN shen.make-string-macro (V791)
+(DEFUN shen.make-string-macro (V16300)
   (COND
-   ((AND (CONSP V791) (AND (EQ 'make-string (CAR V791)) (CONSP (CDR V791))))
-    (shen.mkstr (CAR (CDR V791)) (CDR (CDR V791))))
-   (T V791)))
+   ((AND (CONSP V16300)
+         (AND (EQ 'make-string (CAR V16300)) (CONSP (CDR V16300))))
+    (shen.mkstr (CAR (CDR V16300)) (CDR (CDR V16300))))
+   (T V16300)))
 
-(DEFUN shen.input-macro (V792)
+(DEFUN shen.input-macro (V16302)
   (COND
-   ((AND (CONSP V792) (AND (EQ 'lineread (CAR V792)) (NULL (CDR V792))))
+   ((AND (CONSP V16302) (AND (EQ 'lineread (CAR V16302)) (NULL (CDR V16302))))
     (CONS 'lineread (CONS (CONS 'stinput NIL) NIL)))
-   ((AND (CONSP V792) (AND (EQ 'input (CAR V792)) (NULL (CDR V792))))
+   ((AND (CONSP V16302) (AND (EQ 'input (CAR V16302)) (NULL (CDR V16302))))
     (CONS 'input (CONS (CONS 'stinput NIL) NIL)))
-   ((AND (CONSP V792) (AND (EQ 'read (CAR V792)) (NULL (CDR V792))))
+   ((AND (CONSP V16302) (AND (EQ 'read (CAR V16302)) (NULL (CDR V16302))))
     (CONS 'read (CONS (CONS 'stinput NIL) NIL)))
-   ((AND (CONSP V792)
-         (AND (EQ 'input+ (CAR V792))
-              (AND (CONSP (CDR V792)) (NULL (CDR (CDR V792))))))
-    (CONS 'input+ (CONS (CAR (CDR V792)) (CONS (CONS 'stinput NIL) NIL))))
-   ((AND (CONSP V792) (AND (EQ 'read-byte (CAR V792)) (NULL (CDR V792))))
+   ((AND (CONSP V16302)
+         (AND (EQ 'input+ (CAR V16302))
+              (AND (CONSP (CDR V16302)) (NULL (CDR (CDR V16302))))))
+    (CONS 'input+ (CONS (CAR (CDR V16302)) (CONS (CONS 'stinput NIL) NIL))))
+   ((AND (CONSP V16302) (AND (EQ 'read-byte (CAR V16302)) (NULL (CDR V16302))))
     (CONS 'read-byte (CONS (CONS 'stinput NIL) NIL)))
-   (T V792)))
+   (T V16302)))
 
-(DEFUN shen.compose (V793 V794)
-  (COND ((NULL V793) V794)
-        ((CONSP V793)
-         (shen.compose (CDR V793) (shen.apply (CAR V793) (LIST V794))))
+(DEFUN shen.compose (V16305 V16306)
+  (COND ((NULL V16305) V16306)
+        ((CONSP V16305)
+         (shen.compose (CDR V16305) (shen.apply (CAR V16305) (LIST V16306))))
         (T (shen.f_error 'shen.compose))))
 
-(DEFUN shen.compile-macro (V795)
+(DEFUN shen.compile-macro (V16308)
   (COND
-   ((AND (CONSP V795)
-         (AND (EQ 'compile (CAR V795))
-              (AND (CONSP (CDR V795))
-                   (AND (CONSP (CDR (CDR V795)))
-                        (NULL (CDR (CDR (CDR V795))))))))
+   ((AND (CONSP V16308)
+         (AND (EQ 'compile (CAR V16308))
+              (AND (CONSP (CDR V16308))
+                   (AND (CONSP (CDR (CDR V16308)))
+                        (NULL (CDR (CDR (CDR V16308))))))))
     (CONS 'compile
-          (CONS (CAR (CDR V795))
-                (CONS (CAR (CDR (CDR V795)))
+          (CONS (CAR (CDR V16308))
+                (CONS (CAR (CDR (CDR V16308)))
                       (CONS
                        (CONS 'lambda
                              (CONS 'E
@@ -105,20 +106,21 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                   NIL))))
                                     NIL)))
                        NIL)))))
-   (T V795)))
+   (T V16308)))
 
-(DEFUN shen.prolog-macro (V796)
+(DEFUN shen.prolog-macro (V16310)
   (COND
-   ((AND (CONSP V796) (EQ 'prolog? (CAR V796)))
+   ((AND (CONSP V16310) (EQ 'prolog? (CAR V16310)))
     (LET ((F (gensym 'shen.f)))
-      (LET ((Receive (shen.receive-terms (CDR V796))))
+      (LET ((Receive (shen.receive-terms (CDR V16310))))
         (LET ((PrologDef
                (eval
                 (APPEND (CONS 'defprolog (CONS F NIL))
                         (APPEND Receive
                                 (APPEND (CONS '<-- NIL)
-                                        (APPEND (shen.pass-literals (CDR V796))
-                                                (CONS '|;| NIL))))))))
+                                        (APPEND
+                                         (shen.pass-literals (CDR V16310))
+                                         (CONS '|;| NIL))))))))
           (LET ((Query
                  (CONS F
                        (APPEND Receive
@@ -126,101 +128,107 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                      (CONS (CONS 'freeze (CONS 'true NIL))
                                            NIL))))))
             Query)))))
-   (T V796)))
+   (T V16310)))
 
-(DEFUN shen.receive-terms (V801)
-  (COND ((NULL V801) NIL)
-        ((AND (CONSP V801)
-              (AND (CONSP (CAR V801))
-                   (AND (EQ 'shen.receive (CAR (CAR V801)))
-                        (AND (CONSP (CDR (CAR V801)))
-                             (NULL (CDR (CDR (CAR V801))))))))
-         (CONS (CAR (CDR (CAR V801))) (shen.receive-terms (CDR V801))))
-        ((CONSP V801) (shen.receive-terms (CDR V801)))
+(DEFUN shen.receive-terms (V16316)
+  (COND ((NULL V16316) NIL)
+        ((AND (CONSP V16316)
+              (AND (CONSP (CAR V16316))
+                   (AND (EQ 'shen.receive (CAR (CAR V16316)))
+                        (AND (CONSP (CDR (CAR V16316)))
+                             (NULL (CDR (CDR (CAR V16316))))))))
+         (CONS (CAR (CDR (CAR V16316))) (shen.receive-terms (CDR V16316))))
+        ((CONSP V16316) (shen.receive-terms (CDR V16316)))
         (T (shen.f_error 'shen.receive-terms))))
 
-(DEFUN shen.pass-literals (V804)
-  (COND ((NULL V804) NIL)
-        ((AND (CONSP V804)
-              (AND (CONSP (CAR V804))
-                   (AND (EQ 'shen.receive (CAR (CAR V804)))
-                        (AND (CONSP (CDR (CAR V804)))
-                             (NULL (CDR (CDR (CAR V804))))))))
-         (shen.pass-literals (CDR V804)))
-        ((CONSP V804) (CONS (CAR V804) (shen.pass-literals (CDR V804))))
+(DEFUN shen.pass-literals (V16320)
+  (COND ((NULL V16320) NIL)
+        ((AND (CONSP V16320)
+              (AND (CONSP (CAR V16320))
+                   (AND (EQ 'shen.receive (CAR (CAR V16320)))
+                        (AND (CONSP (CDR (CAR V16320)))
+                             (NULL (CDR (CDR (CAR V16320))))))))
+         (shen.pass-literals (CDR V16320)))
+        ((CONSP V16320) (CONS (CAR V16320) (shen.pass-literals (CDR V16320))))
         (T (shen.f_error 'shen.pass-literals))))
 
-(DEFUN shen.defprolog-macro (V805)
+(DEFUN shen.defprolog-macro (V16322)
   (COND
-   ((AND (CONSP V805) (AND (EQ 'defprolog (CAR V805)) (CONSP (CDR V805))))
-    (compile #'(LAMBDA (V786) (shen.<defprolog> V786)) (CDR V805)
-             #'(LAMBDA (Y) (shen.prolog-error (CAR (CDR V805)) Y))))
-   (T V805)))
+   ((AND (CONSP V16322)
+         (AND (EQ 'defprolog (CAR V16322)) (CONSP (CDR V16322))))
+    (compile #'(LAMBDA (Y) (shen.<defprolog> Y)) (CDR V16322)
+             #'(LAMBDA (Y) (shen.prolog-error (CAR (CDR V16322)) Y))))
+   (T V16322)))
 
-(DEFUN shen.datatype-macro (V806)
+(DEFUN shen.datatype-macro (V16324)
   (COND
-   ((AND (CONSP V806) (AND (EQ 'datatype (CAR V806)) (CONSP (CDR V806))))
+   ((AND (CONSP V16324) (AND (EQ 'datatype (CAR V16324)) (CONSP (CDR V16324))))
     (CONS 'shen.process-datatype
-          (CONS (shen.intern-type (CAR (CDR V806)))
+          (CONS (shen.intern-type (CAR (CDR V16324)))
                 (CONS
                  (CONS 'compile
-                       (CONS (CONS 'function (CONS 'shen.<datatype-rules> NIL))
-                             (CONS (shen.rcons_form (CDR (CDR V806)))
-                                   (CONS
-                                    (CONS 'function
-                                          (CONS 'shen.datatype-error NIL))
-                                    NIL))))
+                       (CONS
+                        (CONS 'lambda
+                              (CONS 'X
+                                    (CONS
+                                     (CONS 'shen.<datatype-rules>
+                                           (CONS 'X NIL))
+                                     NIL)))
+                        (CONS (shen.rcons_form (CDR (CDR V16324)))
+                              (CONS
+                               (CONS 'function (CONS 'shen.datatype-error NIL))
+                               NIL))))
                  NIL))))
-   (T V806)))
+   (T V16324)))
 
-(DEFUN shen.intern-type (V807) (intern (cn "type#" (str V807))))
+(DEFUN shen.intern-type (V16326) (intern (cn "type#" (str V16326))))
 
-(DEFUN shen.@s-macro (V808)
+(DEFUN shen.@s-macro (V16328)
   (COND
-   ((AND (CONSP V808)
-         (AND (EQ '@s (CAR V808))
-              (AND (CONSP (CDR V808))
-                   (AND (CONSP (CDR (CDR V808)))
-                        (CONSP (CDR (CDR (CDR V808))))))))
+   ((AND (CONSP V16328)
+         (AND (EQ '@s (CAR V16328))
+              (AND (CONSP (CDR V16328))
+                   (AND (CONSP (CDR (CDR V16328)))
+                        (CONSP (CDR (CDR (CDR V16328))))))))
     (CONS '@s
-          (CONS (CAR (CDR V808))
-                (CONS (shen.@s-macro (CONS '@s (CDR (CDR V808)))) NIL))))
-   ((AND (CONSP V808)
-         (AND (EQ '@s (CAR V808))
-              (AND (CONSP (CDR V808))
-                   (AND (CONSP (CDR (CDR V808)))
-                        (AND (NULL (CDR (CDR (CDR V808))))
-                             (STRINGP (CAR (CDR V808))))))))
-    (LET ((E (explode (CAR (CDR V808)))))
+          (CONS (CAR (CDR V16328))
+                (CONS (shen.@s-macro (CONS '@s (CDR (CDR V16328)))) NIL))))
+   ((AND (CONSP V16328)
+         (AND (EQ '@s (CAR V16328))
+              (AND (CONSP (CDR V16328))
+                   (AND (CONSP (CDR (CDR V16328)))
+                        (AND (NULL (CDR (CDR (CDR V16328))))
+                             (STRINGP (CAR (CDR V16328))))))))
+    (LET ((E (explode (CAR (CDR V16328)))))
       (IF (> (length E) 1)
-          (shen.@s-macro (CONS '@s (APPEND E (CDR (CDR V808)))))
-          V808)))
-   (T V808)))
+          (shen.@s-macro (CONS '@s (APPEND E (CDR (CDR V16328)))))
+          V16328)))
+   (T V16328)))
 
-(DEFUN shen.synonyms-macro (V809)
+(DEFUN shen.synonyms-macro (V16330)
   (COND
-   ((AND (CONSP V809) (EQ 'synonyms (CAR V809)))
+   ((AND (CONSP V16330) (EQ 'synonyms (CAR V16330)))
     (CONS 'shen.synonyms-help
-          (CONS (shen.rcons_form (shen.curry-synonyms (CDR V809))) NIL)))
-   (T V809)))
+          (CONS (shen.rcons_form (shen.curry-synonyms (CDR V16330))) NIL)))
+   (T V16330)))
 
-(DEFUN shen.curry-synonyms (V810)
-  (map #'(LAMBDA (V787) (shen.curry-type V787)) V810))
+(DEFUN shen.curry-synonyms (V16332)
+  (map #'(LAMBDA (X) (shen.curry-type X)) V16332))
 
-(DEFUN shen.nl-macro (V811)
+(DEFUN shen.nl-macro (V16334)
   (COND
-   ((AND (CONSP V811) (AND (EQ 'nl (CAR V811)) (NULL (CDR V811))))
+   ((AND (CONSP V16334) (AND (EQ 'nl (CAR V16334)) (NULL (CDR V16334))))
     (CONS 'nl (CONS 1 NIL)))
-   (T V811)))
+   (T V16334)))
 
-(DEFUN shen.assoc-macro (V812)
+(DEFUN shen.assoc-macro (V16336)
   (COND
-   ((AND (CONSP V812)
-         (AND (CONSP (CDR V812))
-              (AND (CONSP (CDR (CDR V812)))
-                   (AND (CONSP (CDR (CDR (CDR V812))))
+   ((AND (CONSP V16336)
+         (AND (CONSP (CDR V16336))
+              (AND (CONSP (CDR (CDR V16336)))
+                   (AND (CONSP (CDR (CDR (CDR V16336))))
                         (shen.wrapper
-                         (element? (CAR V812)
+                         (element? (CAR V16336)
                                    (CONS '@p
                                          (CONS '@v
                                                (CONS 'append
@@ -231,91 +239,93 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                              (CONS
                                                                               'do
                                                                               NIL))))))))))))))
-    (CONS (CAR V812)
-          (CONS (CAR (CDR V812))
-                (CONS (shen.assoc-macro (CONS (CAR V812) (CDR (CDR V812))))
+    (CONS (CAR V16336)
+          (CONS (CAR (CDR V16336))
+                (CONS (shen.assoc-macro (CONS (CAR V16336) (CDR (CDR V16336))))
                       NIL))))
-   (T V812)))
+   (T V16336)))
 
-(DEFUN shen.let-macro (V813)
+(DEFUN shen.let-macro (V16338)
   (COND
-   ((AND (CONSP V813)
-         (AND (EQ 'let (CAR V813))
-              (AND (CONSP (CDR V813))
-                   (AND (CONSP (CDR (CDR V813)))
-                        (AND (CONSP (CDR (CDR (CDR V813))))
-                             (CONSP (CDR (CDR (CDR (CDR V813))))))))))
+   ((AND (CONSP V16338)
+         (AND (EQ 'let (CAR V16338))
+              (AND (CONSP (CDR V16338))
+                   (AND (CONSP (CDR (CDR V16338)))
+                        (AND (CONSP (CDR (CDR (CDR V16338))))
+                             (CONSP (CDR (CDR (CDR (CDR V16338))))))))))
     (CONS 'let
-          (CONS (CAR (CDR V813))
-                (CONS (CAR (CDR (CDR V813)))
-                      (CONS (shen.let-macro (CONS 'let (CDR (CDR (CDR V813)))))
-                            NIL)))))
-   (T V813)))
+          (CONS (CAR (CDR V16338))
+                (CONS (CAR (CDR (CDR V16338)))
+                      (CONS
+                       (shen.let-macro (CONS 'let (CDR (CDR (CDR V16338)))))
+                       NIL)))))
+   (T V16338)))
 
-(DEFUN shen.abs-macro (V814)
+(DEFUN shen.abs-macro (V16340)
   (COND
-   ((AND (CONSP V814)
-         (AND (EQ '/. (CAR V814))
-              (AND (CONSP (CDR V814))
-                   (AND (CONSP (CDR (CDR V814)))
-                        (CONSP (CDR (CDR (CDR V814))))))))
+   ((AND (CONSP V16340)
+         (AND (EQ '/. (CAR V16340))
+              (AND (CONSP (CDR V16340))
+                   (AND (CONSP (CDR (CDR V16340)))
+                        (CONSP (CDR (CDR (CDR V16340))))))))
     (CONS 'lambda
-          (CONS (CAR (CDR V814))
-                (CONS (shen.abs-macro (CONS '/. (CDR (CDR V814)))) NIL))))
-   ((AND (CONSP V814)
-         (AND (EQ '/. (CAR V814))
-              (AND (CONSP (CDR V814))
-                   (AND (CONSP (CDR (CDR V814)))
-                        (NULL (CDR (CDR (CDR V814))))))))
-    (CONS 'lambda (CDR V814)))
-   (T V814)))
+          (CONS (CAR (CDR V16340))
+                (CONS (shen.abs-macro (CONS '/. (CDR (CDR V16340)))) NIL))))
+   ((AND (CONSP V16340)
+         (AND (EQ '/. (CAR V16340))
+              (AND (CONSP (CDR V16340))
+                   (AND (CONSP (CDR (CDR V16340)))
+                        (NULL (CDR (CDR (CDR V16340))))))))
+    (CONS 'lambda (CDR V16340)))
+   (T V16340)))
 
-(DEFUN shen.cases-macro (V817)
+(DEFUN shen.cases-macro (V16344)
   (COND
-   ((AND (CONSP V817)
-         (AND (EQ 'cases (CAR V817))
-              (AND (CONSP (CDR V817))
-                   (AND (EQ 'true (CAR (CDR V817)))
-                        (CONSP (CDR (CDR V817)))))))
-    (CAR (CDR (CDR V817))))
-   ((AND (CONSP V817)
-         (AND (EQ 'cases (CAR V817))
-              (AND (CONSP (CDR V817))
-                   (AND (CONSP (CDR (CDR V817)))
-                        (NULL (CDR (CDR (CDR V817))))))))
+   ((AND (CONSP V16344)
+         (AND (EQ 'cases (CAR V16344))
+              (AND (CONSP (CDR V16344))
+                   (AND (EQ 'true (CAR (CDR V16344)))
+                        (CONSP (CDR (CDR V16344)))))))
+    (CAR (CDR (CDR V16344))))
+   ((AND (CONSP V16344)
+         (AND (EQ 'cases (CAR V16344))
+              (AND (CONSP (CDR V16344))
+                   (AND (CONSP (CDR (CDR V16344)))
+                        (NULL (CDR (CDR (CDR V16344))))))))
     (CONS 'if
-          (CONS (CAR (CDR V817))
-                (CONS (CAR (CDR (CDR V817)))
+          (CONS (CAR (CDR V16344))
+                (CONS (CAR (CDR (CDR V16344)))
                       (CONS
                        (CONS 'simple-error (CONS "error: cases exhausted" NIL))
                        NIL)))))
-   ((AND (CONSP V817)
-         (AND (EQ 'cases (CAR V817))
-              (AND (CONSP (CDR V817)) (CONSP (CDR (CDR V817))))))
+   ((AND (CONSP V16344)
+         (AND (EQ 'cases (CAR V16344))
+              (AND (CONSP (CDR V16344)) (CONSP (CDR (CDR V16344))))))
     (CONS 'if
-          (CONS (CAR (CDR V817))
-                (CONS (CAR (CDR (CDR V817)))
+          (CONS (CAR (CDR V16344))
+                (CONS (CAR (CDR (CDR V16344)))
                       (CONS
-                       (shen.cases-macro (CONS 'cases (CDR (CDR (CDR V817)))))
+                       (shen.cases-macro
+                        (CONS 'cases (CDR (CDR (CDR V16344)))))
                        NIL)))))
-   ((AND (CONSP V817)
-         (AND (EQ 'cases (CAR V817))
-              (AND (CONSP (CDR V817)) (NULL (CDR (CDR V817))))))
+   ((AND (CONSP V16344)
+         (AND (EQ 'cases (CAR V16344))
+              (AND (CONSP (CDR V16344)) (NULL (CDR (CDR V16344))))))
     (simple-error "error: odd number of case elements
 "))
-   (T V817)))
+   (T V16344)))
 
-(DEFUN shen.timer-macro (V818)
+(DEFUN shen.timer-macro (V16346)
   (COND
-   ((AND (CONSP V818)
-         (AND (EQ 'time (CAR V818))
-              (AND (CONSP (CDR V818)) (NULL (CDR (CDR V818))))))
+   ((AND (CONSP V16346)
+         (AND (EQ 'time (CAR V16346))
+              (AND (CONSP (CDR V16346)) (NULL (CDR (CDR V16346))))))
     (shen.let-macro
      (CONS 'let
            (CONS 'Start
                  (CONS (CONS 'get-time (CONS 'run NIL))
                        (CONS 'Result
-                             (CONS (CAR (CDR V818))
+                             (CONS (CAR (CDR V16346))
                                    (CONS 'Finish
                                          (CONS (CONS 'get-time (CONS 'run NIL))
                                                (CONS 'Time
@@ -353,100 +363,101 @@ run time: "
                                                                      NIL)))
                                                              (CONS 'Result
                                                                    NIL))))))))))))))
-   (T V818)))
+   (T V16346)))
 
-(DEFUN shen.tuple-up (V819)
+(DEFUN shen.tuple-up (V16348)
   (COND
-   ((CONSP V819)
-    (CONS '@p (CONS (CAR V819) (CONS (shen.tuple-up (CDR V819)) NIL))))
-   (T V819)))
+   ((CONSP V16348)
+    (CONS '@p (CONS (CAR V16348) (CONS (shen.tuple-up (CDR V16348)) NIL))))
+   (T V16348)))
 
-(DEFUN shen.put/get-macro (V820)
+(DEFUN shen.put/get-macro (V16350)
   (COND
-   ((AND (CONSP V820)
-         (AND (EQ 'put (CAR V820))
-              (AND (CONSP (CDR V820))
-                   (AND (CONSP (CDR (CDR V820)))
-                        (AND (CONSP (CDR (CDR (CDR V820))))
-                             (NULL (CDR (CDR (CDR (CDR V820))))))))))
+   ((AND (CONSP V16350)
+         (AND (EQ 'put (CAR V16350))
+              (AND (CONSP (CDR V16350))
+                   (AND (CONSP (CDR (CDR V16350)))
+                        (AND (CONSP (CDR (CDR (CDR V16350))))
+                             (NULL (CDR (CDR (CDR (CDR V16350))))))))))
     (CONS 'put
-          (CONS (CAR (CDR V820))
-                (CONS (CAR (CDR (CDR V820)))
-                      (CONS (CAR (CDR (CDR (CDR V820))))
+          (CONS (CAR (CDR V16350))
+                (CONS (CAR (CDR (CDR V16350)))
+                      (CONS (CAR (CDR (CDR (CDR V16350))))
                             (CONS (CONS 'value (CONS '*property-vector* NIL))
                                   NIL))))))
-   ((AND (CONSP V820)
-         (AND (EQ 'get (CAR V820))
-              (AND (CONSP (CDR V820))
-                   (AND (CONSP (CDR (CDR V820)))
-                        (NULL (CDR (CDR (CDR V820))))))))
+   ((AND (CONSP V16350)
+         (AND (EQ 'get (CAR V16350))
+              (AND (CONSP (CDR V16350))
+                   (AND (CONSP (CDR (CDR V16350)))
+                        (NULL (CDR (CDR (CDR V16350))))))))
     (CONS 'get
-          (CONS (CAR (CDR V820))
-                (CONS (CAR (CDR (CDR V820)))
+          (CONS (CAR (CDR V16350))
+                (CONS (CAR (CDR (CDR V16350)))
                       (CONS (CONS 'value (CONS '*property-vector* NIL))
                             NIL)))))
-   ((AND (CONSP V820)
-         (AND (EQ 'unput (CAR V820))
-              (AND (CONSP (CDR V820))
-                   (AND (CONSP (CDR (CDR V820)))
-                        (NULL (CDR (CDR (CDR V820))))))))
+   ((AND (CONSP V16350)
+         (AND (EQ 'unput (CAR V16350))
+              (AND (CONSP (CDR V16350))
+                   (AND (CONSP (CDR (CDR V16350)))
+                        (NULL (CDR (CDR (CDR V16350))))))))
     (CONS 'unput
-          (CONS (CAR (CDR V820))
-                (CONS (CAR (CDR (CDR V820)))
+          (CONS (CAR (CDR V16350))
+                (CONS (CAR (CDR (CDR V16350)))
                       (CONS (CONS 'value (CONS '*property-vector* NIL))
                             NIL)))))
-   (T V820)))
+   (T V16350)))
 
-(DEFUN shen.function-macro (V821)
+(DEFUN shen.function-macro (V16352)
   (COND
-   ((AND (CONSP V821)
-         (AND (EQ 'function (CAR V821))
-              (AND (CONSP (CDR V821)) (NULL (CDR (CDR V821))))))
-    (shen.function-abstraction (CAR (CDR V821)) (arity (CAR (CDR V821)))))
-   (T V821)))
+   ((AND (CONSP V16352)
+         (AND (EQ 'function (CAR V16352))
+              (AND (CONSP (CDR V16352)) (NULL (CDR (CDR V16352))))))
+    (shen.function-abstraction (CAR (CDR V16352)) (arity (CAR (CDR V16352)))))
+   (T V16352)))
 
-(DEFUN shen.function-abstraction (V822 V823)
+(DEFUN shen.function-abstraction (V16355 V16356)
   (COND
-   ((shen.ABSEQUAL 0 V823)
+   ((shen.ABSEQUAL 0 V16356)
     (simple-error
-     (shen.app V822 " has no lambda form
+     (shen.app V16355 " has no lambda form
 "
                'shen.a)))
-   ((shen.ABSEQUAL -1 V823) (CONS 'function (CONS V822 NIL)))
-   (T (shen.function-abstraction-help V822 V823 NIL))))
+   ((shen.ABSEQUAL -1 V16356) (CONS 'function (CONS V16355 NIL)))
+   (T (shen.function-abstraction-help V16355 V16356 NIL))))
 
-(DEFUN shen.function-abstraction-help (V824 V825 V826)
-  (COND ((shen.ABSEQUAL 0 V825) (CONS V824 V826))
+(DEFUN shen.function-abstraction-help (V16360 V16361 V16362)
+  (COND ((shen.ABSEQUAL 0 V16361) (CONS V16360 V16362))
         (T
          (LET ((X (gensym 'V)))
            (CONS '/.
                  (CONS X
                        (CONS
-                        (shen.function-abstraction-help V824
-                         (shen.subtract V825 1) (APPEND V826 (CONS X NIL)))
+                        (shen.function-abstraction-help V16360
+                         (shen.subtract V16361 1) (APPEND V16362 (CONS X NIL)))
                         NIL)))))))
 
-(DEFUN undefmacro (V827)
+(DEFUN undefmacro (V16364)
   (LET ((MacroReg shen.*macroreg*))
-    (LET ((Pos (shen.findpos V827 MacroReg)))
-      (LET ((Remove1 (set 'shen.*macroreg* (remove V827 MacroReg))))
+    (LET ((Pos (shen.findpos V16364 MacroReg)))
+      (LET ((Remove1 (set 'shen.*macroreg* (remove V16364 MacroReg))))
         (LET ((Remove2 (set '*macros* (shen.remove-nth Pos *macros*))))
-          V827)))))
+          V16364)))))
 
-(DEFUN shen.findpos (V835 V836)
+(DEFUN shen.findpos (V16374 V16375)
   (COND
-   ((NULL V836)
+   ((NULL V16375)
     (simple-error
-     (shen.app V835 " is not a macro
+     (shen.app V16374 " is not a macro
 "
                'shen.a)))
-   ((AND (CONSP V836) (shen.ABSEQUAL (CAR V836) V835)) 1)
-   ((CONSP V836) (shen.add 1 (shen.findpos V835 (CDR V836))))
+   ((AND (CONSP V16375) (shen.ABSEQUAL (CAR V16375) V16374)) 1)
+   ((CONSP V16375) (shen.add 1 (shen.findpos V16374 (CDR V16375))))
    (T (shen.f_error 'shen.findpos))))
 
-(DEFUN shen.remove-nth (V839 V840)
-  (COND ((AND (shen.ABSEQUAL 1 V839) (CONSP V840)) (CDR V840))
-        ((CONSP V840)
-         (CONS (CAR V840) (shen.remove-nth (shen.subtract V839 1) (CDR V840))))
+(DEFUN shen.remove-nth (V16380 V16381)
+  (COND ((AND (shen.ABSEQUAL 1 V16380) (CONSP V16381)) (CDR V16381))
+        ((CONSP V16381)
+         (CONS (CAR V16381)
+               (shen.remove-nth (shen.subtract V16380 1) (CDR V16381))))
         (T (shen.f_error 'shen.remove-nth))))
 

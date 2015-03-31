@@ -24,51 +24,51 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN shen.f_error (V2352)
+(DEFUN shen.f_error (V18522)
   (do
    (shen.prhush
     (cn "partial function "
-        (shen.app V2352 ";
+        (shen.app V18522 ";
 "
          'shen.a))
     (stoutput))
    (do
-    (IF (AND (NOT (shen.wrapper (shen.tracked? V2352)))
+    (IF (AND (NOT (shen.wrapper (shen.tracked? V18522)))
              (shen.wrapper
-              (y-or-n? (cn "track " (shen.app V2352 "? " 'shen.a)))))
-        (shen.track-function (ps V2352))
+              (y-or-n? (cn "track " (shen.app V18522 "? " 'shen.a)))))
+        (shen.track-function (ps V18522))
         'shen.ok)
     (simple-error "aborted"))))
 
-(DEFUN shen.tracked? (V2353) (element? V2353 shen.*tracking*))
+(DEFUN shen.tracked? (V18524) (element? V18524 shen.*tracking*))
 
-(DEFUN track (V2354)
-  (LET ((Source (ps V2354)))
+(DEFUN track (V18526)
+  (LET ((Source (ps V18526)))
     (shen.track-function Source)))
 
-(DEFUN shen.track-function (V2355)
+(DEFUN shen.track-function (V18528)
   (COND
-   ((AND (CONSP V2355)
-         (AND (EQ 'defun (CAR V2355))
-              (AND (CONSP (CDR V2355))
-                   (AND (CONSP (CDR (CDR V2355)))
-                        (AND (CONSP (CDR (CDR (CDR V2355))))
-                             (NULL (CDR (CDR (CDR (CDR V2355))))))))))
+   ((AND (CONSP V18528)
+         (AND (EQ 'defun (CAR V18528))
+              (AND (CONSP (CDR V18528))
+                   (AND (CONSP (CDR (CDR V18528)))
+                        (AND (CONSP (CDR (CDR (CDR V18528))))
+                             (NULL (CDR (CDR (CDR (CDR V18528))))))))))
     (LET ((KL
            (CONS 'defun
-                 (CONS (CAR (CDR V2355))
-                       (CONS (CAR (CDR (CDR V2355)))
+                 (CONS (CAR (CDR V18528))
+                       (CONS (CAR (CDR (CDR V18528)))
                              (CONS
-                              (shen.insert-tracking-code (CAR (CDR V2355))
-                               (CAR (CDR (CDR V2355)))
-                               (CAR (CDR (CDR (CDR V2355)))))
+                              (shen.insert-tracking-code (CAR (CDR V18528))
+                               (CAR (CDR (CDR V18528)))
+                               (CAR (CDR (CDR (CDR V18528)))))
                               NIL))))))
       (LET ((Ob (eval-kl KL)))
         (LET ((Tr (set 'shen.*tracking* (CONS Ob shen.*tracking*))))
           Ob))))
    (T (shen.f_error 'shen.track-function))))
 
-(DEFUN shen.insert-tracking-code (V2356 V2357 V2358)
+(DEFUN shen.insert-tracking-code (V18532 V18533 V18534)
   (CONS 'do
         (CONS
          (CONS 'set
@@ -83,14 +83,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                 (CONS
                  (CONS 'shen.input-track
                        (CONS (CONS 'value (CONS 'shen.*call* NIL))
-                             (CONS V2356 (CONS (shen.cons_form V2357) NIL))))
+                             (CONS V18532 (CONS (shen.cons_form V18533) NIL))))
                  (CONS
                   (CONS 'do
                         (CONS (CONS 'shen.terpri-or-read-char NIL)
                               (CONS
                                (CONS 'let
                                      (CONS 'Result
-                                           (CONS V2358
+                                           (CONS V18534
                                                  (CONS
                                                   (CONS 'do
                                                         (CONS
@@ -101,7 +101,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                  (CONS
                                                                   'shen.*call*
                                                                   NIL))
-                                                           (CONS V2356
+                                                           (CONS V18532
                                                                  (CONS 'Result
                                                                        NIL))))
                                                          (CONS
@@ -141,16 +141,16 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (set 'shen.*step* 'false)
 
-(DEFUN step (V2363)
-  (COND ((EQ '+ V2363) (set 'shen.*step* 'true))
-        ((EQ '- V2363) (set 'shen.*step* 'false))
+(DEFUN step (V18540)
+  (COND ((EQ '+ V18540) (set 'shen.*step* 'true))
+        ((EQ '- V18540) (set 'shen.*step* 'false))
         (T
          (simple-error "step expects a + or a -.
 "))))
 
-(DEFUN spy (V2368)
-  (COND ((EQ '+ V2368) (set 'shen.*spy* 'true))
-        ((EQ '- V2368) (set 'shen.*spy* 'false))
+(DEFUN spy (V18546)
+  (COND ((EQ '+ V18546) (set 'shen.*spy* 'true))
+        ((EQ '- V18546) (set 'shen.*spy* 'false))
         (T
          (simple-error "spy expects a + or a -.
 "))))
@@ -160,105 +160,105 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
       (shen.check-byte (read-byte *stinput*))
       (nl 1)))
 
-(DEFUN shen.check-byte (V2373)
-  (COND ((shen.ABSEQUAL V2373 (shen.hat)) (simple-error "aborted")) (T 'true)))
+(DEFUN shen.check-byte (V18552)
+  (COND ((shen.ABSEQUAL V18552 (shen.hat)) (simple-error "aborted")) (T 'true)))
 
-(DEFUN shen.input-track (V2374 V2375 V2376)
+(DEFUN shen.input-track (V18556 V18557 V18558)
   (do
    (shen.prhush
     (cn "
 "
-        (shen.app (shen.spaces V2374)
+        (shen.app (shen.spaces V18556)
          (cn "<"
-             (shen.app V2374
+             (shen.app V18556
               (cn "> Inputs to "
-                  (shen.app V2375
+                  (shen.app V18557
                    (cn " 
 "
-                       (shen.app (shen.spaces V2374) "" 'shen.a))
+                       (shen.app (shen.spaces V18556) "" 'shen.a))
                    'shen.a))
               'shen.a))
          'shen.a))
     (stoutput))
-   (shen.recursively-print V2376)))
+   (shen.recursively-print V18558)))
 
-(DEFUN shen.recursively-print (V2377)
-  (COND ((NULL V2377) (shen.prhush " ==>" (stoutput)))
-        ((CONSP V2377)
-         (do (print (CAR V2377))
+(DEFUN shen.recursively-print (V18560)
+  (COND ((NULL V18560) (shen.prhush " ==>" (stoutput)))
+        ((CONSP V18560)
+         (do (print (CAR V18560))
              (do (shen.prhush ", " (stoutput))
-                 (shen.recursively-print (CDR V2377)))))
+                 (shen.recursively-print (CDR V18560)))))
         (T (shen.f_error 'shen.recursively-print))))
 
-(DEFUN shen.spaces (V2378)
-  (COND ((shen.ABSEQUAL 0 V2378) "")
-        (T (cn " " (shen.spaces (shen.subtract V2378 1))))))
+(DEFUN shen.spaces (V18562)
+  (COND ((shen.ABSEQUAL 0 V18562) "")
+        (T (cn " " (shen.spaces (shen.subtract V18562 1))))))
 
-(DEFUN shen.output-track (V2379 V2380 V2381)
+(DEFUN shen.output-track (V18566 V18567 V18568)
   (shen.prhush
    (cn "
 "
-       (shen.app (shen.spaces V2379)
+       (shen.app (shen.spaces V18566)
         (cn "<"
-            (shen.app V2379
+            (shen.app V18566
              (cn "> Output from "
-                 (shen.app V2380
+                 (shen.app V18567
                   (cn " 
 "
-                      (shen.app (shen.spaces V2379)
-                       (cn "==> " (shen.app V2381 "" 'shen.s)) 'shen.a))
+                      (shen.app (shen.spaces V18566)
+                       (cn "==> " (shen.app V18568 "" 'shen.s)) 'shen.a))
                   'shen.a))
              'shen.a))
         'shen.a))
    (stoutput)))
 
-(DEFUN untrack (V2382) (eval (ps V2382)))
+(DEFUN untrack (V18570) (eval (ps V18570)))
 
-(DEFUN profile (V2383) (shen.profile-help (ps V2383)))
+(DEFUN profile (V18572) (shen.profile-help (ps V18572)))
 
-(DEFUN shen.profile-help (V2388)
+(DEFUN shen.profile-help (V18578)
   (COND
-   ((AND (CONSP V2388)
-         (AND (EQ 'defun (CAR V2388))
-              (AND (CONSP (CDR V2388))
-                   (AND (CONSP (CDR (CDR V2388)))
-                        (AND (CONSP (CDR (CDR (CDR V2388))))
-                             (NULL (CDR (CDR (CDR (CDR V2388))))))))))
+   ((AND (CONSP V18578)
+         (AND (EQ 'defun (CAR V18578))
+              (AND (CONSP (CDR V18578))
+                   (AND (CONSP (CDR (CDR V18578)))
+                        (AND (CONSP (CDR (CDR (CDR V18578))))
+                             (NULL (CDR (CDR (CDR (CDR V18578))))))))))
     (LET ((G (gensym 'shen.f)))
       (LET ((Profile
              (CONS 'defun
-                   (CONS (CAR (CDR V2388))
-                         (CONS (CAR (CDR (CDR V2388)))
+                   (CONS (CAR (CDR V18578))
+                         (CONS (CAR (CDR (CDR V18578)))
                                (CONS
-                                (shen.profile-func (CAR (CDR V2388))
-                                 (CAR (CDR (CDR V2388)))
-                                 (CONS G (CAR (CDR (CDR V2388)))))
+                                (shen.profile-func (CAR (CDR V18578))
+                                 (CAR (CDR (CDR V18578)))
+                                 (CONS G (CAR (CDR (CDR V18578)))))
                                 NIL))))))
         (LET ((Def
                (CONS 'defun
                      (CONS G
-                           (CONS (CAR (CDR (CDR V2388)))
+                           (CONS (CAR (CDR (CDR V18578)))
                                  (CONS
-                                  (subst G (CAR (CDR V2388))
-                                         (CAR (CDR (CDR (CDR V2388)))))
+                                  (subst G (CAR (CDR V18578))
+                                         (CAR (CDR (CDR (CDR V18578)))))
                                   NIL))))))
           (LET ((CompileProfile (shen.eval-without-macros Profile)))
             (LET ((CompileG (shen.eval-without-macros Def)))
-              (CAR (CDR V2388))))))))
+              (CAR (CDR V18578))))))))
    (T
     (simple-error "Cannot profile.
 "))))
 
-(DEFUN unprofile (V2389) (untrack V2389))
+(DEFUN unprofile (V18580) (untrack V18580))
 
-(DEFUN shen.profile-func (V2390 V2391 V2392)
+(DEFUN shen.profile-func (V18584 V18585 V18586)
   (CONS 'let
         (CONS 'Start
               (CONS (CONS 'get-time (CONS 'run NIL))
                     (CONS
                      (CONS 'let
                            (CONS 'Result
-                                 (CONS V2392
+                                 (CONS V18586
                                        (CONS
                                         (CONS 'let
                                               (CONS 'Finish
@@ -275,20 +275,20 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                   (CONS
                                                                    (CONS
                                                                     'shen.put-profile
-                                                                    (CONS V2390
-                                                                          (CONS
-                                                                           (CONS
-                                                                            '+
+                                                                    (CONS
+                                                                     V18584
+                                                                     (CONS
+                                                                      (CONS '+
                                                                             (CONS
                                                                              (CONS
                                                                               'shen.get-profile
                                                                               (CONS
-                                                                               V2390
+                                                                               V18584
                                                                                NIL))
                                                                              (CONS
                                                                               'Finish
                                                                               NIL)))
-                                                                           NIL)))
+                                                                      NIL)))
                                                                    (CONS
                                                                     'Result
                                                                     NIL))))
@@ -296,14 +296,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                         NIL))))
                      NIL)))))
 
-(DEFUN profile-results (V2393)
-  (LET ((Results (shen.get-profile V2393)))
-    (LET ((Initialise (shen.put-profile V2393 0)))
-      (@p V2393 Results))))
+(DEFUN profile-results (V18588)
+  (LET ((Results (shen.get-profile V18588)))
+    (LET ((Initialise (shen.put-profile V18588 0)))
+      (@p V18588 Results))))
 
-(DEFUN shen.get-profile (V2394)
-  (trap-error (get V2394 'profile *property-vector*) #'(LAMBDA (E) 0)))
+(DEFUN shen.get-profile (V18590)
+  (trap-error (get V18590 'profile *property-vector*) #'(LAMBDA (E) 0)))
 
-(DEFUN shen.put-profile (V2395 V2396)
-  (put V2395 'profile V2396 *property-vector*))
+(DEFUN shen.put-profile (V18593 V18594)
+  (put V18593 'profile V18594 *property-vector*))
 
