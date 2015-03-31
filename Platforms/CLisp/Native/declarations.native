@@ -158,17 +158,18 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (set 'shen.*optimise* 'false)
 
-(set '*version* "Shen 18")
+(set '*version* "Shen 18.1")
 
-(DEFUN shen.initialise_arity_table (V736)
- (COND ((NULL V736) NIL)
-  ((AND (CONSP V736) (CONSP (CDR V736)))
-   (LET ((DecArity (put (CAR V736) 'arity (CAR (CDR V736)) *property-vector*)))
-    (shen.initialise_arity_table (CDR (CDR V736)))))
+(DEFUN shen.initialise_arity_table (V16223)
+ (COND ((NULL V16223) NIL)
+  ((AND (CONSP V16223) (CONSP (CDR V16223)))
+   (LET
+    ((DecArity (put (CAR V16223) 'arity (CAR (CDR V16223)) *property-vector*)))
+    (shen.initialise_arity_table (CDR (CDR V16223)))))
   (T (shen.f_error 'shen.initialise_arity_table))))
 
-(DEFUN arity (V737)
- (trap-error (get V737 'arity *property-vector*) #'(LAMBDA (E) -1)))
+(DEFUN arity (V16225)
+ (trap-error (get V16225 'arity *property-vector*) #'(LAMBDA (E) -1)))
 
 (shen.initialise_arity_table
  (CONS 'abort
@@ -739,17 +740,17 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                                                                                                                                                                                                                                                                                2
                                                                                                                                                                                                                                                                                                                                NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-(DEFUN systemf (V738)
+(DEFUN systemf (V16227)
  (LET ((Shen (intern "shen")))
   (LET ((External (get Shen 'shen.external-symbols *property-vector*)))
    (LET
     ((Place
-      (put Shen 'shen.external-symbols (adjoin V738 External)
+      (put Shen 'shen.external-symbols (adjoin V16227 External)
        *property-vector*)))
-    V738))))
+    V16227))))
 
-(DEFUN adjoin (V739 V740)
- (IF (shen.wrapper (element? V739 V740)) V740 (CONS V739 V740)))
+(DEFUN adjoin (V16230 V16231)
+ (IF (shen.wrapper (element? V16230 V16231)) V16231 (CONS V16230 V16231)))
 
 (put (intern "shen") 'shen.external-symbols
  (CONS '!
@@ -1173,36 +1174,35 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                                                                                                                                                                                                                                   NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
  *property-vector*)
 
-(DEFUN shen.symbol-table-entry (V741)
- (LET ((ArityF (arity V741)))
+(DEFUN shen.symbol-table-entry (V16233)
+ (LET ((ArityF (arity V16233)))
   (IF (shen.ABSEQUAL ArityF -1) NIL
    (IF (shen.ABSEQUAL ArityF 0) NIL
-    (CONS (CONS V741 (eval-kl (shen.lambda-form V741 ArityF))) NIL)))))
+    (CONS (CONS V16233 (eval-kl (shen.lambda-form V16233 ArityF))) NIL)))))
 
-(DEFUN shen.lambda-form (V742 V743)
- (COND ((shen.ABSEQUAL 0 V743) V742)
+(DEFUN shen.lambda-form (V16236 V16237)
+ (COND ((shen.ABSEQUAL 0 V16237) V16236)
   (T
    (LET ((X (gensym 'V)))
     (CONS 'lambda
      (CONS X
-      (CONS (shen.lambda-form (shen.add-end V742 X) (shen.subtract V743 1))
+      (CONS (shen.lambda-form (shen.add-end V16236 X) (shen.subtract V16237 1))
        NIL)))))))
 
-(DEFUN shen.add-end (V744 V745)
- (COND ((CONSP V744) (APPEND V744 (CONS V745 NIL)))
-  (T (CONS V744 (CONS V745 NIL)))))
+(DEFUN shen.add-end (V16240 V16241)
+ (COND ((CONSP V16240) (APPEND V16240 (CONS V16241 NIL)))
+  (T (CONS V16240 (CONS V16241 NIL)))))
 
 (set 'shen.*symbol-table*
- (CONS (CONS 'shen.tuple #'(LAMBDA (X) (shen.tuple X)))
-  (CONS (CONS 'shen.pvar #'(LAMBDA (X) (shen.pvar X)))
-   (CONS (CONS 'shen.<datatype-rules> #'(LAMBDA (X) (shen.<datatype-rules> X)))
-    (CONS (CONS 'shen.datatype-error #'(LAMBDA (X) (shen.datatype-error X)))
-     (mapcan #'(LAMBDA (V735) (shen.symbol-table-entry V735))
-      (external (intern "shen"))))))))
+ (CONS (CONS 'shen.datatype-error #'(LAMBDA (X) (shen.datatype-error X)))
+  (CONS (CONS 'shen.tuple #'(LAMBDA (X) (shen.tuple X)))
+   (CONS (CONS 'shen.pvar #'(LAMBDA (X) (shen.pvar X)))
+    (mapcan #'(LAMBDA (X) (shen.symbol-table-entry X))
+     (external (intern "shen")))))))
 
-(DEFUN specialise (V746)
- (do (set 'shen.*special* (CONS V746 shen.*special*)) V746))
+(DEFUN specialise (V16243)
+ (do (set 'shen.*special* (CONS V16243 shen.*special*)) V16243))
 
-(DEFUN unspecialise (V747)
- (do (set 'shen.*special* (remove V747 shen.*special*)) V747))
+(DEFUN unspecialise (V16245)
+ (do (set 'shen.*special* (remove V16245 shen.*special*)) V16245))
 

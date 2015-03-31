@@ -24,10 +24,10 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN load (V753)
+(DEFUN load (V16247)
   (LET ((Load
          (LET ((Start (get-time 'run)))
-           (LET ((Result (shen.load-help shen.*tc* (read-file V753))))
+           (LET ((Result (shen.load-help shen.*tc* (read-file V16247))))
              (LET ((Finish (get-time 'run)))
                (LET ((Time (shen.subtract Finish Start)))
                  (LET ((Message
@@ -50,9 +50,9 @@ typechecked in "
                'shen.skip)))
       'loaded)))
 
-(DEFUN shen.load-help (V758 V759)
+(DEFUN shen.load-help (V16254 V16255)
   (COND
-   ((EQ 'false V758)
+   ((EQ 'false V16254)
     (map
      #'(LAMBDA (X)
          (shen.prhush
@@ -60,64 +60,65 @@ typechecked in "
 "
            'shen.s)
           (stoutput)))
-     V759))
+     V16255))
    (T
     (LET ((RemoveSynonyms
-           (mapcan #'(LAMBDA (V748) (shen.remove-synonyms V748)) V759)))
-      (LET ((Table
-             (mapcan #'(LAMBDA (V749) (shen.typetable V749)) RemoveSynonyms)))
-        (LET ((Assume (map #'(LAMBDA (V750) (shen.assumetype V750)) Table)))
+           (mapcan #'(LAMBDA (X) (shen.remove-synonyms X)) V16255)))
+      (LET ((Table (mapcan #'(LAMBDA (X) (shen.typetable X)) RemoveSynonyms)))
+        (LET ((Assume (map #'(LAMBDA (X) (shen.assumetype X)) Table)))
           (trap-error
-           (map #'(LAMBDA (V751) (shen.typecheck-and-load V751))
-                RemoveSynonyms)
+           (map #'(LAMBDA (X) (shen.typecheck-and-load X)) RemoveSynonyms)
            #'(LAMBDA (E) (shen.unwind-types E Table)))))))))
 
-(DEFUN shen.remove-synonyms (V760)
+(DEFUN shen.remove-synonyms (V16257)
   (COND
-   ((AND (CONSP V760) (EQ 'shen.synonyms-help (CAR V760)))
-    (do (eval V760) NIL))
-   (T (CONS V760 NIL))))
+   ((AND (CONSP V16257) (EQ 'shen.synonyms-help (CAR V16257)))
+    (do (eval V16257) NIL))
+   (T (CONS V16257 NIL))))
 
-(DEFUN shen.typecheck-and-load (V761)
-  (do (nl 1) (shen.typecheck-and-evaluate V761 (gensym 'A))))
+(DEFUN shen.typecheck-and-load (V16259)
+  (do (nl 1) (shen.typecheck-and-evaluate V16259 (gensym 'A))))
 
-(DEFUN shen.typetable (V766)
+(DEFUN shen.typetable (V16265)
   (COND
-   ((AND (CONSP V766) (AND (EQ 'define (CAR V766)) (CONSP (CDR V766))))
+   ((AND (CONSP V16265) (AND (EQ 'define (CAR V16265)) (CONSP (CDR V16265))))
     (LET ((Sig
-           (compile #'(LAMBDA (V752) (shen.<sig+rest> V752)) (CDR (CDR V766))
+           (compile #'(LAMBDA (Y) (shen.<sig+rest> Y)) (CDR (CDR V16265))
                     #'(LAMBDA (E)
                         (simple-error
-                         (shen.app (CAR (CDR V766)) " lacks a proper signature.
+                         (shen.app (CAR (CDR V16265))
+                          " lacks a proper signature.
 "
                           'shen.a))))))
-      (CONS (CONS (CAR (CDR V766)) Sig) NIL)))
+      (CONS (CONS (CAR (CDR V16265)) Sig) NIL)))
    (T NIL)))
 
-(DEFUN shen.assumetype (V767)
-  (COND ((CONSP V767) (declare (CAR V767) (CDR V767)))
+(DEFUN shen.assumetype (V16267)
+  (COND ((CONSP V16267) (declare (CAR V16267) (CDR V16267)))
         (T (shen.f_error 'shen.assumetype))))
 
-(DEFUN shen.unwind-types (V772 V773)
-  (COND ((NULL V773) (simple-error (error-to-string V772)))
-        ((AND (CONSP V773) (CONSP (CAR V773)))
-         (do (shen.remtype (CAR (CAR V773)))
-             (shen.unwind-types V772 (CDR V773))))
+(DEFUN shen.unwind-types (V16274 V16275)
+  (COND ((NULL V16275) (simple-error (error-to-string V16274)))
+        ((AND (CONSP V16275) (CONSP (CAR V16275)))
+         (do (shen.remtype (CAR (CAR V16275)))
+             (shen.unwind-types V16274 (CDR V16275))))
         (T (shen.f_error 'shen.unwind-types))))
 
-(DEFUN shen.remtype (V774)
-  (set 'shen.*signedfuncs* (shen.removetype V774 shen.*signedfuncs*)))
+(DEFUN shen.remtype (V16277)
+  (set 'shen.*signedfuncs* (shen.removetype V16277 shen.*signedfuncs*)))
 
-(DEFUN shen.removetype (V780 V781)
-  (COND ((NULL V781) NIL)
-        ((AND (CONSP V781)
-              (AND (CONSP (CAR V781)) (shen.ABSEQUAL (CAR (CAR V781)) V780)))
-         (shen.removetype (CAR (CAR V781)) (CDR V781)))
-        ((CONSP V781) (CONS (CAR V781) (shen.removetype V780 (CDR V781))))
+(DEFUN shen.removetype (V16285 V16286)
+  (COND ((NULL V16286) NIL)
+        ((AND (CONSP V16286)
+              (AND (CONSP (CAR V16286))
+                   (shen.ABSEQUAL (CAR (CAR V16286)) V16285)))
+         (shen.removetype (CAR (CAR V16286)) (CDR V16286)))
+        ((CONSP V16286)
+         (CONS (CAR V16286) (shen.removetype V16285 (CDR V16286))))
         (T (shen.f_error 'shen.removetype))))
 
-(DEFUN shen.<sig+rest> (V782)
-  (LET ((Parse_shen.<signature> (shen.<signature> V782)))
+(DEFUN shen.<sig+rest> (V16288)
+  (LET ((Parse_shen.<signature> (shen.<signature> V16288)))
     (IF (NOT (EQ (fail) Parse_shen.<signature>))
         (LET ((Parse_shen.<!> (shen.<!> Parse_shen.<signature>)))
           (IF (NOT (EQ (fail) Parse_shen.<!>))
@@ -126,19 +127,19 @@ typechecked in "
               (fail)))
         (fail))))
 
-(DEFUN write-to-file (V783 V784)
-  (LET ((Stream (open V783 'out)))
+(DEFUN write-to-file (V16291 V16292)
+  (LET ((Stream (open V16291 'out)))
     (LET ((String
-           (IF (STRINGP V784)
-               (shen.app V784 "
+           (IF (STRINGP V16292)
+               (shen.app V16292 "
 
 "
                 'shen.a)
-               (shen.app V784 "
+               (shen.app V16292 "
 
 "
                 'shen.s))))
       (LET ((Write (pr String Stream)))
         (LET ((Close (close Stream)))
-          V784)))))
+          V16292)))))
 

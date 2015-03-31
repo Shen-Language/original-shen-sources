@@ -23,14 +23,14 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(defun declare (V2398 V2399) (let Record (set shen.*signedfuncs* (cons (cons V2398 V2399) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2398 V2399) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2399)) (let F* (concat shen.type-signature-of- V2398) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2398)))))))))))
+(defun declare (V18597 V18598) (let Record (set shen.*signedfuncs* (cons (cons V18597 V18598) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V18597 V18598) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V18598)) (let F* (concat shen.type-signature-of- V18597) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V18597)))))))))))
 
-(defun shen.demodulate (V2400) (trap-error (let Demod (shen.walk (lambda V2397 (shen.demod V2397)) V2400) (if (= Demod V2400) V2400 (shen.demodulate Demod))) (lambda E V2400)))
+(defun shen.demodulate (V18600) (trap-error (let Demod (shen.walk (lambda Y (shen.demod Y)) V18600) (if (= Demod V18600) V18600 (shen.demodulate Demod))) (lambda E V18600)))
 
-(defun shen.variancy-test (V2401 V2402) (let TypeF (shen.typecheck V2401 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2402) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2401 " may create errors
+(defun shen.variancy-test (V18603 V18604) (let TypeF (shen.typecheck V18603 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V18604) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V18603 " may create errors
 " shen.a)) (stoutput)))) shen.skip)))
 
-(defun shen.variant? (V2413 V2414) (cond ((= V2414 V2413) true) ((and (cons? V2413) (and (cons? V2414) (= (hd V2414) (hd V2413)))) (shen.variant? (tl V2413) (tl V2414))) ((and (cons? V2413) (and (cons? V2414) (and (shen.pvar? (hd V2413)) (variable? (hd V2414))))) (shen.variant? (subst shen.a (hd V2413) (tl V2413)) (subst shen.a (hd V2414) (tl V2414)))) ((and (cons? V2413) (and (cons? (hd V2413)) (and (cons? V2414) (cons? (hd V2414))))) (shen.variant? (append (hd V2413) (tl V2413)) (append (hd V2414) (tl V2414)))) (true false)))
+(defun shen.variant? (V18617 V18618) (cond ((= V18618 V18617) true) ((and (cons? V18617) (and (cons? V18618) (= (hd V18618) (hd V18617)))) (shen.variant? (tl V18617) (tl V18618))) ((and (cons? V18617) (and (cons? V18618) (and (shen.pvar? (hd V18617)) (variable? (hd V18618))))) (shen.variant? (subst shen.a (hd V18617) (tl V18617)) (subst shen.a (hd V18618) (tl V18618)))) ((and (cons? V18617) (and (cons? (hd V18617)) (and (cons? V18618) (cons? (hd V18618))))) (shen.variant? (append (hd V18617) (tl V18617)) (append (hd V18618) (tl V18618)))) (true false)))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
 
