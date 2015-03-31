@@ -97,4 +97,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (FORCE-OUTPUT S)) 
       X) 
 
-
+(DEFUN shen.lookup-func (F SymbolTable)
+   (LET ((Entry (ASSOC F SymbolTable :TEST 'EQ)))
+      (IF (NULL Entry)
+          (ERROR "~A has no lambda expansion~%" F)
+          (CDR Entry))))
