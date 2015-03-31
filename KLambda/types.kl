@@ -23,14 +23,14 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(defun declare (V2373 V2374) (let Record (set shen.*signedfuncs* (cons (cons V2373 V2374) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2373 V2374) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2374)) (let F* (concat shen.type-signature-of- V2373) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2373)))))))))))
+(defun declare (V2398 V2399) (let Record (set shen.*signedfuncs* (cons (cons V2398 V2399) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V2398 V2399) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V2399)) (let F* (concat shen.type-signature-of- V2398) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V2398)))))))))))
 
-(defun shen.demodulate (V2375) (trap-error (let Demod (shen.walk (lambda V2372 (shen.demod V2372)) V2375) (if (= Demod V2375) V2375 (shen.demodulate Demod))) (lambda E V2375)))
+(defun shen.demodulate (V2400) (trap-error (let Demod (shen.walk (lambda V2397 (shen.demod V2397)) V2400) (if (= Demod V2400) V2400 (shen.demodulate Demod))) (lambda E V2400)))
 
-(defun shen.variancy-test (V2376 V2377) (let TypeF (shen.typecheck V2376 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2377) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2376 " may create errors
+(defun shen.variancy-test (V2401 V2402) (let TypeF (shen.typecheck V2401 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V2402) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V2401 " may create errors
 " shen.a)) (stoutput)))) shen.skip)))
 
-(defun shen.variant? (V2388 V2389) (cond ((= V2389 V2388) true) ((and (cons? V2388) (and (cons? V2389) (= (hd V2389) (hd V2388)))) (shen.variant? (tl V2388) (tl V2389))) ((and (cons? V2388) (and (cons? V2389) (and (shen.pvar? (hd V2388)) (variable? (hd V2389))))) (shen.variant? (subst shen.a (hd V2388) (tl V2388)) (subst shen.a (hd V2389) (tl V2389)))) ((and (cons? V2388) (and (cons? (hd V2388)) (and (cons? V2389) (cons? (hd V2389))))) (shen.variant? (append (hd V2388) (tl V2388)) (append (hd V2389) (tl V2389)))) (true false)))
+(defun shen.variant? (V2413 V2414) (cond ((= V2414 V2413) true) ((and (cons? V2413) (and (cons? V2414) (= (hd V2414) (hd V2413)))) (shen.variant? (tl V2413) (tl V2414))) ((and (cons? V2413) (and (cons? V2414) (and (shen.pvar? (hd V2413)) (variable? (hd V2414))))) (shen.variant? (subst shen.a (hd V2413) (tl V2413)) (subst shen.a (hd V2414) (tl V2414)))) ((and (cons? V2413) (and (cons? (hd V2413)) (and (cons? V2414) (cons? (hd V2414))))) (shen.variant? (append (hd V2413) (tl V2413)) (append (hd V2414) (tl V2414)))) (true false)))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
 
@@ -90,9 +90,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare freeze (cons A (cons --> (cons (cons lazy (cons A ())) ()))))
 
-(declare shen.freezit (cons (cons --> (cons A ())) (cons --> (cons (cons --> (cons A ())) ()))))
-
 (declare fst (cons (cons A (cons * (cons B ()))) (cons --> (cons A ()))))
+
+(declare function (cons (cons A (cons --> (cons B ()))) (cons --> (cons (cons A (cons --> (cons B ()))) ()))))
 
 (declare gensym (cons symbol (cons --> (cons symbol ()))))
 

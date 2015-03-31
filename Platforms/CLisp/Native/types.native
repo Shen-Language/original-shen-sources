@@ -24,15 +24,15 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN declare (V2373 V2374)
+(DEFUN declare (V2398 V2399)
  (LET
   ((Record
-    (set 'shen.*signedfuncs* (CONS (CONS V2373 V2374) shen.*signedfuncs*))))
+    (set 'shen.*signedfuncs* (CONS (CONS V2398 V2399) shen.*signedfuncs*))))
   (LET
    ((Variancy
-     (trap-error (shen.variancy-test V2373 V2374) #'(LAMBDA (E) 'shen.skip))))
-   (LET ((Type (shen.rcons_form (shen.demodulate V2374))))
-    (LET ((F* (concat 'shen.type-signature-of- V2373)))
+     (trap-error (shen.variancy-test V2398 V2399) #'(LAMBDA (E) 'shen.skip))))
+   (LET ((Type (shen.rcons_form (shen.demodulate V2399))))
+    (LET ((F* (concat 'shen.type-signature-of- V2398)))
      (LET ((Parameters (shen.parameters 1)))
       (LET
        ((Clause
@@ -48,44 +48,44 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
               (APPEND Parameters
                (APPEND (CONS 'ProcessN (CONS 'Continuation NIL))
                 (CONS '-> (CONS Code NIL))))))))
-          (LET ((Eval (shen.eval-without-macros ShenDef))) V2373)))))))))))
+          (LET ((Eval (shen.eval-without-macros ShenDef))) V2398)))))))))))
 
-(DEFUN shen.demodulate (V2375)
+(DEFUN shen.demodulate (V2400)
  (trap-error
-  (LET ((Demod (shen.walk #'(LAMBDA (V2372) (shen.demod V2372)) V2375)))
-   (IF (shen.ABSEQUAL Demod V2375) V2375 (shen.demodulate Demod)))
-  #'(LAMBDA (E) V2375)))
+  (LET ((Demod (shen.walk #'(LAMBDA (V2397) (shen.demod V2397)) V2400)))
+   (IF (shen.ABSEQUAL Demod V2400) V2400 (shen.demodulate Demod)))
+  #'(LAMBDA (E) V2400)))
 
-(DEFUN shen.variancy-test (V2376 V2377)
- (LET ((TypeF (shen.typecheck V2376 'B)))
+(DEFUN shen.variancy-test (V2401 V2402)
+ (LET ((TypeF (shen.typecheck V2401 'B)))
   (LET
    ((Check
      (IF (EQ 'symbol TypeF) 'shen.skip
-      (IF (shen.wrapper (shen.variant? TypeF V2377)) 'shen.skip
+      (IF (shen.wrapper (shen.variant? TypeF V2402)) 'shen.skip
        (shen.prhush
         (cn "warning: changing the type of "
-         (shen.app V2376
+         (shen.app V2401
           " may create errors
 "
           'shen.a))
         (stoutput))))))
    'shen.skip)))
 
-(DEFUN shen.variant? (V2388 V2389)
- (COND ((shen.ABSEQUAL V2389 V2388) 'true)
-  ((AND (CONSP V2388)
-    (AND (CONSP V2389) (shen.ABSEQUAL (CAR V2389) (CAR V2388))))
-   (shen.variant? (CDR V2388) (CDR V2389)))
-  ((AND (CONSP V2388)
-    (AND (CONSP V2389)
-     (AND (shen.wrapper (shen.pvar? (CAR V2388)))
-      (shen.wrapper (variable? (CAR V2389))))))
-   (shen.variant? (subst 'shen.a (CAR V2388) (CDR V2388))
-    (subst 'shen.a (CAR V2389) (CDR V2389))))
-  ((AND (CONSP V2388)
-    (AND (CONSP (CAR V2388)) (AND (CONSP V2389) (CONSP (CAR V2389)))))
-   (shen.variant? (APPEND (CAR V2388) (CDR V2388))
-    (APPEND (CAR V2389) (CDR V2389))))
+(DEFUN shen.variant? (V2413 V2414)
+ (COND ((shen.ABSEQUAL V2414 V2413) 'true)
+  ((AND (CONSP V2413)
+    (AND (CONSP V2414) (shen.ABSEQUAL (CAR V2414) (CAR V2413))))
+   (shen.variant? (CDR V2413) (CDR V2414)))
+  ((AND (CONSP V2413)
+    (AND (CONSP V2414)
+     (AND (shen.wrapper (shen.pvar? (CAR V2413)))
+      (shen.wrapper (variable? (CAR V2414))))))
+   (shen.variant? (subst 'shen.a (CAR V2413) (CDR V2413))
+    (subst 'shen.a (CAR V2414) (CDR V2414))))
+  ((AND (CONSP V2413)
+    (AND (CONSP (CAR V2413)) (AND (CONSP V2414) (CONSP (CAR V2414)))))
+   (shen.variant? (APPEND (CAR V2413) (CDR V2413))
+    (APPEND (CAR V2414) (CDR V2414))))
   (T 'false)))
 
 (declare 'absvector? (CONS 'A (CONS '--> (CONS 'boolean NIL))))
@@ -207,12 +207,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare 'freeze (CONS 'A (CONS '--> (CONS (CONS 'lazy (CONS 'A NIL)) NIL))))
 
-(declare 'shen.freezit
- (CONS (CONS '--> (CONS 'A NIL))
-  (CONS '--> (CONS (CONS '--> (CONS 'A NIL)) NIL))))
-
 (declare 'fst
  (CONS (CONS 'A (CONS '* (CONS 'B NIL))) (CONS '--> (CONS 'A NIL))))
+
+(declare 'function
+ (CONS (CONS 'A (CONS '--> (CONS 'B NIL)))
+  (CONS '--> (CONS (CONS 'A (CONS '--> (CONS 'B NIL))) NIL))))
 
 (declare 'gensym (CONS 'symbol (CONS '--> (CONS 'symbol NIL))))
 
