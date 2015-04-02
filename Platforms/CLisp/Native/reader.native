@@ -24,146 +24,145 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
-(DEFUN read-file-as-bytelist (V16928)
- (LET ((Stream (open V16928 'in)))
+(DEFUN read-file-as-bytelist (V2161)
+ (LET ((Stream (open V2161 'in)))
   (LET ((Byte (read-byte Stream)))
    (LET ((Bytes (shen.read-file-as-bytelist-help Stream Byte NIL)))
     (LET ((Close (close Stream))) (REVERSE Bytes))))))
 
-(DEFUN shen.read-file-as-bytelist-help (V16932 V16933 V16934)
- (COND ((shen.ABSEQUAL -1 V16933) V16934)
+(DEFUN shen.read-file-as-bytelist-help (V2165 V2166 V2167)
+ (COND ((EQL V2166 -1) V2167)
   (T
-   (shen.read-file-as-bytelist-help V16932 (read-byte V16932)
-    (CONS V16933 V16934)))))
+   (shen.read-file-as-bytelist-help V2165 (read-byte V2165)
+    (CONS V2166 V2167)))))
 
-(DEFUN read-file-as-string (V16936)
- (LET ((Stream (open V16936 'in))) (shen.rfas-h Stream (read-byte Stream) "")))
+(DEFUN read-file-as-string (V2169)
+ (LET ((Stream (open V2169 'in))) (shen.rfas-h Stream (read-byte Stream) "")))
 
-(DEFUN shen.rfas-h (V16940 V16941 V16942)
- (COND ((shen.ABSEQUAL -1 V16941) (do (close V16940) V16942))
-  (T (shen.rfas-h V16940 (read-byte V16940) (cn V16942 (n->string V16941))))))
+(DEFUN shen.rfas-h (V2173 V2174 V2175)
+ (COND ((EQL V2174 -1) (do (close V2173) V2175))
+  (T (shen.rfas-h V2173 (read-byte V2173) (cn V2175 (n->string V2174))))))
 
-(DEFUN input (V16944) (eval-kl (read V16944)))
+(DEFUN input (V2177) (eval-kl (read V2177)))
 
-(DEFUN input+ (V16947 V16948)
- (LET ((Mono? (shen.monotype V16947)))
-  (LET ((Input (read V16948)))
-   (IF (EQ 'false (shen.typecheck Input (shen.demodulate V16947)))
+(DEFUN input+ (V2180 V2181)
+ (LET ((Mono? (shen.monotype V2180)))
+  (LET ((Input (read V2181)))
+   (IF (EQ 'false (shen.typecheck Input (shen.demodulate V2180)))
     (simple-error
      (cn "type error: "
       (shen.app Input
        (cn " is not of type "
-        (shen.app V16947
+        (shen.app V2180
          "
 "
          'shen.r))
        'shen.r)))
     (eval-kl Input)))))
 
-(DEFUN shen.monotype (V16950)
- (COND ((CONSP V16950) (map #'(LAMBDA (Z) (shen.monotype Z)) V16950))
+(DEFUN shen.monotype (V2183)
+ (COND ((CONSP V2183) (map #'(LAMBDA (Z) (shen.monotype Z)) V2183))
   (T
-   (IF (shen.wrapper (variable? V16950))
+   (IF (shen.wrapper (variable? V2183))
     (simple-error
      (cn "input+ expects a monotype: not "
-      (shen.app V16950
+      (shen.app V2183
        "
 "
        'shen.a)))
-    V16950))))
+    V2183))))
 
-(DEFUN read (V16952) (CAR (shen.read-loop V16952 (read-byte V16952) NIL)))
+(DEFUN read (V2185) (CAR (shen.read-loop V2185 (read-byte V2185) NIL)))
 
 (DEFUN it NIL shen.*it*)
 
-(DEFUN shen.read-loop (V16960 V16961 V16962)
- (COND ((shen.ABSEQUAL 94 V16961) (simple-error "read aborted"))
-  ((shen.ABSEQUAL -1 V16961)
-   (IF (NULL V16962) (simple-error "error: empty stream")
-    (compile #'(LAMBDA (X) (shen.<st_input> X)) V16962 #'(LAMBDA (E) E))))
-  ((shen.wrapper (shen.terminator? V16961))
-   (LET ((AllBytes (APPEND V16962 (CONS V16961 NIL))))
+(DEFUN shen.read-loop (V2193 V2194 V2195)
+ (COND ((EQL V2194 94) (simple-error "read aborted"))
+  ((EQL V2194 -1)
+   (IF (NULL V2195) (simple-error "error: empty stream")
+    (compile #'(LAMBDA (X) (shen.<st_input> X)) V2195 #'(LAMBDA (E) E))))
+  ((shen.wrapper (shen.terminator? V2194))
+   (LET ((AllBytes (APPEND V2195 (CONS V2194 NIL))))
     (LET ((It (shen.record-it AllBytes)))
      (LET
       ((Read
         (compile #'(LAMBDA (X) (shen.<st_input> X)) AllBytes
          #'(LAMBDA (E) 'shen.nextbyte))))
       (IF (OR (EQ Read 'shen.nextbyte) (NULL Read))
-       (shen.read-loop V16960 (read-byte V16960) AllBytes) Read)))))
+       (shen.read-loop V2193 (read-byte V2193) AllBytes) Read)))))
   (T
-   (shen.read-loop V16960 (read-byte V16960)
-    (APPEND V16962 (CONS V16961 NIL))))))
+   (shen.read-loop V2193 (read-byte V2193) (APPEND V2195 (CONS V2194 NIL))))))
 
-(DEFUN shen.terminator? (V16964)
- (element? V16964
+(DEFUN shen.terminator? (V2197)
+ (element? V2197
   (CONS 9 (CONS 10 (CONS 13 (CONS 32 (CONS 34 (CONS 41 (CONS 93 NIL)))))))))
 
-(DEFUN lineread (V16966) (shen.lineread-loop (read-byte V16966) NIL V16966))
+(DEFUN lineread (V2199) (shen.lineread-loop (read-byte V2199) NIL V2199))
 
-(DEFUN shen.lineread-loop (V16971 V16972 V16973)
+(DEFUN shen.lineread-loop (V2204 V2205 V2206)
  (COND
-  ((shen.ABSEQUAL -1 V16971)
-   (IF (NULL V16972) (simple-error "empty stream")
-    (compile #'(LAMBDA (X) (shen.<st_input> X)) V16972 #'(LAMBDA (E) E))))
-  ((shen.ABSEQUAL V16971 (shen.hat)) (simple-error "line read aborted"))
+  ((EQL V2204 -1)
+   (IF (NULL V2205) (simple-error "empty stream")
+    (compile #'(LAMBDA (X) (shen.<st_input> X)) V2205 #'(LAMBDA (E) E))))
+  ((shen.ABSEQUAL V2204 (shen.hat)) (simple-error "line read aborted"))
   ((shen.wrapper
-    (element? V16971 (CONS (shen.newline) (CONS (shen.carriage-return) NIL))))
+    (element? V2204 (CONS (shen.newline) (CONS (shen.carriage-return) NIL))))
    (LET
     ((Line
-      (compile #'(LAMBDA (X) (shen.<st_input> X)) V16972
+      (compile #'(LAMBDA (X) (shen.<st_input> X)) V2205
        #'(LAMBDA (E) 'shen.nextline))))
-    (LET ((It (shen.record-it V16972)))
+    (LET ((It (shen.record-it V2205)))
      (IF (OR (EQ Line 'shen.nextline) (NULL Line))
-      (shen.lineread-loop (read-byte V16973) (APPEND V16972 (CONS V16971 NIL))
-       V16973)
+      (shen.lineread-loop (read-byte V2206) (APPEND V2205 (CONS V2204 NIL))
+       V2206)
       Line))))
   (T
-   (shen.lineread-loop (read-byte V16973) (APPEND V16972 (CONS V16971 NIL))
-    V16973))))
+   (shen.lineread-loop (read-byte V2206) (APPEND V2205 (CONS V2204 NIL))
+    V2206))))
 
-(DEFUN shen.record-it (V16975)
- (LET ((TrimLeft (shen.trim-whitespace V16975)))
+(DEFUN shen.record-it (V2208)
+ (LET ((TrimLeft (shen.trim-whitespace V2208)))
   (LET ((TrimRight (shen.trim-whitespace (REVERSE TrimLeft))))
    (LET ((Trimmed (REVERSE TrimRight))) (shen.record-it-h Trimmed)))))
 
-(DEFUN shen.trim-whitespace (V16977)
+(DEFUN shen.trim-whitespace (V2210)
  (COND
-  ((AND (CONSP V16977)
+  ((AND (CONSP V2210)
     (shen.wrapper
-     (element? (CAR V16977) (CONS 9 (CONS 10 (CONS 13 (CONS 32 NIL)))))))
-   (shen.trim-whitespace (CDR V16977)))
-  (T V16977)))
+     (element? (CAR V2210) (CONS 9 (CONS 10 (CONS 13 (CONS 32 NIL)))))))
+   (shen.trim-whitespace (CDR V2210)))
+  (T V2210)))
 
-(DEFUN shen.record-it-h (V16979)
- (do (set 'shen.*it* (shen.cn-all (map #'(LAMBDA (X) (n->string X)) V16979)))
-  V16979))
+(DEFUN shen.record-it-h (V2212)
+ (do (set 'shen.*it* (shen.cn-all (map #'(LAMBDA (X) (n->string X)) V2212)))
+  V2212))
 
-(DEFUN shen.cn-all (V16981)
- (COND ((NULL V16981) "")
-  ((CONSP V16981) (cn (CAR V16981) (shen.cn-all (CDR V16981))))
+(DEFUN shen.cn-all (V2214)
+ (COND ((NULL V2214) "")
+  ((CONSP V2214) (cn (CAR V2214) (shen.cn-all (CDR V2214))))
   (T (shen.f_error 'shen.cn-all))))
 
-(DEFUN read-file (V16983)
- (LET ((Bytelist (read-file-as-bytelist V16983)))
+(DEFUN read-file (V2216)
+ (LET ((Bytelist (read-file-as-bytelist V2216)))
   (compile #'(LAMBDA (X) (shen.<st_input> X)) Bytelist
    #'(LAMBDA (X) (shen.read-error X)))))
 
-(DEFUN read-from-string (V16985)
- (LET ((Ns (map #'(LAMBDA (X) (string->n X)) (explode V16985))))
+(DEFUN read-from-string (V2218)
+ (LET ((Ns (map #'(LAMBDA (X) (string->n X)) (explode V2218))))
   (compile #'(LAMBDA (X) (shen.<st_input> X)) Ns
    #'(LAMBDA (X) (shen.read-error X)))))
 
-(DEFUN shen.read-error (V16993)
+(DEFUN shen.read-error (V2226)
  (COND
-  ((AND (CONSP V16993)
-    (AND (CONSP (CAR V16993))
-     (AND (CONSP (CDR V16993)) (NULL (CDR (CDR V16993))))))
+  ((AND (CONSP V2226)
+    (AND (CONSP (CAR V2226))
+     (AND (CONSP (CDR V2226)) (NULL (CDR (CDR V2226))))))
    (simple-error
     (cn
      "read error here:
 
  "
-     (shen.app (shen.compress-50 50 (CAR V16993))
+     (shen.app (shen.compress-50 50 (CAR V2226))
       "
 "
       'shen.a))))
@@ -172,17 +171,17 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
     "read error
 "))))
 
-(DEFUN shen.compress-50 (V17000 V17001)
- (COND ((NULL V17001) "") ((shen.ABSEQUAL 0 V17000) "")
-  ((CONSP V17001)
-   (cn (n->string (CAR V17001))
-    (shen.compress-50 (shen.subtract V17000 1) (CDR V17001))))
+(DEFUN shen.compress-50 (V2233 V2234)
+ (COND ((NULL V2234) "") ((EQL V2233 0) "")
+  ((CONSP V2234)
+   (cn (n->string (CAR V2234))
+    (shen.compress-50 (shen.subtract V2233 1) (CDR V2234))))
   (T (shen.f_error 'shen.compress-50))))
 
-(DEFUN shen.<st_input> (V17003)
+(DEFUN shen.<st_input> (V2236)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<lsb> (shen.<lsb> V17003)))
+    (LET ((Parse_shen.<lsb> (shen.<lsb> V2236)))
      (IF (NOT (EQ (fail) Parse_shen.<lsb>))
       (LET ((Parse_shen.<st_input1> (shen.<st_input1> Parse_shen.<lsb>)))
        (IF (NOT (EQ (fail) Parse_shen.<st_input1>))
@@ -201,7 +200,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
   (IF (EQ YaccParse (fail))
    (LET
     ((YaccParse
-      (LET ((Parse_shen.<lrb> (shen.<lrb> V17003)))
+      (LET ((Parse_shen.<lrb> (shen.<lrb> V2236)))
        (IF (NOT (EQ (fail) Parse_shen.<lrb>))
         (LET ((Parse_shen.<st_input1> (shen.<st_input1> Parse_shen.<lrb>)))
          (IF (NOT (EQ (fail) Parse_shen.<st_input1>))
@@ -220,7 +219,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
     (IF (EQ YaccParse (fail))
      (LET
       ((YaccParse
-        (LET ((Parse_shen.<lcurly> (shen.<lcurly> V17003)))
+        (LET ((Parse_shen.<lcurly> (shen.<lcurly> V2236)))
          (IF (NOT (EQ (fail) Parse_shen.<lcurly>))
           (LET ((Parse_shen.<st_input> (shen.<st_input> Parse_shen.<lcurly>)))
            (IF (NOT (EQ (fail) Parse_shen.<st_input>))
@@ -231,7 +230,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
       (IF (EQ YaccParse (fail))
        (LET
         ((YaccParse
-          (LET ((Parse_shen.<rcurly> (shen.<rcurly> V17003)))
+          (LET ((Parse_shen.<rcurly> (shen.<rcurly> V2236)))
            (IF (NOT (EQ (fail) Parse_shen.<rcurly>))
             (LET
              ((Parse_shen.<st_input> (shen.<st_input> Parse_shen.<rcurly>)))
@@ -243,7 +242,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (IF (EQ YaccParse (fail))
          (LET
           ((YaccParse
-            (LET ((Parse_shen.<bar> (shen.<bar> V17003)))
+            (LET ((Parse_shen.<bar> (shen.<bar> V2236)))
              (IF (NOT (EQ (fail) Parse_shen.<bar>))
               (LET ((Parse_shen.<st_input> (shen.<st_input> Parse_shen.<bar>)))
                (IF (NOT (EQ (fail) Parse_shen.<st_input>))
@@ -254,7 +253,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
           (IF (EQ YaccParse (fail))
            (LET
             ((YaccParse
-              (LET ((Parse_shen.<semicolon> (shen.<semicolon> V17003)))
+              (LET ((Parse_shen.<semicolon> (shen.<semicolon> V2236)))
                (IF (NOT (EQ (fail) Parse_shen.<semicolon>))
                 (LET
                  ((Parse_shen.<st_input>
@@ -267,7 +266,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
             (IF (EQ YaccParse (fail))
              (LET
               ((YaccParse
-                (LET ((Parse_shen.<colon> (shen.<colon> V17003)))
+                (LET ((Parse_shen.<colon> (shen.<colon> V2236)))
                  (IF (NOT (EQ (fail) Parse_shen.<colon>))
                   (LET ((Parse_shen.<equal> (shen.<equal> Parse_shen.<colon>)))
                    (IF (NOT (EQ (fail) Parse_shen.<equal>))
@@ -283,7 +282,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
               (IF (EQ YaccParse (fail))
                (LET
                 ((YaccParse
-                  (LET ((Parse_shen.<colon> (shen.<colon> V17003)))
+                  (LET ((Parse_shen.<colon> (shen.<colon> V2236)))
                    (IF (NOT (EQ (fail) Parse_shen.<colon>))
                     (LET
                      ((Parse_shen.<minus> (shen.<minus> Parse_shen.<colon>)))
@@ -300,7 +299,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                 (IF (EQ YaccParse (fail))
                  (LET
                   ((YaccParse
-                    (LET ((Parse_shen.<colon> (shen.<colon> V17003)))
+                    (LET ((Parse_shen.<colon> (shen.<colon> V2236)))
                      (IF (NOT (EQ (fail) Parse_shen.<colon>))
                       (LET
                        ((Parse_shen.<st_input>
@@ -313,7 +312,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                   (IF (EQ YaccParse (fail))
                    (LET
                     ((YaccParse
-                      (LET ((Parse_shen.<comma> (shen.<comma> V17003)))
+                      (LET ((Parse_shen.<comma> (shen.<comma> V2236)))
                        (IF (NOT (EQ (fail) Parse_shen.<comma>))
                         (LET
                          ((Parse_shen.<st_input>
@@ -327,7 +326,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                     (IF (EQ YaccParse (fail))
                      (LET
                       ((YaccParse
-                        (LET ((Parse_shen.<comment> (shen.<comment> V17003)))
+                        (LET ((Parse_shen.<comment> (shen.<comment> V2236)))
                          (IF (NOT (EQ (fail) Parse_shen.<comment>))
                           (LET
                            ((Parse_shen.<st_input>
@@ -340,7 +339,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                       (IF (EQ YaccParse (fail))
                        (LET
                         ((YaccParse
-                          (LET ((Parse_shen.<atom> (shen.<atom> V17003)))
+                          (LET ((Parse_shen.<atom> (shen.<atom> V2236)))
                            (IF (NOT (EQ (fail) Parse_shen.<atom>))
                             (LET
                              ((Parse_shen.<st_input>
@@ -357,7 +356,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                           ((YaccParse
                             (LET
                              ((Parse_shen.<whitespaces>
-                               (shen.<whitespaces> V17003)))
+                               (shen.<whitespaces> V2236)))
                              (IF (NOT (EQ (fail) Parse_shen.<whitespaces>))
                               (LET
                                ((Parse_shen.<st_input>
@@ -368,7 +367,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                                 (fail)))
                               (fail)))))
                           (IF (EQ YaccParse (fail))
-                           (LET ((Parse_<e> (<e> V17003)))
+                           (LET ((Parse_<e> (<e> V2236)))
                             (IF (NOT (EQ (fail) Parse_<e>))
                              (shen.pair (CAR Parse_<e>) NIL) (fail)))
                            YaccParse))
@@ -385,82 +384,70 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      YaccParse))
    YaccParse)))
 
-(DEFUN shen.<lsb> (V17005)
- (IF (AND (CONSP (CAR V17005)) (shen.ABSEQUAL 91 (CAR (CAR V17005))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17005)) (shen.hdtl V17005)))
-   'shen.skip)
+(DEFUN shen.<lsb> (V2238)
+ (IF (AND (CONSP (CAR V2238)) (EQL (CAR (CAR V2238)) 91))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2238)) (shen.hdtl V2238))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<rsb> (V17007)
- (IF (AND (CONSP (CAR V17007)) (shen.ABSEQUAL 93 (CAR (CAR V17007))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17007)) (shen.hdtl V17007)))
-   'shen.skip)
+(DEFUN shen.<rsb> (V2240)
+ (IF (AND (CONSP (CAR V2240)) (EQL (CAR (CAR V2240)) 93))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2240)) (shen.hdtl V2240))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<lcurly> (V17009)
- (IF (AND (CONSP (CAR V17009)) (shen.ABSEQUAL 123 (CAR (CAR V17009))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17009)) (shen.hdtl V17009)))
-   'shen.skip)
+(DEFUN shen.<lcurly> (V2242)
+ (IF (AND (CONSP (CAR V2242)) (EQL (CAR (CAR V2242)) 123))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2242)) (shen.hdtl V2242))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<rcurly> (V17011)
- (IF (AND (CONSP (CAR V17011)) (shen.ABSEQUAL 125 (CAR (CAR V17011))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17011)) (shen.hdtl V17011)))
-   'shen.skip)
+(DEFUN shen.<rcurly> (V2244)
+ (IF (AND (CONSP (CAR V2244)) (EQL (CAR (CAR V2244)) 125))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2244)) (shen.hdtl V2244))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<bar> (V17013)
- (IF (AND (CONSP (CAR V17013)) (shen.ABSEQUAL 124 (CAR (CAR V17013))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17013)) (shen.hdtl V17013)))
-   'shen.skip)
+(DEFUN shen.<bar> (V2246)
+ (IF (AND (CONSP (CAR V2246)) (EQL (CAR (CAR V2246)) 124))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2246)) (shen.hdtl V2246))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<semicolon> (V17015)
- (IF (AND (CONSP (CAR V17015)) (shen.ABSEQUAL 59 (CAR (CAR V17015))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17015)) (shen.hdtl V17015)))
-   'shen.skip)
+(DEFUN shen.<semicolon> (V2248)
+ (IF (AND (CONSP (CAR V2248)) (EQL (CAR (CAR V2248)) 59))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2248)) (shen.hdtl V2248))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<colon> (V17017)
- (IF (AND (CONSP (CAR V17017)) (shen.ABSEQUAL 58 (CAR (CAR V17017))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17017)) (shen.hdtl V17017)))
-   'shen.skip)
+(DEFUN shen.<colon> (V2250)
+ (IF (AND (CONSP (CAR V2250)) (EQL (CAR (CAR V2250)) 58))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2250)) (shen.hdtl V2250))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<comma> (V17019)
- (IF (AND (CONSP (CAR V17019)) (shen.ABSEQUAL 44 (CAR (CAR V17019))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17019)) (shen.hdtl V17019)))
-   'shen.skip)
+(DEFUN shen.<comma> (V2252)
+ (IF (AND (CONSP (CAR V2252)) (EQL (CAR (CAR V2252)) 44))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2252)) (shen.hdtl V2252))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<equal> (V17021)
- (IF (AND (CONSP (CAR V17021)) (shen.ABSEQUAL 61 (CAR (CAR V17021))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17021)) (shen.hdtl V17021)))
-   'shen.skip)
+(DEFUN shen.<equal> (V2254)
+ (IF (AND (CONSP (CAR V2254)) (EQL (CAR (CAR V2254)) 61))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2254)) (shen.hdtl V2254))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<minus> (V17023)
- (IF (AND (CONSP (CAR V17023)) (shen.ABSEQUAL 45 (CAR (CAR V17023))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17023)) (shen.hdtl V17023)))
-   'shen.skip)
+(DEFUN shen.<minus> (V2256)
+ (IF (AND (CONSP (CAR V2256)) (EQL (CAR (CAR V2256)) 45))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2256)) (shen.hdtl V2256))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<lrb> (V17025)
- (IF (AND (CONSP (CAR V17025)) (shen.ABSEQUAL 40 (CAR (CAR V17025))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17025)) (shen.hdtl V17025)))
-   'shen.skip)
+(DEFUN shen.<lrb> (V2258)
+ (IF (AND (CONSP (CAR V2258)) (EQL (CAR (CAR V2258)) 40))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2258)) (shen.hdtl V2258))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<rrb> (V17027)
- (IF (AND (CONSP (CAR V17027)) (shen.ABSEQUAL 41 (CAR (CAR V17027))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17027)) (shen.hdtl V17027)))
-   'shen.skip)
+(DEFUN shen.<rrb> (V2260)
+ (IF (AND (CONSP (CAR V2260)) (EQL (CAR (CAR V2260)) 41))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2260)) (shen.hdtl V2260))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<atom> (V17029)
+(DEFUN shen.<atom> (V2262)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<str> (shen.<str> V17029)))
+    (LET ((Parse_shen.<str> (shen.<str> V2262)))
      (IF (NOT (EQ (fail) Parse_shen.<str>))
       (shen.pair (CAR Parse_shen.<str>)
        (shen.control-chars (shen.hdtl Parse_shen.<str>)))
@@ -468,12 +455,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
   (IF (EQ YaccParse (fail))
    (LET
     ((YaccParse
-      (LET ((Parse_shen.<number> (shen.<number> V17029)))
+      (LET ((Parse_shen.<number> (shen.<number> V2262)))
        (IF (NOT (EQ (fail) Parse_shen.<number>))
         (shen.pair (CAR Parse_shen.<number>) (shen.hdtl Parse_shen.<number>))
         (fail)))))
     (IF (EQ YaccParse (fail))
-     (LET ((Parse_shen.<sym> (shen.<sym> V17029)))
+     (LET ((Parse_shen.<sym> (shen.<sym> V2262)))
       (IF (NOT (EQ (fail) Parse_shen.<sym>))
        (shen.pair (CAR Parse_shen.<sym>)
         (IF (EQUAL (shen.hdtl Parse_shen.<sym>) "<>")
@@ -482,23 +469,23 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      YaccParse))
    YaccParse)))
 
-(DEFUN shen.control-chars (V17031)
- (COND ((NULL V17031) "")
-  ((AND (CONSP V17031)
-    (AND (EQUAL "c" (CAR V17031))
-     (AND (CONSP (CDR V17031)) (EQUAL "#" (CAR (CDR V17031))))))
-   (LET ((CodePoint (shen.code-point (CDR (CDR V17031)))))
-    (LET ((AfterCodePoint (shen.after-codepoint (CDR (CDR V17031)))))
+(DEFUN shen.control-chars (V2264)
+ (COND ((NULL V2264) "")
+  ((AND (CONSP V2264)
+    (AND (EQUAL "c" (CAR V2264))
+     (AND (CONSP (CDR V2264)) (EQUAL "#" (CAR (CDR V2264))))))
+   (LET ((CodePoint (shen.code-point (CDR (CDR V2264)))))
+    (LET ((AfterCodePoint (shen.after-codepoint (CDR (CDR V2264)))))
      (@s (n->string (shen.decimalise CodePoint))
       (shen.control-chars AfterCodePoint)))))
-  ((CONSP V17031) (@s (CAR V17031) (shen.control-chars (CDR V17031))))
+  ((CONSP V2264) (@s (CAR V2264) (shen.control-chars (CDR V2264))))
   (T (shen.f_error 'shen.control-chars))))
 
-(DEFUN shen.code-point (V17035)
- (COND ((AND (CONSP V17035) (EQUAL ";" (CAR V17035))) "")
-  ((AND (CONSP V17035)
+(DEFUN shen.code-point (V2268)
+ (COND ((AND (CONSP V2268) (EQUAL ";" (CAR V2268))) "")
+  ((AND (CONSP V2268)
     (shen.wrapper
-     (element? (CAR V17035)
+     (element? (CAR V2268)
       (CONS "0"
        (CONS "1"
         (CONS "2"
@@ -506,50 +493,50 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
           (CONS "4"
            (CONS "5"
             (CONS "6" (CONS "7" (CONS "8" (CONS "9" (CONS "0" NIL))))))))))))))
-   (CONS (CAR V17035) (shen.code-point (CDR V17035))))
+   (CONS (CAR V2268) (shen.code-point (CDR V2268))))
   (T
    (simple-error
     (cn "code point parse error "
-     (shen.app V17035
+     (shen.app V2268
       "
 "
       'shen.a))))))
 
-(DEFUN shen.after-codepoint (V17041)
- (COND ((NULL V17041) NIL)
-  ((AND (CONSP V17041) (EQUAL ";" (CAR V17041))) (CDR V17041))
-  ((CONSP V17041) (shen.after-codepoint (CDR V17041)))
+(DEFUN shen.after-codepoint (V2274)
+ (COND ((NULL V2274) NIL)
+  ((AND (CONSP V2274) (EQUAL ";" (CAR V2274))) (CDR V2274))
+  ((CONSP V2274) (shen.after-codepoint (CDR V2274)))
   (T (shen.f_error 'shen.after-codepoint))))
 
-(DEFUN shen.decimalise (V17043)
- (shen.pre (REVERSE (shen.digits->integers V17043)) 0))
+(DEFUN shen.decimalise (V2276)
+ (shen.pre (REVERSE (shen.digits->integers V2276)) 0))
 
-(DEFUN shen.digits->integers (V17049)
+(DEFUN shen.digits->integers (V2282)
  (COND
-  ((AND (CONSP V17049) (EQUAL "0" (CAR V17049)))
-   (CONS 0 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "1" (CAR V17049)))
-   (CONS 1 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "2" (CAR V17049)))
-   (CONS 2 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "3" (CAR V17049)))
-   (CONS 3 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "4" (CAR V17049)))
-   (CONS 4 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "5" (CAR V17049)))
-   (CONS 5 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "6" (CAR V17049)))
-   (CONS 6 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "7" (CAR V17049)))
-   (CONS 7 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "8" (CAR V17049)))
-   (CONS 8 (shen.digits->integers (CDR V17049))))
-  ((AND (CONSP V17049) (EQUAL "9" (CAR V17049)))
-   (CONS 9 (shen.digits->integers (CDR V17049))))
+  ((AND (CONSP V2282) (EQUAL "0" (CAR V2282)))
+   (CONS 0 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "1" (CAR V2282)))
+   (CONS 1 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "2" (CAR V2282)))
+   (CONS 2 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "3" (CAR V2282)))
+   (CONS 3 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "4" (CAR V2282)))
+   (CONS 4 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "5" (CAR V2282)))
+   (CONS 5 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "6" (CAR V2282)))
+   (CONS 6 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "7" (CAR V2282)))
+   (CONS 7 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "8" (CAR V2282)))
+   (CONS 8 (shen.digits->integers (CDR V2282))))
+  ((AND (CONSP V2282) (EQUAL "9" (CAR V2282)))
+   (CONS 9 (shen.digits->integers (CDR V2282))))
   (T NIL)))
 
-(DEFUN shen.<sym> (V17051)
- (LET ((Parse_shen.<alpha> (shen.<alpha> V17051)))
+(DEFUN shen.<sym> (V2284)
+ (LET ((Parse_shen.<alpha> (shen.<alpha> V2284)))
   (IF (NOT (EQ (fail) Parse_shen.<alpha>))
    (LET ((Parse_shen.<alphanums> (shen.<alphanums> Parse_shen.<alpha>)))
     (IF (NOT (EQ (fail) Parse_shen.<alphanums>))
@@ -558,10 +545,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      (fail)))
    (fail))))
 
-(DEFUN shen.<alphanums> (V17053)
+(DEFUN shen.<alphanums> (V2286)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<alphanum> (shen.<alphanum> V17053)))
+    (LET ((Parse_shen.<alphanum> (shen.<alphanum> V2286)))
      (IF (NOT (EQ (fail) Parse_shen.<alphanum>))
       (LET ((Parse_shen.<alphanums> (shen.<alphanums> Parse_shen.<alphanum>)))
        (IF (NOT (EQ (fail) Parse_shen.<alphanums>))
@@ -571,61 +558,59 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_<e> (<e> V17053)))
+   (LET ((Parse_<e> (<e> V2286)))
     (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) "") (fail)))
    YaccParse)))
 
-(DEFUN shen.<alphanum> (V17055)
+(DEFUN shen.<alphanum> (V2288)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<alpha> (shen.<alpha> V17055)))
+    (LET ((Parse_shen.<alpha> (shen.<alpha> V2288)))
      (IF (NOT (EQ (fail) Parse_shen.<alpha>))
       (shen.pair (CAR Parse_shen.<alpha>) (shen.hdtl Parse_shen.<alpha>))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_shen.<num> (shen.<num> V17055)))
+   (LET ((Parse_shen.<num> (shen.<num> V2288)))
     (IF (NOT (EQ (fail) Parse_shen.<num>))
      (shen.pair (CAR Parse_shen.<num>) (shen.hdtl Parse_shen.<num>)) (fail)))
    YaccParse)))
 
-(DEFUN shen.<num> (V17057)
- (IF (CONSP (CAR V17057))
-  (LET ((Parse_Byte (CAR (CAR V17057))))
+(DEFUN shen.<num> (V2290)
+ (IF (CONSP (CAR V2290))
+  (LET ((Parse_Byte (CAR (CAR V2290))))
    (IF (shen.wrapper (shen.numbyte? Parse_Byte))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17057)) (shen.hdtl V17057)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2290)) (shen.hdtl V2290)))
      (n->string Parse_Byte))
     (fail)))
   (fail)))
 
-(DEFUN shen.numbyte? (V17063)
- (COND ((shen.ABSEQUAL 48 V17063) 'true) ((shen.ABSEQUAL 49 V17063) 'true)
-  ((shen.ABSEQUAL 50 V17063) 'true) ((shen.ABSEQUAL 51 V17063) 'true)
-  ((shen.ABSEQUAL 52 V17063) 'true) ((shen.ABSEQUAL 53 V17063) 'true)
-  ((shen.ABSEQUAL 54 V17063) 'true) ((shen.ABSEQUAL 55 V17063) 'true)
-  ((shen.ABSEQUAL 56 V17063) 'true) ((shen.ABSEQUAL 57 V17063) 'true)
-  (T 'false)))
+(DEFUN shen.numbyte? (V2296)
+ (COND ((EQL V2296 48) 'true) ((EQL V2296 49) 'true) ((EQL V2296 50) 'true)
+  ((EQL V2296 51) 'true) ((EQL V2296 52) 'true) ((EQL V2296 53) 'true)
+  ((EQL V2296 54) 'true) ((EQL V2296 55) 'true) ((EQL V2296 56) 'true)
+  ((EQL V2296 57) 'true) (T 'false)))
 
-(DEFUN shen.<alpha> (V17065)
- (IF (CONSP (CAR V17065))
-  (LET ((Parse_Byte (CAR (CAR V17065))))
+(DEFUN shen.<alpha> (V2298)
+ (IF (CONSP (CAR V2298))
+  (LET ((Parse_Byte (CAR (CAR V2298))))
    (IF (shen.wrapper (shen.symbol-code? Parse_Byte))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17065)) (shen.hdtl V17065)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2298)) (shen.hdtl V2298)))
      (n->string Parse_Byte))
     (fail)))
   (fail)))
 
-(DEFUN shen.symbol-code? (V17067)
- (or (shen.equal? V17067 126)
-  (or (and (shen.greater? V17067 94) (shen.less? V17067 123))
-   (or (and (shen.greater? V17067 59) (shen.less? V17067 91))
+(DEFUN shen.symbol-code? (V2300)
+ (or (shen.equal? V2300 126)
+  (or (and (shen.greater? V2300 94) (shen.less? V2300 123))
+   (or (and (shen.greater? V2300 59) (shen.less? V2300 91))
     (or
-     (and (shen.greater? V17067 41)
-      (and (shen.less? V17067 58) (not (shen.equal? V17067 44))))
-     (or (and (shen.greater? V17067 34) (shen.less? V17067 40))
-      (shen.equal? V17067 33)))))))
+     (and (shen.greater? V2300 41)
+      (and (shen.less? V2300 58) (not (shen.equal? V2300 44))))
+     (or (and (shen.greater? V2300 34) (shen.less? V2300 40))
+      (shen.equal? V2300 33)))))))
 
-(DEFUN shen.<str> (V17069)
- (LET ((Parse_shen.<dbq> (shen.<dbq> V17069)))
+(DEFUN shen.<str> (V2302)
+ (LET ((Parse_shen.<dbq> (shen.<dbq> V2302)))
   (IF (NOT (EQ (fail) Parse_shen.<dbq>))
    (LET ((Parse_shen.<strcontents> (shen.<strcontents> Parse_shen.<dbq>)))
     (IF (NOT (EQ (fail) Parse_shen.<strcontents>))
@@ -636,19 +621,19 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      (fail)))
    (fail))))
 
-(DEFUN shen.<dbq> (V17071)
- (IF (CONSP (CAR V17071))
-  (LET ((Parse_Byte (CAR (CAR V17071))))
-   (IF (shen.ABSEQUAL Parse_Byte 34)
-    (shen.pair (CAR (shen.pair (CDR (CAR V17071)) (shen.hdtl V17071)))
+(DEFUN shen.<dbq> (V2304)
+ (IF (CONSP (CAR V2304))
+  (LET ((Parse_Byte (CAR (CAR V2304))))
+   (IF (EQL Parse_Byte 34)
+    (shen.pair (CAR (shen.pair (CDR (CAR V2304)) (shen.hdtl V2304)))
      Parse_Byte)
     (fail)))
   (fail)))
 
-(DEFUN shen.<strcontents> (V17073)
+(DEFUN shen.<strcontents> (V2306)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<strc> (shen.<strc> V17073)))
+    (LET ((Parse_shen.<strc> (shen.<strc> V2306)))
      (IF (NOT (EQ (fail) Parse_shen.<strc>))
       (LET ((Parse_shen.<strcontents> (shen.<strcontents> Parse_shen.<strc>)))
        (IF (NOT (EQ (fail) Parse_shen.<strcontents>))
@@ -658,30 +643,30 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_<e> (<e> V17073)))
+   (LET ((Parse_<e> (<e> V2306)))
     (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL) (fail)))
    YaccParse)))
 
-(DEFUN shen.<byte> (V17075)
- (IF (CONSP (CAR V17075))
-  (LET ((Parse_Byte (CAR (CAR V17075))))
-   (shen.pair (CAR (shen.pair (CDR (CAR V17075)) (shen.hdtl V17075)))
+(DEFUN shen.<byte> (V2308)
+ (IF (CONSP (CAR V2308))
+  (LET ((Parse_Byte (CAR (CAR V2308))))
+   (shen.pair (CAR (shen.pair (CDR (CAR V2308)) (shen.hdtl V2308)))
     (n->string Parse_Byte)))
   (fail)))
 
-(DEFUN shen.<strc> (V17077)
- (IF (CONSP (CAR V17077))
-  (LET ((Parse_Byte (CAR (CAR V17077))))
-   (IF (NOT (shen.ABSEQUAL Parse_Byte 34))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17077)) (shen.hdtl V17077)))
+(DEFUN shen.<strc> (V2310)
+ (IF (CONSP (CAR V2310))
+  (LET ((Parse_Byte (CAR (CAR V2310))))
+   (IF (NOT (EQL Parse_Byte 34))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2310)) (shen.hdtl V2310)))
      (n->string Parse_Byte))
     (fail)))
   (fail)))
 
-(DEFUN shen.<number> (V17079)
+(DEFUN shen.<number> (V2312)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<minus> (shen.<minus> V17079)))
+    (LET ((Parse_shen.<minus> (shen.<minus> V2312)))
      (IF (NOT (EQ (fail) Parse_shen.<minus>))
       (LET ((Parse_shen.<number> (shen.<number> Parse_shen.<minus>)))
        (IF (NOT (EQ (fail) Parse_shen.<number>))
@@ -692,7 +677,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
   (IF (EQ YaccParse (fail))
    (LET
     ((YaccParse
-      (LET ((Parse_shen.<plus> (shen.<plus> V17079)))
+      (LET ((Parse_shen.<plus> (shen.<plus> V2312)))
        (IF (NOT (EQ (fail) Parse_shen.<plus>))
         (LET ((Parse_shen.<number> (shen.<number> Parse_shen.<plus>)))
          (IF (NOT (EQ (fail) Parse_shen.<number>))
@@ -702,7 +687,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
     (IF (EQ YaccParse (fail))
      (LET
       ((YaccParse
-        (LET ((Parse_shen.<predigits> (shen.<predigits> V17079)))
+        (LET ((Parse_shen.<predigits> (shen.<predigits> V2312)))
          (IF (NOT (EQ (fail) Parse_shen.<predigits>))
           (LET ((Parse_shen.<stop> (shen.<stop> Parse_shen.<predigits>)))
            (IF (NOT (EQ (fail) Parse_shen.<stop>))
@@ -726,7 +711,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
       (IF (EQ YaccParse (fail))
        (LET
         ((YaccParse
-          (LET ((Parse_shen.<digits> (shen.<digits> V17079)))
+          (LET ((Parse_shen.<digits> (shen.<digits> V2312)))
            (IF (NOT (EQ (fail) Parse_shen.<digits>))
             (LET ((Parse_shen.<E> (shen.<E> Parse_shen.<digits>)))
              (IF (NOT (EQ (fail) Parse_shen.<E>))
@@ -741,7 +726,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (IF (EQ YaccParse (fail))
          (LET
           ((YaccParse
-            (LET ((Parse_shen.<predigits> (shen.<predigits> V17079)))
+            (LET ((Parse_shen.<predigits> (shen.<predigits> V2312)))
              (IF (NOT (EQ (fail) Parse_shen.<predigits>))
               (LET ((Parse_shen.<stop> (shen.<stop> Parse_shen.<predigits>)))
                (IF (NOT (EQ (fail) Parse_shen.<stop>))
@@ -757,7 +742,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
                 (fail)))
               (fail)))))
           (IF (EQ YaccParse (fail))
-           (LET ((Parse_shen.<digits> (shen.<digits> V17079)))
+           (LET ((Parse_shen.<digits> (shen.<digits> V2312)))
             (IF (NOT (EQ (fail) Parse_shen.<digits>))
              (shen.pair (CAR Parse_shen.<digits>)
               (shen.pre (REVERSE (shen.hdtl Parse_shen.<digits>)) 0))
@@ -768,16 +753,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      YaccParse))
    YaccParse)))
 
-(DEFUN shen.<E> (V17081)
- (IF (AND (CONSP (CAR V17081)) (shen.ABSEQUAL 101 (CAR (CAR V17081))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17081)) (shen.hdtl V17081)))
-   'shen.skip)
+(DEFUN shen.<E> (V2314)
+ (IF (AND (CONSP (CAR V2314)) (EQL (CAR (CAR V2314)) 101))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2314)) (shen.hdtl V2314))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<log10> (V17083)
+(DEFUN shen.<log10> (V2316)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<minus> (shen.<minus> V17083)))
+    (LET ((Parse_shen.<minus> (shen.<minus> V2316)))
      (IF (NOT (EQ (fail) Parse_shen.<minus>))
       (LET ((Parse_shen.<digits> (shen.<digits> Parse_shen.<minus>)))
        (IF (NOT (EQ (fail) Parse_shen.<digits>))
@@ -787,53 +771,53 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_shen.<digits> (shen.<digits> V17083)))
+   (LET ((Parse_shen.<digits> (shen.<digits> V2316)))
     (IF (NOT (EQ (fail) Parse_shen.<digits>))
      (shen.pair (CAR Parse_shen.<digits>)
       (shen.pre (REVERSE (shen.hdtl Parse_shen.<digits>)) 0))
      (fail)))
    YaccParse)))
 
-(DEFUN shen.<plus> (V17085)
- (IF (CONSP (CAR V17085))
-  (LET ((Parse_Byte (CAR (CAR V17085))))
-   (IF (shen.ABSEQUAL Parse_Byte 43)
-    (shen.pair (CAR (shen.pair (CDR (CAR V17085)) (shen.hdtl V17085)))
+(DEFUN shen.<plus> (V2318)
+ (IF (CONSP (CAR V2318))
+  (LET ((Parse_Byte (CAR (CAR V2318))))
+   (IF (EQL Parse_Byte 43)
+    (shen.pair (CAR (shen.pair (CDR (CAR V2318)) (shen.hdtl V2318)))
      Parse_Byte)
     (fail)))
   (fail)))
 
-(DEFUN shen.<stop> (V17087)
- (IF (CONSP (CAR V17087))
-  (LET ((Parse_Byte (CAR (CAR V17087))))
-   (IF (shen.ABSEQUAL Parse_Byte 46)
-    (shen.pair (CAR (shen.pair (CDR (CAR V17087)) (shen.hdtl V17087)))
+(DEFUN shen.<stop> (V2320)
+ (IF (CONSP (CAR V2320))
+  (LET ((Parse_Byte (CAR (CAR V2320))))
+   (IF (EQL Parse_Byte 46)
+    (shen.pair (CAR (shen.pair (CDR (CAR V2320)) (shen.hdtl V2320)))
      Parse_Byte)
     (fail)))
   (fail)))
 
-(DEFUN shen.<predigits> (V17089)
+(DEFUN shen.<predigits> (V2322)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<digits> (shen.<digits> V17089)))
+    (LET ((Parse_shen.<digits> (shen.<digits> V2322)))
      (IF (NOT (EQ (fail) Parse_shen.<digits>))
       (shen.pair (CAR Parse_shen.<digits>) (shen.hdtl Parse_shen.<digits>))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_<e> (<e> V17089)))
+   (LET ((Parse_<e> (<e> V2322)))
     (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) NIL) (fail)))
    YaccParse)))
 
-(DEFUN shen.<postdigits> (V17091)
- (LET ((Parse_shen.<digits> (shen.<digits> V17091)))
+(DEFUN shen.<postdigits> (V2324)
+ (LET ((Parse_shen.<digits> (shen.<digits> V2324)))
   (IF (NOT (EQ (fail) Parse_shen.<digits>))
    (shen.pair (CAR Parse_shen.<digits>) (shen.hdtl Parse_shen.<digits>))
    (fail))))
 
-(DEFUN shen.<digits> (V17093)
+(DEFUN shen.<digits> (V2326)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<digit> (shen.<digit> V17093)))
+    (LET ((Parse_shen.<digit> (shen.<digit> V2326)))
      (IF (NOT (EQ (fail) Parse_shen.<digit>))
       (LET ((Parse_shen.<digits> (shen.<digits> Parse_shen.<digit>)))
        (IF (NOT (EQ (fail) Parse_shen.<digits>))
@@ -842,79 +826,75 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_shen.<digit> (shen.<digit> V17093)))
+   (LET ((Parse_shen.<digit> (shen.<digit> V2326)))
     (IF (NOT (EQ (fail) Parse_shen.<digit>))
      (shen.pair (CAR Parse_shen.<digit>)
       (CONS (shen.hdtl Parse_shen.<digit>) NIL))
      (fail)))
    YaccParse)))
 
-(DEFUN shen.<digit> (V17095)
- (IF (CONSP (CAR V17095))
-  (LET ((Parse_X (CAR (CAR V17095))))
+(DEFUN shen.<digit> (V2328)
+ (IF (CONSP (CAR V2328))
+  (LET ((Parse_X (CAR (CAR V2328))))
    (IF (shen.wrapper (shen.numbyte? Parse_X))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17095)) (shen.hdtl V17095)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2328)) (shen.hdtl V2328)))
      (shen.byte->digit Parse_X))
     (fail)))
   (fail)))
 
-(DEFUN shen.byte->digit (V17097)
- (COND ((shen.ABSEQUAL 48 V17097) 0) ((shen.ABSEQUAL 49 V17097) 1)
-  ((shen.ABSEQUAL 50 V17097) 2) ((shen.ABSEQUAL 51 V17097) 3)
-  ((shen.ABSEQUAL 52 V17097) 4) ((shen.ABSEQUAL 53 V17097) 5)
-  ((shen.ABSEQUAL 54 V17097) 6) ((shen.ABSEQUAL 55 V17097) 7)
-  ((shen.ABSEQUAL 56 V17097) 8) ((shen.ABSEQUAL 57 V17097) 9)
+(DEFUN shen.byte->digit (V2330)
+ (COND ((EQL V2330 48) 0) ((EQL V2330 49) 1) ((EQL V2330 50) 2)
+  ((EQL V2330 51) 3) ((EQL V2330 52) 4) ((EQL V2330 53) 5) ((EQL V2330 54) 6)
+  ((EQL V2330 55) 7) ((EQL V2330 56) 8) ((EQL V2330 57) 9)
   (T (shen.f_error 'shen.byte->digit))))
 
-(DEFUN shen.pre (V17102 V17103)
- (COND ((NULL V17102) 0)
-  ((CONSP V17102)
-   (shen.add (shen.multiply (shen.expt 10 V17103) (CAR V17102))
-    (shen.pre (CDR V17102) (shen.add V17103 1))))
+(DEFUN shen.pre (V2335 V2336)
+ (COND ((NULL V2335) 0)
+  ((CONSP V2335)
+   (shen.add (shen.multiply (shen.expt 10 V2336) (CAR V2335))
+    (shen.pre (CDR V2335) (shen.add V2336 1))))
   (T (shen.f_error 'shen.pre))))
 
-(DEFUN shen.post (V17108 V17109)
- (COND ((NULL V17108) 0)
-  ((CONSP V17108)
-   (shen.add
-    (shen.multiply (shen.expt 10 (shen.subtract 0 V17109)) (CAR V17108))
-    (shen.post (CDR V17108) (shen.add V17109 1))))
+(DEFUN shen.post (V2341 V2342)
+ (COND ((NULL V2341) 0)
+  ((CONSP V2341)
+   (shen.add (shen.multiply (shen.expt 10 (shen.subtract 0 V2342)) (CAR V2341))
+    (shen.post (CDR V2341) (shen.add V2342 1))))
   (T (shen.f_error 'shen.post))))
 
-(DEFUN shen.expt (V17114 V17115)
- (COND ((shen.ABSEQUAL 0 V17115) 1)
-  ((> V17115 0)
-   (shen.multiply V17114 (shen.expt V17114 (shen.subtract V17115 1))))
+(DEFUN shen.expt (V2347 V2348)
+ (COND ((EQL V2348 0) 1)
+  ((> V2348 0) (shen.multiply V2347 (shen.expt V2347 (shen.subtract V2348 1))))
   (T
    (shen.multiply 1.0
-    (shen.divide (shen.expt V17114 (shen.add V17115 1)) V17114)))))
+    (shen.divide (shen.expt V2347 (shen.add V2348 1)) V2347)))))
 
-(DEFUN shen.<st_input1> (V17117)
- (LET ((Parse_shen.<st_input> (shen.<st_input> V17117)))
+(DEFUN shen.<st_input1> (V2350)
+ (LET ((Parse_shen.<st_input> (shen.<st_input> V2350)))
   (IF (NOT (EQ (fail) Parse_shen.<st_input>))
    (shen.pair (CAR Parse_shen.<st_input>) (shen.hdtl Parse_shen.<st_input>))
    (fail))))
 
-(DEFUN shen.<st_input2> (V17119)
- (LET ((Parse_shen.<st_input> (shen.<st_input> V17119)))
+(DEFUN shen.<st_input2> (V2352)
+ (LET ((Parse_shen.<st_input> (shen.<st_input> V2352)))
   (IF (NOT (EQ (fail) Parse_shen.<st_input>))
    (shen.pair (CAR Parse_shen.<st_input>) (shen.hdtl Parse_shen.<st_input>))
    (fail))))
 
-(DEFUN shen.<comment> (V17121)
+(DEFUN shen.<comment> (V2354)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<singleline> (shen.<singleline> V17121)))
+    (LET ((Parse_shen.<singleline> (shen.<singleline> V2354)))
      (IF (NOT (EQ (fail) Parse_shen.<singleline>))
       (shen.pair (CAR Parse_shen.<singleline>) 'shen.skip) (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_shen.<multiline> (shen.<multiline> V17121)))
+   (LET ((Parse_shen.<multiline> (shen.<multiline> V2354)))
     (IF (NOT (EQ (fail) Parse_shen.<multiline>))
      (shen.pair (CAR Parse_shen.<multiline>) 'shen.skip) (fail)))
    YaccParse)))
 
-(DEFUN shen.<singleline> (V17123)
- (LET ((Parse_shen.<backslash> (shen.<backslash> V17123)))
+(DEFUN shen.<singleline> (V2356)
+ (LET ((Parse_shen.<backslash> (shen.<backslash> V2356)))
   (IF (NOT (EQ (fail) Parse_shen.<backslash>))
    (LET ((Parse_shen.<backslash> (shen.<backslash> Parse_shen.<backslash>)))
     (IF (NOT (EQ (fail) Parse_shen.<backslash>))
@@ -927,16 +907,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      (fail)))
    (fail))))
 
-(DEFUN shen.<backslash> (V17125)
- (IF (AND (CONSP (CAR V17125)) (shen.ABSEQUAL 92 (CAR (CAR V17125))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17125)) (shen.hdtl V17125)))
-   'shen.skip)
+(DEFUN shen.<backslash> (V2358)
+ (IF (AND (CONSP (CAR V2358)) (EQL (CAR (CAR V2358)) 92))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2358)) (shen.hdtl V2358))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<anysingle> (V17127)
+(DEFUN shen.<anysingle> (V2360)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<non-return> (shen.<non-return> V17127)))
+    (LET ((Parse_shen.<non-return> (shen.<non-return> V2360)))
      (IF (NOT (EQ (fail) Parse_shen.<non-return>))
       (LET
        ((Parse_shen.<anysingle> (shen.<anysingle> Parse_shen.<non-return>)))
@@ -944,31 +923,31 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (shen.pair (CAR Parse_shen.<anysingle>) 'shen.skip) (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_<e> (<e> V17127)))
+   (LET ((Parse_<e> (<e> V2360)))
     (IF (NOT (EQ (fail) Parse_<e>)) (shen.pair (CAR Parse_<e>) 'shen.skip)
      (fail)))
    YaccParse)))
 
-(DEFUN shen.<non-return> (V17129)
- (IF (CONSP (CAR V17129))
-  (LET ((Parse_X (CAR (CAR V17129))))
+(DEFUN shen.<non-return> (V2362)
+ (IF (CONSP (CAR V2362))
+  (LET ((Parse_X (CAR (CAR V2362))))
    (IF (NOT (shen.wrapper (element? Parse_X (CONS 10 (CONS 13 NIL)))))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17129)) (shen.hdtl V17129)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2362)) (shen.hdtl V2362)))
      'shen.skip)
     (fail)))
   (fail)))
 
-(DEFUN shen.<return> (V17131)
- (IF (CONSP (CAR V17131))
-  (LET ((Parse_X (CAR (CAR V17131))))
+(DEFUN shen.<return> (V2364)
+ (IF (CONSP (CAR V2364))
+  (LET ((Parse_X (CAR (CAR V2364))))
    (IF (shen.wrapper (element? Parse_X (CONS 10 (CONS 13 NIL))))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17131)) (shen.hdtl V17131)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2364)) (shen.hdtl V2364)))
      'shen.skip)
     (fail)))
   (fail)))
 
-(DEFUN shen.<multiline> (V17133)
- (LET ((Parse_shen.<backslash> (shen.<backslash> V17133)))
+(DEFUN shen.<multiline> (V2366)
+ (LET ((Parse_shen.<backslash> (shen.<backslash> V2366)))
   (IF (NOT (EQ (fail) Parse_shen.<backslash>))
    (LET ((Parse_shen.<times> (shen.<times> Parse_shen.<backslash>)))
     (IF (NOT (EQ (fail) Parse_shen.<times>))
@@ -978,16 +957,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
      (fail)))
    (fail))))
 
-(DEFUN shen.<times> (V17135)
- (IF (AND (CONSP (CAR V17135)) (shen.ABSEQUAL 42 (CAR (CAR V17135))))
-  (shen.pair (CAR (shen.pair (CDR (CAR V17135)) (shen.hdtl V17135)))
-   'shen.skip)
+(DEFUN shen.<times> (V2368)
+ (IF (AND (CONSP (CAR V2368)) (EQL (CAR (CAR V2368)) 42))
+  (shen.pair (CAR (shen.pair (CDR (CAR V2368)) (shen.hdtl V2368))) 'shen.skip)
   (fail)))
 
-(DEFUN shen.<anymulti> (V17137)
+(DEFUN shen.<anymulti> (V2370)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<comment> (shen.<comment> V17137)))
+    (LET ((Parse_shen.<comment> (shen.<comment> V2370)))
      (IF (NOT (EQ (fail) Parse_shen.<comment>))
       (LET ((Parse_shen.<anymulti> (shen.<anymulti> Parse_shen.<comment>)))
        (IF (NOT (EQ (fail) Parse_shen.<anymulti>))
@@ -996,28 +974,28 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
   (IF (EQ YaccParse (fail))
    (LET
     ((YaccParse
-      (LET ((Parse_shen.<times> (shen.<times> V17137)))
+      (LET ((Parse_shen.<times> (shen.<times> V2370)))
        (IF (NOT (EQ (fail) Parse_shen.<times>))
         (LET ((Parse_shen.<backslash> (shen.<backslash> Parse_shen.<times>)))
          (IF (NOT (EQ (fail) Parse_shen.<backslash>))
           (shen.pair (CAR Parse_shen.<backslash>) 'shen.skip) (fail)))
         (fail)))))
     (IF (EQ YaccParse (fail))
-     (IF (CONSP (CAR V17137))
-      (LET ((Parse_X (CAR (CAR V17137))))
+     (IF (CONSP (CAR V2370))
+      (LET ((Parse_X (CAR (CAR V2370))))
        (LET
         ((Parse_shen.<anymulti>
-          (shen.<anymulti> (shen.pair (CDR (CAR V17137)) (shen.hdtl V17137)))))
+          (shen.<anymulti> (shen.pair (CDR (CAR V2370)) (shen.hdtl V2370)))))
         (IF (NOT (EQ (fail) Parse_shen.<anymulti>))
          (shen.pair (CAR Parse_shen.<anymulti>) 'shen.skip) (fail))))
       (fail))
      YaccParse))
    YaccParse)))
 
-(DEFUN shen.<whitespaces> (V17139)
+(DEFUN shen.<whitespaces> (V2372)
  (LET
   ((YaccParse
-    (LET ((Parse_shen.<whitespace> (shen.<whitespace> V17139)))
+    (LET ((Parse_shen.<whitespace> (shen.<whitespace> V2372)))
      (IF (NOT (EQ (fail) Parse_shen.<whitespace>))
       (LET
        ((Parse_shen.<whitespaces>
@@ -1026,84 +1004,110 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
         (shen.pair (CAR Parse_shen.<whitespaces>) 'shen.skip) (fail)))
       (fail)))))
   (IF (EQ YaccParse (fail))
-   (LET ((Parse_shen.<whitespace> (shen.<whitespace> V17139)))
+   (LET ((Parse_shen.<whitespace> (shen.<whitespace> V2372)))
     (IF (NOT (EQ (fail) Parse_shen.<whitespace>))
      (shen.pair (CAR Parse_shen.<whitespace>) 'shen.skip) (fail)))
    YaccParse)))
 
-(DEFUN shen.<whitespace> (V17141)
- (IF (CONSP (CAR V17141))
-  (LET ((Parse_X (CAR (CAR V17141))))
+(DEFUN shen.<whitespace> (V2374)
+ (IF (CONSP (CAR V2374))
+  (LET ((Parse_X (CAR (CAR V2374))))
    (IF
     (shen.wrapper
      (LET ((Parse_Case Parse_X))
       (or (shen.equal? Parse_Case 32)
        (or (shen.equal? Parse_Case 13)
         (or (shen.equal? Parse_Case 10) (shen.equal? Parse_Case 9))))))
-    (shen.pair (CAR (shen.pair (CDR (CAR V17141)) (shen.hdtl V17141)))
+    (shen.pair (CAR (shen.pair (CDR (CAR V2374)) (shen.hdtl V2374)))
      'shen.skip)
     (fail)))
   (fail)))
 
-(DEFUN shen.cons_form (V17143)
- (COND ((NULL V17143) NIL)
-  ((AND (CONSP V17143)
-    (AND (CONSP (CDR V17143))
-     (AND (CONSP (CDR (CDR V17143)))
-      (AND (NULL (CDR (CDR (CDR V17143)))) (EQ (CAR (CDR V17143)) 'bar!)))))
-   (CONS 'cons (CONS (CAR V17143) (CDR (CDR V17143)))))
-  ((CONSP V17143)
-   (CONS 'cons (CONS (CAR V17143) (CONS (shen.cons_form (CDR V17143)) NIL))))
+(DEFUN shen.cons_form (V2376)
+ (COND ((NULL V2376) NIL)
+  ((AND (CONSP V2376)
+    (AND (CONSP (CDR V2376))
+     (AND (CONSP (CDR (CDR V2376)))
+      (AND (NULL (CDR (CDR (CDR V2376)))) (EQ (CAR (CDR V2376)) 'bar!)))))
+   (CONS 'cons (CONS (CAR V2376) (CDR (CDR V2376)))))
+  ((CONSP V2376)
+   (CONS 'cons (CONS (CAR V2376) (CONS (shen.cons_form (CDR V2376)) NIL))))
   (T (shen.f_error 'shen.cons_form))))
 
-(DEFUN shen.package-macro (V17148 V17149)
+(DEFUN shen.package-macro (V2381 V2382)
  (COND
-  ((AND (CONSP V17148)
-    (AND (EQ '$ (CAR V17148))
-     (AND (CONSP (CDR V17148)) (NULL (CDR (CDR V17148))))))
-   (APPEND (explode (CAR (CDR V17148))) V17149))
-  ((AND (CONSP V17148)
-    (AND (EQ 'package (CAR V17148))
-     (AND (CONSP (CDR V17148))
-      (AND (EQ 'null (CAR (CDR V17148))) (CONSP (CDR (CDR V17148)))))))
-   (APPEND (CDR (CDR (CDR V17148))) V17149))
-  ((AND (CONSP V17148)
-    (AND (EQ 'package (CAR V17148))
-     (AND (CONSP (CDR V17148)) (CONSP (CDR (CDR V17148))))))
-   (LET
-    ((ListofExceptions (shen.eval-without-macros (CAR (CDR (CDR V17148))))))
+  ((AND (CONSP V2381)
+    (AND (EQ '$ (CAR V2381))
+     (AND (CONSP (CDR V2381)) (NULL (CDR (CDR V2381))))))
+   (APPEND (explode (CAR (CDR V2381))) V2382))
+  ((AND (CONSP V2381)
+    (AND (EQ 'package (CAR V2381))
+     (AND (CONSP (CDR V2381))
+      (AND (EQ 'null (CAR (CDR V2381))) (CONSP (CDR (CDR V2381)))))))
+   (APPEND (CDR (CDR (CDR V2381))) V2382))
+  ((AND (CONSP V2381)
+    (AND (EQ 'package (CAR V2381))
+     (AND (CONSP (CDR V2381)) (CONSP (CDR (CDR V2381))))))
+   (LET ((ListofExceptions (shen.eval-without-macros (CAR (CDR (CDR V2381))))))
     (LET
-     ((Record (shen.record-exceptions ListofExceptions (CAR (CDR V17148)))))
-     (LET ((PackageNameDot (intern (cn (str (CAR (CDR V17148))) "."))))
-      (APPEND
-       (shen.packageh PackageNameDot ListofExceptions (CDR (CDR (CDR V17148))))
-       V17149)))))
-  (T (CONS V17148 V17149))))
+     ((External (shen.record-exceptions ListofExceptions (CAR (CDR V2381)))))
+     (LET ((PackageNameDot (intern (cn (str (CAR (CDR V2381))) "."))))
+      (LET ((ExpPackageName (explode (CAR (CDR V2381)))))
+       (LET
+        ((Packaged
+          (shen.packageh PackageNameDot ListofExceptions
+           (CDR (CDR (CDR V2381))) ExpPackageName)))
+        (LET
+         ((Internal
+           (shen.record-internal (CAR (CDR V2381))
+            (shen.internal-symbols ExpPackageName Packaged))))
+         (APPEND Packaged V2382))))))))
+  (T (CONS V2381 V2382))))
 
-(DEFUN shen.record-exceptions (V17152 V17153)
+(DEFUN shen.record-exceptions (V2385 V2386)
  (LET
   ((CurrExceptions
-    (trap-error (get V17153 'shen.external-symbols *property-vector*)
+    (trap-error (get V2386 'shen.external-symbols *property-vector*)
      #'(LAMBDA (E) NIL))))
-  (LET ((AllExceptions (union V17152 CurrExceptions)))
-   (put V17153 'shen.external-symbols AllExceptions *property-vector*))))
+  (LET ((AllExceptions (union V2385 CurrExceptions)))
+   (put V2386 'shen.external-symbols AllExceptions *property-vector*))))
 
-(DEFUN shen.packageh (V17165 V17166 V17167)
+(DEFUN shen.record-internal (V2389 V2390)
+ (put V2389 'shen.internal-symbols
+  (union V2390
+   (trap-error (get V2389 'shen.internal-symbols *property-vector*)
+    #'(LAMBDA (E) NIL)))
+  *property-vector*))
+
+(DEFUN shen.internal-symbols (V2401 V2402)
  (COND
-  ((CONSP V17167)
-   (CONS (shen.packageh V17165 V17166 (CAR V17167))
-    (shen.packageh V17165 V17166 (CDR V17167))))
-  ((OR (shen.wrapper (shen.sysfunc? V17167))
-    (OR (shen.wrapper (variable? V17167))
-     (OR (shen.wrapper (element? V17167 V17166))
-      (OR (shen.wrapper (shen.doubleunderline? V17167))
-       (shen.wrapper (shen.singleunderline? V17167))))))
-   V17167)
-  ((AND (shen.wrapper (symbol? V17167))
-    (NOT
-     (shen.wrapper
-      (shen.prefix? (CONS "s" (CONS "h" (CONS "e" (CONS "n" (CONS "." NIL)))))
-       (explode V17167)))))
-   (concat V17165 V17167))
-  (T V17167)))
+  ((AND (shen.wrapper (symbol? V2402))
+    (shen.wrapper (shen.prefix? V2401 (explode V2402))))
+   (CONS V2402 NIL))
+  ((CONSP V2402)
+   (union (shen.internal-symbols V2401 (CAR V2402))
+    (shen.internal-symbols V2401 (CDR V2402))))
+  (T NIL)))
+
+(DEFUN shen.packageh (V2419 V2420 V2421 V2422)
+ (COND
+  ((CONSP V2421)
+   (CONS (shen.packageh V2419 V2420 (CAR V2421) V2422)
+    (shen.packageh V2419 V2420 (CDR V2421) V2422)))
+  ((OR (shen.wrapper (shen.sysfunc? V2421))
+    (OR (shen.wrapper (variable? V2421))
+     (OR (shen.wrapper (element? V2421 V2420))
+      (OR (shen.wrapper (shen.doubleunderline? V2421))
+       (shen.wrapper (shen.singleunderline? V2421))))))
+   V2421)
+  ((AND (shen.wrapper (symbol? V2421))
+    (shen.wrapper
+     (LET ((ExplodeX (explode V2421)))
+      (and
+       (not
+        (shen.prefix?
+         (CONS "s" (CONS "h" (CONS "e" (CONS "n" (CONS "." NIL))))) ExplodeX))
+       (not (shen.prefix? V2422 ExplodeX))))))
+   (concat V2419 V2421))
+  (T V2421)))
 
