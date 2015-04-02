@@ -35,7 +35,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 (SETQ *implementation* (LISP-IMPLEMENTATION-TYPE))
 (SETQ *porters* "Mark Tarver")
 (SETQ *release* "1.1.1")
-(SETQ *port* 1.8)
+(SETQ *port* 1.9)
 (SETQ *porters* "Mark Tarver")
 (SETQ *os* (SOFTWARE-TYPE))
 

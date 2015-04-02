@@ -181,6 +181,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     [equal? X [fail]] -> [(protect EQ) X [fail]]
     [equal? S X] -> [(protect EQUAL) S X]  where (string? S)
     [equal? X S] -> [(protect EQUAL) X S]  where (string? S)
+    [equal? X N] -> [(protect EQL) X N]    where (number? N)
+    [equal? N X] -> [(protect EQL) X N]    where (number? N)
     [equal? X Y] -> [(protect shen.ABSEQUAL) X Y]
     [greater? X Y] -> [> X Y]
     [greater-than-or-equal-to? X Y] -> [>= X Y]
