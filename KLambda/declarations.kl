@@ -87,7 +87,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (set shen.*optimise* false)
 
-(set *version* "Shen 19")
+(set *version* "Shen 19.1")
 
 (defun shen.initialise_arity_table (V1456) (cond ((= () V1456) ()) ((and (cons? V1456) (cons? (tl V1456))) (let DecArity (put (hd V1456) arity (hd (tl V1456)) (value *property-vector*)) (shen.initialise_arity_table (tl (tl V1456))))) (true (shen.f_error shen.initialise_arity_table))))
 
