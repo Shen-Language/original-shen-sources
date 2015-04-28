@@ -1,7 +1,0 @@
-(tc -)
-(cd "Concurrency")
-(load "primitives.shen")
-(load "concurrency-macros.shen")
-(tc +)
-(load "lib.shen")
-(cd "")
