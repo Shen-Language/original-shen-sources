@@ -81,6 +81,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (DEFMACRO let (X Y Z) `(LET ((,X ,Y)) ,Z))
 
+(DECLAIM (INLINE write-byte))
+
 (DEFUN write-byte (Byte S) (WRITE-BYTE Byte S))
 
 (DEFUN shen.equal? (X Y) 
@@ -112,9 +114,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 (DEFUN address-> (Vector N Value) (SETF (SVREF Vector N) Value) Vector)
 
 (DEFUN <-address (Vector N) (SVREF Vector N))
+
+(DECLAIM (INLINE read-byte))
         
 (DEFUN read-byte (S) 
   (READ-BYTE S NIL -1))
+
+;(DEFUN eos? (Stream)
+ ;  (IF (LISTEN Stream) 'false 'true))
 
 (DEFUN open (String Direction)
    (LET ((Path (FORMAT NIL "~A~A" *home-directory* String)))
