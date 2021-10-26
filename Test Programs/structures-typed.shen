@@ -1,7 +1,7 @@
 (define defstruct
   Name Slots 
-  -> (let Attributes (map (function fst) Slots)
-          Types (map (function snd) Slots)
+  -> (let Attributes (map (fn fst) Slots)
+          Types (map (fn snd) Slots)
           Selectors (selectors Name Attributes)
           Constructor (constructor Name Attributes)
           Recognisor (recognisor Name)

@@ -1,3 +1,5 @@
+(package n-queens [n-queens]
+
 (define n-queens
   {number --> (list (list number))}
   N -> (n-queens-loop N (initialise N)))
@@ -42,4 +44,4 @@
   _ _ [] -> true
   Up Down [Up | _] -> false
   Up Down [Down | _] -> false
-  Up Down [_ | Ns] -> (ok_diag_N? (+ 1 Up) (- Down 1) Ns)) 
+  Up Down [_ | Ns] -> (ok_diag_N? (+ 1 Up) (- Down 1) Ns))) 
