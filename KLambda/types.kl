@@ -1,36 +1,15 @@
-"Copyright (c) 2015, Mark Tarver
+(defun declare (V13186 V13187) (let Rectify (shen.rectify-type V13187) (let Variant? (((((lambda V13163 (lambda L13164 (lambda K13165 (lambda C13166 (do (shen.incinfs) (shen.variancy (receive (shen.deref V13186 V13163)) (receive (shen.deref Rectify V13163)) V13163 L13164 K13165 C13166)))))) (shen.reset-prolog-vector)) (@v true (@v 0 (vector 0)))) 0) (freeze true)) (let Abstraction (eval-kl (shen.prolog-abstraction V13187)) (let UpDate (set shen.*sigf* (shen.assoc-> V13186 Abstraction (value shen.*sigf*))) V13186)))))
 
-All rights reserved.
+(defun shen.variancy (V13188 V13189 V13190 V13191 V13192 V13193) (if (shen.unlocked? V13191) (let A (shen.newpv V13190) (shen.gc V13190 (do (shen.incinfs) (shen.system-S-h V13188 A () V13190 V13191 V13192 (freeze (shen.variants? V13188 A V13189 V13190 V13191 V13192 V13193)))))) false))
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of Mark Tarver may not be used to endorse or promote products
-   derived from this software without specific prior written permission.
+(defun shen.variants? (V13194 V13195 V13196 V13197 V13198 V13199 V13200) (let K13176 (+ V13199 1) (let C13181 (if (shen.unlocked? V13198) (let Tm13182 (shen.lazyderef V13195 V13197) (let GoTo13183 (freeze (do (shen.incinfs) (shen.cut V13197 V13198 K13176 V13200))) (if (= Tm13182 symbol) (thaw GoTo13183) (if (shen.pvar? Tm13182) (shen.bind! Tm13182 symbol V13197 GoTo13183) false)))) false) (if (= C13181 false) (let C13184 (if (shen.unlocked? V13198) (do (shen.incinfs) (is! V13195 V13196 V13197 V13198 K13176 V13200)) false) (if (= C13184 false) (let C13185 (if (shen.unlocked? V13198) (let Warning (shen.newpv V13197) (shen.gc V13197 (do (shen.incinfs) (is Warning (pr (cn "warning: changing the type of " (shen.app (shen.deref V13194 V13197) " may create errors
+" shen.a)) (stoutput)) V13197 V13198 K13176 V13200)))) false) (if (= C13185 false) (shen.unlock V13198 K13176) C13185)) C13184)) C13181))))
 
-THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+(defun shen.prolog-abstraction (V13201) (let Bindings (gensym (protect B)) (let Lock (gensym (protect L)) (let Key (gensym (protect Key)) (let Continuation (gensym (protect C)) (let V (gensym (protect V)) (let Vs (shen.extract-vars V13201) (cons lambda (cons V (cons (cons lambda (cons Bindings (cons (cons lambda (cons Lock (cons (cons lambda (cons Key (cons (cons lambda (cons Continuation (cons (shen.stpart Vs (cons is! (cons V (cons (shen.rcons_form V13201) (cons Bindings (cons Lock (cons Key (cons Continuation ()))))))) Bindings) ()))) ()))) ()))) ()))) ()))))))))))
 
-(defun declare (V15776 V15777) (let Record (set shen.*signedfuncs* (cons (cons V15776 V15777) (value shen.*signedfuncs*))) (let Variancy (trap-error (shen.variancy-test V15776 V15777) (lambda E shen.skip)) (let Type (shen.rcons_form (shen.demodulate V15777)) (let F* (concat shen.type-signature-of- V15776) (let Parameters (shen.parameters 1) (let Clause (cons (cons F* (cons X ())) (cons :- (cons (cons (cons unify! (cons X (cons Type ()))) ()) ()))) (let AUM_instruction (shen.aum Clause Parameters) (let Code (shen.aum_to_shen AUM_instruction) (let ShenDef (cons define (cons F* (append Parameters (append (cons ProcessN (cons Continuation ())) (cons -> (cons Code ())))))) (let Eval (shen.eval-without-macros ShenDef) V15776)))))))))))
+(defun shen.demod (V13202) V13202)
 
-(defun shen.demodulate (V15779) (trap-error (let Demod (shen.walk (lambda Y (shen.demod Y)) V15779) (if (= Demod V15779) V15779 (shen.demodulate Demod))) (lambda E V15779)))
-
-(defun shen.variancy-test (V15782 V15783) (let TypeF (shen.typecheck V15782 B) (let Check (if (= symbol TypeF) shen.skip (if (shen.variant? TypeF V15783) shen.skip (shen.prhush (cn "warning: changing the type of " (shen.app V15782 " may create errors
-" shen.a)) (stoutput)))) shen.skip)))
-
-(defun shen.variant? (V15796 V15797) (cond ((= V15797 V15796) true) ((and (cons? V15796) (and (cons? V15797) (= (hd V15797) (hd V15796)))) (shen.variant? (tl V15796) (tl V15797))) ((and (cons? V15796) (and (cons? V15797) (and (shen.pvar? (hd V15796)) (variable? (hd V15797))))) (shen.variant? (subst shen.a (hd V15796) (tl V15796)) (subst shen.a (hd V15797) (tl V15797)))) ((and (cons? V15796) (and (cons? (hd V15796)) (and (cons? V15797) (cons? (hd V15797))))) (shen.variant? (append (hd V15796) (tl V15796)) (append (hd V15797) (tl V15797)))) (true false)))
+(declare abort (cons --> (cons A ())))
 
 (declare absvector? (cons A (cons --> (cons boolean ()))))
 
@@ -46,7 +25,11 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare assoc (cons A (cons --> (cons (cons (cons list (cons (cons list (cons A ())) ())) (cons --> (cons (cons list (cons A ())) ()))) ()))))
 
+(declare atom? (cons A (cons --> (cons boolean ()))))
+
 (declare boolean? (cons A (cons --> (cons boolean ()))))
+
+(declare bootstrap (cons string (cons --> (cons string ()))))
 
 (declare bound? (cons symbol (cons --> (cons boolean ()))))
 
@@ -56,7 +39,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare cn (cons string (cons --> (cons (cons string (cons --> (cons string ()))) ()))))
 
-(declare compile (cons (cons A (cons shen.==> (cons B ()))) (cons --> (cons (cons A (cons --> (cons (cons (cons A (cons --> (cons B ()))) (cons --> (cons B ()))) ()))) ()))))
+(declare compile (cons (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons C ()))) ()))) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons C ()))) ()))))
 
 (declare cons? (cons A (cons --> (cons boolean ()))))
 
@@ -66,9 +49,33 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare do (cons A (cons --> (cons (cons B (cons --> (cons B ()))) ()))))
 
-(declare <e> (cons (cons list (cons A ())) (cons shen.==> (cons (cons list (cons B ())) ()))))
+(declare <e> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons C ())) ()))) ()))))
 
-(declare shen.<!> (cons (cons list (cons A ())) (cons shen.==> (cons (cons list (cons A ())) ()))))
+(declare <!> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons A ())) ()))) ()))))
+
+(declare shen.<end> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
+
+(declare shen.=hd? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons A (cons --> (cons boolean ()))) ()))))
+
+(declare shen.hds (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons A ()))))
+
+(declare shen.tls (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
+
+(declare shen.parse-failure? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons boolean ()))))
+
+(declare shen.parse-failure (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ())))
+
+(declare shen.<-out (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons B ()))))
+
+(declare shen.in-> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons list (cons A ())) ()))))
+
+(declare shen.non-empty-stream? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons boolean ()))))
+
+(declare shen.comb (cons (cons list (cons A ())) (cons --> (cons (cons B (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))) ()))))
+
+(declare shen.headstream (cons (cons str (cons A (cons B ()))) (cons --> (cons (cons (cons str (cons C (cons D ()))) (cons --> (cons (cons str (cons A (cons (cons str (cons C (cons D ()))) ()))) ()))) ()))))
+
+(declare shen.tlstream (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
 
 (declare element? (cons A (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons boolean ()))) ()))))
 
@@ -82,17 +89,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare explode (cons A (cons --> (cons (cons list (cons string ())) ()))))
 
-(declare fail (cons --> (cons symbol ())))
+(declare factorise (cons symbol (cons --> (cons symbol ()))))
 
-(declare fail-if (cons (cons symbol (cons --> (cons boolean ()))) (cons --> (cons (cons symbol (cons --> (cons symbol ()))) ()))))
+(declare fail (cons --> (cons symbol ())))
 
 (declare fix (cons (cons A (cons --> (cons A ()))) (cons --> (cons (cons A (cons --> (cons A ()))) ()))))
 
 (declare freeze (cons A (cons --> (cons (cons lazy (cons A ())) ()))))
 
 (declare fst (cons (cons A (cons * (cons B ()))) (cons --> (cons A ()))))
-
-(declare function (cons (cons A (cons --> (cons B ()))) (cons --> (cons (cons A (cons --> (cons B ()))) ()))))
 
 (declare gensym (cons symbol (cons --> (cons symbol ()))))
 
@@ -114,6 +119,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare if (cons boolean (cons --> (cons (cons A (cons --> (cons (cons A (cons --> (cons A ()))) ()))) ()))))
 
+(declare in-package (cons symbol (cons --> (cons symbol ()))))
+
 (declare it (cons --> (cons string ())))
 
 (declare implementation (cons --> (cons string ())))
@@ -132,13 +139,13 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare intersection (cons (cons list (cons A ())) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons (cons list (cons A ())) ()))) ()))))
 
-(declare kill (cons --> (cons A ())))
-
 (declare language (cons --> (cons string ())))
 
 (declare length (cons (cons list (cons A ())) (cons --> (cons number ()))))
 
 (declare limit (cons (cons vector (cons A ())) (cons --> (cons number ()))))
+
+(declare lineread (cons (cons stream (cons in ())) (cons --> (cons (cons list (cons unit ())) ()))))
 
 (declare load (cons string (cons --> (cons symbol ()))))
 
@@ -180,19 +187,21 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare print (cons A (cons --> (cons A ()))))
 
-(declare profile (cons (cons A (cons --> (cons B ()))) (cons --> (cons (cons A (cons --> (cons B ()))) ()))))
+(declare profile (cons symbol (cons --> (cons symbol ()))))
 
 (declare preclude (cons (cons list (cons symbol ())) (cons --> (cons (cons list (cons symbol ())) ()))))
 
 (declare shen.proc-nl (cons string (cons --> (cons string ()))))
 
-(declare profile-results (cons (cons A (cons --> (cons B ()))) (cons --> (cons (cons (cons A (cons --> (cons B ()))) (cons * (cons number ()))) ()))))
+(declare profile-results (cons symbol (cons --> (cons (cons symbol (cons * (cons number ()))) ()))))
 
-(declare protect (cons symbol (cons --> (cons symbol ()))))
+(declare protect (cons A (cons --> (cons A ()))))
 
 (declare preclude-all-but (cons (cons list (cons symbol ())) (cons --> (cons (cons list (cons symbol ())) ()))))
 
 (declare shen.prhush (cons string (cons --> (cons (cons (cons stream (cons out ())) (cons --> (cons string ()))) ()))))
+
+(declare prolog-memory (cons number (cons --> (cons number ()))))
 
 (declare ps (cons symbol (cons --> (cons (cons list (cons unit ())) ()))))
 
@@ -208,6 +217,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare read-from-string (cons string (cons --> (cons (cons list (cons unit ())) ()))))
 
+(declare read-from-string-unprocessed (cons string (cons --> (cons (cons list (cons unit ())) ()))))
+
 (declare release (cons --> (cons string ())))
 
 (declare remove (cons A (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons (cons list (cons A ())) ()))) ()))))
@@ -218,7 +229,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare snd (cons (cons A (cons * (cons B ()))) (cons --> (cons B ()))))
 
-(declare specialise (cons symbol (cons --> (cons symbol ()))))
+(declare specialise (cons symbol (cons --> (cons (cons number (cons --> (cons symbol ()))) ()))))
 
 (declare spy (cons symbol (cons --> (cons boolean ()))))
 
@@ -264,11 +275,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 
 (declare union (cons (cons list (cons A ())) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons (cons list (cons A ())) ()))) ()))))
 
-(declare unprofile (cons (cons A (cons --> (cons B ()))) (cons --> (cons (cons A (cons --> (cons B ()))) ()))))
+(declare unprofile (cons symbol (cons --> (cons symbol ()))))
 
 (declare untrack (cons symbol (cons --> (cons symbol ()))))
-
-(declare unspecialise (cons symbol (cons --> (cons symbol ()))))
 
 (declare variable? (cons A (cons --> (cons boolean ()))))
 
@@ -301,6 +310,4 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
 (declare * (cons number (cons --> (cons (cons number (cons --> (cons number ()))) ()))))
 
 (declare == (cons A (cons --> (cons (cons B (cons --> (cons boolean ()))) ()))))
-
-
 
