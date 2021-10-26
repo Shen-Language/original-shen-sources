@@ -1,59 +1,37 @@
-\*                                                   
+\\           Copyright (c) 2010-2019, Mark Tarver
 
-Copyright (c) 2010-2015, Mark Tarver
+\\                  All rights reserved.
 
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of Mark Tarver may not be used to endorse or promote products
-   derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
-
-
-
-*\
 (package shen []
-
-(define pr
-  String Sink -> (trap-error (prh String Sink 0) (/. E String)))
-
-(define prh
-  String Sink N -> (prh String Sink (write-char-and-inc String Sink N)))
-
-(define write-char-and-inc
-  String Sink N -> (do (write-byte (string->n (pos String N)) Sink) (+ N 1)))
 
 (define print 
   X -> (let String (insert X "~S")
-            Print (prhush String (stoutput))
+            Print (pr String (stoutput))
             X)) 
+            
+(define pr 
+  String Stream -> (cases (value *hush*) String
+                          (char-stoutput? Stream) (write-string String Stream)
+                          true (write-chars String Stream (string->byte String 0) 1)))
 
-(define prhush
-  String Stream -> (if (value *hush*) String (pr String Stream)))
-
+(define string->byte
+  String N -> (trap-error (string->n (pos String N)) (/. E eos)))
+                                       
+(define write-chars
+  String Stream eos N -> String
+  String Stream Byte N -> (write-chars String 
+                                       Stream 
+                                       (do (write-byte Byte Stream) (string->byte String N)) 
+                                       (+ N 1)))
+                        
 (define mkstr
   String Args -> (mkstr-l (proc-nl String) Args)   where (string? String)
   String Args -> (mkstr-r [proc-nl String] Args))
 
 (define mkstr-l
   String [] -> String  
-  String [Arg | Args] -> (mkstr-l (insert-l Arg String) Args))
+  String [Arg | Args] -> (mkstr-l (insert-l Arg String) Args)
+  _ _ -> (simple-error "implementation error in shen.mkstr-l"))
 
 (define insert-l
   _ "" -> ""
@@ -62,7 +40,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
   Arg (@s "~S" S) -> [app Arg S s]
   Arg (@s S Ss) -> (factor-cn [cn S (insert-l Arg Ss)])
   Arg [cn S Ss] -> [cn S (insert-l Arg Ss)]
-  Arg [app S Ss Mode] -> [app S (insert-l Arg Ss) Mode])
+  Arg [app S Ss Mode] -> [app S (insert-l Arg Ss) Mode]
+  _ _ -> (simple-error "implementation error in shen.insert-l"))
 
 (define factor-cn
   [cn S1 [cn S2 S3]] -> [cn (cn S1 S2) S3]  where (and (string? S1) (string? S2))
@@ -71,11 +50,13 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
 (define proc-nl
  "" -> ""
  (@s "~%" Ss) -> (cn (n->string 10) (proc-nl Ss))
- (@s S Ss) -> (cn S (proc-nl Ss)))
+ (@s S Ss) -> (cn S (proc-nl Ss))
+ _ -> (simple-error "implementation error in shen.proc-nl"))
 
 (define mkstr-r
   String [] -> String  
-  String [Arg | Args] -> (mkstr-r [insert Arg String] Args))
+  String [Arg | Args] -> (mkstr-r [insert Arg String] Args)
+  _ _ -> (simple-error "implementation error in shen.mkstr-r"))
 
 (define insert
   Arg String -> (insert-h Arg String ""))
@@ -85,13 +66,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
   Arg (@s "~A" S) String -> (cn String (app Arg S a))
   Arg (@s "~R" S) String -> (cn String (app Arg S r))
   Arg (@s "~S" S) String -> (cn String (app Arg S s))
-  Arg (@s S Ss) String -> (insert-h Arg Ss (cn String S)))
+  Arg (@s S Ss) String -> (insert-h Arg Ss (cn String S))
+  _ _ _ -> (simple-error "implementation error in shen.insert-h"))
   
 (define app
   Arg String Mode -> (cn (arg->str Arg Mode) String))
   
 (define arg->str
-  F _ -> "..."	   		  where (= F (fail))
+  F _ -> "..."	   		  where  (= F (fail))
   L Mode -> (list->str L Mode)    where (list? L)  		
   S Mode -> (str->str S Mode)  	  where (string? S)
   V Mode -> (vector->str V Mode)  where (absvector? V)
@@ -116,7 +98,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
   S _ -> (@s (n->string 34) S (n->string 34)))
   
 (define vector->str
-  V Mode -> (cases (print-vector? V) ((function (<-address V 0)) V)
+  V Mode -> (cases (print-vector? V) ((fn (<-address V 0)) V)
                    (vector? V) (@s "<" (iter-vector V 1 Mode (maxseq)) ">")
                    true (@s "<<" (iter-vector V 0 Mode (maxseq)) ">>")))
               
@@ -128,7 +110,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.c#34;
                         true false))) 
                         
 (define fbound?
-  F -> (trap-error (do (ps F) true) (/. E false)))
+  F -> (not (= (arity F) -1)))
 
 (define tuple
   P -> (make-string "(@p ~S ~S)" (<-address P 1) (<-address P 2)))
