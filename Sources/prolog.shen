@@ -1,6 +1,5 @@
 \\           Copyright (c) 2010-2019, Mark Tarver
 \\                 All rights reserved.
-\\   Subject to the Non-Disclosure Agreement between Neal Hansson and Mark Tarver
                  
 
 (package shen []
