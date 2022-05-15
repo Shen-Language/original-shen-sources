@@ -233,12 +233,68 @@
 (defun shen.process-after-type (V8049 V8050 V8051) (cond ((and (cons? V8050) (= } (hd V8050))) (cons } (map (lambda Y (shen.process-applications Y V8051)) (tl V8050)))) ((cons? V8050) (cons (hd V8050) (shen.process-after-type V8049 (tl V8050) V8051))) (true (simple-error (cn "missing } in " (shen.app V8049 "
 " shen.a))))))
 
-(defun shen.process-application (V8052 V8053) (cond ((cons? V8052) (let ArityF (arity (hd V8052)) (let N (length (tl V8052)) (if (element? V8052 V8053) V8052 (if (shen.shen-call? (hd V8052)) V8052 (if (shen.fn-call? V8052) (shen.fn-call V8052) (if (shen.zero-place? V8052) V8052 (if (shen.undefined-f? (hd V8052) ArityF) (shen.simple-curry (cons (cons fn (cons (hd V8052) ())) (tl V8052))) (if (variable? (hd V8052)) (shen.simple-curry V8052) (if (shen.application? (hd V8052)) (shen.simple-curry V8052) (if (shen.partial-application*? (hd V8052) ArityF N) (shen.lambda-function V8052 (- ArityF N)) (if (shen.overapplication? (hd V8052) ArityF N) (shen.simple-curry V8052) V8052)))))))))))) (true (shen.f-error shen.process-application))))
 
 (defun shen.zero-place? (V8056) (cond ((and (cons? V8056) (= () (tl V8056))) true) (true false)))
 
 (defun shen.shen-call? (V8057) (and (symbol? V8057) (shen.internal-to-shen? (str V8057))))
 
+(defun shen.process-application
+ (V12936 V12937)
+ (cond
+  (
+   (cons? V12936)
+   (let ArityF
+    (arity
+     (hd V12936))
+    (let N
+     (length
+      (tl V12936))
+     (if
+      (element? V12936 V12937) V12936
+      (if
+       (shen.shen-call?
+        (hd V12936)) V12936
+       (if
+        (shen.fn-call? V12936)
+        (shen.fn-call V12936)
+        (if
+         (shen.zero-place? V12936) V12936
+         (if
+          (shen.undefined-f?
+           (hd V12936) ArityF)
+          (shen.simple-curry
+           (cons
+            (cons fn
+             (cons
+              (hd V12936)
+              ()))
+            (tl V12936)))
+          (if
+           (variable?
+            (hd V12936))
+           (shen.simple-curry V12936)
+           (if
+            (shen.application?
+             (hd V12936))
+            (shen.simple-curry V12936)
+            (if
+             (shen.partial-application*?
+              (hd V12936) ArityF N)
+             (shen.lambda-function V12936
+              (- ArityF N))
+             (if
+              (shen.overapplication?
+               (hd V12936) ArityF N)
+              (shen.simple-curry
+               (cons
+                (cons fn
+                 (cons
+                  (hd V12936)
+                  ()))
+                (tl V12936))) V12936))))))))))))
+  (true
+   (shen.f-error shen.process-application))))
+   
 (defun shen.internal-to-shen? (V8062) (cond ((and (shen.+string? V8062) (and (= "s" (hdstr V8062)) (and (shen.+string? (tlstr V8062)) (and (= "h" (hdstr (tlstr V8062))) (and (shen.+string? (tlstr (tlstr V8062))) (and (= "e" (hdstr (tlstr (tlstr V8062)))) (and (shen.+string? (tlstr (tlstr (tlstr V8062)))) (and (= "n" (hdstr (tlstr (tlstr (tlstr V8062))))) (and (shen.+string? (tlstr (tlstr (tlstr (tlstr V8062))))) (= "." (hdstr (tlstr (tlstr (tlstr (tlstr V8062))))))))))))))) true) (true false)))
 
 (defun shen.application? (V8065) (cond ((and (cons? V8065) (and (= protect (hd V8065)) (and (cons? (tl V8065)) (= () (tl (tl V8065)))))) false) (true (cons? V8065))))
