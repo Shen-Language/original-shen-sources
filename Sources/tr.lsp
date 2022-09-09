@@ -1,1 +1,0 @@
-(TRACE shen.rules->prolog shen.rule->clause shen.cons-form-with-modes)
