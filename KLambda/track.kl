@@ -1,62 +1,62 @@
-(defun shen.f-error (V11976) (do (pr (cn "partial function " (shen.app V11976 ";
-" shen.a)) (stoutput)) (do (if (and (not (shen.tracked? V11976)) (y-or-n? (cn "track " (shen.app V11976 "? " shen.a)))) (shen.track-function (ps V11976)) shen.ok) (simple-error "aborted"))))
+(defun shen.f-error (V11972) (do (pr (cn "partial function " (shen.app V11972 ";
+" shen.a)) (stoutput)) (do (if (and (not (shen.tracked? V11972)) (y-or-n? (cn "track " (shen.app V11972 "? " shen.a)))) (shen.track-function (ps V11972)) shen.ok) (simple-error "aborted"))))
 
-(defun shen.tracked? (V11977) (element? V11977 (value shen.*tracking*)))
+(defun shen.tracked? (V11973) (element? V11973 (value shen.*tracking*)))
 
-(defun track (V11978) (let W11979 (ps V11978) (shen.track-function W11979)))
+(defun track (V11974) (let W11975 (ps V11974) (shen.track-function W11975)))
 
-(defun shen.track-function (V11982) (cond ((and (cons? V11982) (and (= defun (hd V11982)) (and (cons? (tl V11982)) (and (cons? (tl (tl V11982))) (and (cons? (tl (tl (tl V11982)))) (= () (tl (tl (tl (tl V11982)))))))))) (let W11983 (cons defun (cons (hd (tl V11982)) (cons (hd (tl (tl V11982))) (cons (shen.insert-tracking-code (hd (tl V11982)) (hd (tl (tl V11982))) (hd (tl (tl (tl V11982))))) ())))) (let W11984 (eval-kl W11983) (let W11985 (set shen.*tracking* (cons W11984 (value shen.*tracking*))) W11984)))) (true (simple-error "implementation error in shen.track-function"))))
+(defun shen.track-function (V11978) (cond ((and (cons? V11978) (and (= defun (hd V11978)) (and (cons? (tl V11978)) (and (cons? (tl (tl V11978))) (and (cons? (tl (tl (tl V11978)))) (= () (tl (tl (tl (tl V11978)))))))))) (let W11979 (cons defun (cons (hd (tl V11978)) (cons (hd (tl (tl V11978))) (cons (shen.insert-tracking-code (hd (tl V11978)) (hd (tl (tl V11978))) (hd (tl (tl (tl V11978))))) ())))) (let W11980 (eval-kl W11979) (let W11981 (set shen.*tracking* (cons W11980 (value shen.*tracking*))) W11980)))) (true (simple-error "implementation error in shen.track-function"))))
 
-(defun shen.insert-tracking-code (V11986 V11987 V11988) (cons do (cons (cons set (cons shen.*call* (cons (cons + (cons (cons value (cons shen.*call* ())) (cons 1 ()))) ()))) (cons (cons do (cons (cons shen.input-track (cons (cons value (cons shen.*call* ())) (cons V11986 (cons (shen.cons-form (shen.prolog-track V11988 V11987)) ())))) (cons (cons do (cons (cons shen.terpri-or-read-char ()) (cons (cons let (cons Result (cons V11988 (cons (cons do (cons (cons shen.output-track (cons (cons value (cons shen.*call* ())) (cons V11986 (cons Result ())))) (cons (cons do (cons (cons set (cons shen.*call* (cons (cons - (cons (cons value (cons shen.*call* ())) (cons 1 ()))) ()))) (cons (cons do (cons (cons shen.terpri-or-read-char ()) (cons Result ()))) ()))) ()))) ())))) ()))) ()))) ()))))
+(defun shen.insert-tracking-code (V11982 V11983 V11984) (cons do (cons (cons set (cons shen.*call* (cons (cons + (cons (cons value (cons shen.*call* ())) (cons 1 ()))) ()))) (cons (cons do (cons (cons shen.input-track (cons (cons value (cons shen.*call* ())) (cons V11982 (cons (shen.cons-form (shen.prolog-track V11984 V11983)) ())))) (cons (cons do (cons (cons shen.terpri-or-read-char ()) (cons (cons let (cons Result (cons V11984 (cons (cons do (cons (cons shen.output-track (cons (cons value (cons shen.*call* ())) (cons V11982 (cons Result ())))) (cons (cons do (cons (cons set (cons shen.*call* (cons (cons - (cons (cons value (cons shen.*call* ())) (cons 1 ()))) ()))) (cons (cons do (cons (cons shen.terpri-or-read-char ()) (cons Result ()))) ()))) ()))) ())))) ()))) ()))) ()))))
 
-(defun shen.prolog-track (V11989 V11990) (cond ((= (occurrences shen.incinfs V11989) 0) V11990) (true (shen.vector-dereference V11990 (shen.vector-parameter V11990)))))
+(defun shen.prolog-track (V11985 V11986) (cond ((= (occurrences shen.incinfs V11985) 0) V11986) (true (shen.vector-dereference V11986 (shen.vector-parameter V11986)))))
 
-(defun shen.vector-parameter (V11993) (cond ((= () V11993) ()) ((and (cons? V11993) (and (cons? (tl V11993)) (and (cons? (tl (tl V11993))) (and (cons? (tl (tl (tl V11993)))) (= () (tl (tl (tl (tl V11993))))))))) (hd V11993)) ((cons? V11993) (shen.vector-parameter (tl V11993))) (true (shen.f-error shen.vector-parameter))))
+(defun shen.vector-parameter (V11989) (cond ((= () V11989) ()) ((and (cons? V11989) (and (cons? (tl V11989)) (and (cons? (tl (tl V11989))) (and (cons? (tl (tl (tl V11989)))) (= () (tl (tl (tl (tl V11989))))))))) (hd V11989)) ((cons? V11989) (shen.vector-parameter (tl V11989))) (true (shen.f-error shen.vector-parameter))))
 
-(defun shen.vector-dereference (V11996 V11997) (cond ((= () V11997) V11996) ((and (cons? V11996) (and (cons? (tl V11996)) (and (cons? (tl (tl V11996))) (and (cons? (tl (tl (tl V11996)))) (= () (tl (tl (tl (tl V11996))))))))) V11996) ((cons? V11996) (cons (cons shen.deref (cons (hd V11996) (cons V11997 ()))) (shen.vector-dereference (tl V11996) V11997))) (true (shen.f-error shen.vector-dereference))))
+(defun shen.vector-dereference (V11992 V11993) (cond ((= () V11993) V11992) ((and (cons? V11992) (and (cons? (tl V11992)) (and (cons? (tl (tl V11992))) (and (cons? (tl (tl (tl V11992)))) (= () (tl (tl (tl (tl V11992))))))))) V11992) ((cons? V11992) (cons (cons shen.deref (cons (hd V11992) (cons V11993 ()))) (shen.vector-dereference (tl V11992) V11993))) (true (shen.f-error shen.vector-dereference))))
 
-(defun step (V12000) (cond ((= + V12000) (set shen.*step* true)) ((= - V12000) (set shen.*step* false)) (true (simple-error "step expects a + or a -.
+(defun step (V11996) (cond ((= + V11996) (set shen.*step* true)) ((= - V11996) (set shen.*step* false)) (true (simple-error "step expects a + or a -.
 "))))
 
-(defun spy (V12003) (cond ((= + V12003) (set shen.*spy* true)) ((= - V12003) (set shen.*spy* false)) (true (simple-error "spy expects a + or a -.
+(defun spy (V11999) (cond ((= + V11999) (set shen.*spy* true)) ((= - V11999) (set shen.*spy* false)) (true (simple-error "spy expects a + or a -.
 "))))
 
 (defun shen.terpri-or-read-char () (if (value shen.*step*) (shen.check-byte (read-byte (value *stinput*))) (nl 1)))
 
-(defun shen.check-byte (V12006) (cond ((= 94 V12006) (simple-error "aborted")) (true true)))
+(defun shen.check-byte (V12002) (cond ((= 94 V12002) (simple-error "aborted")) (true true)))
 
-(defun shen.input-track (V12007 V12008 V12009) (do (pr (cn "
-" (shen.app (shen.spaces V12007) (cn "<" (shen.app V12007 (cn "> Inputs to " (shen.app V12008 (cn " 
-" (shen.app (shen.spaces V12007) "" shen.a)) shen.a)) shen.a)) shen.a)) (stoutput)) (shen.recursively-print V12009)))
+(defun shen.input-track (V12003 V12004 V12005) (do (pr (cn "
+" (shen.app (shen.spaces V12003) (cn "<" (shen.app V12003 (cn "> Inputs to " (shen.app V12004 (cn " 
+" (shen.app (shen.spaces V12003) "" shen.a)) shen.a)) shen.a)) shen.a)) (stoutput)) (shen.recursively-print V12005)))
 
-(defun shen.recursively-print (V12012) (cond ((= () V12012) (pr " ==>" (stoutput))) ((cons? V12012) (do (print (hd V12012)) (do (pr ", " (stoutput)) (shen.recursively-print (tl V12012))))) (true (simple-error "implementation error in shen.recursively-print"))))
+(defun shen.recursively-print (V12008) (cond ((= () V12008) (pr " ==>" (stoutput))) ((cons? V12008) (do (print (hd V12008)) (do (pr ", " (stoutput)) (shen.recursively-print (tl V12008))))) (true (simple-error "implementation error in shen.recursively-print"))))
 
-(defun shen.spaces (V12013) (cond ((= 0 V12013) "") (true (cn " " (shen.spaces (- V12013 1))))))
+(defun shen.spaces (V12009) (cond ((= 0 V12009) "") (true (cn " " (shen.spaces (- V12009 1))))))
 
-(defun shen.output-track (V12014 V12015 V12016) (pr (cn "
-" (shen.app (shen.spaces V12014) (cn "<" (shen.app V12014 (cn "> Output from " (shen.app V12015 (cn " 
-" (shen.app (shen.spaces V12014) (cn "==> " (shen.app V12016 "" shen.s)) shen.a)) shen.a)) shen.a)) shen.a)) (stoutput)))
+(defun shen.output-track (V12010 V12011 V12012) (pr (cn "
+" (shen.app (shen.spaces V12010) (cn "<" (shen.app V12010 (cn "> Output from " (shen.app V12011 (cn " 
+" (shen.app (shen.spaces V12010) (cn "==> " (shen.app V12012 "" shen.s)) shen.a)) shen.a)) shen.a)) shen.a)) (stoutput)))
 
-(defun untrack (V12017) (do (set shen.*tracking* (remove V12017 (value shen.*tracking*))) (do (trap-error (eval (ps V12017)) (lambda Z12018 V12017)) V12017)))
+(defun untrack (V12013) (do (set shen.*tracking* (remove V12013 (value shen.*tracking*))) (do (trap-error (eval (ps V12013)) (lambda Z12014 V12013)) V12013)))
 
-(defun remove (V12019 V12020) (shen.remove-h V12019 V12020 ()))
+(defun remove (V12015 V12016) (shen.remove-h V12015 V12016 ()))
 
-(defun shen.remove-h (V12030 V12031 V12032) (cond ((= () V12031) (reverse V12032)) ((and (cons? V12031) (= V12030 (hd V12031))) (shen.remove-h (hd V12031) (tl V12031) V12032)) ((cons? V12031) (shen.remove-h V12030 (tl V12031) (cons (hd V12031) V12032))) (true (simple-error "implementation error in shen.remove-h"))))
+(defun shen.remove-h (V12026 V12027 V12028) (cond ((= () V12027) (reverse V12028)) ((and (cons? V12027) (= V12026 (hd V12027))) (shen.remove-h (hd V12027) (tl V12027) V12028)) ((cons? V12027) (shen.remove-h V12026 (tl V12027) (cons (hd V12027) V12028))) (true (simple-error "implementation error in shen.remove-h"))))
 
-(defun profile (V12033) (do (set shen.*profiled* (cons V12033 (value shen.*profiled*))) (shen.profile-help (ps V12033))))
+(defun profile (V12029) (do (set shen.*profiled* (cons V12029 (value shen.*profiled*))) (shen.profile-help (ps V12029))))
 
-(defun shen.profile-help (V12036) (cond ((and (cons? V12036) (and (= defun (hd V12036)) (and (cons? (tl V12036)) (and (cons? (tl (tl V12036))) (and (cons? (tl (tl (tl V12036)))) (= () (tl (tl (tl (tl V12036)))))))))) (let W12037 (gensym shen.f) (let W12038 (cons defun (cons (hd (tl V12036)) (cons (hd (tl (tl V12036))) (cons (shen.profile-func (hd (tl V12036)) (hd (tl (tl V12036))) (cons W12037 (hd (tl (tl V12036))))) ())))) (let W12039 (cons defun (cons W12037 (cons (hd (tl (tl V12036))) (cons (subst W12037 (hd (tl V12036)) (hd (tl (tl (tl V12036))))) ())))) (let W12040 (eval-kl W12038) (let W12041 (eval-kl W12039) (hd (tl V12036)))))))) (true (simple-error "Cannot profile.
+(defun shen.profile-help (V12032) (cond ((and (cons? V12032) (and (= defun (hd V12032)) (and (cons? (tl V12032)) (and (cons? (tl (tl V12032))) (and (cons? (tl (tl (tl V12032)))) (= () (tl (tl (tl (tl V12032)))))))))) (let W12033 (gensym shen.f) (let W12034 (cons defun (cons (hd (tl V12032)) (cons (hd (tl (tl V12032))) (cons (shen.profile-func (hd (tl V12032)) (hd (tl (tl V12032))) (cons W12033 (hd (tl (tl V12032))))) ())))) (let W12035 (cons defun (cons W12033 (cons (hd (tl (tl V12032))) (cons (subst W12033 (hd (tl V12032)) (hd (tl (tl (tl V12032))))) ())))) (let W12036 (eval-kl W12034) (let W12037 (eval-kl W12035) (hd (tl V12032)))))))) (true (simple-error "Cannot profile.
 "))))
 
-(defun unprofile (V12042) (do (set shen.*profiled* (remove V12042 (value shen.*profiled*))) (trap-error (eval (ps V12042)) (lambda Z12043 V12042))))
+(defun unprofile (V12038) (do (set shen.*profiled* (remove V12038 (value shen.*profiled*))) (trap-error (eval (ps V12038)) (lambda Z12039 V12038))))
 
-(defun shen.profiled? (V12044) (element? V12044 (value shen.*profiled*)))
+(defun shen.profiled? (V12040) (element? V12040 (value shen.*profiled*)))
 
-(defun shen.profile-func (V12045 V12046 V12047) (cons let (cons Start (cons (cons get-time (cons run ())) (cons (cons let (cons Result (cons V12047 (cons (cons let (cons Finish (cons (cons - (cons (cons get-time (cons run ())) (cons Start ()))) (cons (cons let (cons Record (cons (cons shen.put-profile (cons V12045 (cons (cons + (cons (cons shen.get-profile (cons V12045 ())) (cons Finish ()))) ()))) (cons Result ())))) ())))) ())))) ())))))
+(defun shen.profile-func (V12041 V12042 V12043) (cons let (cons Start (cons (cons get-time (cons run ())) (cons (cons let (cons Result (cons V12043 (cons (cons let (cons Finish (cons (cons - (cons (cons get-time (cons run ())) (cons Start ()))) (cons (cons let (cons Record (cons (cons shen.put-profile (cons V12041 (cons (cons + (cons (cons shen.get-profile (cons V12041 ())) (cons Finish ()))) ()))) (cons Result ())))) ())))) ())))) ())))))
 
-(defun profile-results (V12048) (let W12049 (shen.get-profile V12048) (let W12050 (shen.put-profile V12048 0) (@p V12048 W12049))))
+(defun profile-results (V12044) (let W12045 (shen.get-profile V12044) (let W12046 (shen.put-profile V12044 0) (@p V12044 W12045))))
 
-(defun shen.get-profile (V12051) (trap-error (get V12051 profile (value *property-vector*)) (lambda Z12052 0)))
+(defun shen.get-profile (V12047) (trap-error (get V12047 profile (value *property-vector*)) (lambda Z12048 0)))
 
-(defun shen.put-profile (V12053 V12054) (put V12053 profile V12054 (value *property-vector*)))
+(defun shen.put-profile (V12049 V12050) (put V12049 profile V12050 (value *property-vector*)))
 
