@@ -1,13 +1,13 @@
-(defun declare (V12094 V12095) (let W12096 (shen.rectify-type V12095) (let W12097 (((((lambda Z12098 (lambda Z12099 (lambda Z12100 (lambda Z12101 (do (shen.incinfs) (shen.variancy (receive (shen.deref V12094 Z12098)) (receive (shen.deref W12096 Z12098)) Z12098 Z12099 Z12100 Z12101)))))) (shen.reset-prolog-vector)) (@v true (@v 0 (vector 0)))) 0) (freeze true)) (let W12102 (eval-kl (shen.prolog-abstraction V12095)) (let W12103 (set shen.*sigf* (shen.assoc-> V12094 W12102 (value shen.*sigf*))) V12094)))))
+(defun declare (V6307 V6308) (let W6309 (shen.rectify-type V6308) (let W6310 (((((lambda Z6311 (lambda Z6312 (lambda Z6313 (lambda Z6314 (do (shen.incinfs) (shen.variancy (receive (shen.deref V6307 Z6311)) (receive (shen.deref W6309 Z6311)) Z6311 Z6312 Z6313 Z6314)))))) (shen.reset-prolog-vector)) (@v true (@v 0 (vector 0)))) 0) (freeze true)) (let W6315 (eval-kl (shen.prolog-abstraction V6308)) (let W6316 (set shen.*sigf* (shen.assoc-> V6307 W6315 (value shen.*sigf*))) V6307)))))
 
-(defun shen.variancy (V12104 V12105 V12106 V12107 V12108 V12109) (if (shen.unlocked? V12107) (let W12110 (shen.newpv V12106) (shen.gc V12106 (do (shen.incinfs) (shen.system-S-h V12104 W12110 () V12106 V12107 V12108 (freeze (shen.variants? V12104 W12110 V12105 V12106 V12107 V12108 V12109)))))) false))
+(defun shen.variancy (V6317 V6318 V6319 V6320 V6321 V6322) (if (shen.unlocked? V6320) (let W6323 (shen.newpv V6319) (shen.gc V6319 (do (shen.incinfs) (shen.system-S-h V6317 W6323 () V6319 V6320 V6321 (freeze (shen.variants? V6317 W6323 V6318 V6319 V6320 V6321 V6322)))))) false))
 
-(defun shen.variants? (V12111 V12112 V12113 V12114 V12115 V12116 V12117) (let W12118 (+ V12116 1) (let W12119 (if (shen.unlocked? V12115) (let W12120 (shen.lazyderef V12112 V12114) (let W12121 (freeze (do (shen.incinfs) (shen.cut V12114 V12115 W12118 V12117))) (if (= W12120 symbol) (thaw W12121) (if (shen.pvar? W12120) (shen.bind! W12120 symbol V12114 W12121) false)))) false) (if (= W12119 false) (let W12122 (if (shen.unlocked? V12115) (do (shen.incinfs) (is! V12112 V12113 V12114 V12115 W12118 V12117)) false) (if (= W12122 false) (let W12123 (if (shen.unlocked? V12115) (let W12124 (shen.newpv V12114) (shen.gc V12114 (do (shen.incinfs) (is W12124 (pr (cn "warning: changing the type of " (shen.app (shen.deref V12111 V12114) " may create errors
-" shen.a)) (stoutput)) V12114 V12115 W12118 V12117)))) false) (if (= W12123 false) (shen.unlock V12115 W12118) W12123)) W12122)) W12119))))
+(defun shen.variants? (V6324 V6325 V6326 V6327 V6328 V6329 V6330) (let W6331 (+ V6329 1) (let W6332 (if (shen.unlocked? V6328) (let W6333 (shen.lazyderef V6325 V6327) (let W6334 (freeze (do (shen.incinfs) (shen.cut V6327 V6328 W6331 V6330))) (if (= W6333 symbol) (thaw W6334) (if (shen.pvar? W6333) (shen.bind! W6333 symbol V6327 W6334) false)))) false) (if (= W6332 false) (let W6335 (if (shen.unlocked? V6328) (do (shen.incinfs) (is! V6325 V6326 V6327 V6328 W6331 V6330)) false) (if (= W6335 false) (let W6336 (if (shen.unlocked? V6328) (let W6337 (shen.newpv V6327) (shen.gc V6327 (do (shen.incinfs) (is W6337 (pr (cn "warning: changing the type of " (shen.app (shen.deref V6324 V6327) " may create errors
+" shen.a)) (stoutput)) V6327 V6328 W6331 V6330)))) false) (if (= W6336 false) (shen.unlock V6328 W6331) W6336)) W6335)) W6332))))
 
-(defun shen.prolog-abstraction (V12125) (let W12126 (gensym B) (let W12127 (gensym L) (let W12128 (gensym Key) (let W12129 (gensym C) (let W12130 (gensym V) (let W12131 (shen.extract-vars V12125) (cons lambda (cons W12130 (cons (cons lambda (cons W12126 (cons (cons lambda (cons W12127 (cons (cons lambda (cons W12128 (cons (cons lambda (cons W12129 (cons (shen.stpart W12131 (cons is! (cons W12130 (cons (shen.rcons_form V12125) (cons W12126 (cons W12127 (cons W12128 (cons W12129 ()))))))) W12126) ()))) ()))) ()))) ()))) ()))))))))))
+(defun shen.prolog-abstraction (V6338) (let W6339 (gensym B) (let W6340 (gensym L) (let W6341 (gensym Key) (let W6342 (gensym C) (let W6343 (gensym V) (let W6344 (shen.extract-vars V6338) (cons lambda (cons W6343 (cons (cons lambda (cons W6339 (cons (cons lambda (cons W6340 (cons (cons lambda (cons W6341 (cons (cons lambda (cons W6342 (cons (shen.stpart W6344 (cons is! (cons W6343 (cons (shen.rcons_form V6338) (cons W6339 (cons W6340 (cons W6341 (cons W6342 ()))))))) W6339) ()))) ()))) ()))) ()))) ()))))))))))
 
-(defun shen.demod (V12132) V12132)
+(defun shen.demod (V6345) V6345)
 
 (declare abort (cons --> (cons A ())))
 
@@ -43,7 +43,7 @@
 
 (declare cons? (cons A (cons --> (cons boolean ()))))
 
-(declare destroy (cons (cons A (cons --> (cons B ()))) (cons --> (cons symbol ()))))
+(declare destroy (cons symbol (cons --> (cons symbol ()))))
 
 (declare difference (cons (cons list (cons A ())) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons (cons list (cons A ())) ()))) ()))))
 
