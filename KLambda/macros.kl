@@ -1,78 +1,78 @@
-(defun macroexpand (V2067) (let W2068 (map (lambda Z2069 (tl Z2069)) (value *macros*)) (shen.macroexpand-h V2067 W2068 W2068)))
+(defun macroexpand (V2062) (let W2063 (map (lambda Z2064 (tl Z2064)) (value *macros*)) (shen.macroexpand-h V2062 W2063 W2063)))
 
-(defun shen.macroexpand-h (V2078 V2079 V2080) (cond ((= () V2079) V2078) ((cons? V2079) (let W2081 (shen.walk (hd V2079) V2078) (if (= V2078 W2081) (shen.macroexpand-h V2078 (tl V2079) V2080) (shen.macroexpand-h W2081 V2080 V2080)))) (true (simple-error "implementation error in shen.macroexpand-h"))))
+(defun shen.macroexpand-h (V2073 V2074 V2075) (cond ((= () V2074) V2073) ((cons? V2074) (let W2076 (shen.walk (hd V2074) V2073) (if (= V2073 W2076) (shen.macroexpand-h V2073 (tl V2074) V2075) (shen.macroexpand-h W2076 V2075 V2075)))) (true (simple-error "implementation error in shen.macroexpand-h"))))
 
-(defun shen.walk (V2082 V2083) (cond ((cons? V2083) (V2082 (map (lambda Z2084 (shen.walk V2082 Z2084)) V2083))) (true (V2082 V2083))))
+(defun shen.walk (V2077 V2078) (cond ((cons? V2078) (V2077 (map (lambda Z2079 (shen.walk V2077 Z2079)) V2078))) (true (V2077 V2078))))
 
-(defun shen.defmacro-macro (V2085) (cond ((and (cons? V2085) (and (= defmacro (hd V2085)) (cons? (tl V2085)))) (let W2086 (cons X (cons -> (cons X ()))) (let W2087 (eval (cons define (cons (hd (tl V2085)) (append (tl (tl V2085)) W2086)))) (let W2088 (shen.record-macro (hd (tl V2085)) (lambda Z2089 ((hd (tl V2085)) Z2089))) (hd (tl V2085)))))) (true V2085)))
+(defun shen.defmacro-macro (V2080) (cond ((and (cons? V2080) (and (= defmacro (hd V2080)) (cons? (tl V2080)))) (let W2081 (cons X (cons -> (cons X ()))) (let W2082 (eval (cons define (cons (hd (tl V2080)) (append (tl (tl V2080)) W2081)))) (let W2083 (shen.record-macro (hd (tl V2080)) (lambda Z2084 ((hd (tl V2080)) Z2084))) (hd (tl V2080)))))) (true V2080)))
 
-(defun shen.u!-macro (V2090) (cond ((and (cons? V2090) (and (= u! (hd V2090)) (and (cons? (tl V2090)) (= () (tl (tl V2090)))))) (cons protect (cons (shen.make-uppercase (hd (tl V2090))) ()))) (true V2090)))
+(defun shen.u!-macro (V2085) (cond ((and (cons? V2085) (and (= u! (hd V2085)) (and (cons? (tl V2085)) (= () (tl (tl V2085)))))) (cons protect (cons (shen.make-uppercase (hd (tl V2085))) ()))) (true V2085)))
 
-(defun shen.make-uppercase (V2091) (intern (shen.mu-h (str V2091))))
+(defun shen.make-uppercase (V2086) (intern (shen.mu-h (str V2086))))
 
-(defun shen.mu-h (V2092) (cond ((= "" V2092) "") ((shen.+string? V2092) (let W2093 (string->n (hdstr V2092)) (let W2094 (- W2093 32) (let W2095 (if (and (>= W2093 97) (<= W2093 122)) (n->string W2094) (hdstr V2092)) (@s W2095 (shen.mu-h (tlstr V2092))))))) (true (shen.f-error shen.mu-h))))
+(defun shen.mu-h (V2087) (cond ((= "" V2087) "") ((shen.+string? V2087) (let W2088 (string->n (hdstr V2087)) (let W2089 (- W2088 32) (let W2090 (if (and (>= W2088 97) (<= W2088 122)) (n->string W2089) (hdstr V2087)) (@s W2090 (shen.mu-h (tlstr V2087))))))) (true (shen.f-error shen.mu-h))))
 
-(defun shen.record-macro (V2096 V2097) (set *macros* (shen.update-assoc V2096 V2097 (value *macros*))))
+(defun shen.record-macro (V2091 V2092) (set *macros* (shen.update-assoc V2091 V2092 (value *macros*))))
 
-(defun shen.update-assoc (V2107 V2108 V2109) (cond ((= () V2109) (cons (cons V2107 V2108) ())) ((and (cons? V2109) (and (cons? (hd V2109)) (= V2107 (hd (hd V2109))))) (cons (cons (hd (hd V2109)) V2108) (tl V2109))) ((cons? V2109) (cons (hd V2109) (shen.update-assoc V2107 V2108 (tl V2109)))) (true (simple-error "implementation error in shen.update-assoc"))))
+(defun shen.update-assoc (V2102 V2103 V2104) (cond ((= () V2104) (cons (cons V2102 V2103) ())) ((and (cons? V2104) (and (cons? (hd V2104)) (= V2102 (hd (hd V2104))))) (cons (cons (hd (hd V2104)) V2103) (tl V2104))) ((cons? V2104) (cons (hd V2104) (shen.update-assoc V2102 V2103 (tl V2104)))) (true (simple-error "implementation error in shen.update-assoc"))))
 
-(defun shen.error-macro (V2110) (cond ((and (cons? V2110) (and (= error (hd V2110)) (cons? (tl V2110)))) (cons simple-error (cons (shen.mkstr (hd (tl V2110)) (tl (tl V2110))) ()))) (true V2110)))
+(defun shen.error-macro (V2105) (cond ((and (cons? V2105) (and (= error (hd V2105)) (cons? (tl V2105)))) (cons simple-error (cons (shen.mkstr (hd (tl V2105)) (tl (tl V2105))) ()))) (true V2105)))
 
-(defun shen.output-macro (V2111) (cond ((and (cons? V2111) (and (= output (hd V2111)) (cons? (tl V2111)))) (cons pr (cons (shen.mkstr (hd (tl V2111)) (tl (tl V2111))) (cons (cons stoutput ()) ())))) ((and (cons? V2111) (and (= pr (hd V2111)) (and (cons? (tl V2111)) (= () (tl (tl V2111)))))) (cons pr (cons (hd (tl V2111)) (cons (cons stoutput ()) ())))) (true V2111)))
+(defun shen.output-macro (V2106) (cond ((and (cons? V2106) (and (= output (hd V2106)) (cons? (tl V2106)))) (cons pr (cons (shen.mkstr (hd (tl V2106)) (tl (tl V2106))) (cons (cons stoutput ()) ())))) ((and (cons? V2106) (and (= pr (hd V2106)) (and (cons? (tl V2106)) (= () (tl (tl V2106)))))) (cons pr (cons (hd (tl V2106)) (cons (cons stoutput ()) ())))) (true V2106)))
 
-(defun shen.make-string-macro (V2112) (cond ((and (cons? V2112) (and (= make-string (hd V2112)) (cons? (tl V2112)))) (shen.mkstr (hd (tl V2112)) (tl (tl V2112)))) (true V2112)))
+(defun shen.make-string-macro (V2107) (cond ((and (cons? V2107) (and (= make-string (hd V2107)) (cons? (tl V2107)))) (shen.mkstr (hd (tl V2107)) (tl (tl V2107)))) (true V2107)))
 
-(defun shen.input-macro (V2113) (cond ((and (cons? V2113) (and (= lineread (hd V2113)) (= () (tl V2113)))) (cons lineread (cons (cons stinput ()) ()))) ((and (cons? V2113) (and (= input (hd V2113)) (= () (tl V2113)))) (cons input (cons (cons stinput ()) ()))) ((and (cons? V2113) (and (= read (hd V2113)) (= () (tl V2113)))) (cons read (cons (cons stinput ()) ()))) ((and (cons? V2113) (and (= input+ (hd V2113)) (and (cons? (tl V2113)) (= () (tl (tl V2113)))))) (cons input+ (cons (hd (tl V2113)) (cons (cons stinput ()) ())))) ((and (cons? V2113) (and (= read-byte (hd V2113)) (= () (tl V2113)))) (if (shen.char-stinput? (stinput)) (cons string->n (cons (cons shen.read-unit-string (cons (cons stinput ()) ())) ())) (cons read-byte (cons (cons stinput ()) ())))) (true V2113)))
+(defun shen.input-macro (V2108) (cond ((and (cons? V2108) (and (= lineread (hd V2108)) (= () (tl V2108)))) (cons lineread (cons (cons stinput ()) ()))) ((and (cons? V2108) (and (= input (hd V2108)) (= () (tl V2108)))) (cons input (cons (cons stinput ()) ()))) ((and (cons? V2108) (and (= read (hd V2108)) (= () (tl V2108)))) (cons read (cons (cons stinput ()) ()))) ((and (cons? V2108) (and (= input+ (hd V2108)) (and (cons? (tl V2108)) (= () (tl (tl V2108)))))) (cons input+ (cons (hd (tl V2108)) (cons (cons stinput ()) ())))) ((and (cons? V2108) (and (= read-byte (hd V2108)) (= () (tl V2108)))) (if (shen.char-stinput? (stinput)) (cons string->n (cons (cons shen.read-unit-string (cons (cons stinput ()) ())) ())) (cons read-byte (cons (cons stinput ()) ())))) (true V2108)))
 
-(defun shen.defcc-macro (V2114) (cond ((and (cons? V2114) (= defcc (hd V2114))) (shen.yacc->shen (tl V2114))) (true V2114)))
+(defun shen.defcc-macro (V2109) (cond ((and (cons? V2109) (= defcc (hd V2109))) (shen.yacc->shen (tl V2109))) (true V2109)))
 
-(defun shen.prolog-macro (V2115) (cond ((and (cons? V2115) (= prolog? (hd V2115))) (shen.call-prolog (tl V2115))) (true V2115)))
+(defun shen.prolog-macro (V2110) (cond ((and (cons? V2110) (= prolog? (hd V2110))) (shen.call-prolog (tl V2110))) (true V2110)))
 
-(defun shen.call-prolog (V2116) (let W2117 (cons shen.reset-prolog-vector ()) (let W2118 (cons @v (cons true (cons 0 (cons (cons vector (cons 0 ())) ())))) (let W2119 0 (let W2120 (cons freeze (cons true ())) (let W2121 (compile (lambda Z2122 (shen.<body> Z2122)) V2116) (let W2123 (shen.received V2116) (let W2124 (gensym V) (let W2125 (gensym L) (let W2126 (gensym K) (let W2127 (gensym C) (let W2128 (cons lambda (cons W2124 (cons (cons lambda (cons W2125 (cons (cons lambda (cons W2126 (cons (cons lambda (cons W2127 (cons (shen.continue W2123 W2121 W2124 W2125 W2126 W2127) ()))) ()))) ()))) ()))) (cons W2128 (cons W2117 (cons W2118 (cons W2119 (cons W2120 ())))))))))))))))))
+(defun shen.call-prolog (V2111) (let W2112 (cons shen.reset-prolog-vector ()) (let W2113 (cons @v (cons true (cons 0 (cons (cons vector (cons 0 ())) ())))) (let W2114 0 (let W2115 (cons freeze (cons true ())) (let W2116 (compile (lambda Z2117 (shen.<body> Z2117)) V2111) (let W2118 (shen.received V2111) (let W2119 (gensym V) (let W2120 (gensym L) (let W2121 (gensym K) (let W2122 (gensym C) (let W2123 (cons lambda (cons W2119 (cons (cons lambda (cons W2120 (cons (cons lambda (cons W2121 (cons (cons lambda (cons W2122 (cons (shen.continue W2118 W2116 W2119 W2120 W2121 W2122) ()))) ()))) ()))) ()))) (cons W2123 (cons W2112 (cons W2113 (cons W2114 (cons W2115 ())))))))))))))))))
 
-(defun shen.received (V2131) (cond ((and (cons? V2131) (and (= receive (hd V2131)) (and (cons? (tl V2131)) (= () (tl (tl V2131)))))) (tl V2131)) ((cons? V2131) (union (shen.received (hd V2131)) (shen.received (tl V2131)))) (true ())))
+(defun shen.received (V2126) (cond ((and (cons? V2126) (and (= receive (hd V2126)) (and (cons? (tl V2126)) (= () (tl (tl V2126)))))) (tl V2126)) ((cons? V2126) (union (shen.received (hd V2126)) (shen.received (tl V2126)))) (true ())))
 
 (defun shen.reset-prolog-vector () (address-> (value shen.*prolog-vector*) 1 2))
 
-(defun receive (V2132) V2132)
+(defun receive (V2127) V2127)
 
-(defun shen.defprolog-macro (V2133) (cond ((and (cons? V2133) (and (= defprolog (hd V2133)) (cons? (tl V2133)))) (shen.compile-prolog (hd (tl V2133)) (tl (tl V2133)))) (true V2133)))
+(defun shen.defprolog-macro (V2128) (cond ((and (cons? V2128) (and (= defprolog (hd V2128)) (cons? (tl V2128)))) (shen.compile-prolog (hd (tl V2128)) (tl (tl V2128)))) (true V2128)))
 
-(defun shen.datatype-macro (V2134) (cond ((and (cons? V2134) (and (= datatype (hd V2134)) (cons? (tl V2134)))) (let W2135 (shen.intern-type (hd (tl V2134))) (let W2136 (compile (lambda Z2137 (shen.<datatype> Z2137)) (cons W2135 (tl (tl V2134)))) W2135))) (true V2134)))
+(defun shen.datatype-macro (V2129) (cond ((and (cons? V2129) (and (= datatype (hd V2129)) (cons? (tl V2129)))) (let W2130 (shen.intern-type (hd (tl V2129))) (let W2131 (compile (lambda Z2132 (shen.<datatype> Z2132)) (cons W2130 (tl (tl V2129)))) W2130))) (true V2129)))
 
-(defun shen.rcons_form (V2138) (cond ((cons? V2138) (cons cons (cons (shen.rcons_form (hd V2138)) (cons (shen.rcons_form (tl V2138)) ())))) (true V2138)))
+(defun shen.rcons_form (V2133) (cond ((cons? V2133) (cons cons (cons (shen.rcons_form (hd V2133)) (cons (shen.rcons_form (tl V2133)) ())))) (true V2133)))
 
-(defun shen.intern-type (V2139) (intern (cn (str V2139) "#type")))
+(defun shen.intern-type (V2134) (intern (cn (str V2134) "#type")))
 
-(defun shen.@s-macro (V2140) (cond ((and (cons? V2140) (and (= @s (hd V2140)) (and (cons? (tl V2140)) (and (cons? (tl (tl V2140))) (cons? (tl (tl (tl V2140)))))))) (cons @s (cons (hd (tl V2140)) (cons (shen.@s-macro (cons @s (tl (tl V2140)))) ())))) ((and (cons? V2140) (and (= @s (hd V2140)) (and (cons? (tl V2140)) (and (cons? (tl (tl V2140))) (and (= () (tl (tl (tl V2140)))) (string? (hd (tl V2140)))))))) (let W2141 (explode (hd (tl V2140))) (if (> (length W2141) 1) (shen.@s-macro (cons @s (append W2141 (tl (tl V2140))))) V2140))) (true V2140)))
+(defun shen.@s-macro (V2135) (cond ((and (cons? V2135) (and (= @s (hd V2135)) (and (cons? (tl V2135)) (and (cons? (tl (tl V2135))) (cons? (tl (tl (tl V2135)))))))) (cons @s (cons (hd (tl V2135)) (cons (shen.@s-macro (cons @s (tl (tl V2135)))) ())))) ((and (cons? V2135) (and (= @s (hd V2135)) (and (cons? (tl V2135)) (and (cons? (tl (tl V2135))) (and (= () (tl (tl (tl V2135)))) (string? (hd (tl V2135)))))))) (let W2136 (explode (hd (tl V2135))) (if (> (length W2136) 1) (shen.@s-macro (cons @s (append W2136 (tl (tl V2135))))) V2135))) (true V2135)))
 
-(defun shen.synonyms-macro (V2142) (cond ((and (cons? V2142) (= synonyms (hd V2142))) (shen.synonyms-h (set shen.*synonyms* (append (tl V2142) (value shen.*synonyms*))))) (true V2142)))
+(defun shen.synonyms-macro (V2137) (cond ((and (cons? V2137) (= synonyms (hd V2137))) (shen.synonyms-h (set shen.*synonyms* (append (tl V2137) (value shen.*synonyms*))))) (true V2137)))
 
-(defun shen.synonyms-h (V2143) (let W2144 (map (lambda Z2145 (shen.curry-type Z2145)) V2143) (let W2146 (eval (cons define (cons shen.demod (shen.compile-synonyms W2144)))) synonyms)))
+(defun shen.synonyms-h (V2138) (let W2139 (map (lambda Z2140 (shen.curry-type Z2140)) V2138) (let W2141 (eval (cons define (cons shen.demod (shen.compile-synonyms W2139)))) synonyms)))
 
-(defun shen.compile-synonyms (V2149) (cond ((= () V2149) (let W2150 (gensym X) (cons W2150 (cons -> (cons W2150 ()))))) ((and (cons? V2149) (cons? (tl V2149))) (cons (shen.rcons_form (hd V2149)) (cons -> (cons (shen.rcons_form (hd (tl V2149))) (shen.compile-synonyms (tl (tl V2149))))))) (true (simple-error "synonyms requires an even number of arguments
+(defun shen.compile-synonyms (V2144) (cond ((= () V2144) (let W2145 (gensym X) (cons W2145 (cons -> (cons W2145 ()))))) ((and (cons? V2144) (cons? (tl V2144))) (cons (shen.rcons_form (hd V2144)) (cons -> (cons (shen.rcons_form (hd (tl V2144))) (shen.compile-synonyms (tl (tl V2144))))))) (true (simple-error "synonyms requires an even number of arguments
 "))))
 
-(defun shen.nl-macro (V2151) (cond ((and (cons? V2151) (and (= nl (hd V2151)) (= () (tl V2151)))) (cons nl (cons 1 ()))) (true V2151)))
+(defun shen.nl-macro (V2146) (cond ((and (cons? V2146) (and (= nl (hd V2146)) (= () (tl V2146)))) (cons nl (cons 1 ()))) (true V2146)))
 
-(defun shen.assoc-macro (V2152) (cond ((and (cons? V2152) (and (cons? (tl V2152)) (and (cons? (tl (tl V2152))) (and (cons? (tl (tl (tl V2152)))) (element? (hd V2152) (cons @p (cons @v (cons append (cons and (cons or (cons + (cons * (cons do ()))))))))))))) (cons (hd V2152) (cons (hd (tl V2152)) (cons (shen.assoc-macro (cons (hd V2152) (tl (tl V2152)))) ())))) (true V2152)))
+(defun shen.assoc-macro (V2147) (cond ((and (cons? V2147) (and (cons? (tl V2147)) (and (cons? (tl (tl V2147))) (and (cons? (tl (tl (tl V2147)))) (element? (hd V2147) (cons @p (cons @v (cons append (cons and (cons or (cons + (cons * (cons do ()))))))))))))) (cons (hd V2147) (cons (hd (tl V2147)) (cons (shen.assoc-macro (cons (hd V2147) (tl (tl V2147)))) ())))) (true V2147)))
 
-(defun shen.let-macro (V2153) (cond ((and (cons? V2153) (and (= let (hd V2153)) (and (cons? (tl V2153)) (and (cons? (tl (tl V2153))) (and (cons? (tl (tl (tl V2153)))) (cons? (tl (tl (tl (tl V2153)))))))))) (cons let (cons (hd (tl V2153)) (cons (hd (tl (tl V2153))) (cons (shen.let-macro (cons let (tl (tl (tl V2153))))) ()))))) ((and (cons? V2153) (and (= let (hd V2153)) (and (cons? (tl V2153)) (and (cons? (tl (tl V2153))) (and (cons? (tl (tl (tl V2153)))) (= () (tl (tl (tl (tl V2153)))))))))) (if (variable? (hd (tl V2153))) V2153 (simple-error (shen.app (hd (tl V2153)) " is not a variable
-" shen.s)))) (true V2153)))
+(defun shen.let-macro (V2148) (cond ((and (cons? V2148) (and (= let (hd V2148)) (and (cons? (tl V2148)) (and (cons? (tl (tl V2148))) (and (cons? (tl (tl (tl V2148)))) (cons? (tl (tl (tl (tl V2148)))))))))) (cons let (cons (hd (tl V2148)) (cons (hd (tl (tl V2148))) (cons (shen.let-macro (cons let (tl (tl (tl V2148))))) ()))))) ((and (cons? V2148) (and (= let (hd V2148)) (and (cons? (tl V2148)) (and (cons? (tl (tl V2148))) (and (cons? (tl (tl (tl V2148)))) (= () (tl (tl (tl (tl V2148)))))))))) (if (variable? (hd (tl V2148))) V2148 (simple-error (shen.app (hd (tl V2148)) " is not a variable
+" shen.s)))) (true V2148)))
 
-(defun shen.abs-macro (V2154) (cond ((and (cons? V2154) (and (= /. (hd V2154)) (and (cons? (tl V2154)) (and (cons? (tl (tl V2154))) (cons? (tl (tl (tl V2154)))))))) (cons lambda (cons (hd (tl V2154)) (cons (shen.abs-macro (cons /. (tl (tl V2154)))) ())))) ((and (cons? V2154) (and (= /. (hd V2154)) (and (cons? (tl V2154)) (and (cons? (tl (tl V2154))) (= () (tl (tl (tl V2154)))))))) (if (variable? (hd (tl V2154))) (cons lambda (tl V2154)) (simple-error (shen.app (hd (tl V2154)) " is not a variable
-" shen.s)))) (true V2154)))
+(defun shen.abs-macro (V2149) (cond ((and (cons? V2149) (and (= /. (hd V2149)) (and (cons? (tl V2149)) (and (cons? (tl (tl V2149))) (cons? (tl (tl (tl V2149)))))))) (cons lambda (cons (hd (tl V2149)) (cons (shen.abs-macro (cons /. (tl (tl V2149)))) ())))) ((and (cons? V2149) (and (= /. (hd V2149)) (and (cons? (tl V2149)) (and (cons? (tl (tl V2149))) (= () (tl (tl (tl V2149)))))))) (if (variable? (hd (tl V2149))) (cons lambda (tl V2149)) (simple-error (shen.app (hd (tl V2149)) " is not a variable
+" shen.s)))) (true V2149)))
 
-(defun shen.cases-macro (V2157) (cond ((and (cons? V2157) (and (= cases (hd V2157)) (and (cons? (tl V2157)) (and (= true (hd (tl V2157))) (cons? (tl (tl V2157))))))) (hd (tl (tl V2157)))) ((and (cons? V2157) (and (= cases (hd V2157)) (and (cons? (tl V2157)) (and (cons? (tl (tl V2157))) (= () (tl (tl (tl V2157)))))))) (cons if (cons (hd (tl V2157)) (cons (hd (tl (tl V2157))) (cons (cons simple-error (cons "error: cases exhausted" ())) ()))))) ((and (cons? V2157) (and (= cases (hd V2157)) (and (cons? (tl V2157)) (cons? (tl (tl V2157)))))) (cons if (cons (hd (tl V2157)) (cons (hd (tl (tl V2157))) (cons (shen.cases-macro (cons cases (tl (tl (tl V2157))))) ()))))) ((and (cons? V2157) (and (= cases (hd V2157)) (and (cons? (tl V2157)) (= () (tl (tl V2157)))))) (simple-error "error: odd number of case elements
-")) (true V2157)))
+(defun shen.cases-macro (V2152) (cond ((and (cons? V2152) (and (= cases (hd V2152)) (and (cons? (tl V2152)) (and (= true (hd (tl V2152))) (cons? (tl (tl V2152))))))) (hd (tl (tl V2152)))) ((and (cons? V2152) (and (= cases (hd V2152)) (and (cons? (tl V2152)) (and (cons? (tl (tl V2152))) (= () (tl (tl (tl V2152)))))))) (cons if (cons (hd (tl V2152)) (cons (hd (tl (tl V2152))) (cons (cons simple-error (cons "error: cases exhausted" ())) ()))))) ((and (cons? V2152) (and (= cases (hd V2152)) (and (cons? (tl V2152)) (cons? (tl (tl V2152)))))) (cons if (cons (hd (tl V2152)) (cons (hd (tl (tl V2152))) (cons (shen.cases-macro (cons cases (tl (tl (tl V2152))))) ()))))) ((and (cons? V2152) (and (= cases (hd V2152)) (and (cons? (tl V2152)) (= () (tl (tl V2152)))))) (simple-error "error: odd number of case elements
+")) (true V2152)))
 
-(defun shen.timer-macro (V2158) (cond ((and (cons? V2158) (and (= time (hd V2158)) (and (cons? (tl V2158)) (= () (tl (tl V2158)))))) (shen.let-macro (cons let (cons Start (cons (cons get-time (cons run ())) (cons Result (cons (hd (tl V2158)) (cons Finish (cons (cons get-time (cons run ())) (cons Time (cons (cons - (cons Finish (cons Start ()))) (cons Message (cons (cons pr (cons (cons cn (cons "
+(defun shen.timer-macro (V2153) (cond ((and (cons? V2153) (and (= time (hd V2153)) (and (cons? (tl V2153)) (= () (tl (tl V2153)))))) (shen.let-macro (cons let (cons Start (cons (cons get-time (cons run ())) (cons Result (cons (hd (tl V2153)) (cons Finish (cons (cons get-time (cons run ())) (cons Time (cons (cons - (cons Finish (cons Start ()))) (cons Message (cons (cons pr (cons (cons cn (cons "
 run time: " (cons (cons cn (cons (cons str (cons Time ())) (cons " secs
-" ()))) ()))) (cons (cons stoutput ()) ()))) (cons Result ())))))))))))))) (true V2158)))
+" ()))) ()))) (cons (cons stoutput ()) ()))) (cons Result ())))))))))))))) (true V2153)))
 
-(defun shen.tuple-up (V2159) (cond ((cons? V2159) (cons @p (cons (hd V2159) (cons (shen.tuple-up (tl V2159)) ())))) (true V2159)))
+(defun shen.tuple-up (V2154) (cond ((cons? V2154) (cons @p (cons (hd V2154) (cons (shen.tuple-up (tl V2154)) ())))) (true V2154)))
 
-(defun shen.put/get-macro (V2160) (cond ((and (cons? V2160) (and (= put (hd V2160)) (and (cons? (tl V2160)) (and (cons? (tl (tl V2160))) (and (cons? (tl (tl (tl V2160)))) (= () (tl (tl (tl (tl V2160)))))))))) (cons put (cons (hd (tl V2160)) (cons (hd (tl (tl V2160))) (cons (hd (tl (tl (tl V2160)))) (cons (cons value (cons *property-vector* ())) ())))))) ((and (cons? V2160) (and (= get (hd V2160)) (and (cons? (tl V2160)) (and (cons? (tl (tl V2160))) (= () (tl (tl (tl V2160)))))))) (cons get (cons (hd (tl V2160)) (cons (hd (tl (tl V2160))) (cons (cons value (cons *property-vector* ())) ()))))) ((and (cons? V2160) (and (= unput (hd V2160)) (and (cons? (tl V2160)) (and (cons? (tl (tl V2160))) (= () (tl (tl (tl V2160)))))))) (cons unput (cons (hd (tl V2160)) (cons (hd (tl (tl V2160))) (cons (cons value (cons *property-vector* ())) ()))))) (true V2160)))
+(defun shen.put/get-macro (V2155) (cond ((and (cons? V2155) (and (= put (hd V2155)) (and (cons? (tl V2155)) (and (cons? (tl (tl V2155))) (and (cons? (tl (tl (tl V2155)))) (= () (tl (tl (tl (tl V2155)))))))))) (cons put (cons (hd (tl V2155)) (cons (hd (tl (tl V2155))) (cons (hd (tl (tl (tl V2155)))) (cons (cons value (cons *property-vector* ())) ())))))) ((and (cons? V2155) (and (= get (hd V2155)) (and (cons? (tl V2155)) (and (cons? (tl (tl V2155))) (= () (tl (tl (tl V2155)))))))) (cons get (cons (hd (tl V2155)) (cons (hd (tl (tl V2155))) (cons (cons value (cons *property-vector* ())) ()))))) ((and (cons? V2155) (and (= unput (hd V2155)) (and (cons? (tl V2155)) (and (cons? (tl (tl V2155))) (= () (tl (tl (tl V2155)))))))) (cons unput (cons (hd (tl V2155)) (cons (hd (tl (tl V2155))) (cons (cons value (cons *property-vector* ())) ()))))) (true V2155)))
 
-(defun undefmacro (V2161) (do (set *macros* (remove (assoc V2161 (value *macros*)) (value *macros*))) V2161))
+(defun undefmacro (V2156) (do (set *macros* (remove (assoc V2156 (value *macros*)) (value *macros*))) V2156))
 
