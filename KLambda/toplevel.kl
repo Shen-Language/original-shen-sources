@@ -1,6 +1,6 @@
 (defun shen.shen () (do (shen.credits) (shen.loop)))
 
-(defun shen.loop () (do (shen.initialise_environment) (do (shen.prompt) (do (trap-error (shen.read-evaluate-print) (lambda Z6161 (do (pr (error-to-string Z6161) (stoutput)) (nl 0)))) (shen.loop)))))
+(defun shen.loop () (do (shen.initialise_environment) (do (shen.prompt) (do (trap-error (shen.read-evaluate-print) (lambda Z11767 (do (pr (error-to-string Z11767) (stoutput)) (nl 0)))) (shen.loop)))))
 
 (defun shen.credits () (do (pr "
 Shen, www.shenlanguage.org, copyright (C) 2010-2023, Mark Tarver
@@ -15,32 +15,32 @@ Shen, www.shenlanguage.org, copyright (C) 2010-2023, Mark Tarver
 (" (shen.app (length (value shen.*history*)) "+) " shen.a)) (stoutput)) (pr (cn "
 (" (shen.app (length (value shen.*history*)) "-) " shen.a)) (stoutput))))
 
-(defun shen.read-evaluate-print () (let W6162 (value shen.*package*) (let W6163 (shen.package-user-input W6162 (lineread (stinput))) (let W6164 (shen.update-history) (shen.evaluate-lineread W6163 W6164 (value shen.*tc*))))))
+(defun shen.read-evaluate-print () (let W11768 (value shen.*package*) (let W11769 (shen.package-user-input W11768 (lineread (stinput))) (let W11770 (shen.update-history) (shen.evaluate-lineread W11769 W11770 (value shen.*tc*))))))
 
-(defun shen.package-user-input (V6165 V6166) (cond ((= null V6165) V6166) (true (let W6167 (str V6165) (let W6168 (external V6165) (map (lambda Z6169 (shen.pui-h W6167 W6168 Z6169)) V6166))))))
+(defun shen.package-user-input (V11771 V11772) (cond ((= null V11771) V11772) (true (let W11773 (str V11771) (let W11774 (external V11771) (map (lambda Z11775 (shen.pui-h W11773 W11774 Z11775)) V11772))))))
 
-(defun shen.pui-h (V6174 V6175 V6176) (cond ((and (cons? V6176) (and (= fn (hd V6176)) (and (cons? (tl V6176)) (= () (tl (tl V6176)))))) (if (shen.internal? (hd (tl V6176)) V6174 V6175) (cons fn (cons (shen.intern-in-package V6174 (hd (tl V6176))) ())) V6176)) ((cons? V6176) (if (shen.internal? (hd V6176) V6174 V6175) (cons (shen.intern-in-package V6174 (hd V6176)) (map (lambda Z6177 (shen.pui-h V6174 V6175 Z6177)) (tl V6176))) (if (cons? (hd V6176)) (map (lambda Z6178 (shen.pui-h V6174 V6175 Z6178)) V6176) (cons (hd V6176) (map (lambda Z6179 (shen.pui-h V6174 V6175 Z6179)) (tl V6176)))))) (true V6176)))
+(defun shen.pui-h (V11780 V11781 V11782) (cond ((and (cons? V11782) (and (= fn (hd V11782)) (and (cons? (tl V11782)) (= () (tl (tl V11782)))))) (if (shen.internal? (hd (tl V11782)) V11780 V11781) (cons fn (cons (shen.intern-in-package V11780 (hd (tl V11782))) ())) V11782)) ((cons? V11782) (if (shen.internal? (hd V11782) V11780 V11781) (cons (shen.intern-in-package V11780 (hd V11782)) (map (lambda Z11783 (shen.pui-h V11780 V11781 Z11783)) (tl V11782))) (if (cons? (hd V11782)) (map (lambda Z11784 (shen.pui-h V11780 V11781 Z11784)) V11782) (cons (hd V11782) (map (lambda Z11785 (shen.pui-h V11780 V11781 Z11785)) (tl V11782)))))) (true V11782)))
 
 (defun shen.update-history () (set shen.*history* (cons (shen.trim-it (it)) (value shen.*history*))))
 
-(defun shen.trim-it (V6180) (cond ((and (shen.+string? V6180) (shen.whitespace? (string->n (hdstr V6180)))) (shen.trim-it (tlstr V6180))) (true V6180)))
+(defun shen.trim-it (V11786) (cond ((and (shen.+string? V11786) (shen.whitespace? (string->n (hdstr V11786)))) (shen.trim-it (tlstr V11786))) (true V11786)))
 
-(defun shen.evaluate-lineread (V6199 V6200 V6201) (cond ((and (cons? V6199) (and (= () (tl V6199)) (and (cons? V6200) (and (= "!!" (hd V6200)) (cons? (tl V6200)))))) (let W6202 (read-from-string (hd (tl V6200))) (let W6203 (set shen.*history* (cons (hd (tl V6200)) (tl V6200))) (let W6204 (pr (shen.app (hd (tl V6200)) "
-" shen.a) (stoutput)) (shen.evaluate-lineread W6202 W6203 V6201))))) ((and (cons? V6199) (and (= () (tl V6199)) (and (cons? V6200) (and (shen.+string? (hd V6200)) (= "%" (hdstr (hd V6200))))))) (let W6205 (hd (read-from-string (tlstr (hd V6200)))) (let W6206 (shen.peek-history W6205 (tlstr (hd V6200)) (tl V6200)) (let W6207 (set shen.*history* (tl V6200)) (abort))))) ((and (cons? V6199) (and (= () (tl V6199)) (and (cons? V6200) (and (shen.+string? (hd V6200)) (= "!" (hdstr (hd V6200))))))) (let W6208 (hd (read-from-string (tlstr (hd V6200)))) (let W6209 (shen.use-history W6208 (tlstr (hd V6200)) (tl V6200)) (let W6210 (pr (shen.app W6209 "
-" shen.a) (stoutput)) (let W6211 (read-from-string W6209) (let W6212 (set shen.*history* (cons W6209 (tl V6200))) (shen.evaluate-lineread W6211 W6212 V6201))))))) ((and (cons? V6199) (and (= () (tl V6199)) (and (cons? V6200) (and (shen.+string? (hd V6200)) (= "%" (hdstr (hd V6200))))))) (let W6213 (hd (read-from-string (tlstr (hd V6200)))) (let W6214 (shen.peek-history W6213 (tlstr (hd V6200)) (tl V6200)) (let W6215 (set shen.*history* (tl V6200)) (abort))))) ((= true V6201) (shen.check-eval-and-print V6199)) ((= false V6201) (shen.eval-and-print V6199)) (true (simple-error "implementation error in shen.evaluate-lineread"))))
+(defun shen.evaluate-lineread (V11805 V11806 V11807) (cond ((and (cons? V11805) (and (= () (tl V11805)) (and (cons? V11806) (and (= "!!" (hd V11806)) (cons? (tl V11806)))))) (let W11808 (read-from-string (hd (tl V11806))) (let W11809 (set shen.*history* (cons (hd (tl V11806)) (tl V11806))) (let W11810 (pr (shen.app (hd (tl V11806)) "
+" shen.a) (stoutput)) (shen.evaluate-lineread W11808 W11809 V11807))))) ((and (cons? V11805) (and (= () (tl V11805)) (and (cons? V11806) (and (shen.+string? (hd V11806)) (= "%" (hdstr (hd V11806))))))) (let W11811 (hd (read-from-string (tlstr (hd V11806)))) (let W11812 (shen.peek-history W11811 (tlstr (hd V11806)) (tl V11806)) (let W11813 (set shen.*history* (tl V11806)) (abort))))) ((and (cons? V11805) (and (= () (tl V11805)) (and (cons? V11806) (and (shen.+string? (hd V11806)) (= "!" (hdstr (hd V11806))))))) (let W11814 (hd (read-from-string (tlstr (hd V11806)))) (let W11815 (shen.use-history W11814 (tlstr (hd V11806)) (tl V11806)) (let W11816 (pr (shen.app W11815 "
+" shen.a) (stoutput)) (let W11817 (read-from-string W11815) (let W11818 (set shen.*history* (cons W11815 (tl V11806))) (shen.evaluate-lineread W11817 W11818 V11807))))))) ((and (cons? V11805) (and (= () (tl V11805)) (and (cons? V11806) (and (shen.+string? (hd V11806)) (= "%" (hdstr (hd V11806))))))) (let W11819 (hd (read-from-string (tlstr (hd V11806)))) (let W11820 (shen.peek-history W11819 (tlstr (hd V11806)) (tl V11806)) (let W11821 (set shen.*history* (tl V11806)) (abort))))) ((= true V11807) (shen.check-eval-and-print V11805)) ((= false V11807) (shen.eval-and-print V11805)) (true (simple-error "implementation error in shen.evaluate-lineread"))))
 
-(defun shen.use-history (V6216 V6217 V6218) (if (integer? V6216) (nth (+ 1 V6216) (reverse V6218)) (if (symbol? V6216) (shen.string-match V6217 V6218) (simple-error "! expects a number or a symbol
+(defun shen.use-history (V11822 V11823 V11824) (if (integer? V11822) (nth (+ 1 V11822) (reverse V11824)) (if (symbol? V11822) (shen.string-match V11823 V11824) (simple-error "! expects a number or a symbol
 "))))
 
-(defun shen.peek-history (V6219 V6220 V6221) (if (integer? V6219) (pr (cn "
-" (shen.app (nth (+ 1 V6219) (reverse V6221)) "" shen.a)) (stoutput)) (if (or (= V6220 "") (symbol? V6219)) (shen.recursive-string-match 0 V6220 (reverse V6221)) (simple-error "% expects a number or a symbol
+(defun shen.peek-history (V11825 V11826 V11827) (if (integer? V11825) (pr (cn "
+" (shen.app (nth (+ 1 V11825) (reverse V11827)) "" shen.a)) (stoutput)) (if (or (= V11826 "") (symbol? V11825)) (shen.recursive-string-match 0 V11826 (reverse V11827)) (simple-error "% expects a number or a symbol
 "))))
 
-(defun shen.string-match (V6231 V6232) (cond ((= () V6232) (simple-error "
-input not found")) ((and (cons? V6232) (shen.string-prefix? V6231 (hd V6232))) (hd V6232)) ((cons? V6232) (shen.string-match V6231 (tl V6232))) (true (simple-error "implementation error in shen.string-match"))))
+(defun shen.string-match (V11837 V11838) (cond ((= () V11838) (simple-error "
+input not found")) ((and (cons? V11838) (shen.string-prefix? V11837 (hd V11838))) (hd V11838)) ((cons? V11838) (shen.string-match V11837 (tl V11838))) (true (simple-error "implementation error in shen.string-match"))))
 
-(defun shen.string-prefix? (V6240 V6241) (cond ((= "" V6240) true) ((and (shen.+string? V6240) (shen.whitespace? (string->n (hdstr V6240)))) (shen.string-prefix? (tlstr V6240) V6241)) ((and (shen.+string? V6241) (shen.whitespace? (string->n (hdstr V6241)))) (shen.string-prefix? V6240 (tlstr V6241))) ((and (shen.+string? V6241) (= "(" (hdstr V6241))) (shen.string-prefix? V6240 (tlstr V6241))) ((and (shen.+string? V6240) (and (shen.+string? V6241) (= (hdstr V6240) (hdstr V6241)))) (shen.string-prefix? (tlstr V6240) (tlstr V6241))) (true false)))
+(defun shen.string-prefix? (V11846 V11847) (cond ((= "" V11846) true) ((and (shen.+string? V11846) (shen.whitespace? (string->n (hdstr V11846)))) (shen.string-prefix? (tlstr V11846) V11847)) ((and (shen.+string? V11847) (shen.whitespace? (string->n (hdstr V11847)))) (shen.string-prefix? V11846 (tlstr V11847))) ((and (shen.+string? V11847) (= "(" (hdstr V11847))) (shen.string-prefix? V11846 (tlstr V11847))) ((and (shen.+string? V11846) (and (shen.+string? V11847) (= (hdstr V11846) (hdstr V11847)))) (shen.string-prefix? (tlstr V11846) (tlstr V11847))) (true false)))
 
-(defun shen.recursive-string-match (V6252 V6253 V6254) (cond ((= () V6254) shen.skip) ((cons? V6254) (do (if (shen.string-prefix? V6253 (hd V6254)) (pr (shen.app V6252 (cn ". " (shen.app (hd V6254) "
-" shen.a)) shen.a) (stoutput)) shen.skip) (shen.recursive-string-match (+ V6252 1) V6253 (tl V6254)))) (true (simple-error "implementation error in shen.recursive-string-match"))))
+(defun shen.recursive-string-match (V11858 V11859 V11860) (cond ((= () V11860) shen.skip) ((cons? V11860) (do (if (shen.string-prefix? V11859 (hd V11860)) (pr (shen.app V11858 (cn ". " (shen.app (hd V11860) "
+" shen.a)) shen.a) (stoutput)) shen.skip) (shen.recursive-string-match (+ V11858 1) V11859 (tl V11860)))) (true (simple-error "implementation error in shen.recursive-string-match"))))
 
