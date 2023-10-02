@@ -190,9 +190,11 @@
   ========================================================
   [Type Variable | Parameters] : parameters;) 
   
-(define c-minus
-  {string --> program}
-   File -> (compile (fn <program>) (read-file-as-unit-strings File)))
+\\(spy +)
+
+\\(define c-minus
+ \\{string --> program}
+  \\File -> (compile (fn <program>) (read-file-as-unit-strings File)))
    
 (define read-file-as-unit-strings
   {string --> (list string)}
