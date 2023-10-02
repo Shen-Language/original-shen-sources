@@ -82,6 +82,6 @@
   Decrypt [] _ -> Decrypt
   Decrypt [Byte | Bytes] N -> (fill-decrypt-vector-h (Decrypt[Byte] := N) Bytes N)) 
   
-(key "Encrypt\tbos.txt")
+(key "Encrypt/tbos.txt")
 
 )
