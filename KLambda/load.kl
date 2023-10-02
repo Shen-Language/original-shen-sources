@@ -1,43 +1,43 @@
-(defun load (V7560) (let W7561 (value shen.*tc*) (let W7562 (let W7563 (get-time run) (let W7564 (shen.load-help W7561 (read-file V7560)) (let W7565 (get-time run) (let W7566 (- W7565 W7563) (let W7567 (pr (cn "
-run time: " (cn (str W7566) " secs
-")) (stoutput)) W7564))))) (let W7568 (if W7561 (pr (cn "
+(defun load (V7622) (let W7623 (value shen.*tc*) (let W7624 (let W7625 (get-time run) (let W7626 (shen.load-help W7623 (read-file V7622)) (let W7627 (get-time run) (let W7628 (- W7627 W7625) (let W7629 (pr (cn "
+run time: " (cn (str W7628) " secs
+")) (stoutput)) W7626))))) (let W7630 (if W7623 (pr (cn "
 typechecked in " (shen.app (inferences) " inferences
 " shen.a)) (stoutput)) shen.skip) loaded))))
 
-(defun shen.load-help (V7571 V7572) (cond ((= false V7571) (shen.eval-and-print V7572)) (true (shen.check-eval-and-print V7572))))
+(defun shen.load-help (V7633 V7634) (cond ((= false V7633) (shen.eval-and-print V7634)) (true (shen.check-eval-and-print V7634))))
 
-(defun shen.eval-and-print (V7573) (map (lambda Z7574 (pr (shen.app (eval-kl (shen.shen->kl Z7574)) "
-" shen.s) (stoutput))) V7573))
+(defun shen.eval-and-print (V7635) (map (lambda Z7636 (pr (shen.app (eval-kl (shen.shen->kl Z7636)) "
+" shen.s) (stoutput))) V7635))
 
-(defun shen.check-eval-and-print (V7575) (let W7576 (mapcan (lambda Z7577 (shen.typetable Z7577)) V7575) (let W7578 (trap-error (shen.assumetypes W7576) (lambda Z7579 (shen.unwind-types Z7579 W7576))) (trap-error (shen.work-through V7575) (lambda Z7580 (shen.unwind-types Z7580 W7576))))))
+(defun shen.check-eval-and-print (V7637) (let W7638 (mapcan (lambda Z7639 (shen.typetable Z7639)) V7637) (let W7640 (trap-error (shen.assumetypes W7638) (lambda Z7641 (shen.unwind-types Z7641 W7638))) (trap-error (shen.work-through V7637) (lambda Z7642 (shen.unwind-types Z7642 W7638))))))
 
-(defun shen.typetable (V7585) (cond ((and (cons? V7585) (and (= define (hd V7585)) (and (cons? (tl V7585)) (and (cons? (tl (tl V7585))) (= { (hd (tl (tl V7585)))))))) (cons (hd (tl V7585)) (cons (shen.rectify-type (shen.type-F (hd (tl V7585)) (tl (tl (tl V7585))))) ()))) ((and (cons? V7585) (and (= define (hd V7585)) (cons? (tl V7585)))) (simple-error (cn "missing { in " (shen.app (hd (tl V7585)) "
+(defun shen.typetable (V7647) (cond ((and (cons? V7647) (and (= define (hd V7647)) (and (cons? (tl V7647)) (and (cons? (tl (tl V7647))) (= { (hd (tl (tl V7647)))))))) (cons (hd (tl V7647)) (cons (shen.rectify-type (shen.type-F (hd (tl V7647)) (tl (tl (tl V7647))))) ()))) ((and (cons? V7647) (and (= define (hd V7647)) (cons? (tl V7647)))) (simple-error (cn "missing { in " (shen.app (hd (tl V7647)) "
 " shen.a)))) (true ())))
 
-(defun shen.type-F (V7592 V7593) (cond ((and (cons? V7593) (= } (hd V7593))) ()) ((cons? V7593) (cons (hd V7593) (shen.type-F V7592 (tl V7593)))) (true (simple-error (cn "missing } in " (shen.app V7592 "
+(defun shen.type-F (V7654 V7655) (cond ((and (cons? V7655) (= } (hd V7655))) ()) ((cons? V7655) (cons (hd V7655) (shen.type-F V7654 (tl V7655)))) (true (simple-error (cn "missing } in " (shen.app V7654 "
 " shen.a))))))
 
-(defun shen.assumetypes (V7596) (cond ((= () V7596) ()) ((and (cons? V7596) (cons? (tl V7596))) (do (declare (hd V7596) (hd (tl V7596))) (shen.assumetypes (tl (tl V7596))))) (true (simple-error "implementation error in shen.assumetype"))))
+(defun shen.assumetypes (V7658) (cond ((= () V7658) ()) ((and (cons? V7658) (cons? (tl V7658))) (do (declare (hd V7658) (hd (tl V7658))) (shen.assumetypes (tl (tl V7658))))) (true (simple-error "implementation error in shen.assumetype"))))
 
-(defun shen.unwind-types (V7601 V7602) (cond ((and (cons? V7602) (cons? (tl V7602))) (do (destroy (hd V7602)) (shen.unwind-types V7601 (tl (tl V7602))))) (true (simple-error (error-to-string V7601)))))
+(defun shen.unwind-types (V7663 V7664) (cond ((and (cons? V7664) (cons? (tl V7664))) (do (destroy (hd V7664)) (shen.unwind-types V7663 (tl (tl V7664))))) (true (simple-error (error-to-string V7663)))))
 
-(defun shen.work-through (V7605) (cond ((= () V7605) ()) ((and (cons? V7605) (and (cons? (tl V7605)) (and (cons? (tl (tl V7605))) (= (hd (tl V7605)) (intern ":"))))) (let W7606 (shen.typecheck (hd V7605) (hd (tl (tl V7605)))) (if (= W7606 false) (shen.type-error) (let W7607 (eval-kl (shen.shen->kl (hd V7605))) (let W7608 (pr (shen.app W7607 (cn " : " (shen.app (shen.pretty-type W7606) "
-" shen.r)) shen.s) (stoutput)) (shen.work-through (tl (tl (tl V7605))))))))) ((cons? V7605) (shen.work-through (cons (hd V7605) (cons (intern ":") (cons A (tl V7605)))))) (true (simple-error "implementation error in shen.work-through"))))
+(defun shen.work-through (V7667) (cond ((= () V7667) ()) ((and (cons? V7667) (and (cons? (tl V7667)) (and (cons? (tl (tl V7667))) (= (hd (tl V7667)) (intern ":"))))) (let W7668 (shen.typecheck (hd V7667) (hd (tl (tl V7667)))) (if (= W7668 false) (shen.type-error) (let W7669 (eval-kl (shen.shen->kl (hd V7667))) (let W7670 (pr (shen.app W7669 (cn " : " (shen.app (shen.pretty-type W7668) "
+" shen.r)) shen.s) (stoutput)) (shen.work-through (tl (tl (tl V7667))))))))) ((cons? V7667) (shen.work-through (cons (hd V7667) (cons (intern ":") (cons A (tl V7667)))))) (true (simple-error "implementation error in shen.work-through"))))
 
-(defun shen.pretty-type (V7610) (cond ((and (cons? V7610) (and (cons? (hd V7610)) (and (= str (hd (hd V7610))) (and (cons? (tl (hd V7610))) (and (cons? (hd (tl (hd V7610)))) (and (= list (hd (hd (tl (hd V7610))))) (and (cons? (tl (hd (tl (hd V7610))))) (and (= () (tl (tl (hd (tl (hd V7610)))))) (and (cons? (tl (tl (hd V7610)))) (and (= () (tl (tl (tl (hd V7610))))) (and (cons? (tl V7610)) (and (= --> (hd (tl V7610))) (and (cons? (tl (tl V7610))) (and (cons? (hd (tl (tl V7610)))) (and (= str (hd (hd (tl (tl V7610))))) (and (cons? (tl (hd (tl (tl V7610))))) (and (cons? (hd (tl (hd (tl (tl V7610)))))) (and (= list (hd (hd (tl (hd (tl (tl V7610))))))) (and (cons? (tl (hd (tl (hd (tl (tl V7610))))))) (and (= () (tl (tl (hd (tl (hd (tl (tl V7610)))))))) (and (cons? (tl (tl (hd (tl (tl V7610)))))) (and (= () (tl (tl (tl (hd (tl (tl V7610))))))) (and (= () (tl (tl (tl V7610)))) (= (hd (tl (hd (tl (hd V7610))))) (hd (tl (hd (tl (hd (tl (tl V7610))))))))))))))))))))))))))))))) (cons (hd (tl (hd (tl (tl V7610))))) (cons ==> (tl (tl (hd (tl (tl V7610)))))))) ((cons? V7610) (map (lambda Z7611 (shen.pretty-type Z7611)) V7610)) (true V7610)))
+(defun shen.pretty-type (V7672) (cond ((and (cons? V7672) (and (cons? (hd V7672)) (and (= list (hd (hd V7672))) (and (cons? (tl (hd V7672))) (and (= () (tl (tl (hd V7672)))) (and (cons? (tl V7672)) (and (= --> (hd (tl V7672))) (and (cons? (tl (tl V7672))) (and (cons? (hd (tl (tl V7672)))) (and (= str (hd (hd (tl (tl V7672))))) (and (cons? (tl (hd (tl (tl V7672))))) (and (cons? (hd (tl (hd (tl (tl V7672)))))) (and (= list (hd (hd (tl (hd (tl (tl V7672))))))) (and (cons? (tl (hd (tl (hd (tl (tl V7672))))))) (and (= () (tl (tl (hd (tl (hd (tl (tl V7672)))))))) (and (cons? (tl (tl (hd (tl (tl V7672)))))) (and (= () (tl (tl (tl (hd (tl (tl V7672))))))) (and (= () (tl (tl (tl V7672)))) (= (hd (tl (hd V7672))) (hd (tl (hd (tl (hd (tl (tl V7672)))))))))))))))))))))))))) (cons (hd (tl (hd (tl (tl V7672))))) (cons ==> (tl (tl (hd (tl (tl V7672)))))))) ((cons? V7672) (map (lambda Z7673 (shen.pretty-type Z7673)) V7672)) (true V7672)))
 
 (defun shen.type-error () (simple-error "type error
 "))
 
-(defun bootstrap (V7612) (let W7613 (shen.klfile V7612) (let W7614 (read-file V7612) (let W7615 (open W7613 out) (let W7616 (map (lambda Z7617 (shen.partial (shen.shen->kl-h Z7617))) W7614) (let W7618 (shen.write-kl W7616 W7615) W7613))))))
+(defun bootstrap (V7674) (let W7675 (shen.klfile V7674) (let W7676 (read-file V7674) (let W7677 (open W7675 out) (let W7678 (map (lambda Z7679 (shen.partial (shen.shen->kl-h Z7679))) W7676) (let W7680 (shen.write-kl W7678 W7677) W7675))))))
 
-(defun shen.partial (V7619) (cond ((and (cons? V7619) (and (= shen.f-error (hd V7619)) (and (cons? (tl V7619)) (= () (tl (tl V7619)))))) (cons simple-error (cons (cn "partial function " (str (hd (tl V7619)))) ()))) ((cons? V7619) (map (lambda Z7620 (shen.partial Z7620)) V7619)) (true V7619)))
+(defun shen.partial (V7681) (cond ((and (cons? V7681) (and (= shen.f-error (hd V7681)) (and (cons? (tl V7681)) (= () (tl (tl V7681)))))) (cons simple-error (cons (cn "partial function " (str (hd (tl V7681)))) ()))) ((cons? V7681) (map (lambda Z7682 (shen.partial Z7682)) V7681)) (true V7681)))
 
-(defun shen.write-kl (V7623 V7624) (cond ((= () V7623) (close V7624)) ((and (cons? V7623) (cons? (hd V7623))) (shen.write-kl (tl V7623) (do (shen.write-kl-h (hd V7623) V7624) V7624))) ((cons? V7623) (shen.write-kl (tl V7623) V7624)) (true (shen.f-error shen.write-kl))))
+(defun shen.write-kl (V7685 V7686) (cond ((= () V7685) (close V7686)) ((and (cons? V7685) (cons? (hd V7685))) (shen.write-kl (tl V7685) (do (shen.write-kl-h (hd V7685) V7686) V7686))) ((cons? V7685) (shen.write-kl (tl V7685) V7686)) (true (simple-error "partial function shen.write-kl"))))
 
-(defun shen.write-kl-h (V7627 V7628) (cond ((and (cons? V7627) (and (= defun (hd V7627)) (and (cons? (tl V7627)) (and (= fail (hd (tl V7627))) (and (cons? (tl (tl V7627))) (and (= () (hd (tl (tl V7627)))) (and (cons? (tl (tl (tl V7627)))) (= () (tl (tl (tl (tl V7627)))))))))))) (pr "(defun fail () shen.fail!)" V7628)) (true (pr (shen.app V7627 "
+(defun shen.write-kl-h (V7689 V7690) (cond ((and (cons? V7689) (and (= defun (hd V7689)) (and (cons? (tl V7689)) (and (= fail (hd (tl V7689))) (and (cons? (tl (tl V7689))) (and (= () (hd (tl (tl V7689)))) (and (cons? (tl (tl (tl V7689)))) (= () (tl (tl (tl (tl V7689)))))))))))) (pr "(defun fail () shen.fail!)" V7690)) (true (pr (shen.app V7689 "
 
-" shen.r) V7628))))
+" shen.r) V7690))))
 
-(defun shen.klfile (V7629) (cond ((= "" V7629) ".kl") ((= ".shen" V7629) ".kl") ((shen.+string? V7629) (@s (hdstr V7629) (shen.klfile (tlstr V7629)))) (true (shen.f-error shen.klfile))))
+(defun shen.klfile (V7691) (cond ((= "" V7691) ".kl") ((= ".shen" V7691) ".kl") ((shen.+string? V7691) (@s (hdstr V7691) (shen.klfile (tlstr V7691)))) (true (simple-error "partial function shen.klfile"))))
 

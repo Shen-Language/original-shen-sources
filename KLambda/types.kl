@@ -1,13 +1,13 @@
-(defun declare (V12009 V12010) (let W12011 (shen.rectify-type V12010) (let W12012 (((((lambda Z12013 (lambda Z12014 (lambda Z12015 (lambda Z12016 (do (shen.incinfs) (shen.variancy (receive (shen.deref V12009 Z12013)) (receive (shen.deref W12011 Z12013)) Z12013 Z12014 Z12015 Z12016)))))) (shen.reset-prolog-vector)) (@v true (@v 0 (vector 0)))) 0) (freeze true)) (let W12017 (eval-kl (shen.prolog-abstraction V12010)) (let W12018 (set shen.*sigf* (shen.assoc-> V12009 W12017 (value shen.*sigf*))) V12009)))))
+(defun declare (V12406 V12407) (let W12408 (shen.rectify-type V12407) (let W12409 (((((lambda Z12410 (lambda Z12411 (lambda Z12412 (lambda Z12413 (do (shen.incinfs) (shen.variancy (receive (shen.deref V12406 Z12410)) (receive (shen.deref W12408 Z12410)) Z12410 Z12411 Z12412 Z12413)))))) (shen.reset-prolog-vector)) (@v true (@v 0 (vector 0)))) 0) (freeze true)) (let W12414 (eval-kl (shen.prolog-abstraction V12407)) (let W12415 (set shen.*sigf* (shen.assoc-> V12406 W12414 (value shen.*sigf*))) V12406)))))
 
-(defun shen.variancy (V12019 V12020 V12021 V12022 V12023 V12024) (if (shen.unlocked? V12022) (let W12025 (shen.newpv V12021) (shen.gc V12021 (do (shen.incinfs) (shen.system-S-h V12019 W12025 () V12021 V12022 V12023 (freeze (shen.variants? V12019 W12025 V12020 V12021 V12022 V12023 V12024)))))) false))
+(defun shen.variancy (V12416 V12417 V12418 V12419 V12420 V12421) (if (shen.unlocked? V12419) (let W12422 (shen.newpv V12418) (shen.gc V12418 (do (shen.incinfs) (shen.system-S-h V12416 W12422 () V12418 V12419 V12420 (freeze (shen.variants? V12416 W12422 V12417 V12418 V12419 V12420 V12421)))))) false))
 
-(defun shen.variants? (V12026 V12027 V12028 V12029 V12030 V12031 V12032) (let W12033 (+ V12031 1) (let W12034 (if (shen.unlocked? V12030) (let W12035 (shen.lazyderef V12027 V12029) (let W12036 (freeze (do (shen.incinfs) (shen.cut V12029 V12030 W12033 V12032))) (if (= W12035 symbol) (thaw W12036) (if (shen.pvar? W12035) (shen.bind! W12035 symbol V12029 W12036) false)))) false) (if (= W12034 false) (let W12037 (if (shen.unlocked? V12030) (do (shen.incinfs) (is! V12027 V12028 V12029 V12030 W12033 V12032)) false) (if (= W12037 false) (let W12038 (if (shen.unlocked? V12030) (let W12039 (shen.newpv V12029) (shen.gc V12029 (do (shen.incinfs) (is W12039 (pr (cn "warning: changing the type of " (shen.app (shen.deref V12026 V12029) " may create errors
-" shen.a)) (stoutput)) V12029 V12030 W12033 V12032)))) false) (if (= W12038 false) (shen.unlock V12030 W12033) W12038)) W12037)) W12034))))
+(defun shen.variants? (V12423 V12424 V12425 V12426 V12427 V12428 V12429) (let W12430 (+ V12428 1) (let W12431 (if (shen.unlocked? V12427) (let W12432 (shen.lazyderef V12424 V12426) (let W12433 (freeze (do (shen.incinfs) (shen.cut V12426 V12427 W12430 V12429))) (if (= W12432 symbol) (thaw W12433) (if (shen.pvar? W12432) (shen.bind! W12432 symbol V12426 W12433) false)))) false) (if (= W12431 false) (let W12434 (if (shen.unlocked? V12427) (do (shen.incinfs) (is! V12424 V12425 V12426 V12427 W12430 V12429)) false) (if (= W12434 false) (let W12435 (if (shen.unlocked? V12427) (let W12436 (shen.newpv V12426) (shen.gc V12426 (do (shen.incinfs) (is W12436 (pr (cn "warning: changing the type of " (shen.app (shen.deref V12423 V12426) " may create errors
+" shen.a)) (stoutput)) V12426 V12427 W12430 V12429)))) false) (if (= W12435 false) (shen.unlock V12427 W12430) W12435)) W12434)) W12431))))
 
-(defun shen.prolog-abstraction (V12040) (let W12041 (gensym B) (let W12042 (gensym L) (let W12043 (gensym Key) (let W12044 (gensym C) (let W12045 (gensym V) (let W12046 (shen.extract-vars V12040) (cons lambda (cons W12045 (cons (cons lambda (cons W12041 (cons (cons lambda (cons W12042 (cons (cons lambda (cons W12043 (cons (cons lambda (cons W12044 (cons (shen.stpart W12046 (cons is! (cons W12045 (cons (shen.rcons_form V12040) (cons W12041 (cons W12042 (cons W12043 (cons W12044 ()))))))) W12041) ()))) ()))) ()))) ()))) ()))))))))))
+(defun shen.prolog-abstraction (V12437) (let W12438 (gensym B) (let W12439 (gensym L) (let W12440 (gensym Key) (let W12441 (gensym C) (let W12442 (gensym V) (let W12443 (shen.extract-vars V12437) (cons lambda (cons W12442 (cons (cons lambda (cons W12438 (cons (cons lambda (cons W12439 (cons (cons lambda (cons W12440 (cons (cons lambda (cons W12441 (cons (shen.stpart W12443 (cons is! (cons W12442 (cons (shen.rcons_form V12437) (cons W12438 (cons W12439 (cons W12440 (cons W12441 ()))))))) W12438) ()))) ()))) ()))) ()))) ()))))))))))
 
-(defun shen.demod (V12047) V12047)
+(defun shen.demod (V12444) V12444)
 
 (declare abort (cons --> (cons A ())))
 
@@ -33,13 +33,15 @@
 
 (declare bound? (cons symbol (cons --> (cons boolean ()))))
 
+(declare shen.ccons? (cons (cons list (cons A ())) (cons --> (cons boolean ()))))
+
 (declare cd (cons string (cons --> (cons string ()))))
 
 (declare close (cons (cons stream (cons A ())) (cons --> (cons (cons list (cons B ())) ()))))
 
 (declare cn (cons string (cons --> (cons (cons string (cons --> (cons string ()))) ()))))
 
-(declare compile (cons (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons C ()))) ()))) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons C ()))) ()))))
+(declare compile (cons (cons (cons list (cons A ())) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))) (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons B ()))) ()))))
 
 (declare cons? (cons A (cons --> (cons boolean ()))))
 
@@ -49,17 +51,11 @@
 
 (declare do (cons A (cons --> (cons (cons B (cons --> (cons B ()))) ()))))
 
-(declare <e> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons C ())) ()))) ()))))
+(declare <e> (cons (cons list (cons A ())) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons B ())) ()))) ()))))
 
-(declare <!> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons A ())) ()))) ()))))
+(declare <!> (cons (cons list (cons A ())) (cons --> (cons (cons str (cons (cons list (cons B ())) (cons (cons list (cons A ())) ()))) ()))))
 
-(declare shen.<end> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
-
-(declare shen.=hd? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons A (cons --> (cons boolean ()))) ()))))
-
-(declare shen.hds (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons A ()))))
-
-(declare shen.tls (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
+(declare <end> (cons (cons list (cons A ())) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons (cons list (cons B ())) ()))) ()))))
 
 (declare shen.parse-failure? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons boolean ()))))
 
@@ -69,13 +65,7 @@
 
 (declare shen.in-> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons list (cons A ())) ()))))
 
-(declare shen.non-empty-stream? (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons boolean ()))))
-
 (declare shen.comb (cons (cons list (cons A ())) (cons --> (cons (cons B (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))) ()))))
-
-(declare shen.headstream (cons (cons str (cons A (cons B ()))) (cons --> (cons (cons (cons str (cons C (cons D ()))) (cons --> (cons (cons str (cons A (cons (cons str (cons C (cons D ()))) ()))) ()))) ()))))
-
-(declare shen.tlstream (cons (cons str (cons (cons list (cons A ())) (cons B ()))) (cons --> (cons (cons str (cons (cons list (cons A ())) (cons B ()))) ()))))
 
 (declare element? (cons A (cons --> (cons (cons (cons list (cons A ())) (cons --> (cons boolean ()))) ()))))
 
@@ -100,6 +90,8 @@
 (declare fst (cons (cons A (cons * (cons B ()))) (cons --> (cons A ()))))
 
 (declare gensym (cons symbol (cons --> (cons symbol ()))))
+
+(declare shen.hds=? (cons (cons list (cons A ())) (cons --> (cons (cons A (cons --> (cons boolean ()))) ()))))
 
 (declare <-vector (cons (cons vector (cons A ())) (cons --> (cons (cons number (cons --> (cons A ()))) ()))))
 
