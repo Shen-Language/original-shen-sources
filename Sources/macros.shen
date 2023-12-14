@@ -82,7 +82,7 @@
   X -> X)
                    
 (define call-prolog 
-  Literals -> (let Bindings [reset-prolog-vector]
+  Literals -> (let Bindings [prolog-vector]
                    Lock [@v true 0 [vector 0]]
                    Key 0
                    Continuation [freeze true]
@@ -100,8 +100,11 @@
   [X | Y] -> (union (received X) (received Y))
   _ -> [])
                            
-(define reset-prolog-vector
-  -> (address-> (value *prolog-vector*) 1 2)) 
+(define prolog-vector
+  -> (let Vector (absvector (value *prolog-memory*)) 
+          PrintNamed (address-> Vector 0 print-prolog-vector)
+          Ticketed (address-> Vector 1 2)
+          Ticketed)) 
   
 (define receive
   X -> X)  
