@@ -48,20 +48,16 @@
 (set *infs* 0)
 (set *hush* false)
 (set *optimise* false)
-(set *version* "35")
+(set *version* "36")
+(set *names* [])
 (set *step* false)
 (set *it* "")
 (set *residue* [])
+(set *prolog-memory* 1e3)
+(set *loading?* false)
 
 (define prolog-memory
-   N -> (let Bindings (absvector N) 
-             PrintNamed (address-> Bindings 0 print-prolog-vector)
-             Ticketed (address-> Bindings 1 2)
-             Assign (set *prolog-vector* Ticketed)
-             N)) 
-
-(prolog-memory 1e4) 
-(set *loading?* false)
+   N -> (set *prolog-memory* N))
 
 (define initialise-lambda-tables
   [] -> []
