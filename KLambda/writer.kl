@@ -1,52 +1,52 @@
-(defun print (V12490) (let W12491 (shen.insert V12490 "~S") (let W12492 (pr W12491 (stoutput)) V12490)))
+(defun print (V12416) (let W12417 (shen.insert V12416 "~S") (let W12418 (pr W12417 (stoutput)) V12416)))
 
-(defun pr (V12493 V12494) (if (value *hush*) V12493 (if (shen.char-stoutput? V12494) (shen.write-string V12493 V12494) (shen.write-chars V12493 V12494 (shen.string->byte V12493 0) 1))))
+(defun pr (V12419 V12420) (if (value *hush*) V12419 (if (shen.char-stoutput? V12420) (shen.write-string V12419 V12420) (shen.write-chars V12419 V12420 (shen.string->byte V12419 0) 1))))
 
-(defun shen.string->byte (V12495 V12496) (trap-error (string->n (pos V12495 V12496)) (lambda Z12497 shen.eos)))
+(defun shen.string->byte (V12421 V12422) (trap-error (string->n (pos V12421 V12422)) (lambda Z12423 shen.eos)))
 
-(defun shen.write-chars (V12498 V12499 V12500 V12501) (cond ((= shen.eos V12500) V12498) (true (shen.write-chars V12498 V12499 (do (write-byte V12500 V12499) (shen.string->byte V12498 V12501)) (+ V12501 1)))))
+(defun shen.write-chars (V12424 V12425 V12426 V12427) (cond ((= shen.eos V12426) V12424) (true (shen.write-chars V12424 V12425 (do (write-byte V12426 V12425) (shen.string->byte V12424 V12427)) (+ V12427 1)))))
 
-(defun shen.mkstr (V12502 V12503) (cond ((string? V12502) (shen.mkstr-l (shen.proc-nl V12502) V12503)) (true (shen.mkstr-r (cons shen.proc-nl (cons V12502 ())) V12503))))
+(defun shen.mkstr (V12428 V12429) (cond ((string? V12428) (shen.mkstr-l (shen.proc-nl V12428) V12429)) (true (shen.mkstr-r (cons shen.proc-nl (cons V12428 ())) V12429))))
 
-(defun shen.mkstr-l (V12508 V12509) (cond ((= () V12509) V12508) ((cons? V12509) (shen.mkstr-l (shen.insert-l (hd V12509) V12508) (tl V12509))) (true (simple-error "implementation error in shen.mkstr-l"))))
+(defun shen.mkstr-l (V12434 V12435) (cond ((= () V12435) V12434) ((cons? V12435) (shen.mkstr-l (shen.insert-l (hd V12435) V12434) (tl V12435))) (true (simple-error "implementation error in shen.mkstr-l"))))
 
-(defun shen.insert-l (V12516 V12517) (cond ((= "" V12517) "") ((and (shen.+string? V12517) (and (= "~" (hdstr V12517)) (and (shen.+string? (tlstr V12517)) (= "A" (hdstr (tlstr V12517)))))) (cons shen.app (cons V12516 (cons (tlstr (tlstr V12517)) (cons shen.a ()))))) ((and (shen.+string? V12517) (and (= "~" (hdstr V12517)) (and (shen.+string? (tlstr V12517)) (= "R" (hdstr (tlstr V12517)))))) (cons shen.app (cons V12516 (cons (tlstr (tlstr V12517)) (cons shen.r ()))))) ((and (shen.+string? V12517) (and (= "~" (hdstr V12517)) (and (shen.+string? (tlstr V12517)) (= "S" (hdstr (tlstr V12517)))))) (cons shen.app (cons V12516 (cons (tlstr (tlstr V12517)) (cons shen.s ()))))) ((shen.+string? V12517) (shen.factor-cn (cons cn (cons (hdstr V12517) (cons (shen.insert-l V12516 (tlstr V12517)) ()))))) ((and (cons? V12517) (and (= cn (hd V12517)) (and (cons? (tl V12517)) (and (cons? (tl (tl V12517))) (= () (tl (tl (tl V12517)))))))) (cons cn (cons (hd (tl V12517)) (cons (shen.insert-l V12516 (hd (tl (tl V12517)))) ())))) ((and (cons? V12517) (and (= shen.app (hd V12517)) (and (cons? (tl V12517)) (and (cons? (tl (tl V12517))) (and (cons? (tl (tl (tl V12517)))) (= () (tl (tl (tl (tl V12517)))))))))) (cons shen.app (cons (hd (tl V12517)) (cons (shen.insert-l V12516 (hd (tl (tl V12517)))) (tl (tl (tl V12517))))))) (true (simple-error "implementation error in shen.insert-l"))))
+(defun shen.insert-l (V12442 V12443) (cond ((= "" V12443) "") ((and (shen.+string? V12443) (and (= "~" (hdstr V12443)) (and (shen.+string? (tlstr V12443)) (= "A" (hdstr (tlstr V12443)))))) (cons shen.app (cons V12442 (cons (tlstr (tlstr V12443)) (cons shen.a ()))))) ((and (shen.+string? V12443) (and (= "~" (hdstr V12443)) (and (shen.+string? (tlstr V12443)) (= "R" (hdstr (tlstr V12443)))))) (cons shen.app (cons V12442 (cons (tlstr (tlstr V12443)) (cons shen.r ()))))) ((and (shen.+string? V12443) (and (= "~" (hdstr V12443)) (and (shen.+string? (tlstr V12443)) (= "S" (hdstr (tlstr V12443)))))) (cons shen.app (cons V12442 (cons (tlstr (tlstr V12443)) (cons shen.s ()))))) ((shen.+string? V12443) (shen.factor-cn (cons cn (cons (hdstr V12443) (cons (shen.insert-l V12442 (tlstr V12443)) ()))))) ((and (cons? V12443) (and (= cn (hd V12443)) (and (cons? (tl V12443)) (and (cons? (tl (tl V12443))) (= () (tl (tl (tl V12443)))))))) (cons cn (cons (hd (tl V12443)) (cons (shen.insert-l V12442 (hd (tl (tl V12443)))) ())))) ((and (cons? V12443) (and (= shen.app (hd V12443)) (and (cons? (tl V12443)) (and (cons? (tl (tl V12443))) (and (cons? (tl (tl (tl V12443)))) (= () (tl (tl (tl (tl V12443)))))))))) (cons shen.app (cons (hd (tl V12443)) (cons (shen.insert-l V12442 (hd (tl (tl V12443)))) (tl (tl (tl V12443))))))) (true (simple-error "implementation error in shen.insert-l"))))
 
-(defun shen.factor-cn (V12518) (cond ((and (cons? V12518) (and (= cn (hd V12518)) (and (cons? (tl V12518)) (and (cons? (tl (tl V12518))) (and (cons? (hd (tl (tl V12518)))) (and (= cn (hd (hd (tl (tl V12518))))) (and (cons? (tl (hd (tl (tl V12518))))) (and (cons? (tl (tl (hd (tl (tl V12518)))))) (and (= () (tl (tl (tl (hd (tl (tl V12518))))))) (and (= () (tl (tl (tl V12518)))) (and (string? (hd (tl V12518))) (string? (hd (tl (hd (tl (tl V12518))))))))))))))))) (cons cn (cons (cn (hd (tl V12518)) (hd (tl (hd (tl (tl V12518)))))) (tl (tl (hd (tl (tl V12518)))))))) (true V12518)))
+(defun shen.factor-cn (V12444) (cond ((and (cons? V12444) (and (= cn (hd V12444)) (and (cons? (tl V12444)) (and (cons? (tl (tl V12444))) (and (cons? (hd (tl (tl V12444)))) (and (= cn (hd (hd (tl (tl V12444))))) (and (cons? (tl (hd (tl (tl V12444))))) (and (cons? (tl (tl (hd (tl (tl V12444)))))) (and (= () (tl (tl (tl (hd (tl (tl V12444))))))) (and (= () (tl (tl (tl V12444)))) (and (string? (hd (tl V12444))) (string? (hd (tl (hd (tl (tl V12444))))))))))))))))) (cons cn (cons (cn (hd (tl V12444)) (hd (tl (hd (tl (tl V12444)))))) (tl (tl (hd (tl (tl V12444)))))))) (true V12444)))
 
-(defun shen.proc-nl (V12521) (cond ((= "" V12521) "") ((and (shen.+string? V12521) (and (= "~" (hdstr V12521)) (and (shen.+string? (tlstr V12521)) (= "%" (hdstr (tlstr V12521)))))) (cn (n->string 10) (shen.proc-nl (tlstr (tlstr V12521))))) ((shen.+string? V12521) (cn (hdstr V12521) (shen.proc-nl (tlstr V12521)))) (true (simple-error "implementation error in shen.proc-nl"))))
+(defun shen.proc-nl (V12447) (cond ((= "" V12447) "") ((and (shen.+string? V12447) (and (= "~" (hdstr V12447)) (and (shen.+string? (tlstr V12447)) (= "%" (hdstr (tlstr V12447)))))) (cn (n->string 10) (shen.proc-nl (tlstr (tlstr V12447))))) ((shen.+string? V12447) (cn (hdstr V12447) (shen.proc-nl (tlstr V12447)))) (true (simple-error "implementation error in shen.proc-nl"))))
 
-(defun shen.mkstr-r (V12526 V12527) (cond ((= () V12527) V12526) ((cons? V12527) (shen.mkstr-r (cons shen.insert (cons (hd V12527) (cons V12526 ()))) (tl V12527))) (true (simple-error "implementation error in shen.mkstr-r"))))
+(defun shen.mkstr-r (V12452 V12453) (cond ((= () V12453) V12452) ((cons? V12453) (shen.mkstr-r (cons shen.insert (cons (hd V12453) (cons V12452 ()))) (tl V12453))) (true (simple-error "implementation error in shen.mkstr-r"))))
 
-(defun shen.insert (V12528 V12529) (shen.insert-h V12528 V12529 ""))
+(defun shen.insert (V12454 V12455) (shen.insert-h V12454 V12455 ""))
 
-(defun shen.insert-h (V12538 V12539 V12540) (cond ((= "" V12539) V12540) ((and (shen.+string? V12539) (and (= "~" (hdstr V12539)) (and (shen.+string? (tlstr V12539)) (= "A" (hdstr (tlstr V12539)))))) (cn V12540 (shen.app V12538 (tlstr (tlstr V12539)) shen.a))) ((and (shen.+string? V12539) (and (= "~" (hdstr V12539)) (and (shen.+string? (tlstr V12539)) (= "R" (hdstr (tlstr V12539)))))) (cn V12540 (shen.app V12538 (tlstr (tlstr V12539)) shen.r))) ((and (shen.+string? V12539) (and (= "~" (hdstr V12539)) (and (shen.+string? (tlstr V12539)) (= "S" (hdstr (tlstr V12539)))))) (cn V12540 (shen.app V12538 (tlstr (tlstr V12539)) shen.s))) ((shen.+string? V12539) (shen.insert-h V12538 (tlstr V12539) (cn V12540 (hdstr V12539)))) (true (simple-error "implementation error in shen.insert-h"))))
+(defun shen.insert-h (V12464 V12465 V12466) (cond ((= "" V12465) V12466) ((and (shen.+string? V12465) (and (= "~" (hdstr V12465)) (and (shen.+string? (tlstr V12465)) (= "A" (hdstr (tlstr V12465)))))) (cn V12466 (shen.app V12464 (tlstr (tlstr V12465)) shen.a))) ((and (shen.+string? V12465) (and (= "~" (hdstr V12465)) (and (shen.+string? (tlstr V12465)) (= "R" (hdstr (tlstr V12465)))))) (cn V12466 (shen.app V12464 (tlstr (tlstr V12465)) shen.r))) ((and (shen.+string? V12465) (and (= "~" (hdstr V12465)) (and (shen.+string? (tlstr V12465)) (= "S" (hdstr (tlstr V12465)))))) (cn V12466 (shen.app V12464 (tlstr (tlstr V12465)) shen.s))) ((shen.+string? V12465) (shen.insert-h V12464 (tlstr V12465) (cn V12466 (hdstr V12465)))) (true (simple-error "implementation error in shen.insert-h"))))
 
-(defun shen.app (V12541 V12542 V12543) (cn (shen.arg->str V12541 V12543) V12542))
+(defun shen.app (V12467 V12468 V12469) (cn (shen.arg->str V12467 V12469) V12468))
 
-(defun shen.arg->str (V12547 V12548) (cond ((= V12547 (fail)) "...") ((shen.list? V12547) (shen.list->str V12547 V12548)) ((string? V12547) (shen.str->str V12547 V12548)) ((absvector? V12547) (shen.vector->str V12547 V12548)) (true (shen.atom->str V12547))))
+(defun shen.arg->str (V12473 V12474) (cond ((= V12473 (fail)) "...") ((shen.list? V12473) (shen.list->str V12473 V12474)) ((string? V12473) (shen.str->str V12473 V12474)) ((absvector? V12473) (shen.vector->str V12473 V12474)) (true (shen.atom->str V12473))))
 
-(defun shen.list->str (V12549 V12550) (cond ((= shen.r V12550) (@s "(" (@s (shen.iter-list V12549 shen.r (shen.maxseq)) ")"))) (true (@s "[" (@s (shen.iter-list V12549 V12550 (shen.maxseq)) "]")))))
+(defun shen.list->str (V12475 V12476) (cond ((= shen.r V12476) (@s "(" (@s (shen.iter-list V12475 shen.r (shen.maxseq)) ")"))) (true (@s "[" (@s (shen.iter-list V12475 V12476 (shen.maxseq)) "]")))))
 
 (defun shen.maxseq () (value *maximum-print-sequence-size*))
 
-(defun shen.iter-list (V12561 V12562 V12563) (cond ((= () V12561) "") ((= 0 V12563) "... etc") ((and (cons? V12561) (= () (tl V12561))) (shen.arg->str (hd V12561) V12562)) ((cons? V12561) (@s (shen.arg->str (hd V12561) V12562) (@s " " (shen.iter-list (tl V12561) V12562 (- V12563 1))))) (true (@s "|" (@s " " (shen.arg->str V12561 V12562))))))
+(defun shen.iter-list (V12487 V12488 V12489) (cond ((= () V12487) "") ((= 0 V12489) "... etc") ((and (cons? V12487) (= () (tl V12487))) (shen.arg->str (hd V12487) V12488)) ((cons? V12487) (@s (shen.arg->str (hd V12487) V12488) (@s " " (shen.iter-list (tl V12487) V12488 (- V12489 1))))) (true (@s "|" (@s " " (shen.arg->str V12487 V12488))))))
 
-(defun shen.str->str (V12566 V12567) (cond ((= shen.a V12567) V12566) (true (@s (n->string 34) (@s V12566 (n->string 34))))))
+(defun shen.str->str (V12492 V12493) (cond ((= shen.a V12493) V12492) (true (@s (n->string 34) (@s V12492 (n->string 34))))))
 
-(defun shen.vector->str (V12568 V12569) (if (shen.print-vector? V12568) ((fn (<-address V12568 0)) V12568) (if (vector? V12568) (@s "<" (@s (shen.iter-vector V12568 1 V12569 (shen.maxseq)) ">")) (@s "<" (@s "<" (@s (shen.iter-vector V12568 0 V12569 (shen.maxseq)) ">>"))))))
+(defun shen.vector->str (V12494 V12495) (if (shen.print-vector? V12494) ((fn (<-address V12494 0)) V12494) (if (vector? V12494) (@s "<" (@s (shen.iter-vector V12494 1 V12495 (shen.maxseq)) ">")) (@s "<" (@s "<" (@s (shen.iter-vector V12494 0 V12495 (shen.maxseq)) ">>"))))))
 
-(defun shen.print-vector? (V12570) (let W12571 (<-address V12570 0) (if (= W12571 shen.tuple) true (if (= W12571 shen.pvar) true (if (not (number? W12571)) (shen.fbound? W12571) false)))))
+(defun shen.print-vector? (V12496) (let W12497 (<-address V12496 0) (if (= W12497 shen.tuple) true (if (= W12497 shen.pvar) true (if (not (number? W12497)) (shen.fbound? W12497) false)))))
 
-(defun shen.fbound? (V12572) (not (= (arity V12572) -1)))
+(defun shen.fbound? (V12498) (not (= (arity V12498) -1)))
 
-(defun shen.tuple (V12573) (cn "(@p " (shen.app (<-address V12573 1) (cn " " (shen.app (<-address V12573 2) ")" shen.s)) shen.s)))
+(defun shen.tuple (V12499) (cn "(@p " (shen.app (<-address V12499 1) (cn " " (shen.app (<-address V12499 2) ")" shen.s)) shen.s)))
 
-(defun shen.iter-vector (V12580 V12581 V12582 V12583) (cond ((= 0 V12583) "... etc") (true (let W12584 (trap-error (<-address V12580 V12581) (lambda Z12585 shen.out-of-bounds)) (let W12586 (trap-error (<-address V12580 (+ V12581 1)) (lambda Z12587 shen.out-of-bounds)) (if (= W12584 shen.out-of-bounds) "" (if (= W12586 shen.out-of-bounds) (shen.arg->str W12584 V12582) (@s (shen.arg->str W12584 V12582) (@s " " (shen.iter-vector V12580 (+ V12581 1) V12582 (- V12583 1)))))))))))
+(defun shen.iter-vector (V12506 V12507 V12508 V12509) (cond ((= 0 V12509) "... etc") (true (let W12510 (trap-error (<-address V12506 V12507) (lambda Z12511 shen.out-of-bounds)) (let W12512 (trap-error (<-address V12506 (+ V12507 1)) (lambda Z12513 shen.out-of-bounds)) (if (= W12510 shen.out-of-bounds) "" (if (= W12512 shen.out-of-bounds) (shen.arg->str W12510 V12508) (@s (shen.arg->str W12510 V12508) (@s " " (shen.iter-vector V12506 (+ V12507 1) V12508 (- V12509 1)))))))))))
 
-(defun shen.atom->str (V12588) (trap-error (str V12588) (lambda Z12589 (shen.funexstring))))
+(defun shen.atom->str (V12514) (trap-error (str V12514) (lambda Z12515 (shen.funexstring))))
 
 (defun shen.funexstring () (@s "" (@s "f" (@s "u" (@s "n" (@s "e" (@s (shen.arg->str (gensym (intern "x")) shen.a) "")))))))
 
-(defun shen.list? (V12590) (or (empty? V12590) (cons? V12590)))
+(defun shen.list? (V12516) (or (empty? V12516) (cons? V12516)))
 
