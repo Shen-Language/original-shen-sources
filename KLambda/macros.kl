@@ -1,78 +1,78 @@
-(defun macroexpand (V7652) (let W7653 (map (lambda Z7654 (tl Z7654)) (value *macros*)) (shen.macroexpand-h V7652 W7653 W7653)))
+(defun macroexpand (V7658) (let W7659 (map (lambda Z7660 (tl Z7660)) (value *macros*)) (shen.macroexpand-h V7658 W7659 W7659)))
 
-(defun shen.macroexpand-h (V7663 V7664 V7665) (cond ((= () V7664) V7663) ((cons? V7664) (let W7666 (shen.walk (hd V7664) V7663) (if (= V7663 W7666) (shen.macroexpand-h V7663 (tl V7664) V7665) (shen.macroexpand-h W7666 V7665 V7665)))) (true (simple-error "implementation error in shen.macroexpand-h"))))
+(defun shen.macroexpand-h (V7669 V7670 V7671) (cond ((= () V7670) V7669) ((cons? V7670) (let W7672 (shen.walk (hd V7670) V7669) (if (= V7669 W7672) (shen.macroexpand-h V7669 (tl V7670) V7671) (shen.macroexpand-h W7672 V7671 V7671)))) (true (simple-error "implementation error in shen.macroexpand-h"))))
 
-(defun shen.walk (V7667 V7668) (cond ((cons? V7668) (V7667 (map (lambda Z7669 (shen.walk V7667 Z7669)) V7668))) (true (V7667 V7668))))
+(defun shen.walk (V7673 V7674) (cond ((cons? V7674) (V7673 (map (lambda Z7675 (shen.walk V7673 Z7675)) V7674))) (true (V7673 V7674))))
 
-(defun shen.defmacro-macro (V7670) (cond ((and (cons? V7670) (and (= defmacro (hd V7670)) (cons? (tl V7670)))) (let W7671 (cons X (cons -> (cons X ()))) (let W7672 (eval (cons define (cons (hd (tl V7670)) (append (tl (tl V7670)) W7671)))) (let W7673 (shen.record-macro (hd (tl V7670)) (lambda Z7674 ((hd (tl V7670)) Z7674))) (hd (tl V7670)))))) (true V7670)))
+(defun shen.defmacro-macro (V7676) (cond ((and (cons? V7676) (and (= defmacro (hd V7676)) (cons? (tl V7676)))) (let W7677 (cons X (cons -> (cons X ()))) (let W7678 (eval (cons define (cons (hd (tl V7676)) (append (tl (tl V7676)) W7677)))) (let W7679 (shen.record-macro (hd (tl V7676)) (lambda Z7680 ((hd (tl V7676)) Z7680))) (hd (tl V7676)))))) (true V7676)))
 
-(defun shen.u!-macro (V7675) (cond ((and (cons? V7675) (and (= u! (hd V7675)) (and (cons? (tl V7675)) (= () (tl (tl V7675)))))) (cons protect (cons (shen.make-uppercase (hd (tl V7675))) ()))) (true V7675)))
+(defun shen.u!-macro (V7681) (cond ((and (cons? V7681) (and (= u! (hd V7681)) (and (cons? (tl V7681)) (= () (tl (tl V7681)))))) (cons protect (cons (shen.make-uppercase (hd (tl V7681))) ()))) (true V7681)))
 
-(defun shen.make-uppercase (V7676) (intern (shen.mu-h (str V7676))))
+(defun shen.make-uppercase (V7682) (intern (shen.mu-h (str V7682))))
 
-(defun shen.mu-h (V7677) (cond ((= "" V7677) "") ((shen.+string? V7677) (let W7678 (string->n (hdstr V7677)) (let W7679 (- W7678 32) (let W7680 (if (and (>= W7678 97) (<= W7678 122)) (n->string W7679) (hdstr V7677)) (@s W7680 (shen.mu-h (tlstr V7677))))))) (true (simple-error "partial function shen.mu-h"))))
+(defun shen.mu-h (V7683) (cond ((= "" V7683) "") ((shen.+string? V7683) (let W7684 (string->n (hdstr V7683)) (let W7685 (- W7684 32) (let W7686 (if (and (>= W7684 97) (<= W7684 122)) (n->string W7685) (hdstr V7683)) (@s W7686 (shen.mu-h (tlstr V7683))))))) (true (simple-error "partial function shen.mu-h"))))
 
-(defun shen.record-macro (V7681 V7682) (set *macros* (shen.update-assoc V7681 V7682 (value *macros*))))
+(defun shen.record-macro (V7687 V7688) (set *macros* (shen.update-assoc V7687 V7688 (value *macros*))))
 
-(defun shen.update-assoc (V7692 V7693 V7694) (cond ((= () V7694) (cons (cons V7692 V7693) ())) ((and (cons? V7694) (and (cons? (hd V7694)) (= V7692 (hd (hd V7694))))) (cons (cons (hd (hd V7694)) V7693) (tl V7694))) ((cons? V7694) (cons (hd V7694) (shen.update-assoc V7692 V7693 (tl V7694)))) (true (simple-error "implementation error in shen.update-assoc"))))
+(defun shen.update-assoc (V7698 V7699 V7700) (cond ((= () V7700) (cons (cons V7698 V7699) ())) ((and (cons? V7700) (and (cons? (hd V7700)) (= V7698 (hd (hd V7700))))) (cons (cons (hd (hd V7700)) V7699) (tl V7700))) ((cons? V7700) (cons (hd V7700) (shen.update-assoc V7698 V7699 (tl V7700)))) (true (simple-error "implementation error in shen.update-assoc"))))
 
-(defun shen.error-macro (V7695) (cond ((and (cons? V7695) (and (= error (hd V7695)) (cons? (tl V7695)))) (cons simple-error (cons (shen.mkstr (hd (tl V7695)) (tl (tl V7695))) ()))) (true V7695)))
+(defun shen.error-macro (V7701) (cond ((and (cons? V7701) (and (= error (hd V7701)) (cons? (tl V7701)))) (cons simple-error (cons (shen.mkstr (hd (tl V7701)) (tl (tl V7701))) ()))) (true V7701)))
 
-(defun shen.output-macro (V7696) (cond ((and (cons? V7696) (and (= output (hd V7696)) (cons? (tl V7696)))) (cons pr (cons (shen.mkstr (hd (tl V7696)) (tl (tl V7696))) (cons (cons stoutput ()) ())))) ((and (cons? V7696) (and (= pr (hd V7696)) (and (cons? (tl V7696)) (= () (tl (tl V7696)))))) (cons pr (cons (hd (tl V7696)) (cons (cons stoutput ()) ())))) (true V7696)))
+(defun shen.output-macro (V7702) (cond ((and (cons? V7702) (and (= output (hd V7702)) (cons? (tl V7702)))) (cons pr (cons (shen.mkstr (hd (tl V7702)) (tl (tl V7702))) (cons (cons stoutput ()) ())))) ((and (cons? V7702) (and (= pr (hd V7702)) (and (cons? (tl V7702)) (= () (tl (tl V7702)))))) (cons pr (cons (hd (tl V7702)) (cons (cons stoutput ()) ())))) (true V7702)))
 
-(defun shen.make-string-macro (V7697) (cond ((and (cons? V7697) (and (= make-string (hd V7697)) (cons? (tl V7697)))) (shen.mkstr (hd (tl V7697)) (tl (tl V7697)))) (true V7697)))
+(defun shen.make-string-macro (V7703) (cond ((and (cons? V7703) (and (= make-string (hd V7703)) (cons? (tl V7703)))) (shen.mkstr (hd (tl V7703)) (tl (tl V7703)))) (true V7703)))
 
-(defun shen.input-macro (V7698) (cond ((and (cons? V7698) (and (= lineread (hd V7698)) (= () (tl V7698)))) (cons lineread (cons (cons stinput ()) ()))) ((and (cons? V7698) (and (= input (hd V7698)) (= () (tl V7698)))) (cons input (cons (cons stinput ()) ()))) ((and (cons? V7698) (and (= read (hd V7698)) (= () (tl V7698)))) (cons read (cons (cons stinput ()) ()))) ((and (cons? V7698) (and (= input+ (hd V7698)) (and (cons? (tl V7698)) (= () (tl (tl V7698)))))) (cons input+ (cons (hd (tl V7698)) (cons (cons stinput ()) ())))) ((and (cons? V7698) (and (= read-byte (hd V7698)) (= () (tl V7698)))) (if (shen.char-stinput? (stinput)) (cons string->n (cons (cons shen.read-unit-string (cons (cons stinput ()) ())) ())) (cons read-byte (cons (cons stinput ()) ())))) (true V7698)))
+(defun shen.input-macro (V7704) (cond ((and (cons? V7704) (and (= lineread (hd V7704)) (= () (tl V7704)))) (cons lineread (cons (cons stinput ()) ()))) ((and (cons? V7704) (and (= input (hd V7704)) (= () (tl V7704)))) (cons input (cons (cons stinput ()) ()))) ((and (cons? V7704) (and (= read (hd V7704)) (= () (tl V7704)))) (cons read (cons (cons stinput ()) ()))) ((and (cons? V7704) (and (= input+ (hd V7704)) (and (cons? (tl V7704)) (= () (tl (tl V7704)))))) (cons input+ (cons (hd (tl V7704)) (cons (cons stinput ()) ())))) ((and (cons? V7704) (and (= read-byte (hd V7704)) (= () (tl V7704)))) (if (shen.char-stinput? (stinput)) (cons string->n (cons (cons shen.read-unit-string (cons (cons stinput ()) ())) ())) (cons read-byte (cons (cons stinput ()) ())))) (true V7704)))
 
-(defun shen.defcc-macro (V7699) (cond ((and (cons? V7699) (= defcc (hd V7699))) (shen.yacc->shen (tl V7699))) (true V7699)))
+(defun shen.defcc-macro (V7705) (cond ((and (cons? V7705) (= defcc (hd V7705))) (shen.yacc->shen (tl V7705))) (true V7705)))
 
-(defun shen.prolog-macro (V7700) (cond ((and (cons? V7700) (= prolog? (hd V7700))) (shen.call-prolog (tl V7700))) (true V7700)))
+(defun shen.prolog-macro (V7706) (cond ((and (cons? V7706) (= prolog? (hd V7706))) (shen.call-prolog (tl V7706))) (true V7706)))
 
-(defun shen.call-prolog (V7701) (let W7702 (cons shen.prolog-vector ()) (let W7703 (cons @v (cons true (cons 0 (cons (cons vector (cons 0 ())) ())))) (let W7704 0 (let W7705 (cons freeze (cons true ())) (let W7706 (compile (lambda Z7707 (shen.<body> Z7707)) V7701) (let W7708 (shen.received V7701) (let W7709 (gensym V) (let W7710 (gensym L) (let W7711 (gensym K) (let W7712 (gensym C) (let W7713 (cons lambda (cons W7709 (cons (cons lambda (cons W7710 (cons (cons lambda (cons W7711 (cons (cons lambda (cons W7712 (cons (shen.continue W7708 W7706 W7709 W7710 W7711 W7712) ()))) ()))) ()))) ()))) (cons W7713 (cons W7702 (cons W7703 (cons W7704 (cons W7705 ())))))))))))))))))
+(defun shen.call-prolog (V7707) (let W7708 (cons shen.prolog-vector ()) (let W7709 (cons @v (cons true (cons 0 (cons (cons vector (cons 0 ())) ())))) (let W7710 0 (let W7711 (cons freeze (cons true ())) (let W7712 (compile (lambda Z7713 (shen.<body> Z7713)) V7707) (let W7714 (shen.received V7707) (let W7715 (gensym V) (let W7716 (gensym L) (let W7717 (gensym K) (let W7718 (gensym C) (let W7719 (cons lambda (cons W7715 (cons (cons lambda (cons W7716 (cons (cons lambda (cons W7717 (cons (cons lambda (cons W7718 (cons (shen.continue W7714 W7712 W7715 W7716 W7717 W7718) ()))) ()))) ()))) ()))) (cons W7719 (cons W7708 (cons W7709 (cons W7710 (cons W7711 ())))))))))))))))))
 
-(defun shen.received (V7716) (cond ((and (cons? V7716) (and (= receive (hd V7716)) (and (cons? (tl V7716)) (= () (tl (tl V7716)))))) (tl V7716)) ((cons? V7716) (union (shen.received (hd V7716)) (shen.received (tl V7716)))) (true ())))
+(defun shen.received (V7722) (cond ((and (cons? V7722) (and (= receive (hd V7722)) (and (cons? (tl V7722)) (= () (tl (tl V7722)))))) (tl V7722)) ((cons? V7722) (union (shen.received (hd V7722)) (shen.received (tl V7722)))) (true ())))
 
-(defun shen.prolog-vector () (let W7717 (absvector (value shen.*prolog-memory*)) (let W7718 (address-> W7717 0 shen.print-prolog-vector) (let W7719 (address-> W7717 1 2) W7719))))
+(defun shen.prolog-vector () (let W7723 (absvector (value shen.*prolog-memory*)) (let W7724 (address-> W7723 0 shen.print-prolog-vector) (let W7725 (address-> W7723 1 2) W7725))))
 
-(defun receive (V7720) V7720)
+(defun receive (V7726) V7726)
 
-(defun shen.defprolog-macro (V7721) (cond ((and (cons? V7721) (and (= defprolog (hd V7721)) (cons? (tl V7721)))) (shen.compile-prolog (hd (tl V7721)) (tl (tl V7721)))) (true V7721)))
+(defun shen.defprolog-macro (V7727) (cond ((and (cons? V7727) (and (= defprolog (hd V7727)) (cons? (tl V7727)))) (shen.compile-prolog (hd (tl V7727)) (tl (tl V7727)))) (true V7727)))
 
-(defun shen.datatype-macro (V7722) (cond ((and (cons? V7722) (and (= datatype (hd V7722)) (cons? (tl V7722)))) (let W7723 (shen.intern-type (hd (tl V7722))) (let W7724 (compile (lambda Z7725 (shen.<datatype> Z7725)) (cons W7723 (tl (tl V7722)))) W7723))) (true V7722)))
+(defun shen.datatype-macro (V7728) (cond ((and (cons? V7728) (and (= datatype (hd V7728)) (cons? (tl V7728)))) (let W7729 (shen.intern-type (hd (tl V7728))) (let W7730 (compile (lambda Z7731 (shen.<datatype> Z7731)) (cons W7729 (tl (tl V7728)))) W7729))) (true V7728)))
 
-(defun shen.rcons_form (V7726) (cond ((cons? V7726) (cons cons (cons (shen.rcons_form (hd V7726)) (cons (shen.rcons_form (tl V7726)) ())))) (true V7726)))
+(defun shen.rcons_form (V7732) (cond ((cons? V7732) (cons cons (cons (shen.rcons_form (hd V7732)) (cons (shen.rcons_form (tl V7732)) ())))) (true V7732)))
 
-(defun shen.intern-type (V7727) (intern (cn (str V7727) "#type")))
+(defun shen.intern-type (V7733) (intern (cn (str V7733) "#type")))
 
-(defun shen.@s-macro (V7728) (cond ((and (cons? V7728) (and (= @s (hd V7728)) (and (cons? (tl V7728)) (and (cons? (tl (tl V7728))) (cons? (tl (tl (tl V7728)))))))) (cons @s (cons (hd (tl V7728)) (cons (shen.@s-macro (cons @s (tl (tl V7728)))) ())))) ((and (cons? V7728) (and (= @s (hd V7728)) (and (cons? (tl V7728)) (and (cons? (tl (tl V7728))) (and (= () (tl (tl (tl V7728)))) (string? (hd (tl V7728)))))))) (let W7729 (explode (hd (tl V7728))) (if (> (length W7729) 1) (shen.@s-macro (cons @s (append W7729 (tl (tl V7728))))) V7728))) (true V7728)))
+(defun shen.@s-macro (V7734) (cond ((and (cons? V7734) (and (= @s (hd V7734)) (and (cons? (tl V7734)) (and (cons? (tl (tl V7734))) (cons? (tl (tl (tl V7734)))))))) (cons @s (cons (hd (tl V7734)) (cons (shen.@s-macro (cons @s (tl (tl V7734)))) ())))) ((and (cons? V7734) (and (= @s (hd V7734)) (and (cons? (tl V7734)) (and (cons? (tl (tl V7734))) (and (= () (tl (tl (tl V7734)))) (string? (hd (tl V7734)))))))) (let W7735 (explode (hd (tl V7734))) (if (> (length W7735) 1) (shen.@s-macro (cons @s (append W7735 (tl (tl V7734))))) V7734))) (true V7734)))
 
-(defun shen.synonyms-macro (V7730) (cond ((and (cons? V7730) (= synonyms (hd V7730))) (shen.synonyms-h (set shen.*synonyms* (append (tl V7730) (value shen.*synonyms*))))) (true V7730)))
+(defun shen.synonyms-macro (V7736) (cond ((and (cons? V7736) (= synonyms (hd V7736))) (shen.synonyms-h (set shen.*synonyms* (append (tl V7736) (value shen.*synonyms*))))) (true V7736)))
 
-(defun shen.synonyms-h (V7731) (let W7732 (map (lambda Z7733 (shen.curry-type Z7733)) V7731) (let W7734 (eval (cons define (cons shen.demod (shen.compile-synonyms W7732)))) synonyms)))
+(defun shen.synonyms-h (V7737) (let W7738 (map (lambda Z7739 (shen.curry-type Z7739)) V7737) (let W7740 (eval (cons define (cons shen.demod (shen.compile-synonyms W7738)))) synonyms)))
 
-(defun shen.compile-synonyms (V7737) (cond ((= () V7737) (let W7738 (gensym X) (cons W7738 (cons -> (cons W7738 ()))))) ((and (cons? V7737) (cons? (tl V7737))) (cons (shen.rcons_form (hd V7737)) (cons -> (cons (shen.rcons_form (hd (tl V7737))) (shen.compile-synonyms (tl (tl V7737))))))) (true (simple-error "synonyms requires an even number of arguments
+(defun shen.compile-synonyms (V7743) (cond ((= () V7743) (let W7744 (gensym X) (cons W7744 (cons -> (cons W7744 ()))))) ((and (cons? V7743) (cons? (tl V7743))) (cons (shen.rcons_form (hd V7743)) (cons -> (cons (shen.rcons_form (hd (tl V7743))) (shen.compile-synonyms (tl (tl V7743))))))) (true (simple-error "synonyms requires an even number of arguments
 "))))
 
-(defun shen.nl-macro (V7739) (cond ((and (cons? V7739) (and (= nl (hd V7739)) (= () (tl V7739)))) (cons nl (cons 1 ()))) (true V7739)))
+(defun shen.nl-macro (V7745) (cond ((and (cons? V7745) (and (= nl (hd V7745)) (= () (tl V7745)))) (cons nl (cons 1 ()))) (true V7745)))
 
-(defun shen.assoc-macro (V7740) (cond ((and (cons? V7740) (and (cons? (tl V7740)) (and (cons? (tl (tl V7740))) (and (cons? (tl (tl (tl V7740)))) (element? (hd V7740) (cons @p (cons @v (cons append (cons and (cons or (cons + (cons * (cons do ()))))))))))))) (cons (hd V7740) (cons (hd (tl V7740)) (cons (shen.assoc-macro (cons (hd V7740) (tl (tl V7740)))) ())))) (true V7740)))
+(defun shen.assoc-macro (V7746) (cond ((and (cons? V7746) (and (cons? (tl V7746)) (and (cons? (tl (tl V7746))) (and (cons? (tl (tl (tl V7746)))) (element? (hd V7746) (cons @p (cons @v (cons append (cons and (cons or (cons + (cons * (cons do ()))))))))))))) (cons (hd V7746) (cons (hd (tl V7746)) (cons (shen.assoc-macro (cons (hd V7746) (tl (tl V7746)))) ())))) (true V7746)))
 
-(defun shen.let-macro (V7741) (cond ((and (cons? V7741) (and (= let (hd V7741)) (and (cons? (tl V7741)) (and (cons? (tl (tl V7741))) (and (cons? (tl (tl (tl V7741)))) (cons? (tl (tl (tl (tl V7741)))))))))) (cons let (cons (hd (tl V7741)) (cons (hd (tl (tl V7741))) (cons (shen.let-macro (cons let (tl (tl (tl V7741))))) ()))))) ((and (cons? V7741) (and (= let (hd V7741)) (and (cons? (tl V7741)) (and (cons? (tl (tl V7741))) (and (cons? (tl (tl (tl V7741)))) (= () (tl (tl (tl (tl V7741)))))))))) (if (or (= _ (hd (tl V7741))) (variable? (hd (tl V7741)))) V7741 (simple-error (shen.app (hd (tl V7741)) " is not a variable
-" shen.s)))) (true V7741)))
+(defun shen.let-macro (V7747) (cond ((and (cons? V7747) (and (= let (hd V7747)) (and (cons? (tl V7747)) (and (cons? (tl (tl V7747))) (and (cons? (tl (tl (tl V7747)))) (cons? (tl (tl (tl (tl V7747)))))))))) (cons let (cons (hd (tl V7747)) (cons (hd (tl (tl V7747))) (cons (shen.let-macro (cons let (tl (tl (tl V7747))))) ()))))) ((and (cons? V7747) (and (= let (hd V7747)) (and (cons? (tl V7747)) (and (cons? (tl (tl V7747))) (and (cons? (tl (tl (tl V7747)))) (= () (tl (tl (tl (tl V7747)))))))))) (if (or (= _ (hd (tl V7747))) (variable? (hd (tl V7747)))) V7747 (simple-error (shen.app (hd (tl V7747)) " is not a variable
+" shen.s)))) (true V7747)))
 
-(defun shen.abs-macro (V7742) (cond ((and (cons? V7742) (and (= /. (hd V7742)) (and (cons? (tl V7742)) (and (cons? (tl (tl V7742))) (cons? (tl (tl (tl V7742)))))))) (cons lambda (cons (hd (tl V7742)) (cons (shen.abs-macro (cons /. (tl (tl V7742)))) ())))) ((and (cons? V7742) (and (= /. (hd V7742)) (and (cons? (tl V7742)) (and (cons? (tl (tl V7742))) (= () (tl (tl (tl V7742)))))))) (if (variable? (hd (tl V7742))) (cons lambda (tl V7742)) (simple-error (shen.app (hd (tl V7742)) " is not a variable
-" shen.s)))) (true V7742)))
+(defun shen.abs-macro (V7748) (cond ((and (cons? V7748) (and (= /. (hd V7748)) (and (cons? (tl V7748)) (and (cons? (tl (tl V7748))) (cons? (tl (tl (tl V7748)))))))) (cons lambda (cons (hd (tl V7748)) (cons (shen.abs-macro (cons /. (tl (tl V7748)))) ())))) ((and (cons? V7748) (and (= /. (hd V7748)) (and (cons? (tl V7748)) (and (cons? (tl (tl V7748))) (= () (tl (tl (tl V7748)))))))) (if (variable? (hd (tl V7748))) (cons lambda (tl V7748)) (simple-error (shen.app (hd (tl V7748)) " is not a variable
+" shen.s)))) (true V7748)))
 
-(defun shen.cases-macro (V7745) (cond ((and (cons? V7745) (and (= cases (hd V7745)) (and (cons? (tl V7745)) (and (= true (hd (tl V7745))) (cons? (tl (tl V7745))))))) (hd (tl (tl V7745)))) ((and (cons? V7745) (and (= cases (hd V7745)) (and (cons? (tl V7745)) (and (cons? (tl (tl V7745))) (= () (tl (tl (tl V7745)))))))) (cons if (cons (hd (tl V7745)) (cons (hd (tl (tl V7745))) (cons (cons simple-error (cons "error: cases exhausted" ())) ()))))) ((and (cons? V7745) (and (= cases (hd V7745)) (and (cons? (tl V7745)) (cons? (tl (tl V7745)))))) (cons if (cons (hd (tl V7745)) (cons (hd (tl (tl V7745))) (cons (shen.cases-macro (cons cases (tl (tl (tl V7745))))) ()))))) ((and (cons? V7745) (and (= cases (hd V7745)) (and (cons? (tl V7745)) (= () (tl (tl V7745)))))) (simple-error "error: odd number of case elements
-")) (true V7745)))
+(defun shen.cases-macro (V7751) (cond ((and (cons? V7751) (and (= cases (hd V7751)) (and (cons? (tl V7751)) (and (= true (hd (tl V7751))) (cons? (tl (tl V7751))))))) (hd (tl (tl V7751)))) ((and (cons? V7751) (and (= cases (hd V7751)) (and (cons? (tl V7751)) (and (cons? (tl (tl V7751))) (= () (tl (tl (tl V7751)))))))) (cons if (cons (hd (tl V7751)) (cons (hd (tl (tl V7751))) (cons (cons simple-error (cons "error: cases exhausted" ())) ()))))) ((and (cons? V7751) (and (= cases (hd V7751)) (and (cons? (tl V7751)) (cons? (tl (tl V7751)))))) (cons if (cons (hd (tl V7751)) (cons (hd (tl (tl V7751))) (cons (shen.cases-macro (cons cases (tl (tl (tl V7751))))) ()))))) ((and (cons? V7751) (and (= cases (hd V7751)) (and (cons? (tl V7751)) (= () (tl (tl V7751)))))) (simple-error "error: odd number of case elements
+")) (true V7751)))
 
-(defun shen.timer-macro (V7746) (cond ((and (cons? V7746) (and (= time (hd V7746)) (and (cons? (tl V7746)) (= () (tl (tl V7746)))))) (shen.let-macro (cons let (cons Start (cons (cons get-time (cons run ())) (cons Result (cons (hd (tl V7746)) (cons Finish (cons (cons get-time (cons run ())) (cons Time (cons (cons - (cons Finish (cons Start ()))) (cons Message (cons (cons pr (cons (cons cn (cons "
+(defun shen.timer-macro (V7752) (cond ((and (cons? V7752) (and (= time (hd V7752)) (and (cons? (tl V7752)) (= () (tl (tl V7752)))))) (shen.let-macro (cons let (cons Start (cons (cons get-time (cons run ())) (cons Result (cons (hd (tl V7752)) (cons Finish (cons (cons get-time (cons run ())) (cons Time (cons (cons - (cons Finish (cons Start ()))) (cons Message (cons (cons pr (cons (cons cn (cons "
 run time: " (cons (cons cn (cons (cons str (cons Time ())) (cons " secs
-" ()))) ()))) (cons (cons stoutput ()) ()))) (cons Result ())))))))))))))) (true V7746)))
+" ()))) ()))) (cons (cons stoutput ()) ()))) (cons Result ())))))))))))))) (true V7752)))
 
-(defun shen.tuple-up (V7747) (cond ((cons? V7747) (cons @p (cons (hd V7747) (cons (shen.tuple-up (tl V7747)) ())))) (true V7747)))
+(defun shen.tuple-up (V7753) (cond ((cons? V7753) (cons @p (cons (hd V7753) (cons (shen.tuple-up (tl V7753)) ())))) (true V7753)))
 
-(defun shen.put/get-macro (V7748) (cond ((and (cons? V7748) (and (= put (hd V7748)) (and (cons? (tl V7748)) (and (cons? (tl (tl V7748))) (and (cons? (tl (tl (tl V7748)))) (= () (tl (tl (tl (tl V7748)))))))))) (cons put (cons (hd (tl V7748)) (cons (hd (tl (tl V7748))) (cons (hd (tl (tl (tl V7748)))) (cons (cons value (cons *property-vector* ())) ())))))) ((and (cons? V7748) (and (= get (hd V7748)) (and (cons? (tl V7748)) (and (cons? (tl (tl V7748))) (= () (tl (tl (tl V7748)))))))) (cons get (cons (hd (tl V7748)) (cons (hd (tl (tl V7748))) (cons (cons value (cons *property-vector* ())) ()))))) ((and (cons? V7748) (and (= unput (hd V7748)) (and (cons? (tl V7748)) (and (cons? (tl (tl V7748))) (= () (tl (tl (tl V7748)))))))) (cons unput (cons (hd (tl V7748)) (cons (hd (tl (tl V7748))) (cons (cons value (cons *property-vector* ())) ()))))) (true V7748)))
+(defun shen.put/get-macro (V7754) (cond ((and (cons? V7754) (and (= put (hd V7754)) (and (cons? (tl V7754)) (and (cons? (tl (tl V7754))) (and (cons? (tl (tl (tl V7754)))) (= () (tl (tl (tl (tl V7754)))))))))) (cons put (cons (hd (tl V7754)) (cons (hd (tl (tl V7754))) (cons (hd (tl (tl (tl V7754)))) (cons (cons value (cons *property-vector* ())) ())))))) ((and (cons? V7754) (and (= get (hd V7754)) (and (cons? (tl V7754)) (and (cons? (tl (tl V7754))) (= () (tl (tl (tl V7754)))))))) (cons get (cons (hd (tl V7754)) (cons (hd (tl (tl V7754))) (cons (cons value (cons *property-vector* ())) ()))))) ((and (cons? V7754) (and (= unput (hd V7754)) (and (cons? (tl V7754)) (and (cons? (tl (tl V7754))) (= () (tl (tl (tl V7754)))))))) (cons unput (cons (hd (tl V7754)) (cons (hd (tl (tl V7754))) (cons (cons value (cons *property-vector* ())) ()))))) (true V7754)))
 
-(defun undefmacro (V7749) (do (set *macros* (remove (assoc V7749 (value *macros*)) (value *macros*))) V7749))
+(defun undefmacro (V7755) (do (set *macros* (remove (assoc V7755 (value *macros*)) (value *macros*))) V7755))
 
