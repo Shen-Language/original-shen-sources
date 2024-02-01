@@ -1,0 +1,20 @@
+(widget .b1 button)
+(widget .e1 entry)
+(widget .t1 text)
+(pack [.b1 .e1 .t1]) 
+(putw .b1 -text "Hello World")
+(getw .e1 text)
+(openfile)
+
+(widget .b1 button -text "one")
+(widget .b2 button -text "two")
+(widget .b3 button -text "three")
+(widget .b4 button -text "four")
+
+(grid [[.b1 .b2] [.b3 .b4]])
+
+(widget .m button -text "My Menu" -command (freeze (menu .mymenu 20)))
+(pack [.m])
+(tcl->shen)
+(putw .mymenu.b1 -text "hi")
+(putw .mymenu.b1 -command (freeze (print hi)))
