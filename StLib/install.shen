@@ -3,6 +3,7 @@
 (tc +)
 (load "Symbols/symbols2.shen")
 (tc +)
+(load "Maths/macros.shen")
 (load "Maths/maths.shen")
 (tc -)
 (load "Maths/rationals.dtype")
@@ -32,9 +33,6 @@
 (load "IO/files.shen")
 (load "Tuples/tuples.shen")
 (load "package-stlib.shen")
-(tc -)
-(cd "Stlib/Tk")
-(load "loadme.shen")
 
 \\ optional - all external functions of the standard library are declared as system functions
 \\(let External (external stlib)

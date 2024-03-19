@@ -33,40 +33,7 @@
    
 (define cube
   {number --> number}
-   X -> (* X X X))       
-     
-(defmacro maths-macro
-  [log10 N] -> [log10 N [tolerance]]
-  [log2 N] -> [log2 N [tolerance]]
-  [loge N] -> [loge N [tolerance]]
-  [log M N] -> [log M N [tolerance]]
-  [sin N] -> [sin N [tolerance]]
-  [tan N] -> [tan N [tolerance]]
-  [cos N] -> [cos N [tolerance]]
-  [tanh N] -> [tanh N [tolerance]]
-  [cosh N] -> [cosh N [tolerance]]
-  [sinh N] -> [sinh N [tolerance]]
-  [sech N] -> [sech N [tolerance]]
-  [csch N] -> [csch N [tolerance]]
-  [coth N] -> [coth N [tolerance]]
-  [nthrt N Root] -> [nthrt N Root [tolerance]]
-  [sqrt N] -> [sqrt N [tolerance]]
-  [expt M N] -> [expt M N [tolerance]]
-  [max W X Y | Z] -> [max W [max X Y | Z]]
-  [min W X Y | Z] -> [min W [min X Y | Z]]
-  [tolerance N] -> [tolerance=n N]
-  [for X = N Loop Do Step and] 
-    -> (let LBind (/. X Y (if (> (occurrences X Y) 0) [/. X Y] Y))
-         [lazyfor-and N (LBind X Loop) (LBind X Do) Step])
-  [for X = N Loop Do Step or] 
-    -> (let LBind (/. X Y (if (> (occurrences X Y) 0) [/. X Y] Y))
-         [lazyfor-or N (LBind X Loop) (LBind X Do) Step])   
-  [for X = N Loop Do Step Acc] -> (let LBind (/. X Y (if (> (occurrences X Y) 0) [/. X Y] Y))
-                                      [for N (LBind X Loop) (LBind X Do) Step Acc])
-  [for X = N Loop Do Step] -> (let LBind (/. X Y (if (> (occurrences X Y) 0) [/. X Y] Y))
-                                   [for N (LBind X Loop) (LBind X Do) Step [fn do]])
-  [for X = N Loop Do] -> (let LBind (/. X Y (if (> (occurrences X Y) 0) [/. X Y] Y))
-                           [for N (LBind X Loop) [/. X Do] [+ 1] [fn do]]))  
+   X -> (* X X X)) 
 
 (define for
   {number --> (number --> boolean) 

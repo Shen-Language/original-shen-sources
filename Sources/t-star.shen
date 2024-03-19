@@ -122,16 +122,16 @@
   (- [@v X Y]) [vector A] Hyp     <-- (system-S-h X A Hyp) (system-S-h Y [vector A] Hyp);
   (- [@s X Y]) string Hyp         <-- (system-S-h X string Hyp) (system-S-h Y string Hyp);
   (- [lambda X Y]) [A --> B] Hyp  <-- (bind New (freshterm (1 X))) 
-                                         (bind Z (beta (1 X) New Y))
-                                         (system-S-h Z B [[New (intern ":") A] | Hyp]); 
+                                      (bind Z (beta (1 X) New Y))
+                                      (system-S-h Z B [[New (intern ":") A] | Hyp]); 
   (- [let X Y Z]) A Hyp           <-- (system-S-h Y B Hyp) 
                                       (bind New (freshterm (1 X)))
                                       (bind W (beta (1 X) (1 New) (1 Z)))
                                       (system-S-h W A [[New (intern ":") B] | Hyp]);
   (- [open File D]) [stream D] Hyp <-- (when (element? (1 D) [in out]))
                                        (system-S-h File string Hyp);
-  (- [type X A]) B Hyp            <-- !  (is! (rectify-type A) B) 
-                                         (system-S-h X B Hyp);
+  (- [type X A]) B Hyp            <-- ! (is! (rectify-type A) B) 
+                                        (system-S-h X B Hyp);
   (- [input+ A Stream]) B Hyp     <--   (is! B (rectify-type A)) 
                                         (system-S-h Stream [stream in] Hyp);
   (- [set Var Val]) A Hyp         <--  (system-S-h Var symbol Hyp) 

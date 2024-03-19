@@ -50,15 +50,11 @@
                                    where (element? F [@p @v append and or + * do])
   X -> X)
   
-(define defcc-macro
-  [defcc | X] -> (yacc->shen X)
-  X -> X)  
-
 (define process-def
   F Rest -> (let Default [(protect X) -> (protect X)]
-                              Def (eval [define F | (append Rest Default)])
-                              Record (record-macro F (/. X (F X)))
-                              F)) 
+                 Def     (eval [define F | (append Rest Default)])
+                 Record  (record-macro F (fn F))
+                 F)) 
                               
 (define process-let
   [let W X Y Z | Rest] -> [let W X [let Y Z | Rest]]
@@ -78,8 +74,8 @@
            Compile (compile (/. X (<datatype> X)) [D | Rules])                        
            D))
     
-        (define intern-type
-          F -> (intern (cn (str F) "#type")))  
+(define intern-type
+  F -> (intern (cn (str F) "#type")))  
   
 (define process-synonyms
   X -> (synonyms-h (set *synonyms* (append X (value *synonyms*)))))    

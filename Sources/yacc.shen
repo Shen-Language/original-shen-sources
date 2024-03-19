@@ -203,8 +203,8 @@
     (define yacc-semantics
       _ _ [processed Semantics] -> Semantics
       Type Input Semantics -> (let Process  (process-yacc-semantics Semantics)
-                                    Annotate (use-type-info Type Process)
-                                    [comb Input Annotate]))
+                                   Annotate (use-type-info Type Process)
+                                   [comb Input Annotate]))
     
     (define use-type-info
      [{ [list A] --> [str [list A] B] }] Semantics -> [type Semantics B]

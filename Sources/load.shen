@@ -18,7 +18,7 @@
   X -> (map (/. Y (output "~S~%" (eval-kl (shen->kl Y)))) X))  
                                
 (define check-eval-and-print
-  X -> (let Table (mapcan (/. Y (typetable Y)) X)
+  X -> (let Table  (mapcan (/. Y (typetable Y)) X)
             Assume (trap-error (assumetypes Table) (/. E (unwind-types E Table)))  
             (trap-error (work-through X) 
                         (/. E (unwind-types E Table)))))
