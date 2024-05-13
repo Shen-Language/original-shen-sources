@@ -69,136 +69,134 @@
 
 (defun shen.<sc> (V1488) (let W1489 (if (cons? V1488) (let W1490 (head V1488) (let W1491 (tail V1488) (if (shen.semicolon? W1490) (shen.comb W1491 W1490) (shen.parse-failure)))) (shen.parse-failure)) (if (shen.parse-failure? W1489) (shen.parse-failure) W1489)))
 
-(defun shen.semicolon? (V1492) (= V1492 (intern ";")))
+(defun shen.horn-clause-procedure (V1492 V1493) (let W1494 (gensym B) (let W1495 (gensym L) (let W1496 (gensym K) (let W1497 (gensym C) (let W1498 (shen.prolog-parameters V1493) (let W1499 (shen.hascut? V1493) (let W1500 (shen.prolog-fbody V1493 W1498 W1494 W1495 W1496 W1497 W1499) (let W1501 (if W1499 (cons let (cons W1496 (cons (cons + (cons W1496 (cons 1 ()))) (cons W1500 ())))) W1500) (let W1502 (cons define (cons V1492 (append W1498 (append (cons W1494 (cons W1495 (cons W1496 (cons W1497 (cons -> ()))))) (cons W1501 ()))))) W1502))))))))))
 
-(defun shen.horn-clause-procedure (V1493 V1494) (let W1495 (gensym B) (let W1496 (gensym L) (let W1497 (gensym K) (let W1498 (gensym C) (let W1499 (shen.prolog-parameters V1494) (let W1500 (shen.hascut? V1494) (let W1501 (shen.prolog-fbody V1494 W1499 W1495 W1496 W1497 W1498 W1500) (let W1502 (if W1500 (cons let (cons W1497 (cons (cons + (cons W1497 (cons 1 ()))) (cons W1501 ())))) W1501) (let W1503 (cons define (cons V1493 (append W1499 (append (cons W1495 (cons W1496 (cons W1497 (cons W1498 (cons -> ()))))) (cons W1502 ()))))) W1503))))))))))
+(defun shen.hascut? (V1505) (cond ((= ! V1505) true) ((cons? V1505) (or (shen.hascut? (hd V1505)) (shen.hascut? (tl V1505)))) (true false)))
 
-(defun shen.hascut? (V1506) (cond ((= ! V1506) true) ((cons? V1506) (or (shen.hascut? (hd V1506)) (shen.hascut? (tl V1506)))) (true false)))
+(defun shen.prolog-parameters (V1510) (cond ((and (cons? V1510) (cons? (hd V1510))) (shen.parameters (length (hd (hd V1510))))) (true (simple-error "partial function shen.prolog-parameters"))))
 
-(defun shen.prolog-parameters (V1511) (cond ((and (cons? V1511) (cons? (hd V1511))) (shen.parameters (length (hd (hd V1511))))) (true (simple-error "partial function shen.prolog-parameters"))))
+(defun shen.prolog-fbody (V1531 V1532 V1533 V1534 V1535 V1536 V1537) (cond ((and (= () V1531) (= true V1537)) (cons shen.unlock (cons V1534 (cons V1535 ())))) ((and (cons? V1531) (and (cons? (hd V1531)) (and (cons? (tl (hd V1531))) (and (= () (tl (tl (hd V1531)))) (and (= () (tl V1531)) (= false V1537)))))) (let W1538 (shen.continue (hd (hd V1531)) (hd (tl (hd V1531))) V1533 V1534 V1535 V1536) (cons if (cons (cons shen.unlocked? (cons V1534 ())) (cons (shen.compile-head shen.+m (hd (hd V1531)) V1532 V1533 W1538) (cons false ())))))) ((and (cons? V1531) (and (cons? (hd V1531)) (and (cons? (tl (hd V1531))) (= () (tl (tl (hd V1531))))))) (let W1539 (gensym C) (let W1540 (shen.continue (hd (hd V1531)) (hd (tl (hd V1531))) V1533 V1534 V1535 V1536) (cons let (cons W1539 (cons (cons if (cons (cons shen.unlocked? (cons V1534 ())) (cons (shen.compile-head shen.+m (hd (hd V1531)) V1532 V1533 W1540) (cons false ())))) (cons (cons if (cons (cons = (cons W1539 (cons false ()))) (cons (shen.prolog-fbody (tl V1531) V1532 V1533 V1534 V1535 V1536 V1537) (cons W1539 ())))) ()))))))) (true (simple-error "implementation error in shen.prolog-fbody"))))
 
-(defun shen.prolog-fbody (V1532 V1533 V1534 V1535 V1536 V1537 V1538) (cond ((and (= () V1532) (= true V1538)) (cons shen.unlock (cons V1535 (cons V1536 ())))) ((and (cons? V1532) (and (cons? (hd V1532)) (and (cons? (tl (hd V1532))) (and (= () (tl (tl (hd V1532)))) (and (= () (tl V1532)) (= false V1538)))))) (let W1539 (shen.continue (hd (hd V1532)) (hd (tl (hd V1532))) V1534 V1535 V1536 V1537) (cons if (cons (cons shen.unlocked? (cons V1535 ())) (cons (shen.compile-head shen.+m (hd (hd V1532)) V1533 V1534 W1539) (cons false ())))))) ((and (cons? V1532) (and (cons? (hd V1532)) (and (cons? (tl (hd V1532))) (= () (tl (tl (hd V1532))))))) (let W1540 (gensym C) (let W1541 (shen.continue (hd (hd V1532)) (hd (tl (hd V1532))) V1534 V1535 V1536 V1537) (cons let (cons W1540 (cons (cons if (cons (cons shen.unlocked? (cons V1535 ())) (cons (shen.compile-head shen.+m (hd (hd V1532)) V1533 V1534 W1541) (cons false ())))) (cons (cons if (cons (cons = (cons W1540 (cons false ()))) (cons (shen.prolog-fbody (tl V1532) V1533 V1534 V1535 V1536 V1537 V1538) (cons W1540 ())))) ()))))))) (true (simple-error "implementation error in shen.prolog-fbody"))))
+(defun shen.unlock (V1541 V1542) (if (and (shen.locked? V1541) (shen.fits? V1542 V1541)) (shen.openlock V1541) false))
 
-(defun shen.unlock (V1542 V1543) (if (and (shen.locked? V1542) (shen.fits? V1543 V1542)) (shen.openlock V1542) false))
+(defun shen.locked? (V1543) (not (shen.unlocked? V1543)))
 
-(defun shen.locked? (V1544) (not (shen.unlocked? V1544)))
+(defun shen.unlocked? (V1544) (<-address V1544 1))
 
-(defun shen.unlocked? (V1545) (<-address V1545 1))
+(defun shen.openlock (V1545) (do (address-> V1545 1 true) false))
 
-(defun shen.openlock (V1546) (do (address-> V1546 1 true) false))
+(defun shen.fits? (V1546 V1547) (= V1546 (<-address V1547 2)))
 
-(defun shen.fits? (V1547 V1548) (= V1547 (<-address V1548 2)))
+(defun shen.cut (V1550 V1551 V1552 V1553) (let W1554 (thaw V1553) (if (and (= W1554 false) (shen.unlocked? V1551)) (shen.lock V1552 V1551) W1554)))
 
-(defun shen.cut (V1551 V1552 V1553 V1554) (let W1555 (thaw V1554) (if (and (= W1555 false) (shen.unlocked? V1552)) (shen.lock V1553 V1552) W1555)))
+(defun shen.lock (V1555 V1556) (let W1557 (address-> V1556 1 false) (let W1558 (address-> V1556 2 V1555) false)))
 
-(defun shen.lock (V1556 V1557) (let W1558 (address-> V1557 1 false) (let W1559 (address-> V1557 2 V1556) false)))
+(defun shen.continue (V1559 V1560 V1561 V1562 V1563 V1564) (let W1565 (shen.extract-vars V1559) (let W1566 (shen.extract-free-vars V1560) (let W1567 (difference W1566 W1565) (let W1568 (cons do (cons (cons shen.incinfs ()) (cons (shen.compile-body V1560 V1561 V1562 V1563 V1564) ()))) (shen.stpart W1567 W1568 V1561))))))
 
-(defun shen.continue (V1560 V1561 V1562 V1563 V1564 V1565) (let W1566 (shen.extract-vars V1560) (let W1567 (shen.extract-free-vars V1561) (let W1568 (difference W1567 W1566) (let W1569 (cons do (cons (cons shen.incinfs ()) (cons (shen.compile-body V1561 V1562 V1563 V1564 V1565) ()))) (shen.stpart W1568 W1569 V1562))))))
+(defun shen.extract-free-vars (V1571) (cond ((and (cons? V1571) (and (= lambda (hd V1571)) (and (cons? (tl V1571)) (and (cons? (tl (tl V1571))) (= () (tl (tl (tl V1571)))))))) (remove (hd (tl V1571)) (shen.extract-free-vars (hd (tl (tl V1571)))))) ((cons? V1571) (union (shen.extract-free-vars (hd V1571)) (shen.extract-free-vars (tl V1571)))) ((variable? V1571) (cons V1571 ())) (true ())))
 
-(defun shen.extract-free-vars (V1572) (cond ((and (cons? V1572) (and (= lambda (hd V1572)) (and (cons? (tl V1572)) (and (cons? (tl (tl V1572))) (= () (tl (tl (tl V1572)))))))) (remove (hd (tl V1572)) (shen.extract-free-vars (hd (tl (tl V1572)))))) ((cons? V1572) (union (shen.extract-free-vars (hd V1572)) (shen.extract-free-vars (tl V1572)))) ((variable? V1572) (cons V1572 ())) (true ())))
+(defun shen.compile-body (V1588 V1589 V1590 V1591 V1592) (cond ((= () V1588) (cons thaw (cons V1592 ()))) ((and (cons? V1588) (= ! (hd V1588))) (shen.compile-body (cons (cons shen.cut ()) (tl V1588)) V1589 V1590 V1591 V1592)) ((and (cons? V1588) (= () (tl V1588))) (append (shen.deref-calls (hd V1588) V1589) (cons V1589 (cons V1590 (cons V1591 (cons V1592 ())))))) ((cons? V1588) (let W1593 (shen.deref-calls (hd V1588) V1589) (append W1593 (cons V1589 (cons V1590 (cons V1591 (cons (shen.freeze-literals (tl V1588) V1589 V1590 V1591 V1592) ()))))))) (true (simple-error "implementation error in shen.compile-fbody"))))
 
-(defun shen.compile-body (V1589 V1590 V1591 V1592 V1593) (cond ((= () V1589) (cons thaw (cons V1593 ()))) ((and (cons? V1589) (= ! (hd V1589))) (shen.compile-body (cons (cons shen.cut ()) (tl V1589)) V1590 V1591 V1592 V1593)) ((and (cons? V1589) (= () (tl V1589))) (append (shen.deref-calls (hd V1589) V1590) (cons V1590 (cons V1591 (cons V1592 (cons V1593 ())))))) ((cons? V1589) (let W1594 (shen.deref-calls (hd V1589) V1590) (append W1594 (cons V1590 (cons V1591 (cons V1592 (cons (shen.freeze-literals (tl V1589) V1590 V1591 V1592 V1593) ()))))))) (true (simple-error "implementation error in shen.compile-fbody"))))
+(defun shen.freeze-literals (V1610 V1611 V1612 V1613 V1614) (cond ((= () V1610) V1614) ((and (cons? V1610) (= ! (hd V1610))) (shen.freeze-literals (cons (cons shen.cut ()) (tl V1610)) V1611 V1612 V1613 V1614)) ((cons? V1610) (let W1615 (shen.deref-calls (hd V1610) V1611) (cons freeze (cons (append W1615 (cons V1611 (cons V1612 (cons V1613 (cons (shen.freeze-literals (tl V1610) V1611 V1612 V1613 V1614) ()))))) ())))) (true (simple-error "implementation error in shen.freeze-literals"))))
 
-(defun shen.freeze-literals (V1611 V1612 V1613 V1614 V1615) (cond ((= () V1611) V1615) ((and (cons? V1611) (= ! (hd V1611))) (shen.freeze-literals (cons (cons shen.cut ()) (tl V1611)) V1612 V1613 V1614 V1615)) ((cons? V1611) (let W1616 (shen.deref-calls (hd V1611) V1612) (cons freeze (cons (append W1616 (cons V1612 (cons V1613 (cons V1614 (cons (shen.freeze-literals (tl V1611) V1612 V1613 V1614 V1615) ()))))) ())))) (true (simple-error "implementation error in shen.freeze-literals"))))
+(defun shen.deref-calls (V1620 V1621) (cond ((and (cons? V1620) (= fork (hd V1620))) (cons fork (cons (shen.deref-forked-literals (tl V1620) V1621) ()))) ((cons? V1620) (cons (hd V1620) (map (lambda Z1622 (shen.function-calls Z1622 V1621)) (tl V1620)))) (true (simple-error "implementation error in shen.deref-calls"))))
 
-(defun shen.deref-calls (V1621 V1622) (cond ((and (cons? V1621) (= fork (hd V1621))) (cons fork (cons (shen.deref-forked-literals (tl V1621) V1622) ()))) ((cons? V1621) (cons (hd V1621) (map (lambda Z1623 (shen.function-calls Z1623 V1622)) (tl V1621)))) (true (simple-error "implementation error in shen.deref-calls"))))
-
-(defun shen.deref-forked-literals (V1630 V1631) (cond ((= () V1630) ()) ((cons? V1630) (cons cons (cons (shen.deref-calls (hd V1630) V1631) (cons (shen.deref-forked-literals (tl V1630) V1631) ())))) (true (simple-error "fork requires a list of literals
+(defun shen.deref-forked-literals (V1629 V1630) (cond ((= () V1629) ()) ((cons? V1629) (cons cons (cons (shen.deref-calls (hd V1629) V1630) (cons (shen.deref-forked-literals (tl V1629) V1630) ())))) (true (simple-error "fork requires a list of literals
 "))))
 
-(defun shen.function-calls (V1634 V1635) (cond ((and (cons? V1634) (and (= cons (hd V1634)) (and (cons? (tl V1634)) (and (cons? (tl (tl V1634))) (= () (tl (tl (tl V1634)))))))) (cons cons (cons (shen.function-calls (hd (tl V1634)) V1635) (cons (shen.function-calls (hd (tl (tl V1634))) V1635) ())))) ((cons? V1634) (shen.deref-terms V1634 V1635 ())) (true V1634)))
+(defun shen.function-calls (V1633 V1634) (cond ((and (cons? V1633) (and (= cons (hd V1633)) (and (cons? (tl V1633)) (and (cons? (tl (tl V1633))) (= () (tl (tl (tl V1633)))))))) (cons cons (cons (shen.function-calls (hd (tl V1633)) V1634) (cons (shen.function-calls (hd (tl (tl V1633))) V1634) ())))) ((cons? V1633) (shen.deref-terms V1633 V1634 ())) (true V1633)))
 
-(defun shen.deref-terms (V1644 V1645 V1646) (cond ((and (cons? V1644) (and (= 0 (hd V1644)) (and (cons? (tl V1644)) (= () (tl (tl V1644)))))) (if (variable? (hd (tl V1644))) (hd (tl V1644)) (simple-error (cn "attempt to optimise a non-variable " (shen.app (hd (tl V1644)) "
-" shen.s))))) ((and (cons? V1644) (and (= 1 (hd V1644)) (and (cons? (tl V1644)) (= () (tl (tl V1644)))))) (if (variable? (hd (tl V1644))) (cons shen.lazyderef (cons (hd (tl V1644)) (cons V1645 ()))) (simple-error (cn "attempt to optimise a non-variable " (shen.app (hd (tl V1644)) "
-" shen.s))))) ((and (not (element? V1644 V1646)) (variable? V1644)) (cons shen.deref (cons V1644 (cons V1645 ())))) ((and (cons? V1644) (and (= lambda (hd V1644)) (and (cons? (tl V1644)) (and (cons? (tl (tl V1644))) (= () (tl (tl (tl V1644)))))))) (cons lambda (cons (hd (tl V1644)) (cons (shen.deref-terms (hd (tl (tl V1644))) V1645 (cons (hd (tl V1644)) V1646)) ())))) ((cons? V1644) (map (lambda Z1647 (shen.deref-terms Z1647 V1645 V1646)) V1644)) (true V1644)))
+(defun shen.deref-terms (V1643 V1644 V1645) (cond ((and (cons? V1643) (and (= 0 (hd V1643)) (and (cons? (tl V1643)) (= () (tl (tl V1643)))))) (if (variable? (hd (tl V1643))) (hd (tl V1643)) (simple-error (cn "attempt to optimise a non-variable " (shen.app (hd (tl V1643)) "
+" shen.s))))) ((and (cons? V1643) (and (= 1 (hd V1643)) (and (cons? (tl V1643)) (= () (tl (tl V1643)))))) (if (variable? (hd (tl V1643))) (cons shen.lazyderef (cons (hd (tl V1643)) (cons V1644 ()))) (simple-error (cn "attempt to optimise a non-variable " (shen.app (hd (tl V1643)) "
+" shen.s))))) ((and (not (element? V1643 V1645)) (variable? V1643)) (cons shen.deref (cons V1643 (cons V1644 ())))) ((and (cons? V1643) (and (= lambda (hd V1643)) (and (cons? (tl V1643)) (and (cons? (tl (tl V1643))) (= () (tl (tl (tl V1643)))))))) (cons lambda (cons (hd (tl V1643)) (cons (shen.deref-terms (hd (tl (tl V1643))) V1644 (cons (hd (tl V1643)) V1645)) ())))) ((cons? V1643) (map (lambda Z1646 (shen.deref-terms Z1646 V1644 V1645)) V1643)) (true V1643)))
 
-(defun shen.compile-head (V1665 V1666 V1667 V1668 V1669) (cond ((and (= () V1666) (= () V1667)) V1669) ((and (cons? V1666) (and (cons? (hd V1666)) (and (= shen.+m (hd (hd V1666))) (and (cons? (tl (hd V1666))) (= () (tl (tl (hd V1666)))))))) (shen.compile-head V1665 (cons shen.+m (cons (hd (tl (hd V1666))) (cons V1665 (tl V1666)))) V1667 V1668 V1669)) ((and (cons? V1666) (and (cons? (hd V1666)) (and (= shen.-m (hd (hd V1666))) (and (cons? (tl (hd V1666))) (= () (tl (tl (hd V1666)))))))) (shen.compile-head V1665 (cons shen.-m (cons (hd (tl (hd V1666))) (cons V1665 (tl V1666)))) V1667 V1668 V1669)) ((and (cons? V1666) (= shen.-m (hd V1666))) (shen.compile-head shen.-m (tl V1666) V1667 V1668 V1669)) ((and (cons? V1666) (= shen.+m (hd V1666))) (shen.compile-head shen.+m (tl V1666) V1667 V1668 V1669)) ((and (cons? V1666) (and (cons? V1667) (shen.wildcard? (hd V1666)))) (shen.compile-head V1665 (tl V1666) (tl V1667) V1668 V1669)) ((and (cons? V1666) (variable? (hd V1666))) (shen.variable-case V1665 V1666 V1667 V1668 V1669)) ((and (= shen.-m V1665) (and (cons? V1666) (atom? (hd V1666)))) (shen.atom-case-minus V1666 V1667 V1668 V1669)) ((and (= shen.-m V1665) (and (cons? V1666) (and (cons? (hd V1666)) (and (= cons (hd (hd V1666))) (and (cons? (tl (hd V1666))) (and (cons? (tl (tl (hd V1666)))) (= () (tl (tl (tl (hd V1666))))))))))) (shen.cons-case-minus V1666 V1667 V1668 V1669)) ((and (= shen.+m V1665) (and (cons? V1666) (atom? (hd V1666)))) (shen.atom-case-plus V1666 V1667 V1668 V1669)) ((and (= shen.+m V1665) (and (cons? V1666) (and (cons? (hd V1666)) (and (= cons (hd (hd V1666))) (and (cons? (tl (hd V1666))) (and (cons? (tl (tl (hd V1666)))) (= () (tl (tl (tl (hd V1666))))))))))) (shen.cons-case-plus V1666 V1667 V1668 V1669)) (true (simple-error "implementation error in shen.compile-head"))))
+(defun shen.compile-head (V1664 V1665 V1666 V1667 V1668) (cond ((and (= () V1665) (= () V1666)) V1668) ((and (cons? V1665) (and (cons? (hd V1665)) (and (= shen.+m (hd (hd V1665))) (and (cons? (tl (hd V1665))) (= () (tl (tl (hd V1665)))))))) (shen.compile-head V1664 (cons shen.+m (cons (hd (tl (hd V1665))) (cons V1664 (tl V1665)))) V1666 V1667 V1668)) ((and (cons? V1665) (and (cons? (hd V1665)) (and (= shen.-m (hd (hd V1665))) (and (cons? (tl (hd V1665))) (= () (tl (tl (hd V1665)))))))) (shen.compile-head V1664 (cons shen.-m (cons (hd (tl (hd V1665))) (cons V1664 (tl V1665)))) V1666 V1667 V1668)) ((and (cons? V1665) (= shen.-m (hd V1665))) (shen.compile-head shen.-m (tl V1665) V1666 V1667 V1668)) ((and (cons? V1665) (= shen.+m (hd V1665))) (shen.compile-head shen.+m (tl V1665) V1666 V1667 V1668)) ((and (cons? V1665) (and (cons? V1666) (shen.wildcard? (hd V1665)))) (shen.compile-head V1664 (tl V1665) (tl V1666) V1667 V1668)) ((and (cons? V1665) (variable? (hd V1665))) (shen.variable-case V1664 V1665 V1666 V1667 V1668)) ((and (= shen.-m V1664) (and (cons? V1665) (atom? (hd V1665)))) (shen.atom-case-minus V1665 V1666 V1667 V1668)) ((and (= shen.-m V1664) (and (cons? V1665) (and (cons? (hd V1665)) (and (= cons (hd (hd V1665))) (and (cons? (tl (hd V1665))) (and (cons? (tl (tl (hd V1665)))) (= () (tl (tl (tl (hd V1665))))))))))) (shen.cons-case-minus V1665 V1666 V1667 V1668)) ((and (= shen.+m V1664) (and (cons? V1665) (atom? (hd V1665)))) (shen.atom-case-plus V1665 V1666 V1667 V1668)) ((and (= shen.+m V1664) (and (cons? V1665) (and (cons? (hd V1665)) (and (= cons (hd (hd V1665))) (and (cons? (tl (hd V1665))) (and (cons? (tl (tl (hd V1665)))) (= () (tl (tl (tl (hd V1665))))))))))) (shen.cons-case-plus V1665 V1666 V1667 V1668)) (true (simple-error "implementation error in shen.compile-head"))))
 
-(defun shen.variable-case (V1680 V1681 V1682 V1683 V1684) (cond ((and (cons? V1681) (cons? V1682)) (if (variable? (hd V1682)) (shen.compile-head V1680 (tl V1681) (tl V1682) V1683 (subst (hd V1682) (hd V1681) V1684)) (cons let (cons (hd V1681) (cons (hd V1682) (cons (shen.compile-head V1680 (tl V1681) (tl V1682) V1683 V1684) ())))))) (true (simple-error "implementation error in shen.variable-case"))))
+(defun shen.variable-case (V1679 V1680 V1681 V1682 V1683) (cond ((and (cons? V1680) (cons? V1681)) (if (variable? (hd V1681)) (shen.compile-head V1679 (tl V1680) (tl V1681) V1682 (subst (hd V1681) (hd V1680) V1683)) (cons let (cons (hd V1680) (cons (hd V1681) (cons (shen.compile-head V1679 (tl V1680) (tl V1681) V1682 V1683) ())))))) (true (simple-error "implementation error in shen.variable-case"))))
 
-(defun shen.atom-case-minus (V1693 V1694 V1695 V1696) (cond ((and (cons? V1693) (cons? V1694)) (let W1697 (gensym Tm) (cons let (cons W1697 (cons (cons shen.lazyderef (cons (hd V1694) (cons V1695 ()))) (cons (cons if (cons (cons = (cons W1697 (cons (hd V1693) ()))) (cons (shen.compile-head shen.-m (tl V1693) (tl V1694) V1695 V1696) (cons false ())))) ())))))) (true (simple-error "implementation error in shen.atom-case-minus"))))
+(defun shen.atom-case-minus (V1692 V1693 V1694 V1695) (cond ((and (cons? V1692) (cons? V1693)) (let W1696 (gensym Tm) (cons let (cons W1696 (cons (cons shen.lazyderef (cons (hd V1693) (cons V1694 ()))) (cons (cons if (cons (cons = (cons W1696 (cons (hd V1692) ()))) (cons (shen.compile-head shen.-m (tl V1692) (tl V1693) V1694 V1695) (cons false ())))) ())))))) (true (simple-error "implementation error in shen.atom-case-minus"))))
 
-(defun shen.cons-case-minus (V1706 V1707 V1708 V1709) (cond ((and (cons? V1706) (and (cons? (hd V1706)) (and (= cons (hd (hd V1706))) (and (cons? (tl (hd V1706))) (and (cons? (tl (tl (hd V1706)))) (and (= () (tl (tl (tl (hd V1706))))) (cons? V1707))))))) (let W1710 (gensym Tm) (cons let (cons W1710 (cons (cons shen.lazyderef (cons (hd V1707) (cons V1708 ()))) (cons (cons if (cons (cons cons? (cons W1710 ())) (cons (shen.compile-head shen.-m (cons (hd (tl (hd V1706))) (cons (hd (tl (tl (hd V1706)))) (tl V1706))) (cons (cons hd (cons W1710 ())) (cons (cons tl (cons W1710 ())) (tl V1707))) V1708 V1709) (cons false ())))) ())))))) (true (simple-error "implementation error in shen.cons-case-minus"))))
+(defun shen.cons-case-minus (V1705 V1706 V1707 V1708) (cond ((and (cons? V1705) (and (cons? (hd V1705)) (and (= cons (hd (hd V1705))) (and (cons? (tl (hd V1705))) (and (cons? (tl (tl (hd V1705)))) (and (= () (tl (tl (tl (hd V1705))))) (cons? V1706))))))) (let W1709 (gensym Tm) (cons let (cons W1709 (cons (cons shen.lazyderef (cons (hd V1706) (cons V1707 ()))) (cons (cons if (cons (cons cons? (cons W1709 ())) (cons (shen.compile-head shen.-m (cons (hd (tl (hd V1705))) (cons (hd (tl (tl (hd V1705)))) (tl V1705))) (cons (cons hd (cons W1709 ())) (cons (cons tl (cons W1709 ())) (tl V1706))) V1707 V1708) (cons false ())))) ())))))) (true (simple-error "implementation error in shen.cons-case-minus"))))
 
-(defun shen.atom-case-plus (V1719 V1720 V1721 V1722) (cond ((and (cons? V1719) (cons? V1720)) (let W1723 (gensym Tm) (let W1724 (gensym GoTo) (cons let (cons W1723 (cons (cons shen.lazyderef (cons (hd V1720) (cons V1721 ()))) (cons W1724 (cons (cons freeze (cons (shen.compile-head shen.+m (tl V1719) (tl V1720) V1721 V1722) ())) (cons (cons if (cons (cons = (cons W1723 (cons (hd V1719) ()))) (cons (cons thaw (cons W1724 ())) (cons (cons if (cons (cons shen.pvar? (cons W1723 ())) (cons (cons shen.bind! (cons W1723 (cons (shen.demode (hd V1719)) (cons V1721 (cons W1724 ()))))) (cons false ())))) ())))) ()))))))))) (true (simple-error "implementation error in shen.atom-case-plus"))))
+(defun shen.atom-case-plus (V1718 V1719 V1720 V1721) (cond ((and (cons? V1718) (cons? V1719)) (let W1722 (gensym Tm) (let W1723 (gensym GoTo) (cons let (cons W1722 (cons (cons shen.lazyderef (cons (hd V1719) (cons V1720 ()))) (cons W1723 (cons (cons freeze (cons (shen.compile-head shen.+m (tl V1718) (tl V1719) V1720 V1721) ())) (cons (cons if (cons (cons = (cons W1722 (cons (hd V1718) ()))) (cons (cons thaw (cons W1723 ())) (cons (cons if (cons (cons shen.pvar? (cons W1722 ())) (cons (cons shen.bind! (cons W1722 (cons (shen.demode (hd V1718)) (cons V1720 (cons W1723 ()))))) (cons false ())))) ())))) ()))))))))) (true (simple-error "implementation error in shen.atom-case-plus"))))
 
-(defun shen.cons-case-plus (V1733 V1734 V1735 V1736) (cond ((and (cons? V1733) (and (cons? (hd V1733)) (and (= cons (hd (hd V1733))) (and (cons? (tl (hd V1733))) (and (cons? (tl (tl (hd V1733)))) (and (= () (tl (tl (tl (hd V1733))))) (cons? V1734))))))) (let W1737 (gensym Tm) (let W1738 (gensym GoTo) (let W1739 (shen.extract-vars (cons (hd (tl (hd V1733))) (hd (tl (tl (hd V1733)))))) (let W1740 (shen.tame (hd V1733)) (let W1741 (shen.extract-vars W1740) (cons let (cons W1737 (cons (cons shen.lazyderef (cons (hd V1734) (cons V1735 ()))) (cons W1738 (cons (shen.goto W1739 (shen.compile-head shen.+m (tl V1733) (tl V1734) V1735 V1736)) (cons (cons if (cons (cons cons? (cons W1737 ())) (cons (shen.compile-head shen.+m (tl (hd V1733)) (cons (cons hd (cons W1737 ())) (cons (cons tl (cons W1737 ())) ())) V1735 (shen.invoke W1738 W1739)) (cons (cons if (cons (cons shen.pvar? (cons W1737 ())) (cons (shen.stpart W1741 (cons shen.bind! (cons W1737 (cons (shen.demode W1740) (cons V1735 (cons (cons freeze (cons (shen.invoke W1738 W1739) ())) ()))))) V1735) (cons false ())))) ())))) ())))))))))))) (true (simple-error "implementation error in shen.cons-case-plus"))))
+(defun shen.cons-case-plus (V1732 V1733 V1734 V1735) (cond ((and (cons? V1732) (and (cons? (hd V1732)) (and (= cons (hd (hd V1732))) (and (cons? (tl (hd V1732))) (and (cons? (tl (tl (hd V1732)))) (and (= () (tl (tl (tl (hd V1732))))) (cons? V1733))))))) (let W1736 (gensym Tm) (let W1737 (gensym GoTo) (let W1738 (shen.extract-vars (cons (hd (tl (hd V1732))) (hd (tl (tl (hd V1732)))))) (let W1739 (shen.tame (hd V1732)) (let W1740 (shen.extract-vars W1739) (cons let (cons W1736 (cons (cons shen.lazyderef (cons (hd V1733) (cons V1734 ()))) (cons W1737 (cons (shen.goto W1738 (shen.compile-head shen.+m (tl V1732) (tl V1733) V1734 V1735)) (cons (cons if (cons (cons cons? (cons W1736 ())) (cons (shen.compile-head shen.+m (tl (hd V1732)) (cons (cons hd (cons W1736 ())) (cons (cons tl (cons W1736 ())) ())) V1734 (shen.invoke W1737 W1738)) (cons (cons if (cons (cons shen.pvar? (cons W1736 ())) (cons (shen.stpart W1740 (cons shen.bind! (cons W1736 (cons (shen.demode W1739) (cons V1734 (cons (cons freeze (cons (shen.invoke W1737 W1738) ())) ()))))) V1734) (cons false ())))) ())))) ())))))))))))) (true (simple-error "implementation error in shen.cons-case-plus"))))
 
-(defun shen.demode (V1742) (cond ((and (cons? V1742) (and (= shen.+m (hd V1742)) (and (cons? (tl V1742)) (= () (tl (tl V1742)))))) (shen.demode (hd (tl V1742)))) ((and (cons? V1742) (and (= shen.-m (hd V1742)) (and (cons? (tl V1742)) (= () (tl (tl V1742)))))) (shen.demode (hd (tl V1742)))) ((cons? V1742) (map (lambda Z1743 (shen.demode Z1743)) V1742)) (true V1742)))
+(defun shen.demode (V1741) (cond ((and (cons? V1741) (and (= shen.+m (hd V1741)) (and (cons? (tl V1741)) (= () (tl (tl V1741)))))) (shen.demode (hd (tl V1741)))) ((and (cons? V1741) (and (= shen.-m (hd V1741)) (and (cons? (tl V1741)) (= () (tl (tl V1741)))))) (shen.demode (hd (tl V1741)))) ((cons? V1741) (map (lambda Z1742 (shen.demode Z1742)) V1741)) (true V1741)))
 
-(defun shen.tame (V1744) (cond ((shen.wildcard? V1744) (gensym Y)) ((cons? V1744) (map (lambda Z1745 (shen.tame Z1745)) V1744)) (true V1744)))
+(defun shen.tame (V1743) (cond ((shen.wildcard? V1743) (gensym Y)) ((cons? V1743) (map (lambda Z1744 (shen.tame Z1744)) V1743)) (true V1743)))
 
-(defun shen.goto (V1746 V1747) (cond ((= () V1746) (cons freeze (cons V1747 ()))) (true (shen.goto-h V1746 V1747))))
+(defun shen.goto (V1745 V1746) (cond ((= () V1745) (cons freeze (cons V1746 ()))) (true (shen.goto-h V1745 V1746))))
 
-(defun shen.goto-h (V1748 V1749) (cond ((= () V1748) V1749) ((cons? V1748) (cons lambda (cons (hd V1748) (cons (shen.goto-h (tl V1748) V1749) ())))) (true (simple-error "partial function shen.goto-h"))))
+(defun shen.goto-h (V1747 V1748) (cond ((= () V1747) V1748) ((cons? V1747) (cons lambda (cons (hd V1747) (cons (shen.goto-h (tl V1747) V1748) ())))) (true (simple-error "partial function shen.goto-h"))))
 
-(defun shen.invoke (V1750 V1751) (cond ((= () V1751) (cons thaw (cons V1750 ()))) (true (cons V1750 V1751))))
+(defun shen.invoke (V1749 V1750) (cond ((= () V1750) (cons thaw (cons V1749 ()))) (true (cons V1749 V1750))))
 
-(defun shen.wildcard? (V1752) (= V1752 _))
+(defun shen.wildcard? (V1751) (= V1751 _))
 
-(defun shen.pvar? (V1753) (trap-error (and (absvector? V1753) (= (<-address V1753 0) shen.pvar)) (lambda Z1754 false)))
+(defun shen.pvar? (V1752) (trap-error (and (absvector? V1752) (= (<-address V1752 0) shen.pvar)) (lambda Z1753 false)))
 
-(defun shen.lazyderef (V1755 V1756) (if (shen.pvar? V1755) (let W1757 (<-address V1756 (<-address V1755 1)) (if (= W1757 shen.-null-) V1755 (shen.lazyderef W1757 V1756))) V1755))
+(defun shen.lazyderef (V1754 V1755) (if (shen.pvar? V1754) (let W1756 (<-address V1755 (<-address V1754 1)) (if (= W1756 shen.-null-) V1754 (shen.lazyderef W1756 V1755))) V1754))
 
-(defun shen.deref (V1758 V1759) (cond ((cons? V1758) (cons (shen.deref (hd V1758) V1759) (shen.deref (tl V1758) V1759))) (true (if (shen.pvar? V1758) (let W1760 (<-address V1759 (<-address V1758 1)) (if (= W1760 shen.-null-) V1758 (shen.deref W1760 V1759))) V1758))))
+(defun shen.deref (V1757 V1758) (cond ((cons? V1757) (cons (shen.deref (hd V1757) V1758) (shen.deref (tl V1757) V1758))) (true (if (shen.pvar? V1757) (let W1759 (<-address V1758 (<-address V1757 1)) (if (= W1759 shen.-null-) V1757 (shen.deref W1759 V1758))) V1757))))
 
-(defun shen.bind! (V1761 V1762 V1763 V1764) (let W1765 (shen.bindv V1761 V1762 V1763) (let W1766 (thaw V1764) (if (= W1766 false) (shen.unwind V1761 V1763 W1766) W1766))))
+(defun shen.bind! (V1760 V1761 V1762 V1763) (let W1764 (shen.bindv V1760 V1761 V1762) (let W1765 (thaw V1763) (if (= W1765 false) (shen.unwind V1760 V1762 W1765) W1765))))
 
-(defun shen.bindv (V1767 V1768 V1769) (address-> V1769 (<-address V1767 1) V1768))
+(defun shen.bindv (V1766 V1767 V1768) (address-> V1768 (<-address V1766 1) V1767))
 
-(defun shen.unwind (V1770 V1771 V1772) (do (address-> V1771 (<-address V1770 1) shen.-null-) V1772))
+(defun shen.unwind (V1769 V1770 V1771) (do (address-> V1770 (<-address V1769 1) shen.-null-) V1771))
 
-(defun shen.stpart (V1781 V1782 V1783) (cond ((= () V1781) V1782) ((cons? V1781) (cons let (cons (hd V1781) (cons (cons shen.newpv (cons V1783 ())) (cons (cons shen.gc (cons V1783 (cons (shen.stpart (tl V1781) V1782 V1783) ()))) ()))))) (true (simple-error "implementation error in shen.stpart"))))
+(defun shen.stpart (V1780 V1781 V1782) (cond ((= () V1780) V1781) ((cons? V1780) (cons let (cons (hd V1780) (cons (cons shen.newpv (cons V1782 ())) (cons (cons shen.gc (cons V1782 (cons (shen.stpart (tl V1780) V1781 V1782) ()))) ()))))) (true (simple-error "implementation error in shen.stpart"))))
 
-(defun shen.gc (V1784 V1785) (if (= V1785 false) (let W1786 (shen.ticket-number V1784) (do (shen.decrement-ticket W1786 V1784) V1785)) V1785))
+(defun shen.gc (V1783 V1784) (if (= V1784 false) (let W1785 (shen.ticket-number V1783) (do (shen.decrement-ticket W1785 V1783) V1784)) V1784))
 
-(defun shen.decrement-ticket (V1787 V1788) (address-> V1788 1 (- V1787 1)))
+(defun shen.decrement-ticket (V1786 V1787) (address-> V1787 1 (- V1786 1)))
 
-(defun shen.newpv (V1789) (let W1790 (shen.ticket-number V1789) (let W1791 (shen.make-prolog-variable W1790) (let W1792 (shen.nextticket V1789 W1790) W1791))))
+(defun shen.newpv (V1788) (let W1789 (shen.ticket-number V1788) (let W1790 (shen.make-prolog-variable W1789) (let W1791 (shen.nextticket V1788 W1789) W1790))))
 
-(defun shen.ticket-number (V1793) (<-address V1793 1))
+(defun shen.ticket-number (V1792) (<-address V1792 1))
 
-(defun shen.nextticket (V1794 V1795) (let W1796 (address-> V1794 V1795 shen.-null-) (address-> W1796 1 (+ V1795 1))))
+(defun shen.nextticket (V1793 V1794) (let W1795 (address-> V1793 V1794 shen.-null-) (address-> W1795 1 (+ V1794 1))))
 
-(defun shen.make-prolog-variable (V1797) (address-> (address-> (absvector 2) 0 shen.pvar) 1 V1797))
+(defun shen.make-prolog-variable (V1796) (address-> (address-> (absvector 2) 0 shen.pvar) 1 V1796))
 
-(defun shen.pvar (V1798) (cn "Var" (shen.app (<-address V1798 1) "" shen.a)))
+(defun shen.pvar (V1797) (cn "Var" (shen.app (<-address V1797 1) "" shen.a)))
 
 (defun shen.incinfs () (set shen.*infs* (+ 1 (value shen.*infs*))))
 
-(defun shen.prolog-vector-size (V1799) (if (and (integer? V1799) (> V1799 0)) (set shen.*size-prolog-vector* V1799) (simple-error (cn "prolog vector size: size should be a positive integer; not " (shen.app V1799 "" shen.a)))))
+(defun shen.prolog-vector-size (V1798) (if (and (integer? V1798) (> V1798 0)) (set shen.*size-prolog-vector* V1798) (simple-error (cn "prolog vector size: size should be a positive integer; not " (shen.app V1798 "" shen.a)))))
 
-(defun shen.lzy=! (V1811 V1812 V1813 V1814) (cond ((= V1811 V1812) (thaw V1814)) ((and (shen.pvar? V1811) (not (shen.occurs? V1811 (shen.deref V1812 V1813)))) (shen.bind! V1811 V1812 V1813 V1814)) ((and (shen.pvar? V1812) (not (shen.occurs? V1812 (shen.deref V1811 V1813)))) (shen.bind! V1812 V1811 V1813 V1814)) ((and (cons? V1811) (cons? V1812)) (shen.lzy=! (shen.lazyderef (hd V1811) V1813) (shen.lazyderef (hd V1812) V1813) V1813 (freeze (shen.lzy=! (shen.lazyderef (tl V1811) V1813) (shen.lazyderef (tl V1812) V1813) V1813 V1814)))) (true false)))
+(defun shen.lzy=! (V1810 V1811 V1812 V1813) (cond ((= V1810 V1811) (thaw V1813)) ((and (shen.pvar? V1810) (not (shen.occurs? V1810 (shen.deref V1811 V1812)))) (shen.bind! V1810 V1811 V1812 V1813)) ((and (shen.pvar? V1811) (not (shen.occurs? V1811 (shen.deref V1810 V1812)))) (shen.bind! V1811 V1810 V1812 V1813)) ((and (cons? V1810) (cons? V1811)) (shen.lzy=! (shen.lazyderef (hd V1810) V1812) (shen.lazyderef (hd V1811) V1812) V1812 (freeze (shen.lzy=! (shen.lazyderef (tl V1810) V1812) (shen.lazyderef (tl V1811) V1812) V1812 V1813)))) (true false)))
 
-(defun shen.lzy= (V1826 V1827 V1828 V1829) (cond ((= V1826 V1827) (thaw V1829)) ((shen.pvar? V1826) (shen.bind! V1826 V1827 V1828 V1829)) ((shen.pvar? V1827) (shen.bind! V1827 V1826 V1828 V1829)) ((and (cons? V1826) (cons? V1827)) (shen.lzy= (shen.lazyderef (hd V1826) V1828) (shen.lazyderef (hd V1827) V1828) V1828 (freeze (shen.lzy= (shen.lazyderef (tl V1826) V1828) (shen.lazyderef (tl V1827) V1828) V1828 V1829)))) (true false)))
+(defun shen.lzy= (V1825 V1826 V1827 V1828) (cond ((= V1825 V1826) (thaw V1828)) ((shen.pvar? V1825) (shen.bind! V1825 V1826 V1827 V1828)) ((shen.pvar? V1826) (shen.bind! V1826 V1825 V1827 V1828)) ((and (cons? V1825) (cons? V1826)) (shen.lzy= (shen.lazyderef (hd V1825) V1827) (shen.lazyderef (hd V1826) V1827) V1827 (freeze (shen.lzy= (shen.lazyderef (tl V1825) V1827) (shen.lazyderef (tl V1826) V1827) V1827 V1828)))) (true false)))
 
-(defun shen.occurs? (V1835 V1836) (cond ((= V1835 V1836) true) ((cons? V1836) (or (shen.occurs? V1835 (hd V1836)) (shen.occurs? V1835 (tl V1836)))) (true false)))
+(defun shen.occurs? (V1834 V1835) (cond ((= V1834 V1835) true) ((cons? V1835) (or (shen.occurs? V1834 (hd V1835)) (shen.occurs? V1834 (tl V1835)))) (true false)))
 
-(defun call (V1837 V1838 V1839 V1840 V1841) ((((V1837 V1838) V1839) V1840) V1841))
+(defun call (V1836 V1837 V1838 V1839 V1840) ((((V1836 V1837) V1838) V1839) V1840))
 
-(defun return (V1848 V1849 V1850 V1851 V1852) (shen.deref V1848 V1849))
+(defun return (V1847 V1848 V1849 V1850 V1851) (shen.deref V1847 V1848))
 
-(defun when (V1859 V1860 V1861 V1862 V1863) (if V1859 (thaw V1863) false))
+(defun when (V1858 V1859 V1860 V1861 V1862) (if V1858 (thaw V1862) false))
 
-(defun is (V1864 V1865 V1866 V1867 V1868 V1869) (shen.lzy= (shen.lazyderef V1864 V1866) (shen.lazyderef V1865 V1866) V1866 V1869))
+(defun is (V1863 V1864 V1865 V1866 V1867 V1868) (shen.lzy= (shen.lazyderef V1863 V1865) (shen.lazyderef V1864 V1865) V1865 V1868))
 
-(defun is! (V1870 V1871 V1872 V1873 V1874 V1875) (shen.lzy=! (shen.lazyderef V1870 V1872) (shen.lazyderef V1871 V1872) V1872 V1875))
+(defun is! (V1869 V1870 V1871 V1872 V1873 V1874) (shen.lzy=! (shen.lazyderef V1869 V1871) (shen.lazyderef V1870 V1871) V1871 V1874))
 
-(defun bind (V1880 V1881 V1882 V1883 V1884 V1885) (shen.bind! V1880 V1881 V1882 V1885))
+(defun bind (V1879 V1880 V1881 V1882 V1883 V1884) (shen.bind! V1879 V1880 V1881 V1884))
 
-(defun var? (V1886 V1887 V1888 V1889 V1890) (if (shen.pvar? (shen.lazyderef V1886 V1887)) (thaw V1890) false))
+(defun var? (V1885 V1886 V1887 V1888 V1889) (if (shen.pvar? (shen.lazyderef V1885 V1886)) (thaw V1889) false))
 
-(defun shen.print-prolog-vector (V1893) "|prolog vector|")
+(defun shen.print-prolog-vector (V1892) "|prolog vector|")
 
-(defun fork (V1912 V1913 V1914 V1915 V1916) (cond ((= () V1912) false) ((cons? V1912) (let W1917 (((((hd V1912) V1913) V1914) V1915) V1916) (if (= W1917 false) (fork (tl V1912) V1913 V1914 V1915 V1916) W1917))) (true (simple-error "fork expects a list of literals
+(defun fork (V1911 V1912 V1913 V1914 V1915) (cond ((= () V1911) false) ((cons? V1911) (let W1916 (((((hd V1911) V1912) V1913) V1914) V1915) (if (= W1916 false) (fork (tl V1911) V1912 V1913 V1914 V1915) W1916))) (true (simple-error "fork expects a list of literals
 "))))
 
-(defun findall (V1918 V1919 V1920 V1921 V1922 V1923 V1924) (if (shen.unlocked? V1922) (let W1925 (shen.newpv V1921) (shen.gc V1921 (do (shen.incinfs) (is W1925 () V1921 V1922 V1923 (freeze (shen.findall-h V1918 V1919 V1920 W1925 V1921 V1922 V1923 V1924)))))) false))
+(defun findall (V1917 V1918 V1919 V1920 V1921 V1922 V1923) (if (shen.unlocked? V1921) (let W1924 (shen.newpv V1920) (shen.gc V1920 (do (shen.incinfs) (is W1924 () V1920 V1921 V1922 (freeze (shen.findall-h V1917 V1918 V1919 W1924 V1920 V1921 V1922 V1923)))))) false))
 
-(defun shen.findall-h (V1926 V1927 V1928 V1929 V1930 V1931 V1932 V1933) (let W1934 (if (shen.unlocked? V1931) (do (shen.incinfs) (call V1927 V1930 V1931 V1932 (freeze (shen.overbind V1926 V1929 V1930 V1931 V1932 V1933)))) false) (if (= W1934 false) (if (shen.unlocked? V1931) (do (shen.incinfs) (is! V1928 V1929 V1930 V1931 V1932 V1933)) false) W1934)))
+(defun shen.findall-h (V1925 V1926 V1927 V1928 V1929 V1930 V1931 V1932) (let W1933 (if (shen.unlocked? V1930) (do (shen.incinfs) (call V1926 V1929 V1930 V1931 (freeze (shen.overbind V1925 V1928 V1929 V1930 V1931 V1932)))) false) (if (= W1933 false) (if (shen.unlocked? V1930) (do (shen.incinfs) (is! V1927 V1928 V1929 V1930 V1931 V1932)) false) W1933)))
 
-(defun shen.overbind (V1941 V1942 V1943 V1944 V1945 V1946) (do (shen.bindv V1942 (cons (shen.deref V1941 V1943) (shen.lazyderef V1942 V1943)) V1943) false))
+(defun shen.overbind (V1940 V1941 V1942 V1943 V1944 V1945) (do (shen.bindv V1941 (cons (shen.deref V1940 V1942) (shen.lazyderef V1941 V1942)) V1942) false))
 
-(defun occurs-check (V1949) (cond ((= + V1949) (set shen.*occurs* true)) ((= - V1949) (set shen.*occurs* false)) (true (simple-error "occurs-check expects a + or a -.
+(defun occurs-check (V1948) (cond ((= + V1948) (set shen.*occurs* true)) ((= - V1948) (set shen.*occurs* false)) (true (simple-error "occurs-check expects a + or a -.
 "))))
 

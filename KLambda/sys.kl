@@ -1,203 +1,203 @@
-(defun thaw (V3515) (V3515))
+(defun thaw (V3509) (V3509))
 
-(defun eval (V3516) (eval-kl (shen.shen->kl (shen.process-applications (macroexpand V3516) (shen.find-types V3516)))))
+(defun eval (V3510) (eval-kl (shen.shen->kl (shen.process-applications (macroexpand V3510) (shen.find-types V3510)))))
 
-(defun external (V3517) (cond ((= null V3517) ()) (true (trap-error (get V3517 shen.external-symbols (value *property-vector*)) (lambda Z3518 (simple-error (cn "package " (shen.app V3517 " does not exist.
+(defun external (V3511) (cond ((= null V3511) ()) (true (trap-error (get V3511 shen.external-symbols (value *property-vector*)) (lambda Z3512 (simple-error (cn "package " (shen.app V3511 " does not exist.
 ;" shen.a))))))))
 
-(defun internal (V3519) (cond ((= null V3519) ()) (true (trap-error (get V3519 shen.internal-symbols (value *property-vector*)) (lambda Z3520 (simple-error (cn "package " (shen.app V3519 " does not exist.
+(defun internal (V3513) (cond ((= null V3513) ()) (true (trap-error (get V3513 shen.internal-symbols (value *property-vector*)) (lambda Z3514 (simple-error (cn "package " (shen.app V3513 " does not exist.
 ;" shen.a))))))))
 
-(defun fail-if (V3521 V3522) (if (V3521 V3522) (fail) V3522))
+(defun fail-if (V3515 V3516) (if (V3515 V3516) (fail) V3516))
 
-(defun @s (V3523 V3524) (cn V3523 V3524))
+(defun @s (V3517 V3518) (cn V3517 V3518))
 
 (defun tc? () (value shen.*tc*))
 
-(defun ps (V3525) (trap-error (get V3525 shen.source (value *property-vector*)) (lambda Z3526 (simple-error (shen.app V3525 " not found.
+(defun ps (V3519) (trap-error (get V3519 shen.source (value *property-vector*)) (lambda Z3520 (simple-error (shen.app V3519 " not found.
 " shen.a)))))
 
 (defun stinput () (value *stinput*))
 
-(defun vector (V3527) (let W3528 (absvector (+ V3527 1)) (let W3529 (address-> W3528 0 V3527) (let W3530 (if (= V3527 0) W3529 (shen.fillvector W3529 1 V3527 (fail))) W3530))))
+(defun vector (V3521) (let W3522 (absvector (+ V3521 1)) (let W3523 (address-> W3522 0 V3521) (let W3524 (if (= V3521 0) W3523 (shen.fillvector W3523 1 V3521 (fail))) W3524))))
 
-(defun shen.fillvector (V3532 V3533 V3534 V3535) (cond ((= V3533 V3534) (address-> V3532 V3534 V3535)) (true (shen.fillvector (address-> V3532 V3533 V3535) (+ 1 V3533) V3534 V3535))))
+(defun shen.fillvector (V3526 V3527 V3528 V3529) (cond ((= V3527 V3528) (address-> V3526 V3528 V3529)) (true (shen.fillvector (address-> V3526 V3527 V3529) (+ 1 V3527) V3528 V3529))))
 
-(defun vector? (V3536) (and (absvector? V3536) (trap-error (>= (<-address V3536 0) 0) (lambda Z3537 false))))
+(defun vector? (V3530) (and (absvector? V3530) (trap-error (>= (<-address V3530 0) 0) (lambda Z3531 false))))
 
-(defun vector-> (V3538 V3539 V3540) (if (= V3539 0) (simple-error "cannot access 0th element of a vector
-") (address-> V3538 V3539 V3540)))
+(defun vector-> (V3532 V3533 V3534) (if (= V3533 0) (simple-error "cannot access 0th element of a vector
+") (address-> V3532 V3533 V3534)))
 
-(defun <-vector (V3541 V3542) (if (= V3542 0) (simple-error "cannot access 0th element of a vector
-") (let W3543 (<-address V3541 V3542) (if (= W3543 (fail)) (simple-error "vector element not found
-") W3543))))
+(defun <-vector (V3535 V3536) (if (= V3536 0) (simple-error "cannot access 0th element of a vector
+") (let W3537 (<-address V3535 V3536) (if (= W3537 (fail)) (simple-error "vector element not found
+") W3537))))
 
-(defun shen.posint? (V3544) (and (integer? V3544) (>= V3544 0)))
+(defun shen.posint? (V3538) (and (integer? V3538) (>= V3538 0)))
 
-(defun limit (V3545) (<-address V3545 0))
+(defun limit (V3539) (<-address V3539 0))
 
-(defun symbol? (V3546) (cond ((or (boolean? V3546) (or (number? V3546) (or (string? V3546) (or (cons? V3546) (or (empty? V3546) (vector? V3546)))))) false) ((element? V3546 (cons { (cons } (cons (intern ":") (cons (intern ";") (cons (intern ",") ())))))) true) (true (trap-error (let W3547 (str V3546) (shen.analyse-symbol? W3547)) (lambda Z3548 false)))))
+(defun symbol? (V3540) (cond ((or (boolean? V3540) (or (number? V3540) (or (string? V3540) (or (cons? V3540) (or (empty? V3540) (vector? V3540)))))) false) ((element? V3540 (cons { (cons } (cons (intern ":") (cons (intern ";") (cons (intern ",") ())))))) true) (true (trap-error (let W3541 (str V3540) (shen.analyse-symbol? W3541)) (lambda Z3542 false)))))
 
-(defun shen.analyse-symbol? (V3551) (cond ((shen.+string? V3551) (and (shen.alpha? (string->n (hdstr V3551))) (shen.alphanums? (tlstr V3551)))) (true (simple-error "implementation error in shen.analyse-symbol?"))))
+(defun shen.analyse-symbol? (V3545) (cond ((shen.+string? V3545) (and (shen.alpha? (string->n (hdstr V3545))) (shen.alphanums? (tlstr V3545)))) (true (simple-error "implementation error in shen.analyse-symbol?"))))
 
-(defun shen.alphanums? (V3554) (cond ((= "" V3554) true) ((shen.+string? V3554) (let W3555 (string->n (hdstr V3554)) (and (or (shen.alpha? W3555) (shen.digit? W3555)) (shen.alphanums? (tlstr V3554))))) (true (simple-error "implementation error in shen.alphanums?"))))
+(defun shen.alphanums? (V3548) (cond ((= "" V3548) true) ((shen.+string? V3548) (let W3549 (string->n (hdstr V3548)) (and (or (shen.alpha? W3549) (shen.digit? W3549)) (shen.alphanums? (tlstr V3548))))) (true (simple-error "implementation error in shen.alphanums?"))))
 
-(defun variable? (V3556) (cond ((or (boolean? V3556) (or (number? V3556) (string? V3556))) false) (true (trap-error (let W3557 (str V3556) (shen.analyse-variable? W3557)) (lambda Z3558 false)))))
+(defun variable? (V3550) (cond ((or (boolean? V3550) (or (number? V3550) (string? V3550))) false) (true (trap-error (let W3551 (str V3550) (shen.analyse-variable? W3551)) (lambda Z3552 false)))))
 
-(defun shen.analyse-variable? (V3561) (cond ((shen.+string? V3561) (and (shen.uppercase? (string->n (hdstr V3561))) (shen.alphanums? (tlstr V3561)))) (true (simple-error "implementation error in shen.analyse-variable?"))))
+(defun shen.analyse-variable? (V3555) (cond ((shen.+string? V3555) (and (shen.uppercase? (string->n (hdstr V3555))) (shen.alphanums? (tlstr V3555)))) (true (simple-error "implementation error in shen.analyse-variable?"))))
 
-(defun gensym (V3562) (concat V3562 (set shen.*gensym* (+ 1 (value shen.*gensym*)))))
+(defun gensym (V3556) (concat V3556 (set shen.*gensym* (+ 1 (value shen.*gensym*)))))
 
-(defun concat (V3563 V3564) (intern (cn (str V3563) (str V3564))))
+(defun concat (V3557 V3558) (intern (cn (str V3557) (str V3558))))
 
-(defun @p (V3565 V3566) (let W3567 (absvector 3) (let W3568 (address-> W3567 0 shen.tuple) (let W3569 (address-> W3567 1 V3565) (let W3570 (address-> W3567 2 V3566) W3567)))))
+(defun @p (V3559 V3560) (let W3561 (absvector 3) (let W3562 (address-> W3561 0 shen.tuple) (let W3563 (address-> W3561 1 V3559) (let W3564 (address-> W3561 2 V3560) W3561)))))
 
-(defun fst (V3571) (<-address V3571 1))
+(defun fst (V3565) (<-address V3565 1))
 
-(defun snd (V3572) (<-address V3572 2))
+(defun snd (V3566) (<-address V3566 2))
 
-(defun tuple? (V3573) (trap-error (and (absvector? V3573) (= shen.tuple (<-address V3573 0))) (lambda Z3574 false)))
+(defun tuple? (V3567) (trap-error (and (absvector? V3567) (= shen.tuple (<-address V3567 0))) (lambda Z3568 false)))
 
-(defun append (V3579 V3580) (cond ((= () V3579) V3580) ((cons? V3579) (cons (hd V3579) (append (tl V3579) V3580))) (true (simple-error "attempt to append a non-list"))))
+(defun append (V3573 V3574) (cond ((= () V3573) V3574) ((cons? V3573) (cons (hd V3573) (append (tl V3573) V3574))) (true (simple-error "attempt to append a non-list"))))
 
-(defun @v (V3581 V3582) (let W3583 (limit V3582) (let W3584 (vector (+ W3583 1)) (let W3585 (vector-> W3584 1 V3581) (if (= W3583 0) W3585 (shen.@v-help V3582 1 W3583 W3585))))))
+(defun @v (V3575 V3576) (let W3577 (limit V3576) (let W3578 (vector (+ W3577 1)) (let W3579 (vector-> W3578 1 V3575) (if (= W3577 0) W3579 (shen.@v-help V3576 1 W3577 W3579))))))
 
-(defun shen.@v-help (V3587 V3588 V3589 V3590) (cond ((= V3588 V3589) (shen.copyfromvector V3587 V3590 V3589 (+ V3589 1))) (true (shen.@v-help V3587 (+ V3588 1) V3589 (shen.copyfromvector V3587 V3590 V3588 (+ V3588 1))))))
+(defun shen.@v-help (V3581 V3582 V3583 V3584) (cond ((= V3582 V3583) (shen.copyfromvector V3581 V3584 V3583 (+ V3583 1))) (true (shen.@v-help V3581 (+ V3582 1) V3583 (shen.copyfromvector V3581 V3584 V3582 (+ V3582 1))))))
 
-(defun shen.copyfromvector (V3591 V3592 V3593 V3594) (trap-error (vector-> V3592 V3594 (<-vector V3591 V3593)) (lambda Z3595 V3592)))
+(defun shen.copyfromvector (V3585 V3586 V3587 V3588) (trap-error (vector-> V3586 V3588 (<-vector V3585 V3587)) (lambda Z3589 V3586)))
 
-(defun hdv (V3596) (trap-error (<-vector V3596 1) (lambda Z3597 (simple-error "hdv needs a non-empty vector as an argument
+(defun hdv (V3590) (trap-error (<-vector V3590 1) (lambda Z3591 (simple-error "hdv needs a non-empty vector as an argument
 "))))
 
-(defun tlv (V3598) (let W3599 (limit V3598) (if (= W3599 0) (simple-error "cannot take the tail of the empty vector
-") (if (= W3599 1) (vector 0) (let W3600 (vector (- W3599 1)) (shen.tlv-help V3598 2 W3599 (vector (- W3599 1))))))))
+(defun tlv (V3592) (let W3593 (limit V3592) (if (= W3593 0) (simple-error "cannot take the tail of the empty vector
+") (if (= W3593 1) (vector 0) (let W3594 (vector (- W3593 1)) (shen.tlv-help V3592 2 W3593 (vector (- W3593 1))))))))
 
-(defun shen.tlv-help (V3602 V3603 V3604 V3605) (cond ((= V3603 V3604) (shen.copyfromvector V3602 V3605 V3604 (- V3604 1))) (true (shen.tlv-help V3602 (+ V3603 1) V3604 (shen.copyfromvector V3602 V3605 V3603 (- V3603 1))))))
+(defun shen.tlv-help (V3596 V3597 V3598 V3599) (cond ((= V3597 V3598) (shen.copyfromvector V3596 V3599 V3598 (- V3598 1))) (true (shen.tlv-help V3596 (+ V3597 1) V3598 (shen.copyfromvector V3596 V3599 V3597 (- V3597 1))))))
 
-(defun assoc (V3617 V3618) (cond ((= () V3618) ()) ((and (cons? V3618) (and (cons? (hd V3618)) (= V3617 (hd (hd V3618))))) (hd V3618)) ((cons? V3618) (assoc V3617 (tl V3618))) (true (simple-error "attempt to search a non-list with assoc
+(defun assoc (V3611 V3612) (cond ((= () V3612) ()) ((and (cons? V3612) (and (cons? (hd V3612)) (= V3611 (hd (hd V3612))))) (hd V3612)) ((cons? V3612) (assoc V3611 (tl V3612))) (true (simple-error "attempt to search a non-list with assoc
 "))))
 
-(defun boolean? (V3621) (cond ((= true V3621) true) ((= false V3621) true) (true false)))
+(defun boolean? (V3615) (cond ((= true V3615) true) ((= false V3615) true) (true false)))
 
-(defun nl (V3622) (cond ((= 0 V3622) 0) (true (do (pr "
-" (stoutput)) (nl (- V3622 1))))))
+(defun nl (V3616) (cond ((= 0 V3616) 0) (true (do (pr "
+" (stoutput)) (nl (- V3616 1))))))
 
-(defun difference (V3629 V3630) (cond ((= () V3629) ()) ((cons? V3629) (if (element? (hd V3629) V3630) (difference (tl V3629) V3630) (cons (hd V3629) (difference (tl V3629) V3630)))) (true (simple-error "attempt to find the difference with a non-list
+(defun difference (V3623 V3624) (cond ((= () V3623) ()) ((cons? V3623) (if (element? (hd V3623) V3624) (difference (tl V3623) V3624) (cons (hd V3623) (difference (tl V3623) V3624)))) (true (simple-error "attempt to find the difference with a non-list
 "))))
 
-(defun do (V3631 V3632) V3632)
+(defun do (V3625 V3626) V3626)
 
-(defun element? (V3644 V3645) (cond ((= () V3645) false) ((and (cons? V3645) (= V3644 (hd V3645))) true) ((cons? V3645) (element? V3644 (tl V3645))) (true (simple-error "attempt to find an element in a non-list
+(defun element? (V3638 V3639) (cond ((= () V3639) false) ((and (cons? V3639) (= V3638 (hd V3639))) true) ((cons? V3639) (element? V3638 (tl V3639))) (true (simple-error "attempt to find an element in a non-list
 "))))
 
-(defun empty? (V3648) (cond ((= () V3648) true) (true false)))
+(defun empty? (V3642) (cond ((= () V3642) true) (true false)))
 
-(defun fix (V3649 V3650) (shen.fix-help V3649 V3650 (V3649 V3650)))
+(defun fix (V3643 V3644) (shen.fix-help V3643 V3644 (V3643 V3644)))
 
-(defun shen.fix-help (V3656 V3657 V3658) (cond ((= V3657 V3658) V3658) (true (shen.fix-help V3656 V3658 (V3656 V3658)))))
+(defun shen.fix-help (V3650 V3651 V3652) (cond ((= V3651 V3652) V3652) (true (shen.fix-help V3650 V3652 (V3650 V3652)))))
 
-(defun put (V3659 V3660 V3661 V3662) (let W3663 (hash V3659 (limit V3662)) (let W3664 (trap-error (<-vector V3662 W3663) (lambda Z3665 ())) (let W3666 (vector-> V3662 W3663 (shen.change-pointer-value V3659 V3660 V3661 W3664)) V3661))))
+(defun put (V3653 V3654 V3655 V3656) (let W3657 (hash V3653 (limit V3656)) (let W3658 (trap-error (<-vector V3656 W3657) (lambda Z3659 ())) (let W3660 (vector-> V3656 W3657 (shen.change-pointer-value V3653 V3654 V3655 W3658)) V3655))))
 
-(defun unput (V3667 V3668 V3669) (let W3670 (hash V3667 (limit V3669)) (let W3671 (trap-error (<-vector V3669 W3670) (lambda Z3672 ())) (let W3673 (vector-> V3669 W3670 (shen.remove-pointer V3667 V3668 W3671)) V3667))))
+(defun unput (V3661 V3662 V3663) (let W3664 (hash V3661 (limit V3663)) (let W3665 (trap-error (<-vector V3663 W3664) (lambda Z3666 ())) (let W3667 (vector-> V3663 W3664 (shen.remove-pointer V3661 V3662 W3665)) V3661))))
 
-(defun shen.remove-pointer (V3684 V3685 V3686) (cond ((= () V3686) ()) ((and (cons? V3686) (and (cons? (hd V3686)) (and (cons? (hd (hd V3686))) (and (cons? (tl (hd (hd V3686)))) (and (= () (tl (tl (hd (hd V3686))))) (and (= V3685 (hd (tl (hd (hd V3686))))) (= V3684 (hd (hd (hd V3686)))))))))) (tl V3686)) ((cons? V3686) (cons (hd V3686) (shen.remove-pointer V3684 V3685 (tl V3686)))) (true (simple-error "implementation error in shen.remove-pointer"))))
+(defun shen.remove-pointer (V3678 V3679 V3680) (cond ((= () V3680) ()) ((and (cons? V3680) (and (cons? (hd V3680)) (and (cons? (hd (hd V3680))) (and (cons? (tl (hd (hd V3680)))) (and (= () (tl (tl (hd (hd V3680))))) (and (= V3679 (hd (tl (hd (hd V3680))))) (= V3678 (hd (hd (hd V3680)))))))))) (tl V3680)) ((cons? V3680) (cons (hd V3680) (shen.remove-pointer V3678 V3679 (tl V3680)))) (true (simple-error "implementation error in shen.remove-pointer"))))
 
-(defun shen.change-pointer-value (V3699 V3700 V3701 V3702) (cond ((= () V3702) (cons (cons (cons V3699 (cons V3700 ())) V3701) ())) ((and (cons? V3702) (and (cons? (hd V3702)) (and (cons? (hd (hd V3702))) (and (cons? (tl (hd (hd V3702)))) (and (= () (tl (tl (hd (hd V3702))))) (and (= V3700 (hd (tl (hd (hd V3702))))) (= V3699 (hd (hd (hd V3702)))))))))) (cons (cons (hd (hd V3702)) V3701) (tl V3702))) ((cons? V3702) (cons (hd V3702) (shen.change-pointer-value V3699 V3700 V3701 (tl V3702)))) (true (simple-error "implementation error in shen.change-pointer-value"))))
+(defun shen.change-pointer-value (V3693 V3694 V3695 V3696) (cond ((= () V3696) (cons (cons (cons V3693 (cons V3694 ())) V3695) ())) ((and (cons? V3696) (and (cons? (hd V3696)) (and (cons? (hd (hd V3696))) (and (cons? (tl (hd (hd V3696)))) (and (= () (tl (tl (hd (hd V3696))))) (and (= V3694 (hd (tl (hd (hd V3696))))) (= V3693 (hd (hd (hd V3696)))))))))) (cons (cons (hd (hd V3696)) V3695) (tl V3696))) ((cons? V3696) (cons (hd V3696) (shen.change-pointer-value V3693 V3694 V3695 (tl V3696)))) (true (simple-error "implementation error in shen.change-pointer-value"))))
 
-(defun get (V3703 V3704 V3705) (let W3706 (hash V3703 (limit V3705)) (let W3707 (trap-error (<-vector V3705 W3706) (lambda Z3708 (simple-error (shen.app V3703 (cn " has no attributes: " (shen.app V3704 "
-" shen.s)) shen.a)))) (let W3709 (assoc (cons V3703 (cons V3704 ())) W3707) (if (empty? W3709) (simple-error (cn "attribute " (shen.app V3704 (cn " not found for " (shen.app V3703 "
-" shen.s)) shen.s))) (tl W3709))))))
+(defun get (V3697 V3698 V3699) (let W3700 (hash V3697 (limit V3699)) (let W3701 (trap-error (<-vector V3699 W3700) (lambda Z3702 (simple-error (shen.app V3697 (cn " has no attributes: " (shen.app V3698 "
+" shen.s)) shen.a)))) (let W3703 (assoc (cons V3697 (cons V3698 ())) W3701) (if (empty? W3703) (simple-error (cn "attribute " (shen.app V3698 (cn " not found for " (shen.app V3697 "
+" shen.s)) shen.s))) (tl W3703))))))
 
-(defun hash (V3710 V3711) (let W3712 (shen.mod (shen.hashkey V3710) V3711) (if (= W3712 0) 1 W3712)))
+(defun hash (V3704 V3705) (let W3706 (shen.mod (shen.hashkey V3704) V3705) (if (= W3706 0) 1 W3706)))
 
-(defun shen.hashkey (V3713) (let W3714 (map (lambda Z3715 (string->n Z3715)) (explode V3713)) (shen.prodbutzero W3714 1)))
+(defun shen.hashkey (V3707) (let W3708 (map (lambda Z3709 (string->n Z3709)) (explode V3707)) (shen.prodbutzero W3708 1)))
 
-(defun shen.prodbutzero (V3716 V3717) (cond ((= () V3716) V3717) ((and (cons? V3716) (= 0 (hd V3716))) (shen.prodbutzero (tl V3716) V3717)) ((cons? V3716) (if (> V3717 10000000000) (shen.prodbutzero (tl V3716) (+ V3717 (hd V3716))) (shen.prodbutzero (tl V3716) (* V3717 (hd V3716))))) (true (simple-error "partial function shen.prodbutzero"))))
+(defun shen.prodbutzero (V3710 V3711) (cond ((= () V3710) V3711) ((and (cons? V3710) (= 0 (hd V3710))) (shen.prodbutzero (tl V3710) V3711)) ((cons? V3710) (if (> V3711 10000000000) (shen.prodbutzero (tl V3710) (+ V3711 (hd V3710))) (shen.prodbutzero (tl V3710) (* V3711 (hd V3710))))) (true (simple-error "partial function shen.prodbutzero"))))
 
-(defun shen.mod (V3718 V3719) (shen.modh V3718 (shen.multiples V3718 (cons V3719 ()))))
+(defun shen.mod (V3712 V3713) (shen.modh V3712 (shen.multiples V3712 (cons V3713 ()))))
 
-(defun shen.multiples (V3724 V3725) (cond ((and (cons? V3725) (> (hd V3725) V3724)) (tl V3725)) ((cons? V3725) (shen.multiples V3724 (cons (* 2 (hd V3725)) V3725))) (true (simple-error "implementation error in shen.multiples"))))
+(defun shen.multiples (V3718 V3719) (cond ((and (cons? V3719) (> (hd V3719) V3718)) (tl V3719)) ((cons? V3719) (shen.multiples V3718 (cons (* 2 (hd V3719)) V3719))) (true (simple-error "implementation error in shen.multiples"))))
 
-(defun shen.modh (V3732 V3733) (cond ((= 0 V3732) 0) ((= () V3733) V3732) ((and (cons? V3733) (> (hd V3733) V3732)) (if (empty? (tl V3733)) V3732 (shen.modh V3732 (tl V3733)))) ((cons? V3733) (shen.modh (- V3732 (hd V3733)) V3733)) (true (simple-error "implementation error in shen.modh"))))
+(defun shen.modh (V3726 V3727) (cond ((= 0 V3726) 0) ((= () V3727) V3726) ((and (cons? V3727) (> (hd V3727) V3726)) (if (empty? (tl V3727)) V3726 (shen.modh V3726 (tl V3727)))) ((cons? V3727) (shen.modh (- V3726 (hd V3727)) V3727)) (true (simple-error "implementation error in shen.modh"))))
 
-(defun sum (V3736) (cond ((= () V3736) 0) ((cons? V3736) (+ (hd V3736) (sum (tl V3736)))) (true (simple-error "attempt to sum a non-list
+(defun sum (V3730) (cond ((= () V3730) 0) ((cons? V3730) (+ (hd V3730) (sum (tl V3730)))) (true (simple-error "attempt to sum a non-list
 "))))
 
-(defun head (V3741) (cond ((cons? V3741) (hd V3741)) (true (simple-error "head expects a non-empty list
+(defun head (V3735) (cond ((cons? V3735) (hd V3735)) (true (simple-error "head expects a non-empty list
 "))))
 
-(defun tail (V3746) (cond ((cons? V3746) (tl V3746)) (true (simple-error "tail expects a non-empty list
+(defun tail (V3740) (cond ((cons? V3740) (tl V3740)) (true (simple-error "tail expects a non-empty list
 "))))
 
-(defun hdstr (V3747) (pos V3747 0))
+(defun hdstr (V3741) (pos V3741 0))
 
-(defun intersection (V3754 V3755) (cond ((= () V3754) ()) ((cons? V3754) (if (element? (hd V3754) V3755) (cons (hd V3754) (intersection (tl V3754) V3755)) (intersection (tl V3754) V3755))) (true (simple-error "attempt to find the intersection with a non-list
+(defun intersection (V3748 V3749) (cond ((= () V3748) ()) ((cons? V3748) (if (element? (hd V3748) V3749) (cons (hd V3748) (intersection (tl V3748) V3749)) (intersection (tl V3748) V3749))) (true (simple-error "attempt to find the intersection with a non-list
 "))))
 
-(defun reverse (V3756) (shen.reverse-help V3756 ()))
+(defun reverse (V3750) (shen.reverse-help V3750 ()))
 
-(defun shen.reverse-help (V3761 V3762) (cond ((= () V3761) V3762) ((cons? V3761) (shen.reverse-help (tl V3761) (cons (hd V3761) V3762))) (true (simple-error "attempt to reverse a non-list
+(defun shen.reverse-help (V3755 V3756) (cond ((= () V3755) V3756) ((cons? V3755) (shen.reverse-help (tl V3755) (cons (hd V3755) V3756))) (true (simple-error "attempt to reverse a non-list
 "))))
 
-(defun union (V3767 V3768) (cond ((= () V3767) V3768) ((cons? V3767) (if (element? (hd V3767) V3768) (union (tl V3767) V3768) (cons (hd V3767) (union (tl V3767) V3768)))) (true (simple-error "attempt to find the union with a non-list
+(defun union (V3761 V3762) (cond ((= () V3761) V3762) ((cons? V3761) (if (element? (hd V3761) V3762) (union (tl V3761) V3762) (cons (hd V3761) (union (tl V3761) V3762)))) (true (simple-error "attempt to find the union with a non-list
 "))))
 
-(defun y-or-n? (V3769) (let W3770 (pr (shen.proc-nl V3769) (stoutput)) (let W3771 (pr " (y/n) " (stoutput)) (let W3772 (shen.app (read (stinput)) "" shen.s) (if (= "y" W3772) true (if (= "n" W3772) false (do (pr "please answer y or n
-" (stoutput)) (y-or-n? V3769))))))))
+(defun y-or-n? (V3763) (let W3764 (pr (shen.proc-nl V3763) (stoutput)) (let W3765 (pr " (y/n) " (stoutput)) (let W3766 (shen.app (read (stinput)) "" shen.s) (if (= "y" W3766) true (if (= "n" W3766) false (do (pr "please answer y or n
+" (stoutput)) (y-or-n? V3763))))))))
 
-(defun not (V3773) (if V3773 false true))
+(defun not (V3767) (if V3767 false true))
 
 (defun abort () (simple-error ""))
 
-(defun subst (V3779 V3780 V3781) (cond ((= V3780 V3781) V3779) ((cons? V3781) (cons (subst V3779 V3780 (hd V3781)) (subst V3779 V3780 (tl V3781)))) (true V3781)))
+(defun subst (V3773 V3774 V3775) (cond ((= V3774 V3775) V3773) ((cons? V3775) (cons (subst V3773 V3774 (hd V3775)) (subst V3773 V3774 (tl V3775)))) (true V3775)))
 
-(defun explode (V3782) (shen.explode-h (shen.app V3782 "" shen.a)))
+(defun explode (V3776) (shen.explode-h (shen.app V3776 "" shen.a)))
 
-(defun shen.explode-h (V3785) (cond ((= "" V3785) ()) ((shen.+string? V3785) (cons (hdstr V3785) (shen.explode-h (tlstr V3785)))) (true (simple-error "implementation error in explode-h"))))
+(defun shen.explode-h (V3779) (cond ((= "" V3779) ()) ((shen.+string? V3779) (cons (hdstr V3779) (shen.explode-h (tlstr V3779)))) (true (simple-error "implementation error in explode-h"))))
 
-(defun cd (V3786) (set *home-directory* (if (= V3786 "") "" (shen.app V3786 "/" shen.a))))
+(defun cd (V3780) (set *home-directory* (if (= V3780 "") "" (shen.app V3780 "/" shen.a))))
 
-(defun map (V3787 V3788) (shen.map-h V3787 V3788 ()))
+(defun map (V3781 V3782) (shen.map-h V3781 V3782 ()))
 
-(defun shen.map-h (V3789 V3790 V3791) (cond ((= () V3790) (reverse V3791)) ((cons? V3790) (shen.map-h V3789 (tl V3790) (cons (V3789 (hd V3790)) V3791))) (true (simple-error "partial function shen.map-h"))))
+(defun shen.map-h (V3783 V3784 V3785) (cond ((= () V3784) (reverse V3785)) ((cons? V3784) (shen.map-h V3783 (tl V3784) (cons (V3783 (hd V3784)) V3785))) (true (simple-error "partial function shen.map-h"))))
 
-(defun length (V3792) (shen.length-h V3792 0))
+(defun length (V3786) (shen.length-h V3786 0))
 
-(defun shen.length-h (V3797 V3798) (cond ((= () V3797) V3798) (true (shen.length-h (tl V3797) (+ V3798 1)))))
+(defun shen.length-h (V3791 V3792) (cond ((= () V3791) V3792) (true (shen.length-h (tl V3791) (+ V3792 1)))))
 
-(defun occurrences (V3804 V3805) (cond ((= V3804 V3805) 1) ((cons? V3805) (+ (occurrences V3804 (hd V3805)) (occurrences V3804 (tl V3805)))) (true 0)))
+(defun occurrences (V3798 V3799) (cond ((= V3798 V3799) 1) ((cons? V3799) (+ (occurrences V3798 (hd V3799)) (occurrences V3798 (tl V3799)))) (true 0)))
 
-(defun nth (V3810 V3811) (cond ((and (= 1 V3810) (cons? V3811)) (hd V3811)) ((cons? V3811) (nth (- V3810 1) (tl V3811))) (true (simple-error (cn "nth applied to " (shen.app V3810 (cn ", " (shen.app V3811 "
+(defun nth (V3804 V3805) (cond ((and (= 1 V3804) (cons? V3805)) (hd V3805)) ((cons? V3805) (nth (- V3804 1) (tl V3805))) (true (simple-error (cn "nth applied to " (shen.app V3804 (cn ", " (shen.app V3805 "
 " shen.a)) shen.a))))))
 
-(defun integer? (V3812) (and (number? V3812) (let W3813 (shen.abs V3812) (shen.integer-test? W3813 (shen.magless W3813 1)))))
+(defun integer? (V3806) (and (number? V3806) (let W3807 (shen.abs V3806) (shen.integer-test? W3807 (shen.magless W3807 1)))))
 
-(defun shen.abs (V3814) (if (> V3814 0) V3814 (- 0 V3814)))
+(defun shen.abs (V3808) (if (> V3808 0) V3808 (- 0 V3808)))
 
-(defun shen.magless (V3815 V3816) (let W3817 (* V3816 2) (if (> W3817 V3815) V3816 (shen.magless V3815 W3817))))
+(defun shen.magless (V3809 V3810) (let W3811 (* V3810 2) (if (> W3811 V3809) V3810 (shen.magless V3809 W3811))))
 
-(defun shen.integer-test? (V3821 V3822) (cond ((= 0 V3821) true) ((> 1 V3821) false) (true (let W3823 (- V3821 V3822) (if (> 0 W3823) (integer? V3821) (shen.integer-test? W3823 V3822))))))
+(defun shen.integer-test? (V3815 V3816) (cond ((= 0 V3815) true) ((> 1 V3815) false) (true (let W3817 (- V3815 V3816) (if (> 0 W3817) (integer? V3815) (shen.integer-test? W3817 V3816))))))
 
-(defun mapcan (V3830 V3831) (cond ((= () V3831) ()) ((cons? V3831) (append (V3830 (hd V3831)) (mapcan V3830 (tl V3831)))) (true (simple-error "attempt to mapcan over a non-list
+(defun mapcan (V3824 V3825) (cond ((= () V3825) ()) ((cons? V3825) (append (V3824 (hd V3825)) (mapcan V3824 (tl V3825)))) (true (simple-error "attempt to mapcan over a non-list
 "))))
 
-(defun == (V3837 V3838) (cond ((= V3837 V3838) true) (true false)))
+(defun == (V3831 V3832) (cond ((= V3831 V3832) true) (true false)))
 
-(defun bound? (V3839) (and (symbol? V3839) (let W3840 (trap-error (value V3839) (lambda Z3841 shen.this-symbol-is-unbound)) (if (= W3840 shen.this-symbol-is-unbound) false true))))
+(defun bound? (V3833) (and (symbol? V3833) (let W3834 (trap-error (value V3833) (lambda Z3835 shen.this-symbol-is-unbound)) (if (= W3834 shen.this-symbol-is-unbound) false true))))
 
-(defun shen.string->bytes (V3842) (cond ((= "" V3842) ()) (true (cons (string->n (pos V3842 0)) (shen.string->bytes (tlstr V3842))))))
+(defun shen.string->bytes (V3836) (cond ((= "" V3836) ()) (true (cons (string->n (pos V3836 0)) (shen.string->bytes (tlstr V3836))))))
 
-(defun maxinferences (V3843) (set shen.*maxinferences* V3843))
+(defun maxinferences (V3837) (set shen.*maxinferences* V3837))
 
 (defun inferences () (value shen.*infs*))
 
-(defun protect (V3844) V3844)
+(defun protect (V3838) V3838)
 
 (defun stoutput () (value *stoutput*))
 
-(defun string->symbol (V3845) (let W3846 (intern V3845) (if (symbol? W3846) W3846 (simple-error (cn "cannot intern " (shen.app V3845 " to a symbol" shen.s))))))
+(defun string->symbol (V3839) (let W3840 (intern V3839) (if (symbol? W3840) W3840 (simple-error (cn "cannot intern " (shen.app V3839 " to a symbol" shen.s))))))
 
-(defun optimise (V3849) (cond ((= + V3849) (set shen.*optimise* true)) ((= - V3849) (set shen.*optimise* false)) (true (simple-error "optimise expects a + or a -.
+(defun optimise (V3843) (cond ((= + V3843) (set shen.*optimise* true)) ((= - V3843) (set shen.*optimise* false)) (true (simple-error "optimise expects a + or a -.
 "))))
 
 (defun os () (value *os*))
@@ -214,26 +214,26 @@
 
 (defun release () (value *release*))
 
-(defun package? (V3850) (cond ((= null V3850) true) (true (trap-error (do (external V3850) true) (lambda Z3851 false)))))
+(defun package? (V3844) (cond ((= null V3844) true) (true (trap-error (do (external V3844) true) (lambda Z3845 false)))))
 
-(defun fail () shen.fail!)(defun enable-type-theory (V3854) (cond ((= + V3854) (set shen.*shen-type-theory-enabled?* true)) ((= - V3854) (set shen.*shen-type-theory-enabled?* false)) (true (simple-error "enable-type-theory expects a + or a -
+(defun fail () shen.fail!)(defun enable-type-theory (V3848) (cond ((= + V3848) (set shen.*shen-type-theory-enabled?* true)) ((= - V3848) (set shen.*shen-type-theory-enabled?* false)) (true (simple-error "enable-type-theory expects a + or a -
 "))))
 
-(defun tc (V3857) (cond ((= + V3857) (set shen.*tc* true)) ((= - V3857) (set shen.*tc* false)) (true (simple-error "tc expects a + or -"))))
+(defun tc (V3851) (cond ((= + V3851) (set shen.*tc* true)) ((= - V3851) (set shen.*tc* false)) (true (simple-error "tc expects a + or -"))))
 
-(defun destroy (V3858) (do (set shen.*sigf* (shen.unassoc V3858 (value shen.*sigf*))) V3858))
+(defun destroy (V3852) (do (set shen.*sigf* (shen.unassoc V3852 (value shen.*sigf*))) V3852))
 
-(defun shen.unassoc (V3868 V3869) (cond ((= () V3869) ()) ((and (cons? V3869) (and (cons? (hd V3869)) (= V3868 (hd (hd V3869))))) (tl V3869)) ((cons? V3869) (cons (hd V3869) (shen.unassoc V3868 (tl V3869)))) (true (simple-error "implementation error in shen.unassoc"))))
+(defun shen.unassoc (V3862 V3863) (cond ((= () V3863) ()) ((and (cons? V3863) (and (cons? (hd V3863)) (= V3862 (hd (hd V3863))))) (tl V3863)) ((cons? V3863) (cons (hd V3863) (shen.unassoc V3862 (tl V3863)))) (true (simple-error "implementation error in shen.unassoc"))))
 
-(defun in-package (V3870) (if (package? V3870) (set shen.*package* V3870) (simple-error (cn "package " (shen.app V3870 " does not exist
+(defun in-package (V3864) (if (package? V3864) (set shen.*package* V3864) (simple-error (cn "package " (shen.app V3864 " does not exist
 " shen.a)))))
 
-(defun write-to-file (V3871 V3872) (let W3873 (open V3871 out) (let W3874 (if (string? V3872) V3872 (shen.app V3872 "" shen.s)) (let W3875 (pr W3874 W3873) (let W3876 (close W3873) V3872)))))
+(defun write-to-file (V3865 V3866) (let W3867 (open V3865 out) (let W3868 (if (string? V3866) V3866 (shen.app V3866 "" shen.s)) (let W3869 (pr W3868 W3867) (let W3870 (close W3867) V3866)))))
 
 (defun fresh () (shen.freshterm (gensym shen.t)))
 
-(defun update-lambda-table (V3877 V3878) (let W3879 (put V3877 arity V3878 (value *property-vector*)) (let W3880 (shen.lambda-entry V3877) (let W3881 (set shen.*lambdatable* (cons W3880 (value shen.*lambdatable*))) V3877))))
+(defun update-lambda-table (V3871 V3872) (let W3873 (put V3871 arity V3872 (value *property-vector*)) (let W3874 (shen.lambda-entry V3871) (let W3875 (set shen.*lambdatable* (cons W3874 (value shen.*lambdatable*))) V3871))))
 
-(defun specialise (V3884 V3885) (cond ((= 0 V3885) (do (set shen.*special* (remove V3884 (value shen.*special*))) (do (set shen.*extraspecial* (remove V3884 (value shen.*extraspecial*))) V3884))) ((= 1 V3885) (do (set shen.*special* (adjoin V3884 (value shen.*special*))) (do (set shen.*extraspecial* (remove V3884 (value shen.*extraspecial*))) V3884))) ((= 2 V3885) (do (set shen.*special* (remove V3884 (value shen.*special*))) (do (set shen.*extraspecial* (adjoin V3884 (value shen.*extraspecial*))) V3884))) (true (simple-error "specialise requires values of 0, 1 or 2
+(defun specialise (V3878 V3879) (cond ((= 0 V3879) (do (set shen.*special* (remove V3878 (value shen.*special*))) (do (set shen.*extraspecial* (remove V3878 (value shen.*extraspecial*))) V3878))) ((= 1 V3879) (do (set shen.*special* (adjoin V3878 (value shen.*special*))) (do (set shen.*extraspecial* (remove V3878 (value shen.*extraspecial*))) V3878))) ((= 2 V3879) (do (set shen.*special* (remove V3878 (value shen.*special*))) (do (set shen.*extraspecial* (adjoin V3878 (value shen.*extraspecial*))) V3878))) (true (simple-error "specialise requires values of 0, 1 or 2
 "))))
 
