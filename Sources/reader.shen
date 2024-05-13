@@ -550,11 +550,7 @@
   _ -> false)                         
                          
 (define shen-call?
-   F -> (and (symbol? F) (internal-to-shen? (str F))))
-   
-(define internal-to-shen?
-  (@s "shen." _) -> true
-  _ -> false)                           
+   F -> (and (symbol? F) (internal-to-shen? (str F))))                  
                   
 (define application? 
   [protect _] -> false
