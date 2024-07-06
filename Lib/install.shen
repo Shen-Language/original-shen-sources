@@ -33,14 +33,32 @@
 (load "IO/files.shen")
 (load "Tuples/tuples.shen")
 (load "package-stlib.shen")
+(tc -)
 
-\\ optional - all external functions of the standard library are declared as system functions
-\\(let External (external stlib)
- \\    ExternalF (filter (/. X (> (arity X) -1)) External)
- \\    Systemf (map (fn systemf) ExternalF)
-  \\   ok)
+(cd "Lib/Tk")
+(load "loadme.shen")
+
+(tc -)
+(cd "Lib/Concurrency")
+(load "concurrency.dtype")
+(tc +)
+(load "concurrency.shen")
+
+(tc -)
+(cd "Lib/IDE")
+(load "idedec.shen")
+(tc +)
+(load "ide.shen")
+(tk.types -)  
+
+\\ all external functions of the standard library are declared as system functions
+(let External  (external stlib)
+     ExternalF (filter (/. X (> (arity X) -1)) External)
+     Systemf   (map (fn systemf) ExternalF)
+     ok)
     
 (preclude-all-but [])
 (tc -)
- 
+(set shen.*userdefs* [])
+(cd "") 
 
