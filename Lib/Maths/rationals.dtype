@@ -1,4 +1,4 @@
-(package rational [r# rational? numerator denominator]
+(package rational [r# rational? rational numerator denominator]
 
 (define r#
   N D -> (let V (absvector 3)

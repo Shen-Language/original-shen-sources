@@ -97,10 +97,22 @@
 
 (DEFUN trace (F) (EVAL (READ-FROM-STRING (FORMAT NIL "(TRACE ~A)" F))))
 
-(cd "StLib")
+(cd "Lib")
 (load "install.shen")
 (cd "")
 (tc '-)
+
+#+SBCL
+(DEFUN thread (Lazy) (SB-THREAD:MAKE-THREAD Lazy))
+
+#+SBCL
+(DEFUN terminate (Thread) (trap-error (SB-THREAD:TERMINATE-THREAD Thread) (LAMBDA (E) Thread)))
+
+#+SBCL
+(update-lambda-table 'thread 1)
+
+#+SBCL
+(update-lambda-table 'terminate 1)
 
 #+SBCL
 (SAVE-LISP-AND-DIE "sbcl-shen.exe" :SAVE-RUNTIME-OPTIONS T :EXECUTABLE T :TOPLEVEL 'shen.shen)
