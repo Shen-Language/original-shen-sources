@@ -62,7 +62,7 @@
 
 (defun shen.free-variable? (V713 V714) (and (variable? V713) (not (element? V713 V714))))
 
-(defun shen.record-kl (V715 V716) (put V715 shen.source V716 (value *property-vector*)))
+(defun shen.record-kl (V715 V716) (do (set shen.*userdefs* (adjoin V715 (value shen.*userdefs*))) (put V715 shen.source V716 (value *property-vector*))))
 
 (defun shen.compile-to-kl (V717 V718 V719) (let W720 (shen.parameters V719) (let W721 (shen.scan-body V717 (shen.kl-body V718 W720)) (let W722 (cons defun (cons V717 (cons W720 (cons (shen.cond-form W721) ())))) W722))))
 
