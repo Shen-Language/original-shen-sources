@@ -1,3 +1,8 @@
+To install TCL/tk
+_________________
+
+Use https://www.activestate.com/products/tcl/
+
 To install under SBCL/Windows *without* TCL/tk
 ____________________________________________
 
@@ -10,7 +15,8 @@ The executable sbcl-shen.exe will be created.
 To install under SBCL/Windows *with* TCL/tk
 ____________________________________________
 
-To run Shen/tk under Windows; install TCL/tk.  
+To run Shen/tk under Windows; install TCL/tk. 
+Start SBCL. 
 
 Enter (load "install+tk.lsp").
 
@@ -19,6 +25,13 @@ The executable sbcl-shen+tk.exe will be created.
 Edit the file shen-tk.bat and replace the pathnames in 
 the second line to those suitable for your installation.
 **Click on this batch file to invoke Shen/tk.**
+
+Now go to Lib and look in the file Tk/root.tcl.  You will see two lines.
+
+set in {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/shen-to-tcl.txt} 
+set out {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/tcl-to-shen.txt}
+
+Change the pathnames to your installation.
 
 IMPORTANT!
 *******************************************************

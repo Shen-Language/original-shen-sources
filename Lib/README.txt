@@ -13,7 +13,7 @@ In order to run Shen/tk you need to install TCL/tk. We recommend Active State TC
 non-commercial applications.
 
 1. Create two empty text files shen-to-tcl.txt and tcl-to-shen.txt in the home directory.  
-2. Now go to StLib and look in the file Tk/root.tcl.  You will see two lines.
+2. Now go to Lib and look in the file Tk/root.tcl.  You will see two lines.
 
 set in {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/shen-to-tcl.txt} 
 set out {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/tcl-to-shen.txt}
