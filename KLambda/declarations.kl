@@ -50,7 +50,7 @@
 
 (set shen.*optimise* false)
 
-(set *version* "39")
+(set *version* "39.1")
 
 (set shen.*names* ())
 
