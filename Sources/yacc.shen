@@ -142,7 +142,7 @@
                    [parse-failure]
                    (let Continue [let Remainder [in-> TryParse]
                                       (yacc-syntax Type Remainder Syntax Semantics)]
-                        (if (or (prolog-occurs? NonTerminal Semantics) (prolog-occurs? Act Semantics))
+                        (if (or (occurs-check? NonTerminal Semantics) (occurs-check? Act Semantics))
                             [let Act [<-out TryParse] Continue]
                             Continue))]]))
                            
@@ -152,7 +152,7 @@
                [if [cons? Input]
                    (let Continue [let Remainder [tail Input] 
                                       (yacc-syntax Type Remainder Syntax Semantics)]
-                        (if (prolog-occurs? Variable Semantics)
+                        (if (occurs-check? Variable Semantics)
                             [let Variable [head Input] Continue]
                             Continue))
                [parse-failure]]))

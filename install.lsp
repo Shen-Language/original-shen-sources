@@ -97,10 +97,11 @@
 
 (DEFUN trace (F) (EVAL (READ-FROM-STRING (FORMAT NIL "(TRACE ~A)" F))))
 
-(cd "Lib")
-(load "install.shen")
-(cd "")
-(tc '-)
+(IF (Y-OR-N-P "Load Shen Library? ")
+    (PROGN (cd "Lib")
+           (load "install.shen")
+           (cd "")
+           (tc '-)))
 
 #+SBCL
 (DEFUN thread (Lazy) (SB-THREAD:MAKE-THREAD Lazy))

@@ -217,6 +217,8 @@
                                             MaxPEntry 
                                             CoresEntry)                           
            done))
+
+\\(spy +)
  
 (define compute-settings
    {button --> button --> button --> button --> button --> button --> button --> button -->

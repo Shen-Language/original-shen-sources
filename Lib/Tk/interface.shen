@@ -5,17 +5,28 @@
 (set *suspend?* false)
 
 (define shen->tcl
-  String -> (let Home    (value *home-directory*)
-                 NewHome (set *home-directory* "")
-                 Sink    (open (value *out*) out)
+  String -> (let Sink    (open-absolute (value *out*) out)
                  Write   (pr (cn String " eot") Sink)
                  Close   (close Sink)
-                 ReHome  (set *home-directory* Home)
                  String)                 where (ready?)
   String -> (shen->tcl String))
   
 (define ready?
-  -> (empty? (read-file (value *out*))))                 
+  -> (empty? (read-file-absolute (value *out*))))
+  
+(define open-absolute
+  File Direction -> (let Home    (value *home-directory*)
+                         NewHome (set *home-directory* "")
+                         Open    (open File Direction)
+                         ReSet   (set *home-directory* Home)
+                         Open))
+                         
+(define read-file-absolute
+  File -> (let Home    (value *home-directory*)
+               NewHome (set *home-directory* "")
+               Read    (read-file File)
+               ReSet   (set *home-directory* Home)
+               Read))                                            
   
 (define tcl->shen
   -> (tcl->shen-loop (tcl->shen-no-hang)))
@@ -25,14 +36,14 @@
   X    -> (eval X))  
   
 (define tcl->shen-no-hang
-  -> (let Command  (strip-eot (read-file (value *in*)))
-              (if (empty? Command)
-                  skip
-                  (let Flush (flush)
-                       Command))))
+  -> (let Command (strip-eot (read-file-absolute (value *in*)))
+          (if (empty? Command)
+              skip
+              (let Flush (flush)
+              Command))))
                        
 (define flush
-  -> (let Sink  (open (value *in*) out)
+  -> (let Sink  (open-absolute (value *in*) out)
           Write (pr "" Sink)
           (close Sink)))
           

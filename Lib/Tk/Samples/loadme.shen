@@ -11,8 +11,8 @@
                       .calculator.buttons.rparen .calculator.buttons.=])
 
 (tc -)
-(load "C:/Users/shend/OneDrive/Desktop/Shen/S39/Lib/Tk/Samples/Calculator/wo-types.shen")
+(load "C:/Users/shend/OneDrive/Desktop/Shen/S39/Lib/Tk/Samples/wo-types.shen")
 (tk.types +)
 (tc +)
-(load "C:/Users/shend/OneDrive/Desktop/Shen/S39/Lib/Tk/Samples/Calculator/calculator.shen")
+(load "C:/Users/shend/OneDrive/Desktop/Shen/S39/Lib/Tk/Samples/calculator.shen")
 (tk.types -))

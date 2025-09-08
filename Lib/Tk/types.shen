@@ -21,11 +21,15 @@
      
     Canvas : canvas; Shape : shape; Coor : (list number); Options : (options Shape);
     ________________________________________________________________________________
-    (my-draw Canvas Shape Coor Options) : symbol;
+    (my-draw Canvas Shape Coor Options) : (instance Shape);
     
-    if (element? Shape [line arc rectangle oval polygon])
+    if (element? Shape [line arc rectangle oval polygon text])
     _____________________________________________________
     Shape : shape;
+    
+    if (event? Event)
+    __________________
+    Event : event;
     
     if (color? C)
     _______________
@@ -773,29 +777,37 @@
     -icon : (attribute messagebox symbol);)
     
 (datatype drawing
-    
+
+    Shape : shape;
     ______________________________
-    -fill : (attribute arc color);
+    -tag : (attribute Shape string);
     
-    __________________________________
-    -outline : (attribute draw color);
+    Shape : shape;
+    ______________________________
+    -tag : (attribute Shape symbol);
+    
+    Shape : shape;
+    ______________________________
+    -outline : (attribute Shape color);
+   
+    Shape : shape;
+    ______________________________
+    -fill : (attribute Shape color);
     
     ________________________________
-    -color : (attribute draw color);
-    
-    ________________________________
-    -arrow : (attribute draw arrow);    
-        
-    _________________________________
-    -start : (attribute draw number);
-    
-    _________________________________
-    -extent : (attribute draw number);)
+    -arrow : (attribute line arrow);)
     
 (datatype winfos
 
+   if (element? X [exists height width ismapped pointerx
+                   pointery reqheight reqwidth rootx rooty screenheight 
+                   screenwidth viewable x y])  
    _________________________________
-   exists : (attribute winfo number);)    
+   X : (attribute winfo number);
+   
+   if (element? X [manager name parent toplevel])  
+   ______________________________________________
+   X : (attribute winfo symbol);)    
    
 (define widgetclass
   W -> (trap-error (get W class) (/. E void)))  
@@ -965,12 +977,39 @@
   _ -> false)
   
 (define hex?
-  D -> (element? D [($ "ABCDEF1234567890")]))
+  D -> (element? D [($ "abcdefABCDEF1234567890")]))
   
 (define types
   +  -> (include [general buttons labels frames windows entries texts 
                   packing grids canvases messageboxes fonts drawing winfos])
   -  -> (preclude [general buttons labels frames windows entries texts 
                    packing grids canvases messageboxes fonts drawing winfos]))
+                   
+(define event?
+    X -> (and (symbol? X) (compile (fn <complex-event>) (explode X))))
+    
+  (defcc <complex-event>
+     "<" <events> ">" := true;
+      <!>             := false;)
+      
+  (defcc <events>
+     <event> "-" <events> := skip;
+     <event>              := skip;)
+     
+   (defcc <event>
+      ($ Alt) := skip; 
+      ($ Control) := skip; 
+      ($ Delete) := skip; 
+      ($ Shift) := skip; 
+      ($ Lock) := skip; 
+      ($ Meta) := skip; 
+      ($ Double) := skip; 
+      ($ Triple) := skip; 
+      ($ Button-1) := skip; 
+      ($ Button-2) := skip; 
+      ($ Button-3) := skip; 
+      ($ Button-4) := skip; 
+      ($ Button-5) := skip; 
+      X := skip  where (element? X [($ abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]);)                    
   
  )
