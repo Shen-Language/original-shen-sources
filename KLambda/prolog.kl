@@ -166,11 +166,11 @@
 
 (defun shen.prolog-vector-size (V1768) (if (and (integer? V1768) (> V1768 0)) (set shen.*size-prolog-vector* V1768) (simple-error (cn "prolog vector size: size should be a positive integer; not " (shen.app V1768 "" shen.a)))))
 
-(defun shen.lzy=! (V1780 V1781 V1782 V1783) (cond ((= V1780 V1781) (thaw V1783)) ((and (shen.pvar? V1780) (not (shen.prolog-occurs? V1780 (shen.deref V1781 V1782)))) (shen.bind! V1780 V1781 V1782 V1783)) ((and (shen.pvar? V1781) (not (shen.prolog-occurs? V1781 (shen.deref V1780 V1782)))) (shen.bind! V1781 V1780 V1782 V1783)) ((and (cons? V1780) (cons? V1781)) (shen.lzy=! (shen.lazyderef (hd V1780) V1782) (shen.lazyderef (hd V1781) V1782) V1782 (freeze (shen.lzy=! (shen.lazyderef (tl V1780) V1782) (shen.lazyderef (tl V1781) V1782) V1782 V1783)))) (true false)))
+(defun shen.lzy=! (V1780 V1781 V1782 V1783) (cond ((= V1780 V1781) (thaw V1783)) ((and (shen.pvar? V1780) (not (shen.occurs-check? V1780 (shen.deref V1781 V1782)))) (shen.bind! V1780 V1781 V1782 V1783)) ((and (shen.pvar? V1781) (not (shen.occurs-check? V1781 (shen.deref V1780 V1782)))) (shen.bind! V1781 V1780 V1782 V1783)) ((and (cons? V1780) (cons? V1781)) (shen.lzy=! (shen.lazyderef (hd V1780) V1782) (shen.lazyderef (hd V1781) V1782) V1782 (freeze (shen.lzy=! (shen.lazyderef (tl V1780) V1782) (shen.lazyderef (tl V1781) V1782) V1782 V1783)))) (true false)))
 
 (defun shen.lzy= (V1795 V1796 V1797 V1798) (cond ((= V1795 V1796) (thaw V1798)) ((shen.pvar? V1795) (shen.bind! V1795 V1796 V1797 V1798)) ((shen.pvar? V1796) (shen.bind! V1796 V1795 V1797 V1798)) ((and (cons? V1795) (cons? V1796)) (shen.lzy= (shen.lazyderef (hd V1795) V1797) (shen.lazyderef (hd V1796) V1797) V1797 (freeze (shen.lzy= (shen.lazyderef (tl V1795) V1797) (shen.lazyderef (tl V1796) V1797) V1797 V1798)))) (true false)))
 
-(defun shen.prolog-occurs? (V1804 V1805) (cond ((= V1804 V1805) true) ((cons? V1805) (or (shen.prolog-occurs? V1804 (hd V1805)) (shen.prolog-occurs? V1804 (tl V1805)))) (true false)))
+(defun shen.occurs-check? (V1804 V1805) (cond ((= V1804 V1805) true) ((cons? V1805) (or (shen.occurs-check? V1804 (hd V1805)) (shen.occurs-check? V1804 (tl V1805)))) (true false)))
 
 (defun call (V1806 V1807 V1808 V1809 V1810) ((((V1806 V1807) V1808) V1809) V1810))
 
