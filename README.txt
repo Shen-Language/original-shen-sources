@@ -1,47 +1,62 @@
-To install TCL/tk
-_________________
+To install under SBCL / Windows *without* Tcl/Tk
+_______________________________________________
 
-Use https://www.activestate.com/products/tcl/
+1. Start SBCL.
 
-To install under SBCL/Windows *without* TCL/tk
-____________________________________________
+2. Enter:
+   (load "install.lsp")
 
-Start SBCL
+3. The executable `sbcl-shen.exe` will be created.
 
-Enter (load "install.lsp").  
+During installation you will be asked whether to create an image
+*with* or *without* the Standard Library.
 
-The executable sbcl-shen.exe will be created.
+- Choose *with* unless you intend to build an image to compile
+  the Shen kernel itself.
+- Choose *without* only for kernel development.
 
-To install under SBCL/Windows *with* TCL/tk
-____________________________________________
 
-To run Shen/tk under Windows; install TCL/tk. 
-Start SBCL. 
+To install under SBCL / Windows *with* Tcl/Tk
+_____________________________________________
 
-Enter (load "install+tk.lsp").
+1. Install Tcl/Tk for Windows.
 
-The executable sbcl-shen+tk.exe will be created.
+   Shen/tk was developed using the free ActiveState
+   implementation of Tcl/Tk.
 
-Edit the file shen-tk.bat and replace the pathnames in 
-the second line to those suitable for your installation.
-**Click on this batch file to invoke Shen/tk.**
+3. Start SBCL and enter:
+   (load "install-tk.lsp")
 
-Now go to Lib and look in the file Tk/root.tcl.  You will see two lines.
+4.  You will be asked during installation to nominate a 
+    writable directory in which Shen/tk transaction files 
+    will be stored.
+    
+5. The executable `sbcl-shen+tk.exe` will be created.  
 
-set in {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/shen-to-tcl.txt} 
-set out {C:/Users/shend/OneDrive/Desktop/Shen/S38.3/tcl-to-shen.txt}
+6. The batch file `shen-tk.bat` launches Shen/tk.    
+   It contains
+   
+   START /B sbcl-shen+tk.exe
+   C:\ActiveTcl\bin\wish.exe "<SHENTK_DIR>root.tcl"
 
-Change the pathnames to your installation.
+   You may need to edit the path to `wish.exe` so that it points
+   to your Tcl/Tk installation.
 
-IMPORTANT!
+   You must also replace my instance of `<SHENTK_DIR>` in the
+   actual file with the directory where you installed the ShenTk 
+   folder (for example, under Documents).
+
+   Remember that Windows paths use backslashes.
+
+IMPORTANT
 *******************************************************
-Note before quitting Shen/tk you should click on the 
-exit button in the IDE and confirm you want to exit 
-before shutting down the command window and root window.  
-This will give a clean shutdown.
+Before quitting Shen/tk, click the Exit button in the IDE
+and confirm that you wish to exit *before* closing the
+command window or the root window.
+
+This ensures a clean shutdown.
 *******************************************************
 
-Failure to do this will leave a zombie TCL process that 
-will definitely interfere with your next session.  In 
-that event you will have to kill that process in the task 
-manager.
+Failure to do this will leave a zombie Tcl process running,
+which will interfere with subsequent sessions. In that
+case, you must terminate the process using Task Manager.

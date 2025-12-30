@@ -179,7 +179,12 @@
                         (concat-slots Options)) 
           Talk   (shen->tcl String)
           Error  (check-error)
-          Shape)) 
+          Tag    (find-tag Options)
+          Tag)) 
+          
+(define find-tag
+  [-tag Tag | _] -> Tag
+  [_ | Options] -> (find-tag Options))          
            
 (define package-strings
   S -> (@s "{" S "}") where (string? S)
@@ -265,4 +270,17 @@
                  Window))
                  
 (define root
-  -> .)                      )                                                                             
+  -> .)  
+  
+(define bindkey
+  Widget Event Command -> (let WidgetEvent (concat Widget Event)  
+                               Put         (put WidgetEvent -command Command)
+                               TCLCommand  (make-string "{mysend {(thaw (get ~A -command))}}" WidgetEvent)
+                               Bind        (make-string "bind ~A ~A ~A" Widget Event TCLCommand)
+                               Send        (tk.shen->tcl Bind)
+                               Command))          
+                               
+(define wipe
+  Canvas Tag ->  (let TCLCommand (make-string "~A delete ~A" Canvas Tag)
+                      Send       (tk.shen->tcl TCLCommand)
+                      Tag))                                            )                                                                             

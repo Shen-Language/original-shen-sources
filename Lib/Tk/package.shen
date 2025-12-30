@@ -18,7 +18,9 @@ sb_v_double_arrowshuttle sizing spider spraycan star target tcross top_left_arro
 top_side top_tee trek ul_angle umbrella ur_angle watch xterm -title -icon -yscrollcommand -autoseparators
 -blockcursor -endline -inactiveselectbackground -insertunfocussed -maxundo -tabstyle -undo tabular wordprocessor
 -closeenough -confine -scrollregion -xscrollincrement -yscrollincrement -colormap -screen -use -after -before
--expand -in -column -columnspan -row -rowspan -sticky -weight -slant roman italic scrollbar eot . tk.destroy]
+-expand -in -column -columnspan -row -rowspan -sticky -weight -slant -tag roman italic scrollbar eot . tk.destroy
+manager name parent toplevel height width ismapped pointerx pointery reqheight reqwidth rootx rooty 
+screenheight screenwidth viewable]
  
  (declare url           [string --> [list number]])
  (declare require       [string --> symbol])
@@ -40,5 +42,6 @@ top_side top_tee trek ul_angle umbrella ur_angle watch xterm -title -icon -yscro
  (declare root          [--> window])
  (declare my-openfile   [[options openfile] --> string])
  (declare winfo         [symbol --> [[attribute winfo A] --> A]])
- (declare tk.destroy    [symbol --> symbol])        
-             )
+ (declare tk.destroy    [symbol --> symbol])   
+ (declare bindkey       [widget --> [event --> [[lazy A] --> [lazy A]]]])    
+ (declare wipe          [canvas --> [symbol --> symbol]])            )

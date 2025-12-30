@@ -71,7 +71,7 @@
           F10 	                (f-button f10 "F10")
           PackBottom            (tk.pack [F1 F2 F3 F4 F5 F6 F7 F8 F9 F10] -side left)
           PackAll               (tk.pack [Above Below] -fill x -pady 5)
-          EventLoop             (thread (freeze (event-loop)))
+          EventLoop             (thread (freeze (tk.event-loop)))
           done))
           
 (define exit
@@ -217,6 +217,8 @@
                                             MaxPEntry 
                                             CoresEntry)                           
            done))
+
+\\(spy +)
  
 (define compute-settings
    {button --> button --> button --> button --> button --> button --> button --> button -->
@@ -480,6 +482,7 @@
                                                                                 (shen.prompt))))
                                  Button))
                                 
-(define event-loop
-  {--> A}
-   -> (trap-error (tk.event-loop) (/. E (do (warn (error-to-string E)) (event-loop))))) )
+\\(define event-loop
+  \\{--> A}
+   \\-> (trap-error (tk.event-loop) (/. E (do (warn (error-to-string E)) (event-loop))))) 
+   )
