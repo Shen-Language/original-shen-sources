@@ -1,7 +1,7 @@
 # TCL event loop
 
-set in {C:/Users/drmta/OneDrive/Desktop/Shen/S39/shen-to-tcl.txt}
-set out {C:/Users/drmta/OneDrive/Desktop/Shen/S39/tcl-to-shen.txt}
+set in {??in??}
+set out {??out??}
 set myloop 1
 
 proc eventloop {File} {

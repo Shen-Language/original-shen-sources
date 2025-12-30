@@ -97,8 +97,8 @@
 
 (DEFUN trace (F) (EVAL (READ-FROM-STRING (FORMAT NIL "(TRACE ~A)" F))))
 
-(IF (Y-OR-N-P "Load Shen Library? ")
-    (PROGN (cd "Lib")
+(IF (Y-OR-N-P "Load Shen Standard Library? ")
+    (PROGN (cd "Lib/StLib")
            (load "install.shen")
            (cd "")
            (tc '-)))
