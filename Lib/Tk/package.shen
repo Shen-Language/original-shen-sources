@@ -20,8 +20,9 @@ top_side top_tee trek ul_angle umbrella ur_angle watch xterm -title -icon -yscro
 -closeenough -confine -scrollregion -xscrollincrement -yscrollincrement -colormap -screen -use -after -before
 -expand -in -column -columnspan -row -rowspan -sticky -weight -slant -tag roman italic scrollbar eot . tk.destroy
 manager name parent toplevel height width ismapped pointerx pointery reqheight reqwidth rootx rooty 
-screenheight screenwidth viewable]
+screenheight screenwidth viewable ftp]
  
+ (declare ftp           [string --> [string --> [string --> [string --> [string --> string]]]]])
  (declare url           [string --> [list number]])
  (declare require       [string --> symbol])
  (declare tcl->shen     [--> unit])

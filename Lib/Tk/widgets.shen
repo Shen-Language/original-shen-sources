@@ -245,6 +245,16 @@
               Resume  (resume)
               ASCII))
               
+(define ftp 
+  LocalFile RemoteFile Host User Pass 
+      -> (let Suspend (suspend)
+              String  (make-string "sendme ~S ~S ~S ~S ~S" LocalFile RemoteFile Host User Pass)
+              Talk    (shen->tcl String)
+              ASCII   (read-ascii (read-file-as-bytelist (value *in*)) (value *in*))
+              Flush   (flush)
+              Resume  (resume)
+              ASCII))              
+              
 (define require 
   URL -> (let Suspend (suspend)
               String  (make-string "url ~S" URL)

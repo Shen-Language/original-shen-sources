@@ -10,11 +10,6 @@
 #+SBCL
 (SETF SB-EXT:*MUFFLED-WARNINGS* T) 
 
-#+CLISP
-(SETQ *LOAD-VERBOSE* NIL
-      *COMPILE-VERBOSE* NIL
-      CUSTOM:*COMPILE-WARNINGS* NIL)
-
 (IN-PACKAGE :CL-USER)
 
 (DEFUN objectcode (File)
@@ -97,11 +92,10 @@
 
 (DEFUN trace (F) (EVAL (READ-FROM-STRING (FORMAT NIL "(TRACE ~A)" F))))
 
-(IF (Y-OR-N-P "Load Shen Standard Library? ")
-    (PROGN (cd "Lib/StLib")
-           (load "install.shen")
-           (cd "")
-           (tc '-)))
+(cd "Lib")
+(load "install.shen")
+(cd "")
+(tc '-)
 
 #+SBCL
 (DEFUN thread (Lazy) (SB-THREAD:MAKE-THREAD Lazy))
@@ -116,10 +110,5 @@
 (update-lambda-table 'terminate 1)
 
 #+SBCL
-(SAVE-LISP-AND-DIE "sbcl-shen.exe" :SAVE-RUNTIME-OPTIONS T :EXECUTABLE T :TOPLEVEL 'shen.shen)
+(SAVE-LISP-AND-DIE "sbcl-shen.exe" :SAVE-RUNTIME-OPTIONS T :EXECUTABLE T :TOPLEVEL 'shen.shen))
 
-#+CLISP
-(EXT:SAVEINITMEM "clisp-shen.exe" :EXECUTABLE 0 :QUIET T :INIT-FUNCTION 'shen.shen)
-
-#+CLISP
-(BYE)   
