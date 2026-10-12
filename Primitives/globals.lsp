@@ -5,7 +5,7 @@
 (SETQ *language* "Common Lisp"
       *implementation* (LISP-IMPLEMENTATION-TYPE)
       *porters* "Mark Tarver"
-      *port* "3.3"
+      *port* "3.4"
       *os* (SOFTWARE-TYPE)
       *stinput* *STANDARD-INPUT*
       *stoutput* *STANDARD-OUTPUT*)

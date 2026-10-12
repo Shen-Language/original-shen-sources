@@ -90,6 +90,11 @@
      (load "proplog version 2.shen") loaded 
      (backchain q [[q <= p] [q <= r] r]) true 
      (backchain q [[q <= p] [q <= r]]) false)  
+     
+(report "redirect"
+
+     (load "redirect.shen") loaded
+     (redirect)             ok)     
            
 (report "metaprogramming"   
     

@@ -1,43 +1,11 @@
-\* 
+(package logiclab [sequent prop d-rule step]
 
-Copyright (c) 2010-2021, Mark Tarver
-
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of Mark Tarver may not be used to endorse or promote products
-   derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *\
- 
-(package logiclab [sequent prop d-rule pprint step]
-
-(declare intro [[list [[list prop] * prop]] --> step]) 
-
-(define intro
-  S -> S)    
+(declare intro [[list [[list prop] * prop]] --> step])
 
 (defmacro d-rule-macro
  [d-rule Der Parameters | D-Rule] 
   -> (let SPC (parse-d-rule D-Rule)
-          (compile-spc Der (concat Der $) Parameters SPC)))
+          (compile-spc Der Parameters SPC)))
 
 (define parse-d-rule 
   D-Rule -> (compile (fn <sequent>) D-Rule))
@@ -45,122 +13,105 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 (defcc <sequent>
   shen.<sides> shen.<prems> shen.<sng> shen.<conc> shen.<sc> 
    := [shen.<sides> shen.<prems> shen.<conc>];)
-                                          
+   
 (define compile-spc
-   Der Der$ Parameters  [S P [H C]] 
-  -> (let Next        (gensym f) 
-          Arguments   (shen.extract-vars Parameters)
-          Types       (types-in Parameters)
-          Constraints [cons C []]
-          Program     (append (compile-der Der Der$ Arguments Types)
-                              (compile-C Der$ Constraints C Next Arguments Types)
-                              (compile-H Constraints S P H Next Arguments Types))
-          [package null [] | (reverse Program)]))
-          
-(define compile-der
-  Der Der$ Arguments Types -> (let Signature (derivation-type (append Types [step]) step)
-                                   Input     (append Arguments [(protect Sequents) ->])
-                                   CallDer$  (append [Der$] Arguments [false (protect Sequents)]) 
-                                   Output    [[let (protect Solutions) CallDer$
-                                                   [if [empty? (protect Solutions)]
-                                                       (protect Sequents)
-                                                       [head (protect Solutions)]]]]
-                                   Def (append [define Der] 
-                                               Signature
-                                               Input
-                                               Output)
-                                   [Def]))
-                     
-(define types-in
+  F X [Side Prem [Hyps P]] -> [package null []
+                               | (let  ActualHyps     (protect Hypotheses)
+                                       ActualSequents (protect Sequents)
+                                       AllSequents    [cons [@p ActualHyps P] ActualSequents]
+                                       Error          (protect E)
+                                       Params         (params X)
+                                       Types          (types X)
+                                       Sig            (append [{] Types [[list sequent] --> [list sequent]] [}])
+                                       G              (gensym f)
+                                       Ps             [cons P []]
+                                       In1            (append Params [[cons [@p ActualHyps P] ActualSequents]])
+                                       Out1           [[trap-error (append [G] Params [Ps] [[]] [ActualHyps ActualSequents])
+                                                                  [/. Error AllSequents]]]
+                                       Rule1          (append In1 [->] Out1)
+                                       In2            (append Params [ActualSequents])
+                                       Out2           [ActualSequents]
+                                       Rule2          (append In2 [->] Out2)
+                                       Def            (append [define F] Sig Rule1 Rule2)
+                                       GSig           (append [{] Types 
+                                                                  [[list prop] --> [list prop] --> [list prop] 
+                                                                      --> [list sequent] --> [list sequent]] [}])
+                                       (append [Def] 
+                                               (other-defs G Ps GSig Hyps Params Prem Side) 
+                                               [[promote F (shen.rcons_form Types)]]))])
+                                      
+(define params
   [] -> []
-  [X : A | Parameters] -> [A | (types-in Parameters)]  where (variable? X)
-  [X | _] -> (error "~A is not a variable~%" X))                     
-
-(define compile-C
-  Der Constraints C Next Arguments Types
- -> (let Record       (set *d-rules* (adjoin Der (trap-error (value *d-rules*) (/. E []))))
-         SignatureA 	(derivation-type (append Types [boolean step]) [list step])
-         SignatureB   (derivation-type (append Types [boolean [list sequent]]) [list step])
-         Preamble	    (append Arguments [(protect Flag)])
-         Main0        [(protect Sequents)]
-         Main1        [[cons [@p (protect Hypotheses) C] (protect Sequents)]]
-         Input0       (append Preamble Main0)
-         Input1       (append Preamble Main1)
-         F            (gensym f)
-         Output0      [F | Input0]
-         Output1  	  [let (protect Collect) [type [@v [] [vector 0]] [vector [list step]]]
-                           (protect Search)  [Next (protect Flag) 
-                                                 (protect Hypotheses)
-                                                 Constraints  
-                                                 []
-                                                 (protect Sequents)
-                                                 (protect Collect) 
-                                                | Arguments]
-                         [<-vector (protect Collect) 1]]
-         Rule0         (append Input0 [->] [Output0])                
-         Rule1         (append Input1 [->] [Output1])
-         Input2        (map (/. X _) Input1)
-         Output2       []
-         Rule2         (append Input2 [->] [Output2])
-         Def1          [define Der | (append SignatureA Rule0)] 
-         Def2          [define F | (append SignatureB Rule1 Rule2)]
-         [Def1 Def2]))
-
-(define derivation-type
-   Types Result -> (append [{] (derivation-type-h Types Result) [}]))
-
-(define derivation-type-h
-    [] A -> A
-    [A | As] B -> [A --> (derivation-type-h As B)])
- 
-(define compile-H
-   Constraints Sides Premises [] F Arguments Types 
-    -> (let Signature (derivation-type [boolean [list prop] [list prop] [list prop] 
-                                       [list sequent] [vector [list step]] | Types] symbol)
-            Input   [(protect Flag) (protect Hypotheses) Constraints (protect Past) 
-                            (protect Sequents) (protect Collect) | Arguments]                          
-            Output  [(compile-sides Sides Premises)]
-            Rule    (append Input [->] Output)
-            Def (append [define F] Signature Rule)
-            [Def])                            
-   Constraints Sides Premises [H1 | Hs] F Arguments Types
-   -> (let Next      (gensym f)
-           Signature (derivation-type [boolean [list prop] [list prop] [list prop] 
-                                       [list sequent] [vector [list step]] | Types] symbol)
-           Input0    [false _ _ _ _ (protect Collect) | Arguments]
-           Output0   [[fail]  where [not [empty? [<-vector (protect Collect) 1]]]] 
-           Rule0     (append Input0 [->] Output0)                           
-           Input1    [(protect Flag) [cons H1 (protect Hypotheses)] Constraints (protect Past) 
-                              (protect Sequents) (protect Collect) | Arguments] 
-           Output1   [[Next (protect Flag) [append [reverse (protect Past)] (protect Hypotheses)] 
-                              [cons H1 Constraints] [] (protect Sequents) (protect Collect) | Arguments]]
-           Rule1     (append Input1 [<-] Output1)
-           Input2    [(protect Flag) [cons (protect H) (protect Hypotheses)] (protect C) (protect Past) 
-                            (protect Sequents) (protect Collect) | Arguments]
-           Output2   [[F (protect Flag) (protect Hypotheses) (protect C)
-                         [cons (protect H) (protect Past)] (protect Sequents) (protect Collect) | Arguments]]
-           Rule2     (append Input2 [<-] Output2)
-           Input3    (map (/. X _) Input1)
-           Output3   [[fail]]
-           Rule3     (append Input3 [->] Output3)
-           [[define F | (append Signature Rule0 Rule1 Rule2 Rule3)] 
-             | (compile-H [cons H1 Constraints] Sides Premises Hs Next Arguments Types)]))
-             
-(define compile-sides
-  [[let X Y] | Sides] Premises -> [let X Y (compile-sides Sides Premises)]
-  [[if P] | Sides] Premises    -> [if P (compile-sides Sides Premises) [fail]]
-  [] Premises                  -> (collect (protect Collect) (compile-premises Premises)))
-                                                    
-(define collect
-  Collect Solution -> [do [vector-> Collect 1 [cons [intro Solution] [<-vector Collect 1]]] [fail]])
+  [X _ | Y] -> [X | (params Y)])
   
-(define compile-premises
-  [] -> (protect Sequents)
-  [P | Ps] -> [cons (compile-premise P) (compile-premises Ps)])
+(define types
+  [] -> []
+  [_ X | Y] -> [X --> | (types Y)])
   
-(define compile-premise
-  [Hyp C] -> [@p (process-hyps Hyp) C]) 
+(datatype promote
+
+  F : symbol;
+  __________________________
+  (promote F Types) : symbol;)          
+                                       
+(define promote
+  F Types -> (do (destroy F) (declare F (promote-type Types))))
   
-(define process-hyps
-  [] -> (protect Hypotheses)
-  [H | Hs] -> [cons H (process-hyps Hs)]))
+(define promote-type
+  [] -> [step --> step]
+  [T --> | Ts] -> [T --> (promote-type Ts)])                                      
+                                       
+(define other-defs
+    G Ps GSig [] Params Prem Side       -> (let ActualHyps     (protect Hypotheses)
+                                                ActualSequents (protect Sequents)
+                                                In             (append Params [Ps] [_] [ActualHyps ActualSequents])                                           
+                                                Out            (side Side Prem [] [])
+                                                Def            (append [define G] GSig In [->] [Out])
+                                                [Def])
+    G Ps GSig [H | Hs] Params Prem Side -> (let Error           (protect E)
+                                                Hyp             (protect Hypothesis)
+                                                ActualHyps      (protect Hypotheses)
+                                                ActualSequents  (protect Sequents)
+                                                Accumulator     (protect Acc)
+                                                F               (gensym f)
+                                                In0             (append Params [Ps] [_ [] ActualSequents])
+                                                Out0            [[abort]]
+                                                Rule0           (append In0 [->] Out0)
+                                                In1             (append Params [Ps] [Accumulator [cons H ActualHyps] ActualSequents]) 
+                                                
+                                                NoTrap          (append [F] Params [[cons H Ps]] [[]] [[append [reverse Accumulator] ActualHyps]
+                                                                                                  ActualSequents])
+                                                CallMeIfFail    (append [G] Params [Ps] [[cons H Accumulator] ActualHyps ActualSequents]) 
+                                                Out1            [[trap-error NoTrap [/. Error CallMeIfFail]]]                                                  
+                                                In2             (append Params [Ps] [Accumulator [cons Hyp ActualHyps] ActualSequents])
+                                                Out2            [(append [G] Params [Ps] [[cons Hyp Accumulator] ActualHyps ActualSequents])]
+                                                Rule1           (append In1 [->] Out1)  
+                                                Rule2           (append In2 [->] Out2)
+                                                Def             (append [define G] GSig Rule0 Rule1 Rule2)
+                                                [Def | (other-defs F [cons H Ps] GSig Hs Params Prem Side)])) 
+
+(define side
+  [] Prem CtxtV SeqV -> (prems Prem CtxtV SeqV)
+  [[let X Y] | Sides] Prem CtxtV SeqV -> [let X Y (side Sides Prem CtxtV SeqV )]
+  [[if P] | Sides] Prem CtxtV SeqV -> [if P
+                                         (side Sides Prem CtxtV SeqV)
+                                         [abort]]
+  [[ctxt D] | Sides] Prem CtxtV SeqV -> [let D (protect Hypotheses) (side Sides Prem [D | CtxtV] SeqV )]
+  [[sqts S] | Sides] Prem CtxtV SeqV -> [let S (protect Sequents) (side Sides Prem CtxtV [S | SeqV])])
+                               
+(define prems
+  [] _ _ -> (protect Sequents)
+  [S | Ps] CtxtV SeqV -> (if (empty? Ps) 
+                             S 
+                             (error "sqts ~A badly placed~%" S))    where (element? S SeqV) 
+  [P | Ps] CtxtV SeqV -> [cons (prem P CtxtV) (prems Ps CtxtV SeqV)])
+  
+(define prem
+  [Hyp C] CtxtV -> [@p (hyps Hyp CtxtV) C]) 
+  
+(define hyps
+  [] _ -> (protect Hypotheses)
+  [H | Hs] CtxtV -> (if (empty? Hs) 
+                        H 
+                        (error "ctxt ~A badly placed~%" H))    where (element? H CtxtV)
+  [H | Hs] CtxtV -> [cons H (hyps Hs CtxtV)]) )                                  

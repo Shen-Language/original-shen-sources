@@ -1,34 +1,6 @@
-\* 
-
-Copyright (c) 2010-2021, Mark Tarver
-
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of Mark Tarver may not be used to endorse or promote products
-   derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY Mark Tarver ''AS IS'' AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL Mark Tarver BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *\
+\\ Copyright (c) 2010-2021, Mark Tarver, 3 clause BSD
  
- (package logiclab (append (external stlib) 
-                          [sequent proof thm prop thm back d-rule step])
+(package logiclab [sequent proof thm prop thm back d-rule step step->sequents]
 
 (synonyms sequent ((list prop) * prop)
           proof   (list (step * string))
@@ -44,14 +16,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   X : step;
   __________________
   X : (list sequent);) 
-  
-(d-rule thm (Path : string)
 
-  let Hypotheses (get-theorem Path Hypotheses)
-  P;
-  __________
-  P;)
-  
 (define get-theorem
   {string --> (list prop) --> (list prop)}
    File Hyps -> (trap-error
@@ -252,4 +217,17 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 (define tactic
   {--> tactic}
   -> (let Prompt   (output "~%> ")
-          (input+ tactic)))                                      ) 
+          (input+ tactic)))      
+          
+(d-rule thm (Path string)
+
+  ctxt H
+  let H+T (get-theorem Path H)
+  ctxt H+T
+  H+T >> P;
+  __________
+  P;)                                         
+  
+(define enable
+  {--> (list symbol)}
+  -> (include [promote]))   ) 

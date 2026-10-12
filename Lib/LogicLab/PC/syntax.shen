@@ -1,4 +1,4 @@
-(package propositional-calculus (pc-external-symbols)
+(package propositional-calculus [~ v & => <=> prop]
 
 (datatype prop
 

@@ -2,7 +2,7 @@
 
 \\                  All rights reserved.
 
-(package shen []
+(package shen [char-stream?]
 
 (define macroexpand
   X -> (let Fs (map (/. X (tl X)) (value *macros*))
@@ -47,7 +47,7 @@
   [get X Pointer]             -> [get X Pointer [value *property-vector*]]
   [unput X Pointer]           -> [unput X Pointer [value *property-vector*]]
   [@c X]                      -> (rcons_form X)
-  [@ch [X Colon A]]               -> (cons-form-respect-modes [- [X Colon [+ A]]])   where (= Colon (intern ":"))
+  [@ch [X Colon A]]           -> (cons-form-respect-modes [- [X Colon [+ A]]])   where (= Colon (intern ":"))
   [@ch X]                     -> (cons-form-respect-modes X) 
   [F W X Y | Z]               -> [F W (process-assoc [F X Y | Z])]
                                    where (element? F [@p @v append and or + * do])
@@ -60,6 +60,7 @@
 (define cons-form-respect-modes
   [+ X]   -> [+ (cons-form-respect-modes X)]
   [- X]   -> [- (cons-form-respect-modes X)]
+  [bar! Y] -> Y
   [X | Y] -> [cons (cons-form-respect-modes X) (cons-form-respect-modes Y)]
   X -> X)
   
@@ -152,7 +153,7 @@
   _ _ _ -> (simple-error "implementation error in shen.update-assoc"))  
 
 (define process-read-byte
-  ->  (if (char-stinput? (stinput)) 
+  ->  (if (char-stream? (stinput)) 
           [string->n [read-unit-string [stinput]]]
           [read-byte [stinput]]))
                      
@@ -185,6 +186,7 @@
   X -> X)  
 
 (define rcons_form
+  [bar! Y] -> Y
   [X | Y] -> [cons (rcons_form X) (rcons_form Y)]
   X -> X)
   

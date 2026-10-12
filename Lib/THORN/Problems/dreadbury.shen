@@ -1,4 +1,4 @@
-(set thorn.*paramodulate?* true)
+(thorn.defaults)
 (set thorn.*depth* 14)
 
 (define dreadbury
@@ -12,7 +12,7 @@
 
         [lives charles]
         
-        [all x [[lives x] => [[eq x agatha] v [[eq x butler] v [eq x charles]]]]]
+        [all x [[lives x] => [[x = agatha] v [[x = butler] v [x = charles]]]]]
         
         [all x [all y [[killed x y] => [hates x y]]]]
 
@@ -20,7 +20,7 @@
 
         [all x [[hates agatha x] => [~ [hates charles x]]]]
 
-        [all x [[~ [eq x butler]] => [hates agatha x]]]
+        [all x [[~ [x = butler]] => [hates agatha x]]]
 
         [all x [[~ [richer x agatha]] => [hates butler x]]]
 
@@ -28,7 +28,7 @@
 
         [all x [exists y [~ [hates x y]]]]
 
-        [~ [eq butler agatha]]]))
+        [~ [butler = agatha]]]))
         
 (dreadbury)        
     

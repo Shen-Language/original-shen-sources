@@ -1,5 +1,4 @@
-(package thorn [prop <=> => ~ v & exists all f c x eq &r eR compiled
-                revsk hypdisj kb-> <-kb =l hyp on unix term]                                         
+(package thorn [prop <=> => ~ v & exists all term]                                         
                                          
 (define constant?
   {symbol --> boolean}
@@ -8,7 +7,7 @@
 (datatype term  
    
    T : proper-symbol; Ts : (list term);
-   ==============================
+   ====================================
    [T | Ts] : term;
    
    __________
@@ -30,8 +29,13 @@
    ___________
    T : term;
    
+   if (variable? T)
+   ________________
+   T : term;
+   
    if (symbol? X)
    if (not (constant? X))
+   if (not (uppercase? (str X)))
    _______________________
     X : proper-symbol;)
 
@@ -45,7 +49,7 @@
   P : prop; Q : prop;
   ===================
   [P C Q] : prop;
-  
+   
   X : term; Y : term;
   ===================
   [X = Y] : prop;
@@ -62,21 +66,8 @@
   ============================
   [all X P] : prop;
   
-  X : proper-symbol; A : term; P : prop;
-  ======================================
-  [exists X : A P] : prop;
-
-  X : proper-symbol; A : term; P : prop;
-  ======================================
-  [all X : A P] : prop;
-
   F : proper-symbol; T : (list term);
-  _______________________________
-  [F | T] : prop;
-  
-  F : proper-symbol;
-  T : (list term);
-  _____________________ 
+  ===================================
   [F | T] : prop;
   
   T : (list term) >> P;

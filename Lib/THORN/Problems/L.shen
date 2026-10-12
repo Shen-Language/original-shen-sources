@@ -1,5 +1,5 @@
-(set thorn.*depth* 8)
-(set thorn.*paramodulate?* false)
+(thorn.defaults)
+(thorn.depth 8)
 
 (define system-L
  {--> symbol}
@@ -19,7 +19,7 @@
 (<-kb [prv [imp p p]])
 (<-kb [prv [or p [neg p]]])
 (<-kb [prv [imp [neg [neg p]] p]])
-(<-kb [prv [imp p [neg [neg p]]]]) \\ too hard?
-(<-kb [prv [imp [and p q] p]]) \\ too hard?
+\\ (<-kb [prv [imp p [neg [neg p]]]]) too hard
+\\ (<-kb [prv [imp [and p q] p]]) too hard
 
 

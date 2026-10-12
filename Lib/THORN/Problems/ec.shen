@@ -14,8 +14,8 @@
    P(e(x,e(e(y,z),e(e(x,z),y)))) # label("XHK").
    P(e(x,e(e(y,z),e(e(z,x),y)))) # label("XHN"). *\
 
-(set thorn.*depth* 13)
-(set thorn.*=l?* false)
+(thorn.defaults)
+(thorn.depth 13)
 
 (define mp
   {--> prop}
@@ -85,7 +85,7 @@
 
  Try any of these and then enter (<-kb (ec)) 
 
-(kb-> [(mp) (yql)])  4.83 sec; depth 13
+(kb-> [(mp) (yql)])  1.25 sec; depth 13
           
 (kb-> [(mp) (yqf)])   0.15 solution at depth 11
 

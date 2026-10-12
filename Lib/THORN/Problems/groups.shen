@@ -1,18 +1,15 @@
-(set thorn.*depth* 8)
-(set thorn.*=l?* true)
-
 (define group
   {--> symbol}
--> (kb-> 
-      [[all x [all y [all z [eq [+ x [+ y z]] [+ [+ x y] z]]]]]
-       [all x [eq [+ e x] x]]
-       [all x [eq [+ x e] x]]
-       [all x [eq [+ x [inv x]] e]]]))
+  -> (kb-> 
+      [[all x [all y [all z [[+ x [+ y z]] = [+ [+ x y] z]]]]]
+       [all x [[+ e x] = x]]
+       [all x [[+ x e] = x]]
+       [all x [[+ x [inv x]] = e]]]))
        
 (group)       
        
-(<-kb [all a [all x [[eq [+ a x] e] => [eq a [inv x]]]]])
-(<-kb [all x [eq [inv [inv x]] x]]) 
+(<-kb [all a [all x [[[+ a x] = e] => [a = [inv x]]]]])
+(<-kb [all x [[inv [inv x]] = x]]) 
 
 
 

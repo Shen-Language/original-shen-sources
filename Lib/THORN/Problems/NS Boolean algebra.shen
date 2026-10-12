@@ -9,4 +9,5 @@
   {--> prop}
   -> [[and a [or b c]] = [or [and a b] [and a c]]])
   
+(non-standard-boolean-algebra)
 (<-kb (distributivity))  

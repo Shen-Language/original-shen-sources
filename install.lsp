@@ -45,7 +45,7 @@
 (MAPC 'objectcode '("backend.lsp"  
 "Primitives/trap-error.lsp"        "Primitives/absvector.lsp"         "Primitives/address-get.lsp"       
 "Primitives/address-send.lsp"      "Primitives/and.lsp"               "Primitives/arith.lsp"             
-"Primitives/char-stoutput.lsp"     "Primitives/char-stinput.lsp"       "Primitives/close.lsp"             
+"Primitives/char-stream.lsp"                                        "Primitives/close.lsp"             
 "Primitives/cn.lsp"                "Primitives/cons.lsp"              "Primitives/equal.lsp"
 "Primitives/error-to-string.lsp"   "Primitives/eval-kl.lsp"           "Primitives/freeze.lsp"            
 "Primitives/get-time.lsp"          "Primitives/globals.lsp"           "Primitives/hd.lsp"                
