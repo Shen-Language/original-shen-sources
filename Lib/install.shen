@@ -1,10 +1,16 @@
 (tc -)
-(if (= (language) "Scheme") (load "patches-scheme.shen") skip)
 
-(if (y-or-n? "install standard library?")
+(if (and (not (package? stlib)) (y-or-n? "install standard library?"))
     (do (cd "Lib/StLib")
-        (load "install.shen"))
-    skip)    
+        (load "install.shen")
+        (load "package-stlib.shen")
+         \\ External symbols of the standard library are declared as system functions
+         (map (fn systemf) (external stlib))
+         (preclude-all-but [])
+         (set shen.*userdefs* [])
+         (cd "") 
+         (tc -))
+    skip) 
         
 (if (and (package? stlib) (= (language) "Common Lisp") (y-or-n? "install concurrency? (required for Shen/tk)"))
     (do (tc -)
@@ -30,7 +36,7 @@
     (do (cd "Lib/THORN")
         (tc -)
         (load "datatypes.shen")
-        (load "THORN20.shen"))
+        (load "THORN.shen"))
      skip)
            
 (if (and (package? stlib) (y-or-n? "install Logic Lab?"))

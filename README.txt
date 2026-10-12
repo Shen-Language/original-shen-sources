@@ -5,10 +5,10 @@ ________________________________
 2. Enter (load "install.lsp")
    
 3. Enter y/n to the requests thrown up by the installation process.  
-   If you choose to install the Shen IDE you will nominate a
-   folder a file root.tcl will be created.
+   If you choose to install the Shen IDE you will nominate the current
+   directory.
 
-4. The executable `sbcl-shen.exe` will be created in the home directory.
+4. The executable `sbcl-shen.exe` will be created in the current directory.
 
 Running Shen with Tk
 ___________________

@@ -2,7 +2,7 @@
 
 \\                  All rights reserved.
 
-(package shen [ctxt sqts]
+(package shen []
 
 (defcc <datatype>
   D <datatype-rules> := (let Prolog (rules->prolog D <datatype-rules>)
@@ -55,7 +55,7 @@
 (defcc <formula>
    <expr> <iscolon> <type> := [(curry <expr>) (intern ":") (rectify-type <type>)];
    <expr>          := <expr>;)
-   
+  
 (defcc <iscolon>
   X := skip   where (= X (intern ":"));)  
    

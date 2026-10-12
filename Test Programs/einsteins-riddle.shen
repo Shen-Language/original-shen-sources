@@ -27,7 +27,6 @@
 (defprolog next
   X Y List <-- (left X Y List);
   X Y List <-- (left Y X List);)
-
  
 (defprolog left
   L R (- [L R | _]) <--;

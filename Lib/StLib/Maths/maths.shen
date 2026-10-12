@@ -34,33 +34,6 @@
 (define cube
   {number --> number}
    X -> (* X X X)) 
-
-(define for
-  {number --> (number --> boolean) 
-     --> (number --> A) --> (number --> number) 
-       --> (A --> A --> A) --> A}
-  Count Continue? Loop Inc Acc -> (for-h (Inc Count) Continue? Loop Inc Acc (Loop Count)))
-  
-(define for-h
-  {number --> (number --> boolean) 
-     --> (number --> A) --> (number --> number) --> (A --> A --> A) --> A --> A}
-  Count Continue? _ _ _ Result -> Result     where (not (Continue? Count))
-  Count Continue? Loop Inc Acc Result
-  -> (for-h (Inc Count) Continue? Loop Inc Acc (Acc Result (Loop Count) )))  
-
-(define lazyfor-and
-  {number --> (number --> boolean) 
-     --> (number --> boolean) --> (number --> number) --> boolean}
-  Count Continue? _ _ -> true       where (not (Continue? Count))
-  Count Continue? Loop Inc -> (lazyfor-and (Inc Count) Continue? Loop Inc)   where (Loop Count)
-  _ _ _ _ -> false)  
-  
-(define lazyfor-or
-  {number --> (number --> boolean) 
-     --> (number --> boolean) --> (number --> number) --> boolean}
-  Count Continue? Loop Inc -> false                       where (not (Continue? Count))
-  Count _ Loop _ -> true      where (Loop Count) 
-  Count Continue? Loop Inc -> (lazyfor-or (Inc Count) Continue? Loop Inc))   
     
 (define max
   {number --> number --> number}
