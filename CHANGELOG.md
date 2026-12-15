@@ -10,11 +10,11 @@ Source tags begin with Shen 17. Earlier entries preserve the release history.
 **Unverified archive** marks versions whose surviving copies could not be
 verified as original distributions. These entries have no release tag.
 
-Dates link to release notes, announcements or historical imports. For tagged
-snapshots they follow this archive’s dating convention. A date can identify
-an announcement or a refreshed distribution. **No snapshot** means no source distribution was
-recovered for that version. Some entries describe development work
-whose public release is uncertain.
+Dates link to Mark’s mailing-list announcements where available. Other links
+point to release notes or historical imports. Tagged entries use the archive
+date, which can differ from the posting date or refer to a refreshed distribution.
+**No snapshot** means no source distribution was recovered for that version.
+Some entries describe development work whose public release is uncertain.
 
 The early entries draw on the cumulative `bugfixes.txt` files bundled with
 Shen 10 and 19.2. The former preserves notes dropped from later releases.
@@ -63,14 +63,16 @@ handles a zero-argument function’s result type separately when checking a rede
 
 ### S41.2
 
-[2026-07-11](https://github.com/Shen-Language/shen-cl/commit/68dddeaf53f3beb5c13ba45bf6f7de0ebbca5298) · `S41.2`
+[2026-07-11](https://groups.google.com/g/qilang/c/4ZVCG6VUT10) · `S41.2`
 
 The [June 20 release](https://groups.google.com/g/qilang/c/hIv6A8nEKKw) restored a warning
 when redefining a function changes its type. StLib simplified vector notation and the
 `FOR` construct.
 
-The tag preserves the July 11 refresh. The June distribution is missing, so changes
-specific to the refresh remain uncertain.
+The tag preserves the July 11 refresh. Mark fixed a bug in StLib’s vector
+library and uploaded the distribution again. The kernel version stayed at
+S41.2 because the fix was confined to the library. The June archive has
+not been recovered for a file-by-file comparison.
 
 ### S41.1
 
@@ -130,61 +132,63 @@ July 6, matching the announcement and bundled tests.
 
 ### S38.3
 
-[2024-05-13](https://www.shenlanguage.org/legacy.html) · `S38.3`
+[2024-05-13](https://groups.google.com/g/qilang/c/ycepolYGDb8) · `S38.3`
 
 Fixed reported kernel issues. *Source diff.* Removed stale entries for `pprint` and
 `interror` from the arity table and stopped exporting `pprint`.
 
 ### S38.2
 
-[2024-04-23](https://www.shenlanguage.org/legacy.html) · `S38.2`
+[2024-04-23](https://groups.google.com/g/qilang/c/qp6ivkdv9Gw) · `S38.2`
 
 Corrected the REPL history commands `%` and `!`, including handling an empty argument
 after `!`.
 
 ### S38.1
 
-[2024-03-19](https://www.shenlanguage.org/legacy.html) · `S38.1`
+[2024-03-19](https://groups.google.com/g/qilang/c/jhZjJlqI0VQ) · `S38.1`
 
-Corrected `shen.process-def`. *Source diff.* Macro registration now passes `(fn F)` to
+Fixed a regression in `shen.process-def` introduced in S38 and reported by
+Bruno Deferrari. *Source diff.* Macro registration now passes `(fn F)` to
 `record-macro`.
 
 ### S38
 
-[2024-02-01](https://www.shenlanguage.org/legacy.html) · `S38`
+[2024-02-01](https://groups.google.com/g/qilang/c/r_Mu0Xsfu0Q) · `S38`
 
 Reorganized macro processing around shared tests. Mark reported a twofold reader speedup.
 
 ### S37.1
 
-[2024-01-12](https://www.shenlanguage.org/legacy.html) · `S37.1`
+[2024-01-12](https://groups.google.com/g/qilang/c/_8oTjPQleRE/m/_kMmvvfPBwAJ) · `S37.1`
 
-Avoided unnecessary factorization when a candidate pivot would not share useful work.
+Restored a check in `factor-recognisors` that skips factorization when the
+patterns have no overlapping tests to share.
 
 ### S37
 
-[2024-01-10](https://www.shenlanguage.org/legacy.html) · `S37`
+[2024-01-10](https://groups.google.com/g/qilang/c/tOhMFxKEzHg) · `S37`
 
 Improved factorization of compiled patterns. *Source diff.* The compiler now treats
 repeated recognition tests and selector expressions separately.
 
 ### S36
 
-[2023-12-14](https://www.shenlanguage.org/legacy.html) · `S36`
+[2023-12-14](https://groups.google.com/g/qilang/c/I6qo7ym1rN8) · `S36`
 
 Isolated the working storage for Prolog calls and reused memory when adding and retracting
 clauses.
 
 ### S35
 
-[2023-10-02](https://www.shenlanguage.org/legacy.html) · `S35`
+[2023-10-02](https://groups.google.com/g/qilang/c/vfK5bwmAxTQ) · `S35`
 
 Simplified the Shen-YACC `==>` type. *Source diff.* A parser now takes the input list
 directly and returns the remaining input paired with the semantic result.
 
 ### S34.6
 
-[2023-09-04](https://www.shenlanguage.org/legacy.html) · `S34.6`
+[2023-09-04](https://groups.google.com/g/qilang/c/qxNoyfjlzEQ) · `S34.6`
 
 Adapted the kernel for Yggdrasil. *Source diff.* The loader translates `f-error` into a
 partial-function error. This is the first recovered distribution with a bundled `StLib/`
@@ -192,34 +196,37 @@ tree.
 
 ### S34.5
 
-[2023-07-28](https://www.shenlanguage.org/legacy.html) · `S34.5`
+[2023-07-28](https://groups.google.com/g/qilang/c/g7CxNR7RCV8) · `S34.5`
 
 Reworked the implementation of dynamic Prolog clauses, including insertion and retraction.
 
 ### S34.4
 
-[2023-06-10](https://www.shenlanguage.org/legacy.html) · `S34.4`
+[2023-06-10](https://groups.google.com/g/qilang/c/agtIuEl6ec4) · `S34.4`
+
+Mark announced the release on June 11. The tag follows the June 10 date
+in the [legacy index](https://www.shenlanguage.org/legacy.html).
 
 Fixed `curry-type` and corrected how `unwind-types` walks the declaration table after a
 failed load.
 
 ### S34.3
 
-[2023-03-27](https://www.shenlanguage.org/legacy.html) · `S34.3`
+[2023-03-27](https://groups.google.com/g/qilang/c/gb3Ihs19Owc) · `S34.3`
 
 Fixed `destroy`. *Source diff.* It now stores the updated signature list after removing a
 function.
 
 ### S34.2
 
-[2022-12-07](https://www.shenlanguage.org/legacy.html) · `S34.2`
+[2022-12-07](https://groups.google.com/g/qilang/c/ydNNoFAGUkE) · `S34.2`
 
 Added support for polymorphic Shen-YACC types. *Source diff.* The compiler inserts a
 result annotation only when the result type contains no type variables.
 
 ### S34.1
 
-[2022-11-27](https://www.shenlanguage.org/legacy.html) · `S34.1`
+[2022-11-27](https://groups.google.com/g/qilang/c/5qqVcRRqWGI) · `S34.1`
 
 Fixed a type-checking error. *Source diff.* The checker builds assumptions for rule
 arguments from the corresponding function type before checking the result.
@@ -235,35 +242,38 @@ The tag uses the October announcement. The legacy index repeats the date of S33.
 
 ### S33.01
 
-[2022-09-09](https://www.shenlanguage.org/legacy.html) · `S33.01`
+[2022-09-09](https://groups.google.com/g/qilang/c/qjMjESjAVzg) · `S33.01`
+
+Mark announced availability on September 8. The tag follows the September 9
+date in the [legacy index](https://www.shenlanguage.org/legacy.html).
 
 Introduced `foreign` for calls into the host language. The REPL now ignores stray
 whitespace in `!` and `%` history commands.
 
 ### S32.03
 
-[2022-07-30](https://www.shenlanguage.org/legacy.html) · `S32.03`
+[2022-07-30](https://groups.google.com/g/qilang/c/1H-J9-v6mBE) · `S32.03`
 
 Fixed `integer?` in the backend and corrected spurious mode declarations in the sequent
 compiler.
 
 ### S32.02
 
-[2022-07-20](https://www.shenlanguage.org/legacy.html) · `S32.02`
+[2022-07-20](https://groups.google.com/g/qilang/c/WB37wnoL_as) · `S32.02`
 
 Corrected lambda expressions in Horn clauses. *Source diff.* The Prolog compiler now
 explicitly extracts free variables.
 
 ### S32.01
 
-[2022-05-15](https://www.shenlanguage.org/legacy.html) · `S32.01`
+[2022-05-15](https://groups.google.com/g/qilang/c/haKRUZyNen4) · `S32.01`
 
 Fixed calls with more arguments than the function’s declared arity. *Source diff.* The
 reader applies the extra arguments through `(fn F)`.
 
 ### S32
 
-[2022-02-11](https://www.shenlanguage.org/legacy.html) · `S32`
+[2022-02-11](https://groups.google.com/g/qilang/c/ywJQjKbF85U) · `S32`
 
 Corrected type synonym expansion and the handling of repeated variables in type patterns.
 
@@ -282,7 +292,11 @@ removes `protect` wrappers from rules before generating KLambda.
 
 ### S31.01
 
-[2021-11-01](https://www.shenlanguage.org/legacy.html) · `S31.01`
+[2021-11-01](https://groups.google.com/g/qilang/c/NjHeV1Uiq9o/m/gqJA2St2AgAJ) · `S31.01`
+
+Mark replaced an experimental upload with the intended S31 distribution.
+He described this as a correction to S31. The [legacy index](https://www.shenlanguage.org/legacy.html)
+lists it as S31.01.
 
 *Source diff.* The only change under `Sources/` removes a header comment from
 `prolog.shen`. The version declaration still reads 31.
@@ -312,7 +326,7 @@ grew out of Shen Professional.
 
 ### Shen 19.2
 
-[2015-05-07](https://github.com/Shen-Language/shen-sources/commit/eb64276a74cca00cbe991fa1e6d76ea2caf8ba63) · `shen-19.2`
+[2015-05-07](https://groups.google.com/g/qilang/c/6jTjtxr3psQ) · `shen-19.2`
 
 Made `receive` public and registered its arity. *Source diff.* The syntax error reporter
 now handles input without a list of tokens to preview, avoiding a second failure in
@@ -336,14 +350,16 @@ Lisp backend.
 
 ### Shen 18.1
 
-[2015-03-31](https://github.com/Shen-Language/shen-sources/commit/82ab96e86ce58c42aa1b25dcbf98e45f5ef29138) · `shen-18.1`
+[2015-03-31](https://groups.google.com/g/qilang/c/md1zumvBOyI) · `shen-18.1`
 
-Recompiled the kernel with Shen 18. *Source diff.* Many calls with known targets now use
-explicit lambdas, reserving dynamic lookup for cases that need it.
+The first Shen 18 distribution omitted the step of compiling Shen 18 with
+itself. Mark reran the compiler to regenerate KLambda and replaced some
+uses of `function` with explicit lambdas. He reported that the test suite
+ran faster under 18.1.
 
 ### Shen 18
 
-[2015-03-31](https://github.com/Shen-Language/shen-sources/commit/6113e5b6b9876f6161034b3d986d5632a119d5a1) · `shen-18`
+[2015-03-31](https://groups.google.com/g/qilang/c/0-hhHEcVMeE) · `shen-18`
 
 Fixed dynamic binding of `function`. *Source diff.* The archived kernel builds
 symbol-table entries from function arities and registers `abort` and `absvector?`.
@@ -362,16 +378,22 @@ argument. The discussion does not establish a separate public release.
 
 ### Shen 17.3
 
-[2015-03-02](https://github.com/Shen-Language/shen-sources/commit/28c21f1e573ac939037ac4e736c08f96c67c6f4a) · `shen-17.3`
+[2015-03-02](https://groups.google.com/g/qilang/c/b0OWAZO5GOA) · `shen-17.3`
 
-*Source diff.* For arity zero, `function-abstraction` now returns the symbol directly
-instead of constructing a `freeze` expression.
+Mark reported fixing two of three bugs. *Source diff.* For arity zero,
+`function-abstraction` now returns the symbol directly instead of constructing
+a `freeze` expression.
+
+The [March 3 update](https://groups.google.com/g/qilang/c/Abbnyvq5RnA) affected
+only the Common Lisp port, which moved to version 1.8.
 
 ### Shen 17.2
 
-[2015-02-24](https://github.com/Shen-Language/shen-sources/commit/affbe1b9b8c1340ef95f931952f998b53e75a9a8) · `shen-17.2`
+[2015-02-24](https://groups.google.com/g/qilang/c/Qv4mCOvtgI0) · `shen-17.2`
 
-Fixed `result-type` in the type checker.
+Fixed `result-type` in the type checker. The reported example was a
+zero-argument function declared to return a number. Shen 17.1 rejected
+its numeric body when type checking was enabled.
 
 ### Shen 17.1
 
@@ -385,15 +407,20 @@ Shen 17.2. The full distribution remains unavailable.
 
 ### Shen 17
 
-[2015-02-03](https://github.com/Shen-Language/shen-sources/commit/bd5379837b7c8e94509879430dea7ff3067b6079) · `shen-17`
+[2015-02-03](https://groups.google.com/g/qilang/c/pt1nmdcOOVU) · `shen-17`
 
-Adopted the three-clause BSD license and simplified installation from source. Added native
-Lisp calls using dot notation, revised the type checker to handle non-left-linear
-patterns, and corrected Shen-YACC and `protect` handling.
+Adopted the three-clause BSD license. The distribution bundled Windows
+executables for SBCL and CLISP so users could compile Shen from source.
 
-Added `unput` and `package?` to the system functions. Made `sum` a system function and
-made `systemf` return its argument. The Lisp backend gained faster vector access and
-corrected function application.
+Shen 17 added dot notation for native Lisp calls, revised the type checker
+to handle non-left-linear patterns, and corrected Shen-YACC and `protect`
+handling. The Lisp backend gained faster vector access and corrected
+function application.
+
+Mark’s [notes on Shen 17](https://groups.google.com/g/qilang/c/TkH3XCKd_mo)
+describe two new system functions. `unput` removes a property and `package?`
+checks whether a symbol names a package. The release also made `sum` a
+system function and made `systemf` return its argument.
 
 ### Shen 16
 
