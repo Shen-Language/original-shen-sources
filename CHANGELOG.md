@@ -5,10 +5,18 @@ This changelog reconstructs Mark Tarver’s original Shen distributions. It cove
 [first releases](#shen-1-and-2). The portable kernel maintained on GitHub has
 [its own changelog](https://github.com/Shen-Language/shen-sources/blob/master/CHANGELOG.md).
 
-Source tags begin with Shen 17. Earlier entries preserve the release history.
-**Not published here** marks earlier snapshots held privately.
-**Unverified archive** marks versions whose surviving copies could not be
-verified as original distributions. These entries have no release tag.
+Source tags begin with Shen 1.7. The releases before Shen 17 are included for
+historical purposes with Mark Tarver’s permission. They remain under the
+$Free Shen License that each distribution carries. Shen 17 adopted the BSD license.
+
+Shen 1.7, 1.8 and 1.9 are the original source ZIPs, which Mark shared in December 2026.
+Shen 1.11 to 1.13, 3.2, 4.0, 5.0, 10.1, 12, 15.1, 17.1 and 19 come from Mark’s own
+version directories, which he shared at the same time. Files that he added after a
+release are left out. The few that he changed come from an earlier copy, named in the
+commit message. Shen 6.1, 13 and 14.2 survive only as copies in other repositories.
+
+Mark’s site now serves later repacks of S34.3, S34.6, S38, S39, S39.1 and S42. The tags
+keep the earlier copies.
 
 Dates link to Mark’s mailing-list announcements where available. Other links
 point to release notes or historical imports. Tagged entries use the archive
@@ -27,6 +35,7 @@ To inspect the evidence locally, use the release tag for the full distribution
 and its parent for the source change.
 
 ```sh
+git show shen-10:bugfixes.txt
 git show shen-19.2:bugfixes.txt
 git show S43.1^ -- Sources
 git diff shen-19.1 shen-19.2 -- Sources
@@ -76,13 +85,12 @@ not been recovered for a file-by-file comparison.
 
 ### S41.1
 
-[2026-06-03](https://groups.google.com/g/qilang/c/bRjO-eYGHPs) · **Unverified archive**
+[2026-06-03](https://groups.google.com/g/qilang/c/bRjO-eYGHPs) · `S41.1`
 
 Fixed `input+` inside typed definitions, including a function returning `(list number)`.
 Shipped the revised sequent compiler. A rule can use `ctxt` to bind the current
 assumptions and `fail` to stop a proof branch.
 
-The surviving Git mirror could not be checked against the original ZIP.
 Mark’s announcement says S41 was delayed and S40 remained the available version until this
 release.
 
@@ -108,8 +116,16 @@ and improved the Prolog it generated. The work went into S41.
 Improved reader diagnostics and added support for absolute paths. The bundled library
 updated Shen/Tk and let users choose components during installation.
 
-*Source diff.* Added `occurs-check?` and the path helpers `absolute` and `unabsolute`.
+*Source diff.* Added the path helpers `absolute` and `unabsolute`.
 Some files in the archive are dated December 31.
+
+### S39.2
+
+[2025-09-08](https://groups.google.com/g/qilang/c/NPMpl43VYdo) · `S39.2`
+
+Fixed a name clash that stopped a kernel rebuild with the error “occurs? is a system
+function”. The installer now asks whether to load the library. *Source diff.* The
+recursive occurrence test is now called `occurs-check?`. StLib moved to `Lib/StLib`.
 
 ### S39.1
 
@@ -118,6 +134,9 @@ Some files in the archive are dated December 31.
 Fixed a name clash introduced in S39. *Source diff.* Prolog and Shen-YACC now use
 `prolog-occurs?` for the recursive occurrence test, leaving `occurs?` available to query
 the setting.
+
+The copy on Mark’s site was repacked in May 2025 and its kernel lacks this fix. The tag
+keeps the August 2024 distribution, which the Nix package preserved.
 
 ### S39
 
@@ -341,12 +360,11 @@ as `/.`.
 
 ### Shen 19
 
-[2015-04-02](https://groups.google.com/g/qilang/c/M4cYB4Z-sJk) · **Unverified archive**
-
-The surviving tarball has no confirmed upstream provenance.
+[2015-04-02](https://groups.google.com/g/qilang/c/M4cYB4Z-sJk) · `shen-19`
 
 Introduced `internal`, registered the arity of `systemf` and added `EQL` to the Common
-Lisp backend.
+Lisp backend. The tag lacks the `Specification` directory, which survives only in an
+unverified copy.
 
 ### Shen 18.1
 
@@ -397,13 +415,14 @@ its numeric body when type checking was enabled.
 
 ### Shen 17.1
 
-[2015-02-12](https://github.com/Shen-Language/shen-sources/commit/aad3a5700571c3cc30300fdb0aa7785401c6fcf1) · **Unverified archive**
+[2015-02-12](https://github.com/Shen-Language/shen-sources/commit/aad3a5700571c3cc30300fdb0aa7785401c6fcf1) · `shen-17.1`
 
-Added coverage of `function` to the standard tests. Only a partial
-[GitHub mirror](https://groups.google.com/g/qilang/c/bbak7cyck1Y) was recovered.
-The date is the release date recorded in that mirror. The test changes
-agree with the 17.1 notes in Shen 19.2’s `bugfixes.txt` and persist in
-Shen 17.2. The full distribution remains unavailable.
+Added coverage of `function` to the standard tests. *Source diff.* `function` now wraps a
+function of unknown arity in a lambda that takes one argument.
+
+The date comes from the [GitHub mirror](https://groups.google.com/g/qilang/c/bbak7cyck1Y)
+and agrees with the files. The mirror differs from this copy in three kernel files, where
+Shen 17.2 follows this copy.
 
 ### Shen 17
 
@@ -424,29 +443,33 @@ system function and made `systemf` return its argument.
 
 ### Shen 16
 
-[2014-09-17](https://groups.google.com/g/qilang/c/_m3BqxPvMEc) · **Not published here**
+[2014-09-17](https://groups.google.com/g/qilang/c/_m3BqxPvMEc) · `shen-16`
 
 Added `(it)`. *Source diff.* The reader records the input text so it can be retrieved as a
 string.
 
 ### Shen 15.1
 
-[2014-07-03](https://groups.google.com/g/qilang/c/mtu3ah1CEIY) · **No snapshot**
+[2014-08-15](https://groups.google.com/g/qilang/c/mtu3ah1CEIY) · `shen-15.1`
 
-**Development report.** Mark described a revised Common Lisp backend awaiting release.
-Later notes also list fixes to `subst`, the arity of `type` and cancellation of reads with
-`^`. A public release under this number is unconfirmed.
+Rewrote the Common Lisp backend. The notes also list fixes to `subst`, the arity of
+`type` and cancellation of reads with `^`.
+
+No release announcement was found, so the date is that of the last build in Mark’s
+directory. On July 3 he described 15.1 as awaiting release. A
+[thread from early September](https://groups.google.com/g/qilang/c/IAJZEA_hTY8) shows it
+in use.
 
 ### Shen 15
 
-[2014-02-11](https://groups.google.com/g/qilang/c/xc1zzltI3Dc) · **Not published here**
+[2014-02-11](https://groups.google.com/g/qilang/c/xc1zzltI3Dc) · `shen-15`
 
 Restored `kill` in Shen-YACC and expanded type synonym handling into a full rewriting
 procedure.
 
 ### Shen 14.2
 
-[2014-01-26](https://groups.google.com/g/qilang/c/L0kfIbVu-vI) · **Not published here**
+[2014-01-26](https://groups.google.com/g/qilang/c/L0kfIbVu-vI) · `shen-14.2`
 
 Corrected an arity error in Shen-YACC.
 
@@ -467,7 +490,7 @@ and generated KLambda only.
 
 ### Shen 13.2.1
 
-[2013-09-03](https://groups.google.com/g/qilang/c/GP4PZbJNQw4) · **Not published here**
+[2013-09-03](https://groups.google.com/g/qilang/c/GP4PZbJNQw4) · `shen-13.2.1`
 
 The SBCL distribution included an optional extension for operating-system calls and
 concurrency. Other ports did not need to implement it.
@@ -489,55 +512,56 @@ in the type checker.
 
 ### Shen 13
 
-[2013-07-03](https://groups.google.com/g/qilang/c/M5iFzoxx7QQ) · **Not published here**
+[2013-07-03](https://groups.google.com/g/qilang/c/M5iFzoxx7QQ) · `shen-13`
 
 Switched to byte-oriented I/O. `input`, `input+` and `read` can work with a specified
 stream. Corrected the number grammar in the specification.
 
 ### Shen 12
 
-[2013-06-10](https://groups.google.com/g/qilang/c/BnXlEduKaWo) · **Not published here**
+[2013-06-10](https://groups.google.com/g/qilang/c/BnXlEduKaWo) · `shen-12`
 
 Added `kill` to Shen-YACC. The type checker now treats the result of `defmacro` as a unit
 value. Moved comparison helpers such as `equal?` and `greater?` into the Shen package.
 
 ### Shen 11
 
-[2013-05-11](https://groups.google.com/g/qilang/c/WjqdmZpkx_Q) · **Not published here**
+[2013-05-11](https://groups.google.com/g/qilang/c/WjqdmZpkx_Q) · `shen-11`
 
 Added an option to emit type annotations in KLambda. Fixed the missing `Native` directory
 in the distribution.
 
 ### Shen 10.1
 
-[2013-05-07](https://groups.google.com/g/qilang/c/9ALmBNOnZSA) · **No snapshot**
+[2013-05-07](https://groups.google.com/g/qilang/c/9ALmBNOnZSA) · `shen-10.1`
 
 Corrected datatype inclusion and exclusion, including `include-all-but`. Fixed `defcc`
-inside packages.
+inside packages. *Source diff.* Added `read+`, which reads an expression and checks its
+type.
 
 ### Shen 10
 
-[2013-04-23](https://groups.google.com/g/qilang/c/Pkc9mWXKNs0) · **Not published here**
+[2013-04-23](https://groups.google.com/g/qilang/c/Pkc9mWXKNs0) · `shen-10`
 
 Enabled single-line comments beginning with `\\`. Registered arities for `intern` and
 `tlstr` and removed `?x` from Shen-YACC.
 
 ### Shen 9.2
 
-[2013-03-28](https://groups.google.com/g/qilang/c/yh4peeF-YPI) · **Not published here**
+[2013-03-28](https://groups.google.com/g/qilang/c/yh4peeF-YPI) · `shen-9.2`
 
 Registered the arity of `absvector`, made `in` a system function and revised the Common
 Lisp implementations of `absvector` and `pr`. Removed a duplicate `rcons` form.
 
 ### Shen 9.1
 
-[2013-03-21](https://groups.google.com/g/qilang/c/JicbbUkBi4g) · **Not published here**
+[2013-03-21](https://groups.google.com/g/qilang/c/JicbbUkBi4g) · `shen-9.1`
 
 Refactored the type checker and corrected type rewriting and reader error handling.
 
 ### Shen 9.0
 
-[2013-03-10](https://groups.google.com/g/qilang/c/7EJwdingCrM) · **Not published here**
+[2013-03-10](https://groups.google.com/g/qilang/c/7EJwdingCrM) · `shen-9.0`
 
 Introduced Shen-YACC II with types and guards. Added `string->symbol` and made `stinput`,
 `stoutput` and `inferences` zero-argument functions. Reworked printing and fixed hangs
@@ -545,35 +569,35 @@ under SBCL.
 
 ### Shen 8.0
 
-[2013-01-22](https://groups.google.com/g/qilang/c/0K3ni7XlEvk) · **Not published here**
+[2013-01-22](https://groups.google.com/g/qilang/c/0K3ni7XlEvk) · `shen-8.0`
 
 Added zero-argument functions and `read-from-string`. The Shen source retains the 7.1
 version string, while the distributed KLambda identifies version 8.
 
 ### Shen 7.1
 
-[2012-12-17](https://groups.google.com/g/qilang/c/MwEECJZrU6Y) · **Not published here**
+[2012-12-17](https://groups.google.com/g/qilang/c/MwEECJZrU6Y) · `shen-7.1`
 
 Corrected `write-file`, declared the arity of `get-time` and registered `unix` as a system
 function.
 
 ### Shen 7.0
 
-[2012-10-25](https://groups.google.com/g/qilang/c/I1-m3GN3J1Y) · **Not published here**
+[2012-10-25](https://groups.google.com/g/qilang/c/I1-m3GN3J1Y) · `shen-7.0`
 
 Added `enable-type-theory` to switch Shen’s built-in type theory on or off. This lets a
 language implemented in Shen supply its own typing rules.
 
 ### Shen 6.1
 
-[2012-08-24](https://groups.google.com/g/qilang/c/_7TQizaBDys) · **Not published here**
+[2012-08-24](https://groups.google.com/g/qilang/c/_7TQizaBDys) · `shen-6.1`
 
 Corrected `stoutput`, extended `str` to streams and closures, and changed the printed
 failure value to `...`. Centralized initialization of globals.
 
 ### Shen 6.0
 
-[2012-08-14](https://groups.google.com/g/qilang/c/ybnzAh-mBzc) · **Not published here**
+[2012-08-14](https://groups.google.com/g/qilang/c/ybnzAh-mBzc) · `shen-6.0`
 
 Added `stoutput`, Unix time, `<!>` and `?x` in Shen-YACC. The reader can splice the
 characters of a string into the input using `$`. Fixed the type of `stinput` and the
@@ -581,52 +605,53 @@ behavior of `fill-vector`.
 
 ### Shen 5.0
 
-[2012-08-08](https://groups.google.com/g/qilang/c/J-hUN6nh-JY) · **Not published here**
+[2012-08-08](https://groups.google.com/g/qilang/c/J-hUN6nh-JY) · `shen-5.0`
 
 Introduced `protect` for free variables. Removed backslash as an escape character,
 corrected the type of `intern` and supplied a type for `adjoin`.
 
 ### Shen 4.2
 
-[2012-07-17](https://groups.google.com/g/qilang/c/xkEBcaZ5GNs) · **Not published here**
+[2012-07-17](https://groups.google.com/g/qilang/c/xkEBcaZ5GNs) · `shen-4.2`
 
 Allowed `T` as a variable, corrected vector print order and made `map` and `remove` tail
 recursive. The Shen source retains 4.1, while the KLambda identifies 4.2.
 
 ### Shen 4.1
 
-[2012-05-26](https://groups.google.com/g/qilang/c/S92T5RuTK5Y) · **Not published here**
+[2012-05-26](https://groups.google.com/g/qilang/c/S92T5RuTK5Y) · `shen-4.1`
 
 Fixed `y-or-n?` and suppressed compiler warnings in CLisp.
 
 ### Shen 4.0
 
-[2012-05-14](https://groups.google.com/g/qilang/c/jq5BLvvW0v4) · **Not published here**
+[2012-05-14](https://groups.google.com/g/qilang/c/jq5BLvvW0v4) · `shen-4.0`
 
 Replaced `eval-without-macros` with `eval-kl`, adopted `*stoutput*` as the standard output
 stream and corrected printing of large vectors.
 
 ### Shen 3.2
 
-[2012-04-26](https://groups.google.com/g/qilang/c/4gZYy-ZwYto) · **No snapshot**
+[2012-04-26](https://groups.google.com/g/qilang/c/4gZYy-ZwYto) · `shen-3.2`
 
 Fixed `input+` on compound types such as `(list symbol)`. Porters needed to handle it in
 `eval-without-macros`. Also corrected cut handling in the sequent compiler and synonym
-expansion across declarations.
+expansion across declarations. *Source diff.* `apply` is no
+longer a system function. The Shen source retains 3.1, while the KLambda identifies 3.2.
 
 ### Shen 3.1
 
-[2012-02-21](https://groups.google.com/g/qilang/c/QjiI88ph29I) · **Not published here**
+[2012-02-21](https://groups.google.com/g/qilang/c/QjiI88ph29I) · `shen-3.1`
 
 Added `string->n` for the reverse conversion from characters to numeric codes. Fixed
 `tuple?` and the handling of non-compact vectors by `@v`.
 
 ### Shen 3.0
 
-[2011-12-11](https://groups.google.com/g/qilang/c/nEH9jnsxCdI) · **Not published here**
+[2011-12-11](https://groups.google.com/g/qilang/c/nEH9jnsxCdI) · `shen-3.0`
 
 Introduced decimal character codes in strings and the primitive `n->string`. For example,
-`"c#57;"` represents `"9"`. This is the earliest source snapshot in the repository.
+`"c#57;"` represents `"9"`.
 
 ## Shen 1 and 2
 
@@ -654,24 +679,25 @@ kernel.
 
 ### Shen 1.13
 
-[2011-11-02](https://groups.google.com/g/qilang/c/rApxbcLbe2k) · **No snapshot**
+[2011-11-02](https://groups.google.com/g/qilang/c/rApxbcLbe2k) · `shen-1.13`
 
 Renamed the type `error` to `exception` to avoid a name clash when type-checking
-`trap-error`. The download initially pointed to 1.12.
+`trap-error`. The download initially pointed to 1.12. *Source diff.* Added `external`,
+which returns the symbols that a package leaves without its prefix.
 
 ### Shen 1.12
 
-[2011-11-01](https://groups.google.com/g/qilang/c/Cg_JolqUdpI) · **No snapshot**
+[2011-11-01](https://groups.google.com/g/qilang/c/Cg_JolqUdpI) · `shen-1.12`
 
-Revised `floor`, added `ceiling` and moved `mod` to the maths library. Windows executables
-and installation instructions accompanied the release.
+Revised `floor`, added `ceiling`, removed `random` and moved `mod` to the maths library.
+Windows executables and installation instructions accompanied the release.
 
 ### Shen 1.11
 
-[2011-10-30](https://groups.google.com/g/qilang/c/5KTM_UkWePo) · **No snapshot**
+[2011-10-30](https://groups.google.com/g/qilang/c/5KTM_UkWePo) · `shen-1.11`
 
 **Prerelease report.** CLisp and SBCL builds were being tested. The notes record a fix to
-variable replacement inside `let`.
+variable replacement inside `let`. Two source files in the tag are dated November 1.
 
 ### Shen 1.10
 
@@ -681,26 +707,31 @@ Corrected `str` and revised macro expansion and the processing of `defmacro`.
 
 ### Shen 1.9
 
-[2011-10](https://groups.google.com/g/qilang/c/joSJBjKz9Ng) · **No snapshot**
+[2011-10-14](https://groups.google.com/g/qilang/c/joSJBjKz9Ng) · `shen-1.9`
 
 Added `hdstr`, supplied missing arities for `findall` and `hdv`, and corrected the types
-of `intern` and `write-to-file`. Mark described the fixes on October 12. A
+of `intern` and `write-to-file`. Removed `core`. *Source diff.* Added `hush`, which turns
+off the printing of results at the top level. The notes also list `random` as removed,
+but the source still defines it.
+
+The date is that of the ZIP. Mark described the fixes on October 12. A
 [user report](https://groups.google.com/g/qilang/c/TZBrip-ESEQ) confirms use by October
 15.
 
 ### Shen 1.8
 
-[2011-09-27](https://groups.google.com/g/qilang/c/_D04jTPte7c) · **No snapshot**
+[2011-09-27](https://groups.google.com/g/qilang/c/_D04jTPte7c) · `shen-1.8`
 
-Mark announced four fixes across three source files. The announcement gives no individual
-descriptions.
+Mark announced four fixes across three source files. *Source diff.* They correct the
+arity check of functions with a single rule, the error message of `tail`, the type of the
+tail in `@v` patterns, and the type that a function has inside its own definition.
 
 ### Shen 1.7
 
-[2011-09-23](https://groups.google.com/g/qilang/c/ZFMf5oqsymg) · **No snapshot**
+[2011-09-23](https://groups.google.com/g/qilang/c/ZFMf5oqsymg) · `shen-1.7`
 
 Mark announced the first CLisp distribution, with documentation and installers for
-Windows, Linux and OS X.
+Windows, Linux and OS X. The tag holds the source ZIP without its compiled CLisp runtime.
 
 ### Earlier development
 
